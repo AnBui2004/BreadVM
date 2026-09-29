@@ -27,18 +27,16 @@ If you need help, you can join [our community](https://anbui.ovh/community/). An
 Works fine on devices manufactured in 2021 or later and devices equipped with Snapdragon 855 CPU or better. Unexpected problems can occur on devices from Chinese or lesser-known manufacturers because they often have their own operating system optimization methods that differ from stock Android.
 
 ### ⚡ Minimum System Requirements
-- Android 6.0 and up.
 - 3GB RAM (1GB of free RAM).
 - A good processor.
 
 ### 💡 Recommended System Requirements
-- Android 8.1 and up.
 - 8GB RAM (3GB of free RAM).
 - CPU and Android OS support 64-bit.
 - Snapdragon 855 CPU or better.
 - Integrated or removable cooling system (if running operating systems from 2010 to present).
 > [!TIP]
-> If the OS you are trying to emulate crashes, try using an older version.
+> If the OS you are trying to emulate crashes, try using an older version or reduce the VM's configuration.
 
 ## ⬇️ Installation
 
