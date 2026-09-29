@@ -545,6 +545,9 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
                 cmd += " echo \"Installation successful! xssFjnj58Id\"";
 
+                if (AppConfig.basefiledir.contains("/.qemu"))
+                    FileUtils.delete(AppConfig.basefiledir);
+
                 execute(cmd);
             });
         }).start();
