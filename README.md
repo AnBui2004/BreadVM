@@ -82,7 +82,7 @@ This project is licensed under the following terms:
 * App icon includes graphics derived from Noto Emoji (Copyright © 2013 Google LLC), used under the [SIL Open Font License 1.1](LICENSE-OFL-1.1).
 * **Directory `app/src/main/java/com/anbui/elephant` (excluding `vm`)**: Licensed under [Apache License 2.0](LICENSE-APACHE-2.0).
 * **The rest of the project**: Licensed under [GNU General Public License v2.0](LICENSE).
-* **Brand Assets (Logo / Icon / Name):** The logo, icon, and brand name are the intellectual property of **Nguyen Bao An Bui**. All rights reserved. You are **not permitted** to use this logo, icon, or brand name for forks, commercial products, or republished applications without written consent. This applies to the following files: `nbablab.png`, `notebook_param_48.png`, and `nguyen_bao_an_bui.xml`.
+* **Brand Assets (Logo / Icon / Name):** The logo, icon, and brand name are the intellectual property of **Nguyen Bao An Bui**. All rights reserved. You may use them but are **not permitted** to modify them. You are **not allowed** to use them in a way that is false or misleading. This applies to the following files: `nbablab.png`, `notebook_param_48.png`, and `nguyen_bao_an_bui.xml`.
 
 ## ⭐ Star History
 
