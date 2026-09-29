@@ -68,6 +68,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
     int currentStep = 0;
     String logs = "";
     String bootstrapFileLink = "";
+    String libusbPackageUrl;
     String selectedMirrorCommand = "echo ";
     String selectedMirrorLocation = "";
     String downloadBootstrapsCommand = "";
@@ -414,6 +415,15 @@ public class SetupWizard2Activity extends AppCompatActivity {
                             bootstrapFileLink = Objects.requireNonNull(mmap.get(DeviceUtils.is64bit() ? "amd64" : "x86")).toString();
                         }
                         downloadBootstrapsCommand = " aria2c -x 4 --async-dns=false --disable-ipv6 -o setup.tar.gz " + bootstrapFileLink;
+
+                        if (mmap.containsKey("libusb_aarch64") && mmap.containsKey("libusb_armhf") && mmap.containsKey("libusb_amd64") && mmap.containsKey("libusb_x86")) {
+                            if (DeviceUtils.isArm()) {
+                                libusbPackageUrl = Objects.requireNonNull(mmap.get(DeviceUtils.is64bit() ? "libusb_aarch64" : "libusb_armhf")).toString();
+                            } else {
+                                libusbPackageUrl = Objects.requireNonNull(mmap.get(DeviceUtils.is64bit() ? "libusb_amd64" : "libusb_x86")).toString();
+                            }
+                            downloadBootstrapsCommand += "; echo \"Downloading libusb...\"; aria2c -x 4 --async-dns=false --disable-ipv6 -o libusb.tar.gz " + libusbPackageUrl;
+                        }
                     }
                 }
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -488,6 +498,16 @@ public class SetupWizard2Activity extends AppCompatActivity {
                             " echo \"Installing Qemu...\";" +
                             " tar -xzvf setup.tar.gz -C /;" +
                             " rm setup.tar.gz;" +
+                            (
+                                    libusbPackageUrl != null &&
+                                            !libusbPackageUrl.isEmpty() ? (
+                                                    " echo \"Installing libusb...\";" +
+                                                            " tar -xzvf libusb.tar.gz -C /;" +
+                                                            " rm libusb.tar.gz;"
+                                    )
+                                            :
+                                            ""
+                            ) +
                             " chmod 755 /usr/local/bin/*;";
                 } else {
                     if (isCustomSetupMode) {
@@ -506,6 +526,16 @@ public class SetupWizard2Activity extends AppCompatActivity {
                                 " echo \"Installing Qemu...\";" +
                                 " tar -xzvf setup.tar.gz -C /;" +
                                 " rm setup.tar.gz;" +
+                                (
+                                        libusbPackageUrl != null &&
+                                                !libusbPackageUrl.isEmpty() ? (
+                                                " echo \"Installing libusb...\";" +
+                                                        " tar -xzvf libusb.tar.gz -C /;" +
+                                                        " rm libusb.tar.gz;"
+                                        )
+                                                :
+                                                ""
+                                ) +
                                 " chmod 755 /usr/local/bin/*;" +
                                 " echo \"Just a sec...\";" +
                                 " mkdir -p ~/.vnc && echo -e \"555555\\n555555\" | vncpasswd -f > ~/.vnc/passwd && chmod 0600 ~/.vnc/passwd;";
@@ -580,6 +610,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
                     if (aria2Error && downloadBootstrapsCommand.contains("aria2c")) {
                         runOnUiThread(() -> {
                             downloadBootstrapsCommand = " curl -o setup.tar.gz -L " + bootstrapFileLink;
+                            if (libusbPackageUrl != null && !libusbPackageUrl.isEmpty())
+                                downloadBootstrapsCommand += "; echo \"Downloading libusb...\"; curl -o libusb.tar.gz -L " + libusbPackageUrl;
                             startSetup();
                         });
                     } else {

@@ -5,10 +5,9 @@
 </div>
 
 # 🪴 Bread VM
-![GitHub Repo stars](https://img.shields.io/github/stars/AnBui2004/BreadVM)
-![GitHub watchers](https://img.shields.io/github/watchers/AnBui2004/BreadVM)
-![GitHub forks](https://img.shields.io/github/forks/AnBui2004/BreadVM)
-[![Total downloads](https://img.shields.io/github/downloads/AnBui2004/BreadVM/total)](https://github.com/AnBui2004/BreadVM/releases)
+![GitLab stars](https://img.shields.io/gitlab/stars/anbui62/bread-vm)
+![GitLab forks](https://img.shields.io/gitlab/forks/anbui62/bread-vm)
+[![GitLab releases](https://img.shields.io/gitlab/v/release/anbui62/bread-vm)](https://gitlab.com/anbui62/bread-vm/-/releases)
 [![Software License][ico-license]](LICENSE)
 
 Welcome to Bread VM! A virtual machine app for Android based on QEMU that lets you emulate various OSes including: [![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](https://www.microsoft.com/en-us/windows) [![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](https://www.linux.org/) [![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=F0F0F0)](https://www.apple.com/macos) [![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)](https://www.android.com/). It is based on [Vectras VM](https://github.com/AnBui2004/Vectras-VM-Emu-Android).
@@ -43,20 +42,20 @@ Works fine on devices manufactured in 2021 or later and devices equipped with Sn
 
 ## ⬇️ Installation
 
-You can download Bread VM from the [releases](https://github.com/AnBui2004/BreadVM/releases) page.
+You can download Bread VM from the [releases](https://gitlab.com/anbui62/bread-vm/-/releases) page.
 
 ### ⚙️ Bootstraps
 QEMU 7.2.22 - 3dfx is here!
 
-- [For Android ARM (64-bit)](https://github.com/AnBui2004/BreadVM/releases/download/4.4.7/base-qemu-7.2.22-3dfx-july-2026-vectras-vm-arm64-v8a.tar.gz)
-- [For Android ARM (32-bit)](https://github.com/AnBui2004/BreadVM/releases/download/4.4.7/base-qemu-7.2.22-july-2026-vectras-vm-armeabi-v7a.tar.gz)
-- [For Android x86 (64-bit)](https://github.com/AnBui2004/BreadVM/releases/download/4.4.7/base-qemu-7.2.22-3dfx-july-2026-vectras-vm-x86_64.tar.gz)
-- [For Android x86 (32-bit)](https://github.com/AnBui2004/BreadVM/releases/download/4.4.7/base-qemu-7.2.22-july-2026-vectras-vm-x86.tar.gz)
+- [For Android ARM (64-bit)](https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-arm64-v8a.tar.gz)
+- [For Android ARM (32-bit)](https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-armeabi-v7a.tar.gz)
+- [For Android x86 (64-bit)](https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-x86_64.tar.gz)
+- [For Android x86 (32-bit)](https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-x86.tar.gz)
 
 ### 💽 3Dfx Wrappers
 Play classic games with 3Dfx support on Windows 95, 98, ME, 2000, and XP! Turnip & Zink will help improve performance if your device has a supported Adreno GPU. Note: It may be unstable and have low performance.
 
-[⬇️ Download here](https://github.com/AnBui2004/BreadVM/blob/master/3dfx/4.1.1%2B/3dfx-wrappers-i686.iso)
+[⬇️ Download here](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/4.1.1%2B/3dfx-wrappers-i686.iso)
 
 ### 😼 Advanced
 Advanced options are [here](ADVANCED.md).
@@ -87,16 +86,16 @@ This project is licensed under the following terms:
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/?repos=AnBui2004%2FBreadVM&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=https%3A%2Fgitlab.com&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=AnBui2004/BreadVM&type=date&theme=dark&legend=top-left&sealed_token=2MHlTtOXa6VoJumMfNYZ0BfKwzks9M-RGdd1Pboywmt9W8DRhiUrhui7fg2Zat1LzPFb6Fxxk2O4rF2AZ25n7mBjTrfrNC6xGlsX4EK_F3z8doYa0FfT_o6E1mIzztJ-fU2z0iHvTZ2ECAea4yxwqz7x9q4iPTWxSI3Ryl3pSpBlSdn9DVqgmzcwc1ZD" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=AnBui2004/BreadVM&type=date&legend=top-left&sealed_token=2MHlTtOXa6VoJumMfNYZ0BfKwzks9M-RGdd1Pboywmt9W8DRhiUrhui7fg2Zat1LzPFb6Fxxk2O4rF2AZ25n7mBjTrfrNC6xGlsX4EK_F3z8doYa0FfT_o6E1mIzztJ-fU2z0iHvTZ2ECAea4yxwqz7x9q4iPTWxSI3Ryl3pSpBlSdn9DVqgmzcwc1ZD" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=AnBui2004/BreadVM&type=date&legend=top-left&sealed_token=2MHlTtOXa6VoJumMfNYZ0BfKwzks9M-RGdd1Pboywmt9W8DRhiUrhui7fg2Zat1LzPFb6Fxxk2O4rF2AZ25n7mBjTrfrNC6xGlsX4EK_F3z8doYa0FfT_o6E1mIzztJ-fU2z0iHvTZ2ECAea4yxwqz7x9q4iPTWxSI3Ryl3pSpBlSdn9DVqgmzcwc1ZD" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&legend=top-left" />
  </picture>
 </a>
 
 [ico-version]: https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white
 [ico-license]: https://img.shields.io/badge/License-GPL_v2-blue.svg
 
-[link-repo]: https://github.com/AnBui2004/BreadVM/
-[link-releases]: https://github.com/AnBui2004/BreadVM/releases/
+[link-repo]: https://gitlab.com/anbui62/bread-vm
+[link-releases]: https://gitlab.com/anbui62/bread-vm/-/releases

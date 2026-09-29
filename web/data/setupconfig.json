@@ -1,0 +1,12 @@
+{
+    "aarch64":"https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-arm64-v8a.tar.gz",
+    "armhf": "https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-armeabi-v7a.tar.gz",
+    "amd64":"https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-x86_64.tar.gz",
+    "x86": "https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-x86.tar.gz",
+    "libusb_aarch64":"https://go.anbui.ovh/pool/alpine/packages/3.19/libusb/1.0.26/202609/libusb-1.0.26-arm64-v8a.tar.gz",
+    "libusb_armhf": "https://go.anbui.ovh/pool/alpine/packages/3.19/libusb/1.0.26/202609/libusb-1.0.26-armeabi-v7a.tar.gz",
+    "libusb_amd64":"https://go.anbui.ovh/pool/alpine/packages/3.19/libusb/1.0.26/202609/libusb-1.0.26-amd64.tar.gz",
+    "libusb_x86": "https://go.anbui.ovh/pool/alpine/packages/3.19/libusb/1.0.26/202609/libusb-1.0.26-x86.tar.gz",
+    "aarch64_adreno": "https://go.anbui.ovh/linux/package/alpine/319/adreno/mesa-26.1.0-devel-20260404_alpine_3-19.tar.gz",
+    "aarch64_libglvnd": "https://go.anbui.ovh/linux/package/alpine/319/libglvnd/libglvnd-1.7.0_alpine_3-19.tar.gz"
+}

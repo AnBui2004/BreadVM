@@ -14,16 +14,16 @@ public class AppConfig {
     // App Config
     public static String appVersion;
     public static int appVersionCode;
-    public static final int standardSetupVersion = 922202607;
+    public static final int standardSetupVersion = 202609;
     public static final int coreSetupVersion = 0;
     public static String website = "https://anbui.ovh/";
-    public static String websiteRaw = "https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/web/";
-    public static String bootstrapfileslink = websiteRaw + "/data/setupfiles4.json";
+    public static String websiteRaw = "https://gitlab.com/anbui62/bread-vm/-/raw/master/web/data/";
+    public static String bootstrapfileslink = websiteRaw + "data/setupconfig.json?ref_type=heads";
     public static String community = website + "community";
     public static String dataRaw = websiteRaw + "data/";
-    public static String updateJson = dataRaw + "UpdateConfig.json";
+    public static String updateJson = dataRaw + "updateconfig.json?ref_type=heads";
 
-    public static String gitHub = "https://github.com/AnBui2004/BreadVM";
+    public static String gitHub = "https://gitlab.com/anbui62/bread-vm";
 
     // App config
     public static String datadirpath(Context activity) {
