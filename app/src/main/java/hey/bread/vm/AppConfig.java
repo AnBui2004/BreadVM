@@ -17,7 +17,7 @@ public class AppConfig {
     public static final int standardSetupVersion = 202609;
     public static final int coreSetupVersion = 0;
     public static String website = "https://anbui.ovh/";
-    public static String websiteRaw = "https://gitlab.com/anbui62/bread-vm/-/raw/master/web/data/";
+    public static String websiteRaw = "https://gitlab.com/anbui62/bread-vm/-/raw/master/web/";
     public static String bootstrapfileslink = websiteRaw + "data/setupconfig.json?ref_type=heads";
     public static String community = website + "community";
     public static String dataRaw = websiteRaw + "data/";
