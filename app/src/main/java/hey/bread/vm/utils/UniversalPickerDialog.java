@@ -125,6 +125,18 @@ public class UniversalPickerDialog {
             (
                     ArrayList<HashMap<String, Object>> listMap,
                     String name,
+                    Object value
+            ) {
+        HashMap<String, Object> thisItem = new HashMap<>();
+        thisItem.put("name", name);
+        thisItem.put("value", value);
+        listMap.add(thisItem);
+    }
+
+    public static void putToList
+            (
+                    ArrayList<HashMap<String, Object>> listMap,
+                    String name,
                     String value
             ) {
         HashMap<String, Object> thisItem = new HashMap<>();

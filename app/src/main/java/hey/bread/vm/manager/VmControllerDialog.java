@@ -3,8 +3,12 @@ package hey.bread.vm.manager;
 import android.androidVNC.ConnectionBean;
 import android.androidVNC.VncCanvas;
 import android.app.Dialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbDeviceConnection;
+import android.hardware.usb.UsbManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -31,6 +35,8 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.DisplaySystem;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.VNCSettingsActivity;
+import hey.bread.vm.usb.UsbHelper;
+import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
@@ -395,6 +401,11 @@ public class VmControllerDialog extends DialogFragment {
                     dismiss();
                 });
 
+                binding.lnUsbOtg.setOnClickListener(v -> {
+                    if (!isAdded() || getActivity() == null) return;
+                    UsbOtgDirectManager.pick(getActivity());
+                    dismiss();
+                });
 
                 if (isAdded() && requireActivity() instanceof MainVNCActivity mainVNCActivity && vncCanvas != null) {
                     binding.sliderBrightness.setValue(vncCanvas.getAlpha() * 100);

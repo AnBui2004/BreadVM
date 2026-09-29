@@ -20,6 +20,7 @@ import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.settings.SettingsData;
+import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.terminal.Terminal2;
@@ -29,6 +30,7 @@ import java.util.Objects;
 public class MainService extends Service {
     public static String CHANNEL_ID = "Bread VM Service";
     private final int NOTIFICATION_ID = 1;
+    public static String vmId = "";
     public static String vmName = "Bread VM";
     public static String env = null;
     private static String TAG = "MainService";
@@ -60,7 +62,7 @@ public class MainService extends Service {
 
         if (env != null) {
             if (service != null) {
-                startCommand(vmName, env, activityContext);
+                startCommand(vmId, vmName, env, activityContext);
             }
         } else {
             Log.e(TAG, "env is null");
@@ -82,6 +84,7 @@ public class MainService extends Service {
         if (intent != null && Objects.equals(intent.getAction(), STOP_ACTION)) {
             new Thread(() -> {
                 VMManager.killallqemuprocesses(this);
+                UsbKeeper.release();
                 new Handler(Looper.getMainLooper()).post(() -> {
                     stopForeground(true);
                     stopSelf();
@@ -108,7 +111,7 @@ public class MainService extends Service {
         }
     }
 
-    public static void startCommand(String vmName, String env, Context context) {
+    public static void startCommand(String vmId, String vmName, String env, Context context) {
         Terminal2 terminal2 = new Terminal2(activityContext);
         terminal2.setDefaultShellBash();
         terminal2.setStartup("export XDG_RUNTIME_DIR=/tmp && unset PULSE_SERVER");
@@ -144,6 +147,7 @@ public class MainService extends Service {
                     });
                 }
 
+                UsbKeeper.release(vmId);
                 VmServiceManager.stopService(context);
             }
 

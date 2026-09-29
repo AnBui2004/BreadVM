@@ -10,6 +10,9 @@ import android.util.Log;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+
+import dalvik.system.ZipPathValidator;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 
@@ -23,6 +26,7 @@ import java.io.OutputStream;
 import java.util.Enumeration;
 import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -54,6 +58,16 @@ public class ZipUtils {
         try {
             File outdir = new File(destDir);
             if (!outdir.exists()) outdir.mkdirs();
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ZipPathValidator.setCallback(new ZipPathValidator.Callback() {
+                    @Override
+                    public void onZipEntryAccess(@NonNull String path) {
+                        // No action is needed, as isAllowExtract has already handled this.
+                        // This is simply to avoid misunderstandings when a filename starts with "/", which would otherwise throw a "ZipException: Invalid zip entry path".
+                    }
+                });
+            }
 
             long totalSize = 0;
             ZipFile zipFile = new ZipFile(fileZip);
@@ -119,7 +133,12 @@ public class ZipUtils {
         } catch (Exception e) {
             Log.e(TAG, "extract: ", e);
             lastErrorContent = e.toString();
+            FileUtils.delete(destDir);
             return false;
+        } finally {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ZipPathValidator.clearCallback();
+            }
         }
     }
 
@@ -133,6 +152,17 @@ public class ZipUtils {
         try {
             File outdir = new File(destDir);
             if (!outdir.exists()) outdir.mkdirs();
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ZipPathValidator.setCallback(new ZipPathValidator.Callback() {
+                    @Override
+                    public void onZipEntryAccess(@NonNull String path) {
+                        // No action is needed, as isAllowExtract has already handled this.
+                        // This is simply to avoid misunderstandings when a filename starts with "/", which would otherwise throw a "ZipException: Invalid zip entry path".
+                    }
+                });
+            }
+
             long totalSize = 0;
 
             boolean sizeCalculation;
@@ -235,7 +265,12 @@ public class ZipUtils {
         } catch (Exception e) {
             Log.e(TAG, "extract: ", e);
             lastErrorContent = e.toString();
+            FileUtils.delete(destDir);
             return false;
+        } finally {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                ZipPathValidator.clearCallback();
+            }
         }
     }
 

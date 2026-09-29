@@ -813,6 +813,9 @@
     <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">Bạn có thể chọn giữa tự động tải xuống và thiết lập hoặc thiết lập thủ công bằng cách chọn tệp bootstrap.</string>
     <string name="manual_setup">Thiết lập thủ công</string>
     <string name="vms_are_running">Các máy ảo đang chạy…</string>
+    <string name="no_devices_are_available">Không tìm thấy thiết bị nào.</string>
+    <string name="has_been_plugged_in">%s đã được cắm.</string>
+    <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">Máy ảo này không có trình con điều khiển USB để dùng. Hãy chỉnh sửa máy ảo này và thêm nó.</string>
 
     <string name="alpine_desktop">Alpine Xfce4</string>
     <string name="settings_x11_display_resolution_mode">Chế độ độ phân giải màn hình</string>

@@ -380,7 +380,7 @@ public class MainStartVM {
             return;
         }
 
-        finalCommand = "echo ===== COMMAND =====\necho\necho '" + finalCommand + "'\necho\necho ===== LOGS =====\necho\n" + finalCommand + cleanUpCommand;
+        finalCommand = "echo ===== COMMAND =====\necho\necho '" + finalCommand.replace("'", "\"") + "'\necho\necho ===== LOGS =====\necho\n" + finalCommand + cleanUpCommand;
 
         if (MainSettingsManager.getVmUi(context).equals("X11")) {
             finalCommand = "export DISPLAY=:0 && " + finalCommand;
@@ -395,11 +395,12 @@ public class MainStartVM {
         }
 
         if (ServiceUtils.isServiceRunning(context, MainService.class)) {
-            MainService.startCommand(vmName, finalCommand, context);
+            MainService.startCommand(vmID, vmName, finalCommand, context);
         } else {
             Intent serviceIntent = new Intent(context, MainService.class);
             MainService.activityContext = context;
             MainService.env = finalCommand;
+            MainService.vmId = vmID;
             MainService.vmName = vmName;
             MainService.CHANNEL_ID = vmName;
             if (SDK_INT >= Build.VERSION_CODES.O) {

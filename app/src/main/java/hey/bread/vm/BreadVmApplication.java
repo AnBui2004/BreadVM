@@ -99,12 +99,18 @@ public class BreadVmApplication extends Application {
             }
         });
 
-        FirebaseCrashlytics.getInstance().log("App started: " + AppConfig.appVersion);
+        if (BuildConfig.DEBUG) {
+            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false);
+        } else {
+            FirebaseCrashlytics.getInstance().log("App started: " + AppConfig.appVersion);
+        }
 
         if (GmsChecker.isAvailable(this)) {
             AppConfig.isGmsAvailable = true;
-            FirebaseAnalytics.getInstance(this).logEvent(FirebaseAnalytics.Event.APP_OPEN, null);
-        } else {
+
+            if (!BuildConfig.DEBUG)
+                FirebaseAnalytics.getInstance(this).logEvent(FirebaseAnalytics.Event.APP_OPEN, null);
+        } else if (!BuildConfig.DEBUG) {
             FirebaseCrashlytics.getInstance().log("Device does not support GMS.");
         }
     }

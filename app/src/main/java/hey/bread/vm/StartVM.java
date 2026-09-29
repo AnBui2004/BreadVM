@@ -15,6 +15,7 @@ import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.manager.FormatManager;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QemuManager;
+import hey.bread.vm.manager.UsbOtgDirectManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.WifiCardEmulatorManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
@@ -157,10 +158,10 @@ public class StartVM {
         }
         String usbController = Objects.requireNonNull(VMCreatorSelector.getUsbController(activity, vmData.usbController).get("value")).toString();
         if (!usbController.equals(ListManager.NONE_VALUE)) {
-            inputDevicesParams = (usbController.isEmpty() ? " -usb" : (" -device " + usbController)) + inputDevicesParams;
+            inputDevicesParams = (usbController.isEmpty() ? (" -usb -device usb-ehci,id="  + UsbOtgDirectManager.DEFAULT_CONTROLLER_ID) : (" -device " + usbController + " -device " + usbController + ",id=" + UsbOtgDirectManager.DEFAULT_CONTROLLER_ID)) + inputDevicesParams;
         } else if (!inputDevicesParams.isEmpty() && !ParamManager.hasUsb(extraParams)) {
             // This is a fallback case for when the USB controller might be removed from the extra params after the virtual machine generator has validated it.
-            inputDevicesParams = " -usb" + inputDevicesParams;
+            inputDevicesParams = " -usb -device usb-ehci,id=" + UsbOtgDirectManager.DEFAULT_CONTROLLER_ID + inputDevicesParams;
         }
 
 

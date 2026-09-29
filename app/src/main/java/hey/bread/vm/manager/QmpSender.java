@@ -46,6 +46,11 @@ public class QmpSender {
         return getResult(QmpClient.sendCommand(payload.toString()));
     }
 
+    public static String sendRawJson(String jsonRaw, boolean isGetJsonRaw) {
+        String reponse = QmpClient.sendCommand(jsonRaw);
+        return isGetJsonRaw ? reponse : getResult(reponse);
+    }
+
     public static String getResult(String response) {
         try {
             String result = "";
@@ -78,7 +83,7 @@ public class QmpSender {
     }
 
     public static boolean isSuccess(String response) {
-        return response.trim().isEmpty();
+        return response.trim().isEmpty() || response.equals("{}");
     }
 
     public static boolean isDeviceNotFound(String response) {

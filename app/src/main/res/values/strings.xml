@@ -830,6 +830,9 @@
     <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">You can choose between auto download and setup or manual setup by choosing bootstrap file.</string>
     <string name="manual_setup">Manual setup</string>
     <string name="vms_are_running">VMs are running…</string>
+    <string name="no_devices_are_available">No devices are available.</string>
+    <string name="has_been_plugged_in">%s has been plugged in.</string>
+    <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
 
     <string name="alpine_desktop">Alpine Xfce4</string>
     <string name="settings_x11_display_resolution_mode">Display resolution mode</string>
@@ -1010,6 +1013,8 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="lorie_pref_summary_requiresTrackpadAndNative">Requires "Touchscreen input mode" to be "Trackpad" and "Display resolution mode" to be not "native"</string>
     <string name="lorie_pref_summary_screenIdleTimeoutConflict">⚠️ System screen timeout (%s) is longer and takes priority</string>
     <string name="lorie_pref_screenIdleTimeoutSystem">System (%s)</string>
+
+    <string name="usb_otg" translatable="false">USB OTG</string>
 
     <string name="virtio" translatable="false">VirtIO</string>
 
