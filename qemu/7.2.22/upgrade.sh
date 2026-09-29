@@ -3,9 +3,13 @@ clear
 unset qemuurl
 architecture=$(uname -m)
 if [[ "$architecture" =~ "aarch64" ]]; then
-    qemuurl="https://github.com/AnBui2004/Vectras-VM-Emu-Android/releases/download/4.4.7/base-qemu-7.2.22-3dfx-july-2026-vectras-vm-arm64-v8a.tar.gz"
+    qemuurl="https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-arm64-v8a.tar.gz"
 elif [[ "$architecture" =~ "x86_64" ]]; then
-    qemuurl="https://github.com/AnBui2004/Vectras-VM-Emu-Android/releases/download/4.4.7/base-qemu-7.2.22-3dfx-july-2026-vectras-vm-x86_64.tar.gz"
+    qemuurl="https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-3dfx-x86_64.tar.gz"
+elif [[ "$architecture" =~ "x86" ]]; then
+    qemuurl="https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-x86.tar.gz"
+elif [[ "$architecture" =~ "arm" ]]; then
+    qemuurl="https://go.anbui.ovh/pool/alpine/packages/3.19/qemu/7.2.22/202609/base-armeabi-v7a.tar.gz"
 fi
 
 if [[ -z "$qemuurl" ]]; then
