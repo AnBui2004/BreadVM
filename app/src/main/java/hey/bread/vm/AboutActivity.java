@@ -47,6 +47,8 @@ public class AboutActivity extends AppCompatActivity {
 
         binding.btnGithub.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitHub));
 
+        binding.btnGitlab.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitLab));
+
         binding.btnCommunity.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.community));
 
         binding.btnOpenSourceLicenses.setOnClickListener(v -> startActivity(new Intent(this, OssLicensesMenuActivity.class)));

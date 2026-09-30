@@ -75,8 +75,8 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="horizontal"
-                        android:paddingTop="8dp"
-                        android:paddingHorizontal="8dp">
+                        android:paddingHorizontal="8dp"
+                        android:paddingTop="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -121,8 +121,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:paddingVertical="16dp"
-                    android:paddingHorizontal="8dp">
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="16dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -132,13 +132,22 @@
                         android:text="@string/links"
                         android:textSize="20sp" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_github"
-                            style="?attr/buttonBarNegativeButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/github"
-                            app:icon="@drawable/ic_github"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_github"
+                        style="?attr/buttonBarNegativeButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/github"
+                        app:icon="@drawable/ic_github"/>
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_gitlab"
+                        style="?attr/buttonBarNegativeButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/gitlab"
+                        app:icon="@drawable/gitlab_logo_24px" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_community"
@@ -146,7 +155,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/community"
-                        app:icon="@drawable/groups_24px"/>
+                        app:icon="@drawable/groups_24px" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

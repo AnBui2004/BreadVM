@@ -23,7 +23,8 @@ public class AppConfig {
     public static String dataRaw = websiteRaw + "data/";
     public static String updateJson = dataRaw + "updateconfig.json?ref_type=heads";
 
-    public static String gitHub = "https://gitlab.com/anbui62/bread-vm";
+    public static String gitHub = "https://github.com/AnBui2004/BreadVM";
+    public static String gitLab = "https://gitlab.com/anbui62/bread-vm";
 
     // App config
     public static String datadirpath(Context activity) {

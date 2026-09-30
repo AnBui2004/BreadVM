@@ -976,6 +976,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="virtio" translatable="false">VirtIO</string>
 
     <string name="github" translatable="false">GitHub</string>
+    <string name="gitlab" translatable="false">GitLab</string>
     <string name="nguyen_bao_an_bui" translatable="false">Nguyen Bao An Bui</string>
     <string name="internet_archive" translatable="false">Internet Archive</string>
     <string name="pixeldrain" translatable="false">Pixeldrain</string>
