@@ -220,8 +220,8 @@ public class AddIn {
     }
 
     void updateMenuBar() {
-        if (X11Activity.getPrefs() == null) return;
-        boolean isAdditionalKeyboardShowing = X11Activity.getPrefs().showAdditionalKbd.get() && X11Activity.getPrefs().additionalKbdVisible.get();
+        if (activity.prefs == null) return;
+        boolean isAdditionalKeyboardShowing = activity.prefs.showAdditionalKbd.get() && activity.prefs.additionalKbdVisible.get();
         bindingControls.kbdBtn.setVisibility(isAdditionalKeyboardShowing ? View.GONE : View.VISIBLE);
         bindingControls.btnSettings.setVisibility(isAdditionalKeyboardShowing ? View.GONE : View.VISIBLE);
 

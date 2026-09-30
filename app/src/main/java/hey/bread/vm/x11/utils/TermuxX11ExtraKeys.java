@@ -44,7 +44,7 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
     private boolean metaDown;
 
     /** Defines the key for extra keys */
-    public static final String DEFAULT_IVALUE_EXTRA_KEYS = "[['ESC','/',{key: '-', popup: '|'},'HOME','UP',{key: 'END', popup: 'ZOOM_IN'},{key: 'PGUP', popup: 'ZOOM_OUT'},{key: 'PREFERENCES', popup: 'ZOOM_RESET'}], ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN','KEYBOARD']]"; // Double row
+    public static final String DEFAULT_IVALUE_EXTRA_KEYS = "[['ESC','/',{key: '-', popup: '|'},'HOME','UP',{key: 'END', popup: 'ZOOM_IN'},{key: 'PGUP', popup: 'ZOOM_OUT'},{key: 'KEYBOARD', popup: 'ZOOM_RESET'}], ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN','PREFERENCES']]"; // Double row
 
     public TermuxX11ExtraKeys(@NonNull View.OnKeyListener eventlistener, X11Activity activity, ExtraKeysView extrakeysview) {
         mEventListener = eventlistener;
@@ -185,12 +185,8 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
                 ClipData clipData = mClipboardManager.getPrimaryClip();
                 if (clipData != null) {
                     CharSequence pasted = clipData.getItemAt(0).coerceToText(mActivity);
-                    if (!TextUtils.isEmpty(pasted)) {
-                        KeyEvent[] events = mVirtualKeyboardKeyCharacterMap.getEvents(pasted.toString().toCharArray());
-                        if (events != null)
-                            for (KeyEvent event : events)
-                                mEventListener.onKey(mActivity.getLorieView(), event.getKeyCode(), event);
-                    }
+                    if (!TextUtils.isEmpty(pasted))
+                        mActivity.getLorieView().sendTextEvent(pasted.toString().getBytes(UTF_8));
                 }
             }
             case "MOUSE_HELPER" -> mActivity.toggleMouseAuxButtons();
@@ -214,7 +210,7 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
             // The mMap stores the extra key and style string values while loading properties
             // Check {@link #getExtraKeysInternalPropertyValueFromValue(String)} and
             // {@link #getExtraKeysStyleInternalPropertyValueFromValue(String)}
-            String extrakeys = X11Activity.getPrefs().extra_keys_config.get();
+            String extrakeys = mActivity.prefs.extra_keys_config.get();
             mExtraKeysInfo = new ExtraKeysInfo(extrakeys, "extra-keys-style", ExtraKeysConstants.CONTROL_CHARS_ALIASES);
         } catch (JSONException e) {
             Toast.makeText(mActivity, "Could not load and set the \"extra-keys\" property from the properties file: " + e, Toast.LENGTH_LONG).show();

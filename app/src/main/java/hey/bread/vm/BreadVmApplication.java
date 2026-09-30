@@ -1,15 +1,35 @@
 package hey.bread.vm;
 
+import static android.os.Build.VERSION.SDK_INT;
+import static hey.bread.vm.x11.CmdEntryPoint.ACTION_START;
+import static hey.bread.vm.x11.LoriePreferences.ACTION_PREFERENCES_CHANGED;
+
+
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Application;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.service.notification.StatusBarNotification;
+import android.util.Log;
+import android.view.Display;
+import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.app.NotificationCompat;
 import androidx.core.os.LocaleListCompat;
 import androidx.preference.PreferenceManager;
 
@@ -24,8 +44,13 @@ import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.lang.ref.WeakReference;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import hey.bread.vm.crashtracker.CrashHandler;
+import hey.bread.vm.x11.ICmdEntryInterface;
+import hey.bread.vm.x11.Prefs;
+import hey.bread.vm.x11.X11Activity;
+import hey.bread.vm.x11.input.TouchInputHandler;
 
 public class BreadVmApplication extends Application {
     public static BreadVmApplication appContext;
@@ -159,5 +184,186 @@ public class BreadVmApplication extends Application {
 
         Config.cacheDir = _context.getCacheDir().getAbsolutePath();
         Config.storagedir = Environment.getExternalStorageDirectory().toString();
+    }
+
+    // X11
+    AtomicBoolean isX11Ready = new AtomicBoolean(false);
+
+    public static final int NOTIFICATION_ID = 7892;
+    public Prefs builtInPrefs;
+    public Prefs secondaryPrefs;
+    public NotificationManager notificationManager;
+    public IBinder pendingConnection;
+
+    private Notification baseNotification;
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener preferencesChangedListener = (__, key) -> {
+        X11Activity activity = X11Activity.getInstance();
+        if (activity != null)
+            activity.onPreferencesChanged(key);
+    };
+
+    @SuppressLint("ObsoleteSdkInt")
+    public void initX11() {
+        if (isX11Ready.get()) return;
+        isX11Ready.set(true);
+
+        // A platform-supplied Context can identify as the host app's package in sharedUid builds.
+        Context prefsCtx = this;
+        if (!BuildConfig.APPLICATION_ID.equals(getPackageName())) {
+            try {
+                prefsCtx = createPackageContext(BuildConfig.APPLICATION_ID, 0);
+            } catch (PackageManager.NameNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        builtInPrefs = new Prefs();
+        secondaryPrefs = new Prefs();
+
+        builtInPrefs.attach(prefsCtx, PreferenceManager.getDefaultSharedPreferences(prefsCtx));
+        secondaryPrefs.attach(prefsCtx, prefsCtx.getSharedPreferences("secondary", Context.MODE_PRIVATE));
+
+        notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+
+        builtInPrefs.get().registerOnSharedPreferenceChangeListener(preferencesChangedListener);
+        secondaryPrefs.get().registerOnSharedPreferenceChangeListener(preferencesChangedListener);
+
+        String channelId = getResources().getString(R.string.app_name);
+        if (SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(channelId, channelId, NotificationManager.IMPORTANCE_HIGH);
+            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
+            channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
+            if (SDK_INT >= Build.VERSION_CODES.Q)
+                channel.setAllowBubbles(false);
+            notificationManager.createNotificationChannel(channel);
+        }
+
+        // The parts of the notification that don't depend on preferences, built once and reused as a template.
+        baseNotification = new NotificationCompat.Builder(this, channelId)
+                .setContentTitle("Termux:X11")
+                .setSmallIcon(R.drawable.bread_vm_24px)
+                .setContentText(getResources().getText(R.string.lorie_notification_content_text))
+                .setOngoing(true)
+                .setPriority(Notification.PRIORITY_MAX)
+                .setSilent(true)
+                .setShowWhen(false)
+                .setColor(0xFF607D8B)
+                .build();
+    }
+
+    /** Picks builtInPrefs or secondaryPrefs depending on which display ctx's window is on. */
+    public Prefs getPrefs(Context ctx) {
+        boolean isSecondaryDisplay = ((WindowManager) ctx.getSystemService(WINDOW_SERVICE))
+                .getDefaultDisplay().getDisplayId() != Display.DEFAULT_DISPLAY;
+        return (isSecondaryDisplay && builtInPrefs.storeSecondaryDisplayPreferencesSeparately.get())
+                ? secondaryPrefs : builtInPrefs;
+    }
+
+    public void onActivityResumed(X11Activity activity) {
+        notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
+    }
+
+    public void onActivityPaused() {
+        notificationManager.cancel(NOTIFICATION_ID);
+    }
+
+    public void refreshNotificationIfShown() {
+        X11Activity activity = X11Activity.getInstance();
+        if (activity == null)
+            return;
+        for (StatusBarNotification notification : notificationManager.getActiveNotifications())
+            if (notification.getId() == NOTIFICATION_ID) {
+                notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
+                return;
+            }
+    }
+
+    @SuppressLint("ObsoleteSdkInt")
+    private Notification buildNotification(X11Activity activity) {
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, baseNotification).setSilent(true);
+        return TouchInputHandler.setupNotification(activity, activity.prefs, builder).build();
+    }
+
+    public void onBroadcastReceive(Intent intent) {
+        X11Activity activity = X11Activity.getInstance();
+        String action = intent.getAction();
+        if (activity != null)
+            activity.prefs = getPrefs(activity);
+
+        switch (action == null ? "" : action) {
+            case ACTION_START: {
+                Bundle bundle = intent.getBundleExtra(null);
+                IBinder binder = bundle == null ? null : bundle.getBinder(null);
+                if (binder == null)
+                    break;
+
+                IBinder activeService = activity != null && activity.service != null ? activity.service.asBinder() : null;
+                boolean sameConnection = binder.equals(activeService) || binder.equals(pendingConnection);
+                if (!sameConnection && ((activeService != null && activeService.isBinderAlive()) || (pendingConnection != null && pendingConnection.isBinderAlive()))) {
+                    try {
+                        ICmdEntryInterface.Stub.asInterface(binder).reportFatalError("Termux:X11 already has an active X server connection.");
+                    } catch (RemoteException ignored) {}
+                    break;
+                }
+
+                try {
+                    if (!sameConnection) {
+                        WeakReference<IBinder> binderRef = new WeakReference<>(binder);
+                        binder.linkToDeath(() -> {
+                            IBinder deadBinder = binderRef.get();
+                            if (deadBinder != null)
+                                onConnectionDied(deadBinder);
+                        }, 0);
+                    }
+                } catch (RemoteException ignored) {}
+
+                if (activity != null) {
+                    try {
+                        Log.v("BreadVmApplication", "Got new ACTION_START intent");
+                        activity.connectToService(binder);
+                    } catch (Exception e) {
+                        Log.e("BreadVmApplication", "Something went wrong while we extracted connection details from binder.", e);
+                    }
+                } else {
+                    pendingConnection = binder;
+                }
+                break;
+            }
+            case X11Activity.ACTION_STOP:
+                if (activity != null)
+                    activity.finishAffinity();
+                break;
+            case ACTION_PREFERENCES_CHANGED:
+                if (activity != null)
+                    activity.onPreferencesChanged(intent.getStringExtra("key"));
+                break;
+            case X11Activity.ACTION_CUSTOM:
+                Log.d("ACTION_CUSTOM", "action " + intent.getStringExtra("what"));
+                if (activity != null)
+                    if (SDK_INT >= Build.VERSION_CODES.N) {
+                        activity.mInputHandler.extractUserActionFromPreferences(activity.prefs, intent.getStringExtra("what")).accept(0, true);
+                    }
+                break;
+        }
+
+        if (activity == null && !ACTION_START.equals(action))
+            Log.w("BreadVmApplication", "Got " + action + " but no X11Activity instance in this process");
+    }
+
+    private void onConnectionDied(IBinder binder) {
+        if (pendingConnection == binder)
+            pendingConnection = null;
+
+        X11Activity activity = X11Activity.getInstance();
+        if (activity != null && activity.service != null && activity.service.asBinder() == binder)
+            activity.disconnectService();
+    }
+
+    public static class Receiver extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            ((BreadVmApplication) context.getApplicationContext()).onBroadcastReceive(intent);
+        }
     }
 }

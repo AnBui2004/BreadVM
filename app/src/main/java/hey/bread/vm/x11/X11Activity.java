@@ -5,15 +5,10 @@ import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.view.KeyEvent.*;
 import static android.view.WindowManager.LayoutParams.*;
-import static hey.bread.vm.x11.CmdEntryPoint.ACTION_START;
-import static hey.bread.vm.x11.LoriePreferences.ACTION_PREFERENCES_CHANGED;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.app.PictureInPictureParams;
 import android.content.ClipData;
 import android.content.Context;
@@ -34,10 +29,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
-import android.os.RemoteException;
 import android.os.SystemClock;
 import android.provider.Settings;
-import android.service.notification.StatusBarNotification;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.Rational;
@@ -67,11 +60,11 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
 import androidx.core.math.MathUtils;
 import androidx.core.view.ViewCompat;
 import androidx.viewpager.widget.ViewPager;
 
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityX11Binding;
 import hey.bread.vm.x11.extrakeys.ExtraKeysInfo;
@@ -96,11 +89,8 @@ public class X11Activity extends AppCompatActivity {
     private final Runnable connectRetry = this::tryConnect;
     FrameLayout frm;
     public TouchInputHandler mInputHandler;
-    protected ICmdEntryInterface service = null;
+    public ICmdEntryInterface service = null;
     public TermuxX11ExtraKeys mExtraKeys;
-    private Notification mNotification;
-    private final int mNotificationId = 7892;
-    NotificationManager mNotificationManager;
     private DisplayManager displayManager;
     private boolean showIMEWhileExternalConnected = true;
     private boolean externalKeyboardConnected = false;
@@ -118,33 +108,13 @@ public class X11Activity extends AppCompatActivity {
     private static final float MIN_PIP_ASPECT_RATIO = getSystemDimenFloat("config_pictureInPictureMinAspectRatio", 1.f / 2.39f);
     private static final float MAX_PIP_ASPECT_RATIO = getSystemDimenFloat("config_pictureInPictureMaxAspectRatio", 2.39f);
 
-    public static Prefs prefs = null;
+    public Prefs prefs;
+    BreadVmApplication app;
+
 
     private boolean oldFullscreen = false, oldHideCutout = false;
     private final SharedPreferences.OnSharedPreferenceChangeListener preferencesChangedListener = (__, key) -> onPreferencesChanged(key);
     private OrientationEventListener orientationListener;
-
-    public void onBroadcastReceive(Context context, Intent intent) {
-        prefs.recheckStoringSecondaryDisplayPreferences();
-        if (ACTION_START.equals(intent.getAction())) {
-            try {
-                Log.v("LorieBroadcastReceiver", "Got new ACTION_START intent");
-                onReceiveConnection(intent);
-            } catch (Exception e) {
-                Log.e("X11Activity", "Something went wrong while we extracted connection details from binder.", e);
-            }
-        } else if (ACTION_STOP.equals(intent.getAction())) {
-            finish();
-        } else if (ACTION_PREFERENCES_CHANGED.equals(intent.getAction())) {
-            Log.d("X11Activity", "preference: " + intent.getStringExtra("key"));
-            if (!"additionalKbdVisible".equals(intent.getStringExtra("key")))
-                onPreferencesChanged("");
-        } else if (ACTION_CUSTOM.equals(intent.getAction())) {
-            android.util.Log.d("ACTION_CUSTOM", "action " + intent.getStringExtra("what"));
-            if (SDK_INT >= VERSION_CODES.N)
-                mInputHandler.extractUserActionFromPreferences(prefs, intent.getStringExtra("what")).accept(0, true);
-        }
-    }
 
     ViewTreeObserver.OnPreDrawListener mOnPredrawListener = new ViewTreeObserver.OnPreDrawListener() {
         @Override
@@ -170,10 +140,6 @@ public class X11Activity extends AppCompatActivity {
         instance = this;
     }
 
-    public static Prefs getPrefs() {
-        return prefs;
-    }
-
     public static X11Activity getInstance() {
         return instance;
     }
@@ -197,7 +163,8 @@ public class X11Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (prefs == null) prefs = new Prefs(this);
+        app = (BreadVmApplication) getApplication();
+        prefs = app.getPrefs(this);
         int modeValue = Integer.parseInt(prefs.touchMode.get()) - 1;
         if (modeValue > 2)
             prefs.touchMode.put("1");
@@ -275,9 +242,11 @@ public class X11Activity extends AppCompatActivity {
         });
 
         ImeHeightProvider.assistActivity(this);
-        mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        mNotification = buildNotification();
-        mNotificationManager.notify(mNotificationId, mNotification);
+
+        if (app.pendingConnection != null) {
+            connectToService(app.pendingConnection);
+            app.pendingConnection = null;
+        }
 
         if (tryConnect()) {
             final View content = findViewById(android.R.id.content);
@@ -297,7 +266,6 @@ public class X11Activity extends AppCompatActivity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
 
-        onReceiveConnection(getIntent());
         findViewById(android.R.id.content).addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> makeSureHelpersAreVisibleAndInScreenBounds());
 
         addIn = new AddIn(this);
@@ -308,7 +276,6 @@ public class X11Activity extends AppCompatActivity {
     protected void onNewIntent(@NonNull Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        onReceiveConnection(intent);
     }
 
     @Override
@@ -447,12 +414,16 @@ public class X11Activity extends AppCompatActivity {
         // lorieView's available rect already excludes insets/caption/IME, just offset it to sharedParent's coordinates.
         RectF result = new RectF(lorieView.getAvailableRect());
         result.offset(frm.getLeft() + lorieView.getLeft(), frm.getTop() + lorieView.getTop());
-        if (pager.getVisibility() == View.VISIBLE) {
-            // ekbar may not already be excluded from availableRect, so clamp against it separately.
-            int barThickness = pager.getMeasuredHeight();
+        // availableRect only excludes the IME when Reseed is on, so clamp against it unconditionally too.
+        result.bottom = Math.min(result.bottom, sharedParent.getHeight() - imeHeight);
+
+        // With adjustHeightForEK on, availableRect already excludes the bar's own space.
+        if (pager.getVisibility() == View.VISIBLE && !prefs.adjustHeightForEK.get()) {
+            // getLayoutParams() is up to date immediately; getWidth()/getHeight() lag until the next layout pass.
+            int barThickness = ((FrameLayout.LayoutParams) pager.getLayoutParams()).height;
             switch (getPagerPosition()) {
                 case PAGER_POSITION_TOP:    result.top    = Math.max(result.top, barThickness); break;
-                case PAGER_POSITION_BOTTOM: result.bottom = Math.min(result.bottom, sharedParent.getHeight() - barThickness); break;
+                case PAGER_POSITION_BOTTOM: result.bottom = Math.min(result.bottom, sharedParent.getHeight() - imeHeight - barThickness); break;
                 case PAGER_POSITION_LEFT:   result.left   = Math.max(result.left, barThickness); break;
                 case PAGER_POSITION_RIGHT:  result.right  = Math.min(result.right, sharedParent.getWidth() - barThickness); break;
             }
@@ -542,6 +513,7 @@ public class X11Activity extends AppCompatActivity {
                                 break;
                             case MotionEvent.ACTION_UP:
                             case MotionEvent.ACTION_POINTER_UP:
+                            case MotionEvent.ACTION_CANCEL:
                                 getLorieView().sendMouseEvent(0, 0, b, false, true);
                                 v.setPressed(false);
                                 break;
@@ -587,47 +559,37 @@ public class X11Activity extends AppCompatActivity {
                         }
                         break;
                     }
+                    case MotionEvent.ACTION_CANCEL:
+                        pos.setPressed(false);
+                        break;
                 }
                 return true;
             }
         });
     }
 
-    void onReceiveConnection(Intent intent) {
-        Bundle bundle = intent == null ? null : intent.getBundleExtra(null);
-        IBinder ibinder = bundle == null ? null : bundle.getBinder(null);
-        if (ibinder == null)
-            return;
-
+    public void connectToService(IBinder ibinder) {
         service = ICmdEntryInterface.Stub.asInterface(ibinder);
-        try {
-            service.asBinder().linkToDeath(() -> {
-                service = null;
-
-                Log.v("Lorie", "Disconnected");
-                runOnUiThread(() -> {
-                    runOnUiThread(() -> { getLorieView().connect(-1); clientConnectedStateChanged();} );
-                    clientConnectedStateChanged();
-                });
-            }, 0);
-        } catch (RemoteException ignored) {
-        }
 
         try {
             if (service != null && service.asBinder().isBinderAlive()) {
-                Log.v("LorieBroadcastReceiver", "Extracting logcat fd.");
+                Log.v("X11Activity", "Extracting logcat fd.");
                 ParcelFileDescriptor logcatOutput = service.getLogcatOutput();
                 if (logcatOutput != null)
                     getLorieView().startLogcat(logcatOutput.detachFd());
 
                 tryConnect();
-
-                if (intent != getIntent())
-                    getIntent().putExtra(null, bundle);
             }
         } catch (Exception e) {
             Log.e("X11Activity", "Something went wrong while we were establishing connection", e);
         }
+    }
+
+    public void disconnectService() {
+        service = null;
+
+        Log.v("Lorie", "Disconnected");
+        runOnUiThread(() -> { getLorieView().connect(-1); clientConnectedStateChanged(); });
     }
 
     boolean tryConnect() {
@@ -668,7 +630,7 @@ public class X11Activity extends AppCompatActivity {
         handler.postDelayed(connectRetry, 250);
     }
 
-    void onPreferencesChanged(String key) {
+    public void onPreferencesChanged(String key) {
         if ("additionalKbdVisible".equals(key))
             return;
 
@@ -678,7 +640,7 @@ public class X11Activity extends AppCompatActivity {
 
     @SuppressLint("UnsafeIntentLaunch")
     void onPreferencesChangedCallback() {
-        prefs.recheckStoringSecondaryDisplayPreferences();
+        prefs = app.getPrefs(this);
 
         // There is no way back to the normal size from picture-in-picture, so the window is closed.
         if (isInPictureInPictureMode && !prefs.PIP.get()) {
@@ -711,24 +673,19 @@ public class X11Activity extends AppCompatActivity {
         showMouseAuxButtons(prefs.showMouseHelper.get());
         showStylusAuxButtons(prefs.showStylusClickOverride.get());
 
-        getTerminalToolbarViewPager().setAlpha(isInPictureInPictureMode ? 0.f : ((float) prefs.opacityEKBar.get()) / 100);
+        getTerminalToolbarViewPager().setAlpha(isInPictureInPictureMode ? 0.f : prefs.adjustHeightForEK.get() ? 1.f : ((float) prefs.opacityEKBar.get())/100);
 
         lorieView.requestLayout();
         lorieView.invalidate();
 
-        for (StatusBarNotification notification : mNotificationManager.getActiveNotifications())
-            if (notification.getId() == mNotificationId) {
-                mNotification = buildNotification();
-                mNotificationManager.notify(mNotificationId, mNotification);
-            }
+        app.refreshNotificationIfShown();
     }
 
     @Override
     public void onResume() {
         super.onResume();
 
-        mNotification = buildNotification();
-        mNotificationManager.notify(mNotificationId, mNotification);
+        app.onActivityResumed(this);
 
         orientationListener.enable();
         setTerminalToolbarView();
@@ -741,12 +698,10 @@ public class X11Activity extends AppCompatActivity {
     public void onPause() {
         getLorieView().setKeyboardVisible(false);
 
-        for (StatusBarNotification notification : mNotificationManager.getActiveNotifications())
-            if (notification.getId() == mNotificationId)
-                mNotificationManager.cancel(mNotificationId);
-
         orientationListener.disable();
         super.onPause();
+
+        app.onActivityPaused();
     }
 
     public LorieView getLorieView() {
@@ -845,16 +800,21 @@ public class X11Activity extends AppCompatActivity {
     private int imeHeight = 0;
 
     private void applyContentInsets() {
-        int imeContentInset = prefs.Reseed.get() ? imeHeight : 0;
         int pos = getPagerPosition();
+        // Only a bar at the bottom has to step aside for the keyboard.
+        int bottomMargin = pos == PAGER_POSITION_BOTTOM ? imeHeight : 0;
+
+        // A bottom bar reserving its own space always sits right above the keyboard via bottomMargin,
+        // so content must stop there too, regardless of Reseed.
+        boolean barReservesKeyboardSpace = pos == PAGER_POSITION_BOTTOM && ekbarContentInset > 0;
+        int imeContentInset = barReservesKeyboardSpace ? bottomMargin : (prefs.Reseed.get() ? imeHeight : 0);
+
         getLorieView().setContentInsets(pos == PAGER_POSITION_LEFT ? ekbarContentInset : 0,
                 pos == PAGER_POSITION_TOP ? ekbarContentInset : 0,
                 pos == PAGER_POSITION_RIGHT ? ekbarContentInset : 0,
                 imeContentInset + (pos == PAGER_POSITION_BOTTOM ? ekbarContentInset : 0));
         getLorieView().setObscuredBottom(imeHeight - imeContentInset);
 
-        // Only a bar at the bottom has to step aside for the keyboard.
-        int bottomMargin = pos == PAGER_POSITION_BOTTOM ? imeHeight : 0;
         ViewPager pager = getTerminalToolbarViewPager();
         ViewGroup.MarginLayoutParams pagerParams = (ViewGroup.MarginLayoutParams) pager.getLayoutParams();
         if (pagerParams.bottomMargin != bottomMargin) {
@@ -890,34 +850,6 @@ public class X11Activity extends AppCompatActivity {
         if (filterOutWinKey && (e.getKeyCode() == KEYCODE_META_LEFT || e.getKeyCode() == KEYCODE_META_RIGHT || e.isMetaPressed()))
             return false;
         return mLorieKeyListener.onKey(getLorieView(), e.getKeyCode(), e);
-    }
-
-    @SuppressLint("ObsoleteSdkInt")
-    Notification buildNotification() {
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, getNotificationChannel(mNotificationManager))
-                .setContentTitle("Termux:X11")
-                .setSmallIcon(R.drawable.bread_vm_24px)
-                .setContentText(getResources().getText(R.string.lorie_notification_content_text))
-                .setOngoing(true)
-                .setPriority(Notification.PRIORITY_MAX)
-                .setSilent(true)
-                .setShowWhen(false)
-                .setColor(0xFF607D8B);
-        return mInputHandler.setupNotification(prefs, builder).build();
-    }
-
-    private String getNotificationChannel(NotificationManager notificationManager) {
-        String channelId = getResources().getString(R.string.app_name);
-        String channelName = getResources().getString(R.string.app_name);
-        if (SDK_INT >= VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(channelId, channelId, NotificationManager.IMPORTANCE_HIGH);
-            channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
-            channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
-            if (SDK_INT >= VERSION_CODES.Q)
-                channel.setAllowBubbles(false);
-            notificationManager.createNotificationChannel(channel);
-        }
-        return channelId;
     }
 
     int orientation, densityDpi;
@@ -1151,7 +1083,7 @@ public class X11Activity extends AppCompatActivity {
         this.isInPictureInPictureMode = isInPictureInPictureMode;
         getLorieView().onPictureInPictureModeChanged(isInPictureInPictureMode);
         final ViewPager pager = getTerminalToolbarViewPager();
-        pager.setAlpha(isInPictureInPictureMode ? 0.f : ((float) prefs.opacityEKBar.get()) / 100);
+        pager.setAlpha(isInPictureInPictureMode ? 0.f : prefs.adjustHeightForEK.get() ? 1.f : ((float) prefs.opacityEKBar.get())/100);
         findViewById(R.id.mouse_buttons).setAlpha(isInPictureInPictureMode ? 0.f : 0.7f);
         findViewById(R.id.mouse_helper_visibility).setAlpha(isInPictureInPictureMode ? 0.f : 1.f);
         setTerminalToolbarView();

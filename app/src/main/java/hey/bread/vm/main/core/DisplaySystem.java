@@ -60,8 +60,9 @@ public class DisplaySystem {
         if (isUseBuiltInX11()) {
             if (context instanceof Activity activity) {
                 if (!PermissionUtils.postNotificationPermission(activity, true)) return;
-            }
 
+                ((BreadVmApplication) activity.getApplication()).initX11();
+            }
         } else {
             if (!PackageUtils.isInstalled("com.termux.x11", context)) {
                 DialogUtils.needInstallTermuxX11(context);
@@ -162,9 +163,12 @@ public class DisplaySystem {
 
     public static void startTermuxX11(Context context) {
         if (isTermuxClassLoaded || !MainSettingsManager.getVmUi(context).equals("X11")) return;
-
         Log.d(TAG, "startTermuxX11...");
         if (isUseBuiltInX11()) {
+            if (context instanceof Activity activity) {
+                ((BreadVmApplication) activity.getApplication()).initX11();
+            }
+
             Log.d(TAG, "startTermuxX11: Loading loader.apk...");
             new Thread(() -> {
                 SetupFeatureCore.extractX11LoaderApk(context);

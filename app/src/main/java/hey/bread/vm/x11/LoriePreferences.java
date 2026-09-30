@@ -15,7 +15,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.database.ContentObserver;
@@ -36,7 +35,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
-import android.preference.PreferenceManager;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
@@ -47,6 +45,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SeekBarPreference;
 
 import android.provider.Settings;
@@ -58,20 +57,20 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.util.Log;
 import android.util.TypedValue;
-import android.view.Display;
 import android.view.InputDevice;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.BuildConfig;
+import hey.bread.vm.R;
+import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.x11.utils.KeyInterceptor;
 import hey.bread.vm.x11.utils.SamsungDexUtils;
 import hey.bread.vm.x11.utils.TermuxX11ExtraKeys;
-import hey.bread.vm.R;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -85,8 +84,8 @@ import java.util.regex.PatternSyntaxException;
 
 @SuppressWarnings("deprecation")
 public class LoriePreferences extends AppCompatActivity implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
-    static final String ACTION_PREFERENCES_CHANGED = "hey.bread.vm.x11.ACTION_PREFERENCES_CHANGED";
-    private static Prefs prefs = null;
+    public static final String ACTION_PREFERENCES_CHANGED = "hey.bread.vm.x11.ACTION_PREFERENCES_CHANGED";
+    private Prefs prefs;
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @SuppressLint("UnspecifiedRegisterReceiverFlag")
@@ -121,18 +120,16 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
     }
 
     private void updatePreferencesLayout() {
-        if (SDK_INT >= Build.VERSION_CODES.N) {
-            getSupportFragmentManager().getFragments().forEach(fragment -> {
-                if (fragment instanceof LoriePreferenceFragment)
-                    ((LoriePreferenceFragment) fragment).updatePreferencesLayout();
-            });
-        }
+        getSupportFragmentManager().getFragments().forEach(fragment -> {
+            if (fragment instanceof LoriePreferenceFragment)
+                ((LoriePreferenceFragment) fragment).updatePreferencesLayout();
+        });
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        prefs = ((BreadVmApplication) getApplication()).getPrefs(this);
         super.onCreate(savedInstanceState);
-        prefs = new Prefs(this);
         getSupportFragmentManager().beginTransaction().replace(android.R.id.content, new LoriePreferenceFragment(null)).commit();
 
         ActionBar actionBar = getSupportActionBar();
@@ -169,8 +166,6 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
     protected void onDestroy() {
         getContentResolver().unregisterContentObserver(accessibilityObserver);
         super.onDestroy();
-        if (prefs != null && prefs.ctx == this)
-            prefs = null;
     }
 
     @Override
@@ -207,6 +202,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
 
     public static class LoriePreferenceFragment extends PreferenceFragmentCompat implements OnPreferenceChangeListener {
         private final Runnable updateLayout = this::updatePreferencesLayout;
+        private Prefs prefs;
         private static final Method onSetInitialValue;
         static {
             try {
@@ -236,6 +232,18 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         }
 
         @Override
+        public void onAttach(@NonNull Context context) {
+            super.onAttach(context);
+            prefs = ((LoriePreferences) context).prefs;
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            UIUtils.setOnApplyWindowInsetsListener(view.getRootView());
+        }
+
+        @Override
         public void onResume() {
             super.onResume();
             //noinspection DataFlowIssue
@@ -246,9 +254,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         private void with(CharSequence key, Consumer<Preference> action) {
             Preference p = findPreference(key);
             if (p != null)
-                if (SDK_INT >= Build.VERSION_CODES.N) {
-                    action.accept(p);
-                }
+                action.accept(p);
         }
 
         @SuppressLint("DiscouragedApi")
@@ -260,24 +266,10 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         /** @noinspection DataFlowIssue*/
         @Override @SuppressLint("ApplySharedPref")
         public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
-            if (prefs == null) {
-                Context context = getContext();
-                if (context != null) {
-                    prefs = new Prefs(context);
-                } else if (getActivity() != null) {
-                    prefs = new Prefs(getActivity());
-                }
-            }
-
             getPreferenceManager().setPreferenceDataStore(prefs);
 
-            if (prefs != null && prefs.touchMode.get() != null) {
-                try {
-                    if ((Integer.parseInt(prefs.touchMode.get()) - 1) > 2) prefs.touchMode.put("1");
-                } catch (NumberFormatException ignored) {
-                    prefs.touchMode.put("1");
-                }
-            }
+            if ((Integer.parseInt(prefs.touchMode.get()) - 1) > 2)
+                prefs.touchMode.put("1");
 
             setPreferencesFromResource(R.xml.preferences_x11, root == null ? "main" : root);
 
@@ -324,13 +316,10 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                 setVisible("capturedPointerSpeedFactor", false);
             }
 
-            boolean stylusAvailable = false;
-            if (SDK_INT >= Build.VERSION_CODES.N) {
-                stylusAvailable = Arrays.stream(InputDevice.getDeviceIds())
-                        .mapToObj(InputDevice::getDevice)
-                        .filter(Objects::nonNull)
-                        .anyMatch(d -> d.supportsSource(InputDevice.SOURCE_STYLUS));
-            }
+            boolean stylusAvailable = Arrays.stream(InputDevice.getDeviceIds())
+                    .mapToObj(InputDevice::getDevice)
+                    .filter(Objects::nonNull)
+                    .anyMatch(d -> d.supportsSource(InputDevice.SOURCE_STYLUS));
 
             setVisible("showStylusClickOverride", stylusAvailable);
             setVisible("stylusIsMouse", stylusAvailable);
@@ -598,7 +587,8 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
 
             try {
                 if (intent != null && intent.getExtras() != null) {
-                    Prefs p = (X11Activity.getInstance() != null) ? new Prefs(X11Activity.getInstance()) : (prefs != null ? prefs : new Prefs(context));
+                    Context targetCtx = X11Activity.getInstance() != null ? X11Activity.getInstance() : context;
+                    Prefs p = ((BreadVmApplication) context.getApplicationContext()).getPrefs(targetCtx);
                     if (intent.getStringExtra("list") != null) {
                         String result = "";
                         for (PrefsProto.Preference pref : p.keys.values()) {
@@ -654,7 +644,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                                     sendResponse(remote, 1, 1, "Permission denied.\n" +
                                             "Android requires WRITE_SECURE_SETTINGS permission to change `enableAccessibilityServiceAutomatically` setting.\n" +
                                             "Please, launch this command using ADB:\n" +
-                                            "adb shell pm grant hey.bread.vm.x11 android.permission.WRITE_SECURE_SETTINGS");
+                                            "adb shell pm grant com.termux.x11 android.permission.WRITE_SECURE_SETTINGS");
                                     return;
                                 }
 
@@ -663,6 +653,12 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                             }
                             case "extra_keys_config": {
                                 edit.putString(key, newValue);
+                                break;
+                            }
+                            case "storeSecondaryDisplayPreferencesSeparately": {
+                                // Always canonical, regardless of which display targetCtx resolved to.
+                                ((BreadVmApplication) context.getApplicationContext()).builtInPrefs.preferences.edit()
+                                        .putBoolean(key, "true".contentEquals(newValue)).commit();
                                 break;
                             }
                             default: {
@@ -746,10 +742,10 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         @Keep
         @SuppressLint("WrongConstant")
         public static void main(String[] args) {
-            //android.util.Log.i("LoriePreferences$Receiver", "commit " + BuildConfig.COMMIT);
+//            android.util.Log.i("LoriePreferences$Receiver", "commit " + BuildConfig.COMMIT);
             //noinspection resource
             ParcelFileDescriptor in = ParcelFileDescriptor.adoptFd(0);
-            Intent i = new Intent("hey.bread.vm.x11.CHANGE_PREFERENCE");
+            Intent i = new Intent("com.termux.x11.CHANGE_PREFERENCE");
             Bundle bundle = new Bundle();
             boolean inputIsFile = !android.system.Os.isatty(in.getFileDescriptor());
 
@@ -839,18 +835,16 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             }
 
             public boolean get() {
-                if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(key))
-                    return builtInDisplayPreferences.getBoolean(key, (boolean) defValue);
-
+                checkAttached();
+                if (isSharedAcrossDisplays(key))
+                    return ((BreadVmApplication) ctx.getApplicationContext()).builtInPrefs.preferences.getBoolean(key, (boolean) defValue);
                 return preferences.getBoolean(key, (boolean) defValue);
             }
 
             public void put(boolean v) {
-                if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(key)) {
-                    builtInDisplayPreferences.edit().putBoolean(key, v).commit();
-                    recheckStoringSecondaryDisplayPreferences();
-                }
-
+                checkAttached();
+                if (isSharedAcrossDisplays(key))
+                    ((BreadVmApplication) ctx.getApplicationContext()).builtInPrefs.preferences.edit().putBoolean(key, v).commit();
                 preferences.edit().putBoolean(key, v).commit();
             }
         }
@@ -861,10 +855,12 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             }
 
             public int get() {
+                checkAttached();
                 return preferences.getInt(key, (int) defValue);
             }
 
             public int defValue() {
+                checkAttached();
                 return preferences.getInt(key, (int) defValue);
             }
         }
@@ -875,10 +871,12 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             }
 
             public String get() {
+                checkAttached();
                 return preferences.getString(key, (String) defValue);
             }
 
             public void put(String v) {
+                checkAttached();
                 preferences.edit().putString(key, v).commit();
             }
         }
@@ -893,18 +891,22 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             }
 
             public String get() {
+                checkAttached();
                 return preferences.getString(key, (String) defValue);
             }
 
             public void put(String v) {
+                checkAttached();
                 preferences.edit().putString(key, v).commit();
             }
 
             public String[] getEntries() {
+                checkAttached();
                 return getArrayItems(entries, ctx.getResources());
             }
 
             public String[] getValues() {
+                checkAttached();
                 return getArrayItems(values, ctx.getResources());
             }
 
@@ -928,66 +930,54 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
 
         }
 
-        static boolean storeSecondaryDisplayPreferencesSeparately = false;
         protected Context ctx;
         protected SharedPreferences preferences;
-        protected SharedPreferences builtInDisplayPreferences;
-        protected SharedPreferences secondaryDisplayPreferences;
 
-        private PrefsProto() {} // No instantiation allowed
-        protected PrefsProto(Context ctx) {
-            this.ctx = ctx;
+        protected PrefsProto() {}
 
-            // A platform-supplied Context can identify as the host app's package in sharedUid builds.
-            Context prefsCtx = ctx;
-            if (!BuildConfig.APPLICATION_ID.equals(ctx.getPackageName())) {
-                try {
-                    prefsCtx = ctx.createPackageContext(BuildConfig.APPLICATION_ID, 0);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-
-            builtInDisplayPreferences = PreferenceManager.getDefaultSharedPreferences(prefsCtx);
-            secondaryDisplayPreferences = prefsCtx.getSharedPreferences("secondary", Context.MODE_PRIVATE);
-            recheckStoringSecondaryDisplayPreferences();
+        private void checkAttached() {
+            if (preferences == null)
+                throw new NullPointerException("Prefs used before attach() was called");
         }
 
-        protected void recheckStoringSecondaryDisplayPreferences() {
-            storeSecondaryDisplayPreferencesSeparately = builtInDisplayPreferences.getBoolean("storeSecondaryDisplayPreferencesSeparately", false);
-            boolean isExternalDisplay = ((WindowManager) ctx.getSystemService(WINDOW_SERVICE)).getDefaultDisplay().getDisplayId() != Display.DEFAULT_DISPLAY;
-            preferences = (storeSecondaryDisplayPreferencesSeparately && isExternalDisplay) ? secondaryDisplayPreferences : builtInDisplayPreferences;
+        /** Settings that must have a single value app-wide, regardless of which store is otherwise current. */
+        private static boolean isSharedAcrossDisplays(String key) {
+            return "storeSecondaryDisplayPreferencesSeparately".contentEquals(key)
+                    || "enableAccessibilityServiceAutomatically".contentEquals(key);
+        }
+
+        public void attach(Context ctx, SharedPreferences preferences) {
+            this.ctx = ctx;
+            this.preferences = preferences;
         }
 
         @Override public void putBoolean(String k, boolean v) {
-            if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(k)) {
-                builtInDisplayPreferences.edit().putBoolean(k, v).commit();
-                recheckStoringSecondaryDisplayPreferences();
-            } else
+            checkAttached();
+            if (isSharedAcrossDisplays(k))
+                ((BreadVmApplication) ctx.getApplicationContext()).builtInPrefs.preferences.edit().putBoolean(k, v).commit();
+            else
                 preferences.edit().putBoolean(k, v).commit();
         }
         @Override public boolean getBoolean(String k, boolean d) {
-            if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(k))
-                return builtInDisplayPreferences.getBoolean(k, d);
+            checkAttached();
+            if (isSharedAcrossDisplays(k))
+                return ((BreadVmApplication) ctx.getApplicationContext()).builtInPrefs.preferences.getBoolean(k, d);
             return preferences.getBoolean(k, d);
         }
-        @Override public void putString(String k, @Nullable String v) { prefs.get().edit().putString(k, v).commit(); }
-        @Override public void putStringSet(String k, @Nullable Set<String> v) { prefs.get().edit().putStringSet(k, v).commit(); }
-        @Override public void putInt(String k, int v) { prefs.get().edit().putInt(k, v).commit(); }
-        @Override public void putLong(String k, long v) { prefs.get().edit().putLong(k, v).commit(); }
-        @Override public void putFloat(String k, float v) { prefs.get().edit().putFloat(k, v).commit(); }
-        @Nullable @Override public String getString(String k, @Nullable String d) { return prefs.get().getString(k, d); }
-        @Nullable @Override public Set<String> getStringSet(String k, @Nullable Set<String> ds) { return prefs.get().getStringSet(k, ds); }
-        @Override public int getInt(String k, int d) { return prefs.get().getInt(k, d); }
-        @Override public long getLong(String k, long d) { return prefs.get().getLong(k, d); }
-        @Override public float getFloat(String k, float d) { return prefs.get().getFloat(k, d); }
+        @Override public void putString(String k, @Nullable String v) { get().edit().putString(k, v).commit(); }
+        @Override public void putStringSet(String k, @Nullable Set<String> v) { get().edit().putStringSet(k, v).commit(); }
+        @Override public void putInt(String k, int v) { get().edit().putInt(k, v).commit(); }
+        @Override public void putLong(String k, long v) { get().edit().putLong(k, v).commit(); }
+        @Override public void putFloat(String k, float v) { get().edit().putFloat(k, v).commit(); }
+        @Nullable @Override public String getString(String k, @Nullable String d) { return get().getString(k, d); }
+        @Nullable @Override public Set<String> getStringSet(String k, @Nullable Set<String> ds) { return get().getStringSet(k, ds); }
+        @Override public int getInt(String k, int d) { return get().getInt(k, d); }
+        @Override public long getLong(String k, long d) { return get().getLong(k, d); }
+        @Override public float getFloat(String k, float d) { return get().getFloat(k, d); }
 
         public SharedPreferences get() {
+            checkAttached();
             return preferences;
-        }
-
-        public boolean isSecondaryDisplayPreferences() {
-            return preferences == secondaryDisplayPreferences;
         }
     }
 }

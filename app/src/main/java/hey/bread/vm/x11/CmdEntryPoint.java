@@ -10,7 +10,6 @@ import android.content.IIntentReceiver;
 import android.content.IIntentSender;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -25,7 +24,6 @@ import hey.bread.vm.BuildConfig;
 
 import java.io.OutputStream;
 import java.io.PrintStream;
-import java.net.URL;
 
 import dalvik.annotation.optimization.CriticalNative;
 
@@ -174,6 +172,7 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
     public native boolean start(String[] args);
     public native ParcelFileDescriptor getXConnection();
     public native ParcelFileDescriptor getLogcatOutput();
+    public native void reportFatalError(String message);
     @CriticalNative
     private static native boolean connected();
 
