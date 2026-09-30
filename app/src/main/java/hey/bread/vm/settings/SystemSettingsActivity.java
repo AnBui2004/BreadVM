@@ -61,6 +61,8 @@ public class SystemSettingsActivity extends AppCompatActivity {
         });
 
         binding.lnUpdate.setOnClickListener(v -> startActivity(new Intent(this, UpdaterActivity.class)));
+
+        binding.lnDiagnosticAndFeedback.setOnClickListener(v -> startActivity(new Intent(this, DiagnosticsAndActivitySettingsActivity.class)));
     }
 
     void showLanguageSelector() {

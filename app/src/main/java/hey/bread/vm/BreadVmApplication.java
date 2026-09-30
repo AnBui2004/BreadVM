@@ -38,6 +38,7 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.GmsChecker;
 import hey.bread.vm.utils.PackageUtils;
@@ -124,7 +125,7 @@ public class BreadVmApplication extends Application {
             }
         });
 
-        if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG || !SettingsData.sendDiagnosticData(this)) {
             FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false);
         } else {
             FirebaseCrashlytics.getInstance().log("App started: " + AppConfig.appVersion);
@@ -133,9 +134,12 @@ public class BreadVmApplication extends Application {
         if (GmsChecker.isAvailable(this)) {
             AppConfig.isGmsAvailable = true;
 
-            if (!BuildConfig.DEBUG)
+            if (!BuildConfig.DEBUG & SettingsData.sendActivityData(this)) {
                 FirebaseAnalytics.getInstance(this).logEvent(FirebaseAnalytics.Event.APP_OPEN, null);
-        } else if (!BuildConfig.DEBUG) {
+            } else {
+                FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(false);
+            }
+        } else if (!BuildConfig.DEBUG && SettingsData.sendDiagnosticData(this)) {
             FirebaseCrashlytics.getInstance().log("Device does not support GMS.");
         }
     }

@@ -738,6 +738,12 @@
     <string name="terminal_warning_content">Before continue, ensure you fully understand what you are doing. You should alway double-check the commands you use to ensure they function correctly and do not cause unintended issues. In particular, if someone is guiding you, double-check the commands they provide. We accept no responsibility for any unintended damage resulting from the use of commands not provided by us.</string>
     <string name="switch_to_bread_vm">Switch to Bread VM</string>
     <string name="switch_to_bread_vm_content">Do you want to move the virtual machines to Bread VM?</string>
+    <string name="diagnostics_and_activity">Diagnostics and activity</string>
+    <string name="diagnostics_and_activity_setting_note">Manage sends diagnostic and activity data.</string>
+    <string name="send_diagnostic_data">Send diagnostic data</string>
+    <string name="send_diagnostic_data_note">Incident data helps us resolve issues and make improvements.</string>
+    <string name="send_activity_data">Send activity data</string>
+    <string name="send_activity_data_note">Data on in-app activity helps us improve the app and other services.</string>
 
 
     <!--======================TERMUX STRINGS====================-->

@@ -44,11 +44,33 @@ public class SettingsData {
         set(context, "terminal_warning", value);
     }
 
+    // Diagnostics and feedback
+
+    public static boolean sendDiagnosticData(Context context) {
+        return get(context, "send_diagnostic_data", true);
+    }
+
+    public static void sendDiagnosticData(Context context, boolean value) {
+        set(context, "send_diagnostic_data", value);
+    }
+
+    public static boolean sendActivityData(Context context) {
+        return get(context, "send_activity_data", true);
+    }
+
+    public static void sendActivityData(Context context, boolean value) {
+        set(context, "send_activity_data", value);
+    }
+
     // Core
 
     public static boolean get(Context context, String key) {
+        return get(context, key, false);
+    }
+
+    public static boolean get(Context context, String key, boolean defaultValue) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        return prefs.getBoolean(key, false);
+        return prefs.getBoolean(key, defaultValue);
     }
 
     public static void set(Context context, String key, boolean value) {

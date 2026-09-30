@@ -715,6 +715,12 @@
     <string name="terminal_warning_content">Trước khi tiếp tục, hãy chắc chắn rằng bạn đang biết bạn thật sự đang làm gì. Bạn nên luôn kiểm tra lại các lệnh mà bạn sử dụng để chúng hoạt động đúng để chúng không gây ra các sự cố ngoài ý muốn. Đặc biệt, nếu đang có ai đó hướng dẫn bạn, hãy kiểm tra lại lệnh mà họ cung cấp cho bạn. Chúng tôi sẽ không chịu trách nhiệm nếu lệnh bạn đang sử dụng không phải do chúng tôi cung cấp và xảy ra bất cứ thiệt hại ngoài ý muốn nào xảy ra đối với bạn.</string>
     <string name="switch_to_bread_vm">Chuyển sang Bread VM</string>
     <string name="switch_to_bread_vm_content">Bạn có muốn chuyển các máy ảo sang Bread VM không?</string>
+    <string name="diagnostics_and_activity">Chẩn đoán và hoạt dộng</string>
+    <string name="diagnostics_and_activity_setting_note">Quản lý gửi các dữ liệu chẩn đoán và hoạt động.</string>
+    <string name="send_diagnostic_data">Gửi dữ liệu chuẩn đoán</string>
+    <string name="send_diagnostic_data_note">Các dữ liệu về các sự cố giúp chúng tôi khắc phục và cải thiện</string>
+    <string name="send_activity_data">Gửi dữ liệu hoạt động</string>
+    <string name="send_activity_data_note">Các dữ liệu về hoạt động trong ứng dụng giúp chúng tôi cải thiện ứng dụng cùng với các dịch vụ khác.</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>
