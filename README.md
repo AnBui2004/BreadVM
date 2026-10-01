@@ -82,16 +82,6 @@ This project is licensed under the following terms:
 * **The rest of the project**: Licensed under [GNU General Public License v2.0](LICENSE).
 * **Brand Assets (Logo / Icon / Name):** The logo, icon, and brand name are the intellectual property of **Nguyen Bao An Bui**. All rights reserved. You may use them but are **not permitted** to modify them. You are **not allowed** to use them in a way that is false or misleading. This applies to the following files: `nbablab.png`, `notebook_param_48.png`, and `nguyen_bao_an_bui.xml`.
 
-## ⭐ Star History
-
-<a href="https://www.star-history.com/?repos=https%3A%2Fgitlab.com&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=https:/gitlab.com&type=date&legend=top-left" />
- </picture>
-</a>
-
 [ico-version]: https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white
 [ico-license]: https://img.shields.io/badge/License-GPL_v2-blue.svg
 
