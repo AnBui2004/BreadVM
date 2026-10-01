@@ -186,7 +186,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         binding.title.addTextChangedListener(afterTextChangedListener);
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (thumbnailPath.isEmpty()) {
+            if (thumbnailPath.isEmpty() || !FileUtils.isFileExists(thumbnailPath)) {
                 thumbnailPicker.launch("image/*");
             } else {
                 DialogUtils.twoDialog(this,
