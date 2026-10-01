@@ -62,6 +62,14 @@ public class SettingsData {
         set(context, "send_activity_data", value);
     }
 
+    public static int sort(Context context) {
+        return getInt(context, "sort");
+    }
+
+    public static void sort(Context context, int value) {
+        set(context, "sort", value);
+    }
+
     // Core
 
     public static boolean get(Context context, String key) {
@@ -77,6 +85,18 @@ public class SettingsData {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         SharedPreferences.Editor edit = prefs.edit();
         edit.putBoolean(key, value);
+        edit.apply();
+    }
+
+    public static int getInt(Context context, String key) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        return prefs.getInt(key, 0);
+    }
+
+    public static void set(Context context, String key, int value) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences.Editor edit = prefs.edit();
+        edit.putInt(key, value);
         edit.apply();
     }
 }

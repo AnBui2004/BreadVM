@@ -47,6 +47,7 @@ import hey.bread.vm.AboutActivity;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.file.FilePickerDialog;
+import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.main.vms.VmsSearchAdapter;
@@ -73,6 +74,7 @@ import hey.bread.vm.main.romstore.RomStoreFragment;
 import hey.bread.vm.main.vms.VmsFragment;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.settings.Settings2Activity;
+import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.settings.UpdaterActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -82,6 +84,7 @@ import hey.bread.vm.utils.NotificationUtils;
 import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.TerminalManager;
+import hey.bread.vm.utils.UniversalPickerDialog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -90,6 +93,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
@@ -275,6 +279,12 @@ public class MainActivity extends AppCompatActivity {
                     if (bindingContent.searchbar.isEnabled()) binding.searchview.show();
                 }
                 return true;
+            }
+
+            Menu menu = binding.navView.getMenu();
+            MenuItem sortItem = menu.findItem(R.id.navigation_item_sort);
+            if (sortItem != null) {
+                sortItem.setVisible(id == R.id.item_home);
             }
 
             if (id == R.id.item_home) {
@@ -536,10 +546,18 @@ public class MainActivity extends AppCompatActivity {
 
             //Check to see which item was being clicked and perform appropriate action
             int id = menuItem.getItemId();
-            if (id == R.id.navigation_item_info) {
+            if (id == R.id.navigation_item_sort) {
+                ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+                UniversalPickerDialog.putToList(list, getString(R.string.latest));
+                UniversalPickerDialog.putToList(list, getString(R.string.name));
+
+                UniversalPickerDialog.show(this, list, SettingsData.sort(this), ((position, name, value) -> {
+                    SettingsData.sort(this, position);
+                    sharedViewModel.requestRefreshVmList.setValue(new Event<>(true));
+                }), getString(R.string.sort_by));
+            } else if (id == R.id.navigation_item_info) {
                 startActivity(new Intent(this, AboutActivity.class));
-            }
-            if (id == R.id.navigation_item_help) {
+            } else if (id == R.id.navigation_item_help) {
                 IntentUtils.openUrl(this, AppConfig.community, true);
             } else if (id == R.id.navigation_item_desktop) {
                 DisplaySystem.launch(this);

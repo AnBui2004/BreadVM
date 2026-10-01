@@ -1,5 +1,9 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/navigation_item_sort"
+        android:icon="@drawable/sort_24px"
+        android:title="@string/sort"/>
+    <item
         android:id="@+id/navigation_item_desktop"
         android:icon="@drawable/desktop_24px"
         android:title="@string/display"/>

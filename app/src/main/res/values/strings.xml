@@ -24,7 +24,7 @@
     <string name="zoom_out">Zoom Out</string>
     <string name="help">Help</string>
     <string name="keyboard">Keyboard</string>
-    <string name="name">name</string>
+    <string name="name">Name</string>
     <string name="size">size:</string>
     <string name="bread_website">Bread website</string>
     <string name="about">About</string>
@@ -744,6 +744,9 @@
     <string name="send_diagnostic_data_note">Incident data helps us resolve issues and make improvements.</string>
     <string name="send_activity_data">Send activity data</string>
     <string name="send_activity_data_note">Data on in-app activity helps us improve the app and other services.</string>
+    <string name="sort">Sort</string>
+    <string name="sort_by">Sort by</string>
+    <string name="latest">Latest</string>
 
 
     <!--======================TERMUX STRINGS====================-->

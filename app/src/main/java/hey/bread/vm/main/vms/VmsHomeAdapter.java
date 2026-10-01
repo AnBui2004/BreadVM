@@ -16,6 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
+
+import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.core.Event;
@@ -26,6 +28,7 @@ import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
@@ -161,6 +164,16 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     public void updateData(List<DataMainRoms> newData) {
+        if (SettingsData.sort(activity) == AppConfig.SORT_BY_NAME) {
+            Collections.sort(newData, (o1, o2) -> {
+                if (o1.itemName == null && o2.itemName == null) return 0;
+                if (o1.itemName == null) return 1;
+                if (o2.itemName == null) return -1;
+
+                return o1.itemName.compareToIgnoreCase(o2.itemName);
+            });
+        }
+
         Collections.sort(newData, (o1, o2) -> {
             if (o1 == null && o2 == null) return 0;
             if (o1 == null) return 1;

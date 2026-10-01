@@ -102,8 +102,8 @@ public class UniversalPickerDialog {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 callback.onSelected(
                         position,
-                        Objects.requireNonNull(data.get(position).get("name")).toString(),
-                        Objects.requireNonNull(data.get(position).get("value")).toString()
+                        data.get(position).get("name") != null ? Objects.requireNonNull(data.get(position).get("name")).toString() : null,
+                        data.get(position).get("value") != null ? Objects.requireNonNull(data.get(position).get("value")).toString() : null
                 );
                 dialog.dismiss();
             });
@@ -153,6 +153,17 @@ public class UniversalPickerDialog {
         HashMap<String, Object> thisItem = new HashMap<>();
         thisItem.put("name", value);
         thisItem.put("value", value);
+        listMap.add(thisItem);
+    }
+
+    public static void putToList
+            (
+                    ArrayList<HashMap<String, Object>> listMap,
+                    String name
+            ) {
+        HashMap<String, Object> thisItem = new HashMap<>();
+        thisItem.put("name", name);
+        thisItem.put("value", null);
         listMap.add(thisItem);
     }
 }

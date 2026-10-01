@@ -721,6 +721,9 @@
     <string name="send_diagnostic_data_note">Các dữ liệu về các sự cố giúp chúng tôi khắc phục và cải thiện</string>
     <string name="send_activity_data">Gửi dữ liệu hoạt động</string>
     <string name="send_activity_data_note">Các dữ liệu về hoạt động trong ứng dụng giúp chúng tôi cải thiện ứng dụng cùng với các dịch vụ khác.</string>
+    <string name="sort">Sắp xếp</string>
+    <string name="sort_by">Sắp xếp theo</string>
+    <string name="latest">Mới nhất</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>
