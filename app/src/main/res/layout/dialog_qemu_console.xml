@@ -25,14 +25,14 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_clean"
-                style="?attr/materialIconButtonStyle"
+                style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:icon="@drawable/cleaning_services_24px"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_close"
-                style="?attr/materialIconButtonStyle"
+                style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:icon="@drawable/close_24px"/>
@@ -65,7 +65,8 @@
             android:gravity="center_vertical"
             android:layout_marginTop="2dp"
             android:padding="8dp"
-            android:background="@drawable/object_shape_bottom_high">
+            android:background="@drawable/object_shape_bottom_high"
+            android:animateLayoutChanges="true">
             <EditText
                 android:id="@+id/ed_enter_command"
                 android:layout_width="0dp"
