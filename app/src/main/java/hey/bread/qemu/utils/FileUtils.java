@@ -612,34 +612,4 @@ public class FileUtils {
             this.pfd = pfd;
         }
     }
-
-
-
-    public static void saveLogToFile(final Activity activity, final String logFileDestDir) {
-
-
-        Thread t = new Thread(new Runnable() {
-            public void run() {
-
-                String displayName = null;
-                if (logFileDestDir.startsWith("content://")) {
-                    Uri exportDirUri = Uri.parse(logFileDestDir);
-                    Uri fileCreatedUri = FileUtils.saveLogFileSDCard(activity,
-                            exportDirUri);
-                    displayName = FileUtils.getFullPathFromDocumentFilePath(fileCreatedUri.toString());
-                } else {
-                    String filePath = FileUtils.saveLogFileLegacy(activity, logFileDestDir);
-                    displayName = filePath;
-                }
-
-                if(displayName!=null){
-
-                    UIUtils.toastShort(activity, "Logfile saved");
-                }
-            }
-        });
-        t.start();
-    }
-
-
 }

@@ -16,14 +16,10 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.pm.ActivityInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Point;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -41,19 +37,15 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
-import android.webkit.WebView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.qemu.utils.FileUtils;
 import hey.bread.vm.R;
 import hey.bread.vm.logger.BreadStatus;
 
-import java.io.IOException;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class UIUtils {
@@ -64,7 +56,7 @@ public class UIUtils {
 
         Scanner scanner = null;
         Spannable formattedString = new SpannableString(contents);
-        if(contents.isEmpty())
+        if (contents.isEmpty())
             return formattedString;
 
         try {
@@ -81,21 +73,21 @@ public class UIUtils {
                 } else {
                     colorSpan = null;
                 }
-                if (colorSpan!= null) {
+                if (colorSpan != null) {
                     formattedString.setSpan(colorSpan, counter, counter + line.length(),
                             Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 }
-                counter += line.length()+1;
+                counter += line.length() + 1;
             }
 
-        }catch (Exception ex) {
+        } catch (Exception ex) {
             Log.e(TAG, "Could not format bread log: " + ex.getMessage());
         } finally {
-            if(scanner!=null) {
+            if (scanner != null) {
                 try {
                     scanner.close();
                 } catch (Exception ex) {
-                    if(Config.debug)
+                    if (Config.debug)
                         Log.e(TAG, "formatAndroidLog: ", ex);
                 }
             }
@@ -103,21 +95,19 @@ public class UIUtils {
         }
         return formattedString;
     }
-	public static void toastLong(final Context activity, final String errStr) {
-		new Handler(Looper.getMainLooper()).post(new Runnable() {
-			@Override
-			public void run() {
 
-				Toast toast = Toast.makeText(activity, errStr, Toast.LENGTH_LONG);
-				toast.show();
-                BreadStatus.logInfo("<font color='#009688'>[I] "+errStr+"</font>");
+    public static void toastLong(final Context activity, final String errStr) {
+        new Handler(Looper.getMainLooper()).post(() -> {
 
-			}
-		});
+            Toast toast = Toast.makeText(activity, errStr, Toast.LENGTH_LONG);
+            toast.show();
+            BreadStatus.logInfo("<font color='#009688'>[I] " + errStr + "</font>");
 
-	}
+        });
 
-    public static void showFileNotSupported(Activity context){
+    }
+
+    public static void showFileNotSupported(Activity context) {
         UIAlert(context, "Error", "File path is not supported. Make sure you choose a file/directory from your internal storage or external sd card. Root and Download Directories are not supported.");
     }
 
@@ -130,8 +120,8 @@ public class UIUtils {
 
 
 //        View view = activity.getCurrentFocus();
-        if (toggle || !Config.enableToggleKeyboard){
-            if(view!=null) {
+        if (toggle || !Config.enableToggleKeyboard) {
+            if (view != null) {
                 view.requestFocus();
                 inputMgr.showSoftInput(view, InputMethodManager.SHOW_FORCED);
             }
@@ -152,13 +142,14 @@ public class UIUtils {
     }
 
     public static void toastShortTop(final Activity activity, final String errStr) {
-        if (!activity.isFinishing() && !activity.isDestroyed()) UIUtils.toast(activity, errStr, Gravity.TOP | Gravity.CENTER, Toast.LENGTH_SHORT);
+        if (!activity.isFinishing() && !activity.isDestroyed())
+            UIUtils.toast(activity, errStr, Gravity.TOP | Gravity.CENTER, Toast.LENGTH_SHORT);
     }
 
     public static void toast(final Context context, final String errStr, final int gravity, final int length) {
         new Handler(Looper.getMainLooper()).post(() -> {
-            if(context instanceof Activity && ((Activity) context).isFinishing()) {
-                return ;
+            if (context instanceof Activity && ((Activity) context).isFinishing()) {
+                return;
             }
             Toast toast = Toast.makeText(context, errStr, length);
             toast.setGravity(gravity, 0, 0);
@@ -194,57 +185,13 @@ public class UIUtils {
         }
     }
 
-
-    public static void onChangeLog(Activity activity) {
-        PackageInfo pInfo = null;
-
-        try {
-            pInfo = activity.getPackageManager().getPackageInfo(Objects.requireNonNull(activity.getClass().getPackage()).getName(),
-                    PackageManager.GET_META_DATA);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.e(TAG, "onChangeLog: ", e);
-        }
-        FileUtils fileutils = new FileUtils();
-        try {
-            UIUtils.UIAlert(activity,"CHANGELOG", fileutils.LoadFile(activity, "CHANGELOG", false),
-                    0, false, "OK", null, null, null, null, null);
-        } catch (IOException e) {
-            Log.e(TAG, "onChangeLog: ", e);
-        }
-    }
-
-
-
-    public static void showHints(Activity activity) {
-
-
-        UIUtils.toastShortTop(activity, activity.getString(R.string.press_volume_down_for_right_click));
-
-        UIUtils.toastShortTop(activity, activity.getString(R.string.press_volume_up_for_left_click));
-
-        UIUtils.toastShortTop(activity, activity.getString(R.string.press_back_button_for_hide_show_controls_ui));
-
-
-    }
-
-    public static boolean isLandscapeOrientation(Activity activity)
-    {
+    public static boolean isLandscapeOrientation(Activity activity) {
         Display display = activity.getWindowManager().getDefaultDisplay();
         Point screenSize = new Point();
         display.getSize(screenSize);
-        if(screenSize.x < screenSize.y)
+        if (screenSize.x < screenSize.y)
             return false;
         return true;
-    }
-
-    private static void openURL(Activity activity, String url) {
-        try {
-            Intent fileIntent = new Intent(Intent.ACTION_VIEW);
-            fileIntent.setData(Uri.parse(url));
-            activity.startActivity(fileIntent);
-        }catch (Exception ex) {
-            UIUtils.toastShort(activity, "Could not open url");
-        }
     }
 
     public static void UIAlert(Activity activity, String title, String body) {
@@ -257,40 +204,9 @@ public class UIUtils {
         } else {
             alertDialog.setMessage(body);
         }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                return;
-            }
+        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
+            return;
         });
-        alertDialog.show();
-    }
-
-    public static void UIAlert(Activity activity, String title, String body, int textSize, boolean cancelable,
-                               String button1title, DialogInterface.OnClickListener button1Listener,
-                               String button2title, DialogInterface.OnClickListener button2Listener,
-                               String button3title, DialogInterface.OnClickListener button3Listener
-    ) {
-
-        AlertDialog alertDialog;
-        alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(title);
-        alertDialog.setCanceledOnTouchOutside(cancelable);
-        TextView textView = new TextView(activity);
-        textView.setPadding(20,20,20,20);
-        textView.setText(body);
-        if(textSize>0)
-            textView.setTextSize(textSize);
-        textView.setBackgroundColor(Color.WHITE);
-        textView.setTextColor(Color.BLACK);
-        ScrollView view = new ScrollView(activity);
-        view.addView(textView);
-        alertDialog.setView(view);
-        if(button1title!=null)
-            alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, button1title, button1Listener);
-        if(button2title!=null)
-            alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, button2title, button2Listener);
-        if(button3title!=null)
-            alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, button3title, button3Listener);
         alertDialog.show();
     }
 
@@ -300,7 +216,7 @@ public class UIUtils {
         alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
         alertDialog.setTitle(title);
         TextView textView = new TextView(activity);
-        textView.setPadding(20,20,20,20);
+        textView.setPadding(20, 20, 20, 20);
         textView.setText(body);
         textView.setBackgroundColor(Color.BLACK);
         textView.setTextSize(12);
@@ -310,76 +226,19 @@ public class UIUtils {
         view.addView(textView);
         alertDialog.setView(view);
         alertDialog.setCanceledOnTouchOutside(false);
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                return;
-            }
+        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
+            return;
         });
-        alertDialog.setButton(DialogInterface.BUTTON_NEUTRAL, "Copy To", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                ClipboardManager clipboardManager = (ClipboardManager)
-                        activity.getSystemService(Context.CLIPBOARD_SERVICE);
-                ClipData clipData = ClipData.newPlainText("nonsense_data",
-                        body);
-                clipboardManager.setPrimaryClip(clipData);
-                UIUtils.toastShort(activity, "Copied to clipboard successfully!");
-                return;
-            }
+        alertDialog.setButton(DialogInterface.BUTTON_NEUTRAL, "Copy To", (dialog, which) -> {
+            ClipboardManager clipboardManager = (ClipboardManager)
+                    activity.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clipData = ClipData.newPlainText("nonsense_data",
+                    body);
+            clipboardManager.setPrimaryClip(clipData);
+            UIUtils.toastShort(activity, "Copied to clipboard successfully!");
+            return;
         });
         alertDialog.show();
-    }
-
-    public static void UIAlertHtml(String title, String body, Activity activity) {
-
-        AlertDialog alertDialog;
-        alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(title);
-
-        try {
-            WebView webview = new WebView(activity);
-            webview.loadData(body, "text/html", "UTF-8");
-            alertDialog.setView(webview);
-        } catch (Exception ex) {
-            TextView textView = new TextView(activity);
-            textView.setText(body);
-            alertDialog.setView(textView);
-        }
-
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                return;
-            }
-        });
-        alertDialog.show();
-    }
-
-    public static void promptShowLog(final Activity activity) {
-
-        final AlertDialog alertDialog;
-        alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle("Show log");
-        TextView stateView = new TextView(activity);
-        stateView.setText("Something happened during last run, do you want to see the log?");
-        stateView.setPadding(20, 20, 20, 20);
-        alertDialog.setView(stateView);
-
-        // alertDialog.setMessage(body);
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "Yes",
-                new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-
-                        FileUtils.viewBreadVMLog(activity);
-                    }
-                });
-        alertDialog.setButton(DialogInterface.BUTTON_NEGATIVE, "Cancel",
-                new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-
-
-                    }
-                });
-        alertDialog.show();
-
     }
 
     public static void oneDialog(String _title, String _message, boolean _cancel, boolean _finish, Activity _activity) {
@@ -389,43 +248,9 @@ public class UIUtils {
         if (!_cancel) {
             alertDialog.setCancelable(false);
         }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                if (_finish) {
-                    _activity.finish();
-                }
-            }
-        });
-        alertDialog.show();
-    }
-
-    public static void oneDialogWithCustomButtonPositive(String _title, String _message, String _buttontext,boolean _cancel, boolean _finish, Activity _activity) {
-        AlertDialog alertDialog = new AlertDialog.Builder(_activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(_title);
-        alertDialog.setMessage(_message);
-        if (!_cancel) {
-            alertDialog.setCancelable(false);
-        }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, _buttontext, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-                if (_finish) {
-                    _activity.finish();
-                }
-            }
-        });
-        alertDialog.show();
-    }
-
-    public static void oneDialogWithContext(String _title, String _message, boolean _cancel, Context _context) {
-        AlertDialog alertDialog = new AlertDialog.Builder(_context, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(_title);
-        alertDialog.setMessage(_message);
-        if (!_cancel) {
-            alertDialog.setCancelable(false);
-        }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
-
+        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
+            if (_finish) {
+                _activity.finish();
             }
         });
         alertDialog.show();
@@ -460,7 +285,7 @@ public class UIUtils {
 
         ViewCompat.setOnApplyWindowInsetsListener(_view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
-            v.setPadding(systemBars.left + originalPaddingLeft  , systemBars.top + originalPaddingTop, systemBars.right + originalPaddingRight, originalPaddingBottom);
+            v.setPadding(systemBars.left + originalPaddingLeft, systemBars.top + originalPaddingTop, systemBars.right + originalPaddingRight, originalPaddingBottom);
             return insets;
         });
     }
@@ -477,6 +302,7 @@ public class UIUtils {
             return insets;
         });
     }
+
     public static void setOnApplyWindowInsetsListenerBottomOnly(View _view) {
         int originalPaddingLeft = _view.getPaddingLeft();
         int originalPaddingTop = _view.getPaddingTop();
@@ -500,7 +326,7 @@ public class UIUtils {
 
         ViewCompat.setOnApplyWindowInsetsListener(_view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
-            v.setPadding(systemBars.left + originalPaddingLeft  , originalPaddingTop, originalPaddingRight, originalPaddingBottom);
+            v.setPadding(systemBars.left + originalPaddingLeft, originalPaddingTop, originalPaddingRight, originalPaddingBottom);
             return insets;
         });
     }
@@ -527,7 +353,7 @@ public class UIUtils {
 
         ViewCompat.setOnApplyWindowInsetsListener(_view, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
-            v.setPadding(systemBars.left + originalPaddingLeft  , originalPaddingTop, originalPaddingRight, originalPaddingBottom);
+            v.setPadding(systemBars.left + originalPaddingLeft, originalPaddingTop, originalPaddingRight, originalPaddingBottom);
 
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             lp.bottomMargin = systemBars.bottom;
