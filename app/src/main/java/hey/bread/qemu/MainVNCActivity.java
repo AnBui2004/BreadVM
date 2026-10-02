@@ -174,7 +174,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                onBackPressed();
+                onBack();
             }
         });
     }
@@ -873,8 +873,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         showPanningState();
     }
 
-    @Override
-    public void onBackPressed() {
+    public void onBack() {
         if (bindingSendKey.sendkeylayout.getVisibility() == View.VISIBLE) {
             bindingSendKey.sendkeylayout.setVisibility(View.GONE);
         } else if (binding.lnBubbleContainer.getVisibility() == View.GONE && bindingControls.mainControl.getVisibility() == View.GONE) {
@@ -890,7 +889,8 @@ public class MainVNCActivity extends VncCanvasActivity {
             started = false;
 
             if (streamAudio != null && !VmAudioManager.currentVmId.equals(Config.vmID)) streamAudio.setCross(null);
-            super.onBackPressed();
+
+            finish();
         }
     }
 
