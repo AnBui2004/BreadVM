@@ -210,6 +210,7 @@
     <string name="error_CR_CVBI3">An error has occurred and cannot continue. The extraction was successful but the cvbi file does not contain information for this ROM and does not contain any ROM files. Error code: CR_CVBI3.</string>
     <string name="error_CR_CVBI4">An error has occurred. The ROM information is corrupted and some default settings have been applied. Error code: CR_CVBI4.</string>
     <string name="clean_up">Clean up</string>
+    <string name="cleaning_up">Cleaning up…</string>
     <string name="clean_up_content">ROMs, files and folders that are no longer in use will be deleted.</string>
     <string name="go_to_rom_store">Go to ROM store</string>
     <string name="file_format_is_not_supported">Things may not work because the file format is not supported. Do you want to continue?</string>
@@ -841,6 +842,7 @@
     <string name="vms_are_running">VMs are running…</string>
     <string name="no_devices_are_available">No devices are available.</string>
     <string name="has_been_plugged_in">%s has been plugged in.</string>
+    <string name="usb_otg_plug_failed_tips">You can shut down the virtual machine and try switching to a different USB controller. The device might be busy because it is being used by another app, or there could be an issue with the device itself.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
 
     <string name="alpine_desktop">Alpine Xfce4</string>

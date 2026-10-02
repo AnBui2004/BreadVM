@@ -37,6 +37,7 @@ public class ZipUtils {
     public static int lastProgress = 0;
     public static double lastZipFileSize = 0;
     public static String lastErrorContent = "";
+    public static boolean isBreak;
 
     public static void reset() {
         lastProgress = 0;
@@ -50,6 +51,8 @@ public class ZipUtils {
             TextView statusTextView,
             ProgressBar progressBar
     ) {
+        isBreak = false;
+
         if (MainSettingsManager.getCheckBeforeExtract(context)) {
             updateStatus(statusTextView, progressBar, context.getString(R.string.checking), 0);
             if (isZipFileCorrupted(context, fileZip)) return false;
@@ -89,6 +92,12 @@ public class ZipUtils {
                 buffer = new byte[128 * 1024];
 
             while ((entry = zin.getNextEntry()) != null) {
+                if (isBreak) {
+                    zin.close();
+                    FileUtils.delete(destDir);
+                    break;
+                }
+
                 if (isAllowExtract(entry, destDir)) {
                     File newFile = new File(outdir, entry.getName());
 
@@ -105,6 +114,12 @@ public class ZipUtils {
 
                     long lastProgress = -1;
                     while ((len = zin.read(buffer)) > 0) {
+                        if (isBreak) {
+                            zin.close();
+                            FileUtils.delete(destDir);
+                            break;
+                        }
+
                         fos.write(buffer, 0, len);
                         fileExtracted += len;
                         extractedSize += len;
@@ -125,7 +140,13 @@ public class ZipUtils {
                         }
                     }
                     fos.close();
-                    zin.closeEntry();
+
+                    if (isBreak) {
+                        FileUtils.delete(destDir);
+                        break;
+                    } else {
+                        zin.closeEntry();
+                    }
                 }
             }
             zin.close();
@@ -149,6 +170,8 @@ public class ZipUtils {
             TextView statusTextView,
             ProgressBar progressBar
     ) {
+        isBreak = false;
+
         try {
             File outdir = new File(destDir);
             if (!outdir.exists()) outdir.mkdirs();
@@ -205,6 +228,12 @@ public class ZipUtils {
                 buffer = new byte[128 * 1024];
 
             while ((entry = zin.getNextEntry()) != null) {
+                if (isBreak) {
+                    zin.close();
+                    FileUtils.delete(destDir);
+                    break;
+                }
+
                 if (isAllowExtract(entry, destDir)) {
                     File newFile = new File(outdir, entry.getName());
 
@@ -221,6 +250,12 @@ public class ZipUtils {
 
                     long lastProgress = -1;
                     while ((len = zin.read(buffer)) > 0) {
+                        if (isBreak) {
+                            zin.close();
+                            FileUtils.delete(destDir);
+                            break;
+                        }
+
                         fos.write(buffer, 0, len);
                         fileExtracted += len;
                         extractedSize += len;
@@ -256,7 +291,13 @@ public class ZipUtils {
                         }
                     }
                     fos.close();
-                    zin.closeEntry();
+
+                    if (isBreak) {
+                        FileUtils.delete(destDir);
+                        break;
+                    } else {
+                        zin.closeEntry();
+                    }
                 }
             }
             //zin also closes the inputstream2

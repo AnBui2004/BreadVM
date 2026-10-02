@@ -199,6 +199,7 @@
     <string name="error_CR_CVBI3">Đã xảy ra lỗi và không thể tiếp tục. Rom này không chứa đầy đủ thông tin và cũng không chứa các tệp ổ đĩa. Mã lỗi: CR_CVBI3.</string>
     <string name="error_CR_CVBI4">Đã xảy ra sự cố. Thông tin của rom này đã bị hỏng và một số cài đặt mặc định đã được áp dụng. Mã lỗi: CR_CVBI4.</string>
     <string name="clean_up">Dọn dẹp</string>
+    <string name="cleaning_up">Đang dọn dẹp…</string>
     <string name="clean_up_content">Chà có chút bừa bộn nhỉ? Các rom, tệp và thư mục không còn được sử dụng sẽ bị xoá.</string>
     <string name="go_to_rom_store">Đến cửa hàng rom</string>
     <string name="file_format_is_not_supported">Có thể sẽ không hoạt động được vì định dạng tệp không được hỗ trợ. Bạn có muốn tiếp tục không?</string>
@@ -824,6 +825,7 @@
     <string name="vms_are_running">Các máy ảo đang chạy…</string>
     <string name="no_devices_are_available">Không tìm thấy thiết bị nào.</string>
     <string name="has_been_plugged_in">%s đã được cắm.</string>
+    <string name="usb_otg_plug_failed_tips">Bạn có thể tắt máy ảo và thử đổi sang con điều khiển USB khác. Có thể do thiết bị này đang bận vì đang được dùng ở một ứng dụng khác hoặc sự cố có thể xảy ra ở thiết bị.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">Máy ảo này không có trình con điều khiển USB để dùng. Hãy chỉnh sửa máy ảo này và thêm nó.</string>
 
     <string name="alpine_desktop">Alpine Xfce4</string>

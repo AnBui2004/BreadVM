@@ -43,6 +43,7 @@ import hey.bread.vm.creator.editor.SoundConfigsDialog;
 import hey.bread.vm.creator.utils.CreatorUtils;
 import hey.bread.vm.creator.editor.FirmwareConfigsDialog;
 import hey.bread.vm.creator.editor.StorageConfigsDialog;
+import hey.bread.vm.creator.utils.Importer;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
@@ -932,48 +933,33 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         isProcessingFile = true;
 
-        showProgressDialog(getString(R.string.importing) + "\n" + getString(R.string.please_stay_here));
-
         Log.i(TAG, "importRom: Extracting with " + (isUseUri ? "uri" : "path") + " from " + filePath + " to " + VmFileManager.quickGetPath(vmID));
 
-        new Thread(() -> {
-            boolean result = isUseUri ? ZipUtils.extract(
-                    this,
-                    fileUri,
-                    VmFileManager.getPath(vmID),
-                    dialogProgressStyleBinding.progressText,
-                    dialogProgressStyleBinding.progressBar
-            ) : ZipUtils.extract(
-                    this,
-                    filePath,
-                    VmFileManager.getPath(vmID),
-                    dialogProgressStyleBinding.progressText,
-                    dialogProgressStyleBinding.progressBar
-            );
+        Importer importer = new Importer(this, vmID);
+        importer.startImport((isUseUri ? fileUri : filePath), new Importer.ImporterCallback() {
+            @Override
+            public void onImported() {
+                afterExtractCVBIFile(fileName);
+            }
 
-            runOnUiThread(() -> {
-                DialogUtils.safeDismiss(this, progressDialog);
+            @Override
+            public void onCanceled() {
+                VMCreatorActivity.this.finish();
+            }
 
-                if (isFinishing() || isDestroyed()) {
-                    new Thread(() -> VmFileManager.delete(this, vmID)).start();
-                    return;
-                }
-
-                if (result) {
-                    afterExtractCVBIFile(fileName);
-                } else {
-                    runOnUiThread(() -> DialogUtils.oneDialog(VMCreatorActivity.this,
-                            getString(R.string.oops),
-                            getString(R.string.could_not_process_cvbi_file_content),
-                            getString(R.string.ok),
-                            true,
-                            R.drawable.warning_48px,
-                            true,
-                            null,
-                            null));
-                }
-            });
-        }).start();
+            @Override
+            public void onError() {
+                runOnUiThread(() -> DialogUtils.oneDialog(VMCreatorActivity.this,
+                        getString(R.string.oops),
+                        getString(R.string.could_not_process_cvbi_file_content),
+                        getString(R.string.ok),
+                        true,
+                        R.drawable.warning_48px,
+                        true,
+                        null,
+                        null));
+            }
+        });
     }
 
     @SuppressLint("SetTextI18n")

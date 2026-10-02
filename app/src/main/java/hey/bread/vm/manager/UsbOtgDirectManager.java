@@ -92,7 +92,7 @@ public class UsbOtgDirectManager {
             if (UsbOtgDirectManager.plugIn(connectionList.get(0).connection)) {
                 Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, connectionList.get(0).deviceName), Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(activity, activity.getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show();
+                DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
             }
 
             return;
@@ -110,7 +110,7 @@ public class UsbOtgDirectManager {
             if (UsbOtgDirectManager.plugIn(connectionList.get(position).connection)) {
                 Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, name), Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(activity, activity.getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show();
+                DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
             }
 
         }, activity.getString(R.string.devices));
