@@ -24,6 +24,7 @@ public class Importer extends DialogFragment {
     Activity activity;
     String vmId;
     Object fileSource;
+    String directoryDir;
     ImporterCallback callback;
 
     public interface ImporterCallback {
@@ -37,6 +38,12 @@ public class Importer extends DialogFragment {
     public Importer(Activity activity, String vmId) {
         this.activity = activity;
         this.vmId = vmId;
+    }
+
+    public Importer(Activity activity, String vmId, String directoryDir) {
+        this.activity = activity;
+        this.vmId = vmId;
+        this.directoryDir = directoryDir;
     }
 
     @NonNull
@@ -96,7 +103,7 @@ public class Importer extends DialogFragment {
                 boolean result = ZipUtils.extract(
                         getActivity(),
                         filePath,
-                        VmFileManager.getPath(vmId),
+                        directoryDir != null ? directoryDir : VmFileManager.getPath(vmId),
                         binding.tvTitle,
                         binding.progressBar
                 );
@@ -119,7 +126,7 @@ public class Importer extends DialogFragment {
                 boolean result = ZipUtils.extract(
                         getActivity(),
                         fileUri,
-                        VmFileManager.getPath(vmId),
+                        directoryDir != null ? directoryDir : VmFileManager.getPath(vmId),
                         binding.tvTitle,
                         binding.progressBar
                 );
