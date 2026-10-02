@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbDeviceConnection;
+import android.hardware.usb.UsbInterface;
 import android.hardware.usb.UsbManager;
 import android.util.Log;
 import android.widget.Toast;
@@ -87,7 +88,6 @@ public class UsbOtgDirectManager {
 
     public static void showPickDialog(Activity activity, ArrayList<PickItemData> connectionList) {
         if (connectionList.size() == 1) {
-            UsbKeeper.hold(Config.vmID, connectionList.get(0).connection);
 
             if (UsbOtgDirectManager.plugIn(connectionList.get(0).connection)) {
                 Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, connectionList.get(0).deviceName), Toast.LENGTH_SHORT).show();

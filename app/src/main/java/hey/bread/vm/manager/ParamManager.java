@@ -23,7 +23,8 @@ public class ParamManager {
     }
 
     public static boolean hasUsb(String param) {
-        return Pattern.compile("(?<=^|\\s)-usb(?=$|\\s)(?![\\w=-])").matcher(param).find();
+        return Pattern.compile("(?<=^|\\s)-usb(?=$|\\s)(?![\\w=-])").matcher(param).find() ||
+                Pattern.compile("(?<![\\w-])--?device\\s(usb-ehci|qemu-xhci|nec-usb-xhci)[a-zA-Z0-9,_-]*(?![\\w=-])").matcher(param).find();
     }
 
     public static boolean hasVga(String param) {
