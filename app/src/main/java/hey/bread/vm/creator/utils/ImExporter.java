@@ -19,7 +19,12 @@ import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ZipUtils;
 
 public class Importer extends DialogFragment {
+    final int IMPORT_MODE = 0;
+    final int EXPORT_MODE = 1;
+
     DialogImportBinding binding;
+
+    int mode;
 
     Activity activity;
     String vmId;
@@ -146,6 +151,29 @@ public class Importer extends DialogFragment {
                 });
             }
         }).start();
+    }
+
+    public void startExport(String[] fileSource, ImporterCallback callback) {
+        this.callback = callback;
+        this.fileSource = fileSource;
+        show(((FragmentActivity) activity).getSupportFragmentManager(), "importer_dialog");
+    }
+
+    public void processExport() {
+        if (!isAdded()) return;
+
+        if (fileSource == null) {
+            if (callback != null) callback.onError();
+            return;
+        } else if (fileSource instanceof String[] files) {
+            if (files.length == 0) {
+                if (callback != null) callback.onError();
+                return;
+            }
+        } else {
+            if (callback != null) callback.onError();
+            return;
+        }
     }
 
     boolean isCancel = false;

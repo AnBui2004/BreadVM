@@ -9,20 +9,15 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
@@ -300,111 +295,85 @@ public class ExportRomActivity extends AppCompatActivity {
             filePaths = pathList.toArray(new String[0]);
         }
 
-        View progressView = LayoutInflater.from(this).inflate(R.layout.dialog_progress_style, null);
-        TextView progressText = progressView.findViewById(R.id.progress_text);
-        progressText.setText(getString(R.string.exporting) + "\n" + getString(R.string.please_stay_here));
-        ProgressBar progressBar = progressView.findViewById(R.id.progress_bar);
-        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this, R.style.CenteredDialogTheme)
-                .setView(progressView)
-                .setCancelable(false)
-                .create();
+        String outputPath = FileUtils.getPath(this, uri);
 
-        progressDialog.show();
-
-        String[] finalFilePaths = filePaths;
-        new Thread(() -> {
-            isExporting = true;
-
-            /*String outputPath;
-            String outputFileName = current.itemName + ".cvbi";
-            if (!FileUtils.isFileExists(cvbiFolder + current.itemName + ".cvbi")) {
-                outputPath = cvbiFolder + outputFileName;
-            } else {
-                int prefix = 0;
-                while (true) {
-                    if (!FileUtils.isFileExists(cvbiFolder + current.itemName + "_" + prefix + ".cvbi")) {
-                        outputFileName = current.itemName + "_" + prefix + ".cvbi";
-                        outputPath = cvbiFolder + outputFileName;
-                        break;
-                    } else {
-                        prefix++;
-                    }
-                }
-            }*/
-
-            String outputPath = FileUtils.getPath(this, uri);
-
-            if (outputPath != null) {
-                if (outputPath.startsWith(VmFileManager.quickGetPath(current.vmID))) {
-                    if (!new File(outputPath).isDirectory()) FileUtils.delete(outputPath);
-                    runOnUiThread(() -> {
-                        DialogUtils.oopsDialog(this, getString(R.string.cannot_save_here_please_choose_another_location));
-                        DialogUtils.safeDismiss(this, progressDialog);
-                    });
-                    return;
-                }
-            } else {
-                outputPath = "";
+        if (outputPath != null) {
+            if (outputPath.startsWith(VmFileManager.quickGetPath(current.vmID))) {
+                if (new File(outputPath).isFile()) FileUtils.delete(outputPath);
+                DialogUtils.oopsDialog(this, getString(R.string.cannot_save_here_please_choose_another_location));
+                return;
             }
+        } else {
+            outputPath = "";
+        }
 
-            final boolean[] result = {ZipUtils.compress(
-                    this,
-                    finalFilePaths,
-                    uri,
-                    progressText,
-                    progressBar
-            )};
-            String finalOutputPath = outputPath;
-            runOnUiThread(() -> {
-                isExporting = false;
-                DialogUtils.safeDismiss(this, progressDialog);
+        isExporting = true;
 
-                try {
-                    //FileUtils.delete(new File(outputPath));
-                    VmFileManager.removeTemp(this, current.vmID);
-                } catch (Exception e) {
-                    Log.e(TAG, "startCreate: ", e);
-                }
-
-                String title;
-                String content;
-                if (result[0]) {
-                    title = getString(R.string.done);
-                    content = finalOutputPath.isEmpty() ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + finalOutputPath + ".";
-                } else {
-                    title = getString(R.string.oops);
-                    content = getString(R.string.something_went_wrong) + ":\n\n" + ZipUtils.lastErrorContent;
-                }
+        ImExporter importer = new ImExporter(this, current.vmID);
+        String finalOutputPath = outputPath;
+        importer.startExport(filePaths, uri, new ImExporter.ImporterCallback() {
+            @Override
+            public void onCompleted() {
+                cleanUp();
 
                 File file = new File(finalOutputPath);
-                boolean isShowInFolder = !finalOutputPath.isEmpty() && result[0] && file.getParent() != null && FileUtils.isFileExists(file.getParent());
-
-                DialogUtils.twoDialog(this,
-                        title,
-                        content,
-                        getString(isShowInFolder ? R.string.show_in_folder : R.string.ok),
-                        getString(isShowInFolder ? R.string.close : R.string.exit),
+                boolean isShowInFolder = !finalOutputPath.isEmpty() && file.getParent() != null && FileUtils.isFileExists(file.getParent());
+                DialogUtils.twoDialog(ExportRomActivity.this,
+                        getString(R.string.done),
+                        isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + finalOutputPath + ".",
+                        getString(R.string.ok),
+                        getString(R.string.exit),
                         true,
-                        result[0] ? R.drawable.check_24px : R.drawable.error_96px,
+                        R.drawable.check_24px,
                         true,
                         () -> {
                             if (isShowInFolder) {
-                                if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                                if (MainSettingsManager.getBuiltInFilePicker(ExportRomActivity.this)) {
                                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                                     filePickerDialog.setLockHome(true);
-                                    filePickerDialog.browse(this, file.getParent());
+                                    filePickerDialog.browse(ExportRomActivity.this, file.getParent());
                                 } else {
-                                    FileUtils.openFolder(this, file.getParent());
+                                    FileUtils.openFolder(ExportRomActivity.this, file.getParent());
                                 }
                             }
                         },
-                        () -> {
-                            if (!result[0]) {
-                                finish();
-                            }
-                        },
+                        null,
                         null);
-            });
-        }).start();
+            }
+
+            @Override
+            public void onCanceled() {
+                cleanUp();
+                FileUtils.delete(ExportRomActivity.this, uri);
+            }
+
+            @Override
+            public void onError() {
+                cleanUp();
+                FileUtils.delete(ExportRomActivity.this, uri);
+
+                DialogUtils.twoDialog(ExportRomActivity.this,
+                        getString(R.string.oops),
+                        getString(R.string.something_went_wrong) + ":\n\n" + ZipUtils.lastErrorContent,
+                        getString(R.string.ok),
+                        getString(R.string.exit),
+                        true,
+                        R.drawable.error_96px,
+                        true,
+                        null,
+                        () -> finish(),
+                        null);
+            }
+        });
+
+        isExporting = false;
+    }
+
+    void cleanUp() {
+        try {
+            VmFileManager.removeTemp(ExportRomActivity.this, current.vmID);
+        } catch (Exception e) {
+            Log.e(TAG, "startCreate: ", e);
+        }
     }
 }
