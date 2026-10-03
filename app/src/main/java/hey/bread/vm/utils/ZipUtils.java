@@ -354,7 +354,7 @@ public class ZipUtils {
             try (FileOutputStream fos = new FileOutputStream(outputZip);
                  ZipOutputStream zos = new ZipOutputStream(fos)) {
 
-                compressCore(context, filePaths, zos, statusTextView, progressBar);
+                compressCore(context, filePaths, zos, outputZip, statusTextView, progressBar);
             }
             return true;
         } catch (Exception e) {
@@ -375,7 +375,7 @@ public class ZipUtils {
             try (OutputStream os = context.getContentResolver().openOutputStream(outputZip);
                  ZipOutputStream zos = new ZipOutputStream(os)) {
 
-                compressCore(context, filePaths, zos, statusTextView, progressBar);
+                compressCore(context, filePaths, zos, outputZip, statusTextView, progressBar);
             }
             return true;
         } catch (Exception e) {
@@ -389,8 +389,11 @@ public class ZipUtils {
             Context context,
             String[] filePaths,
             ZipOutputStream zos,
+            Object destFile,
             TextView statusTextView,
             ProgressBar progressBar) throws Exception {
+
+        isBreak = false;
 
         long totalBytes = 0;
         for (String path : filePaths) {
@@ -402,6 +405,8 @@ public class ZipUtils {
         byte[] buffer;
 
         for (String filePath : filePaths) {
+            if (isBreak) break;
+
             File file = new File(filePath);
             long size = file.length();
             long crc = calculateCrc(context, file);
@@ -425,6 +430,8 @@ public class ZipUtils {
                 int len;
                 long lastProgress = -1;
                 while ((len = fis.read(buffer)) != -1) {
+                    if (isBreak) break;
+
                     zos.write(buffer, 0, len);
                     bytesWritten += len;
 
@@ -444,7 +451,18 @@ public class ZipUtils {
                     }
                 }
 
+                if (isBreak) break;
                 zos.closeEntry();
+            }
+        }
+
+        if (isBreak) {
+            if (destFile != null) {
+                if (destFile instanceof Uri uri) {
+                    FileUtils.delete(context, uri);
+                } else {
+                    FileUtils.delete(destFile.toString());
+                }
             }
         }
     }

@@ -31,6 +31,7 @@ import android.app.Activity;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
+import androidx.documentfile.provider.DocumentFile;
 
 import hey.bread.vm.R;
 import hey.bread.vm.file.FilePickerDialog;
@@ -696,6 +697,16 @@ public class FileUtils {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        return false;
+    }
+
+    public static boolean delete(Context context, Uri uri) {
+        if (uri == null) return false;
+
+        DocumentFile file = DocumentFile.fromSingleUri(context, uri);
+
+        if (file.exists()) return file.delete();
 
         return false;
     }

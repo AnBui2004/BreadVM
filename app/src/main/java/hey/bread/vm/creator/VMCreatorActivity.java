@@ -43,7 +43,7 @@ import hey.bread.vm.creator.editor.SoundConfigsDialog;
 import hey.bread.vm.creator.utils.CreatorUtils;
 import hey.bread.vm.creator.editor.FirmwareConfigsDialog;
 import hey.bread.vm.creator.editor.StorageConfigsDialog;
-import hey.bread.vm.creator.utils.Importer;
+import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
@@ -80,7 +80,6 @@ import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import hey.bread.vm.utils.ZipUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.terminal.Terminal2;
 
@@ -935,10 +934,10 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         Log.i(TAG, "importRom: Extracting with " + (isUseUri ? "uri" : "path") + " from " + filePath + " to " + VmFileManager.quickGetPath(vmID));
 
-        Importer importer = new Importer(this, vmID);
-        importer.startImport((isUseUri ? fileUri : filePath), new Importer.ImporterCallback() {
+        ImExporter importer = new ImExporter(this, vmID);
+        importer.startImport((isUseUri ? fileUri : filePath), new ImExporter.ImporterCallback() {
             @Override
-            public void onImported() {
+            public void onCompleted() {
                 afterExtractCVBIFile(fileName);
             }
 

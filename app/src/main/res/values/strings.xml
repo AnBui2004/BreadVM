@@ -748,6 +748,8 @@
     <string name="sort">Sort</string>
     <string name="sort_by">Sort by</string>
     <string name="latest">Latest</string>
+    <string name="share">Share</string>
+    <string name="share_via">Share via</string>
 
 
     <!--======================TERMUX STRINGS====================-->

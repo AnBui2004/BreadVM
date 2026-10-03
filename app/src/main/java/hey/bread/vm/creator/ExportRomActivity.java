@@ -1,9 +1,10 @@
-package hey.bread.vm;
+package hey.bread.vm.creator;
 
 import static android.os.Build.VERSION.SDK_INT;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
@@ -14,9 +15,13 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.R;
+import hey.bread.vm.StartVM;
+import hey.bread.vm.VMManager;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
 import hey.bread.vm.file.FilePickerDialog;
@@ -82,7 +87,7 @@ public class ExportRomActivity extends AppCompatActivity {
                         }
                     }
 
-                    runOnUiThread(() -> startCreate(Uri.fromFile(new File(outputPath))));
+                    runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath))));
                 }).start()));
             } else {
                 folderPicker.launch(current.itemName + ".cvbi");
@@ -318,10 +323,11 @@ public class ExportRomActivity extends AppCompatActivity {
 
                 File file = new File(finalOutputPath);
                 boolean isShowInFolder = !finalOutputPath.isEmpty() && file.getParent() != null && FileUtils.isFileExists(file.getParent());
-                DialogUtils.twoDialog(ExportRomActivity.this,
+                DialogUtils.threeDialog(ExportRomActivity.this,
                         getString(R.string.done),
-                        isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + finalOutputPath + ".",
-                        getString(R.string.ok),
+                        !isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + finalOutputPath + ".",
+                        getString(!isShowInFolder ? R.string.ok : R.string.show_in_folder),
+                        getString(R.string.share),
                         getString(R.string.exit),
                         true,
                         R.drawable.check_24px,
@@ -337,6 +343,7 @@ public class ExportRomActivity extends AppCompatActivity {
                                 }
                             }
                         },
+                        () -> share(uri),
                         null,
                         null);
             }
@@ -375,5 +382,15 @@ public class ExportRomActivity extends AppCompatActivity {
         } catch (Exception e) {
             Log.e(TAG, "startCreate: ", e);
         }
+    }
+
+    public void share(Uri fileUri) {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("application/zip");
+        shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
+        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Intent chooser = Intent.createChooser(shareIntent, getString(R.string.share_via));
+        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(chooser);
     }
 }

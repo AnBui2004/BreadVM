@@ -22,7 +22,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.creator.VMCreatorActivity;
-import hey.bread.vm.ExportRomActivity;
+import hey.bread.vm.creator.ExportRomActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.file.FilePickerDialog;

@@ -725,6 +725,8 @@
     <string name="sort">Sắp xếp</string>
     <string name="sort_by">Sắp xếp theo</string>
     <string name="latest">Mới nhất</string>
+    <string name="share">Chia sẻ</string>
+    <string name="share_via">Chia sẻ bằng</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>
