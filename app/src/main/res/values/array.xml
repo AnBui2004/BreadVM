@@ -20,50 +20,7 @@
         <item>ko</item>
     </string-array>
 
-    <string-array name="vmUiLabels">
-        <item>X11</item>
-        <!--<item>SPICE</item>-->
-        <item>VNC</item>
-    </string-array>
-    <string-array name="vmUiValues">
-        <item>X11</item>
-        <!--<item>SPICE</item>-->
-        <item>VNC</item>
-    </string-array>
-    <string-array name="bootLabels">
-        <item>@string/hard_disk</item>
-        <item>@string/cdrom</item>
-    </string-array>
-    <string-array name="bootValues">
-        <item>c</item>
-        <item>d</item>
-    </string-array>
-    <string-array name="iftypeLabels">
-        <item>@string/defaulttext</item>
-        <item>IDE</item>
-        <item>VirtIO</item>
-    </string-array>
-    <string-array name="iftypeValues">
-        <item></item>
-        <item>ide</item>
-        <item>virtio</item>
-    </string-array>
-    <string-array name="soundCardLabels">
-        <item>NONE</item>
-        <item>ALL SOUNDCARD</item>
-        <item>AC97 SOUNDCARD</item>
-        <item>SB16 SOUNDCARD</item>
-        <item>ADLIB SOUNDCARD</item>
-        <item>PCSPK SOUNDCARD</item>
-    </string-array>
-    <string-array name="soundCardValues">
-        <item>None</item>
-        <item>all</item>
-        <item>ac97</item>
-        <item>sb16</item>
-        <item>adlib</item>
-        <item>pcspk</item>
-    </string-array>
+    <!--X11-->
 
     <string-array name="touchscreenInputModesEntries">
         <item>Trackpad</item>
@@ -75,6 +32,7 @@
         <item>2</item>
         <item>3</item>
     </string-array>
+
     <string-array name="screenIdleTimeoutEntries">
         <item>Never (keep screen on)</item>
         <item>1 minute</item>
@@ -93,6 +51,7 @@
         <item>60</item>
         <item>system</item>
     </string-array>
+
     <string-array name="transformCapturedPointerEntries">
         <item>No</item>
         <item>Clockwise</item>
@@ -105,12 +64,14 @@
         <item>cc</item>
         <item>ud</item>
     </string-array>
+
     <string-array name="displayResolutionVariants">
         <item>native</item>
         <item>scaled</item>
         <item>exact</item>
         <item>custom</item>
     </string-array>
+    
     <string-array name="displayResolution">
         <item>320x200</item>
         <item>320x240</item>
@@ -137,8 +98,6 @@
         <item>3840x2160</item>
         <item>7680x4320</item>
     </string-array>
-
-    <!--X11-->
 
     <string-array name="userActionsValues">
         <item>no action</item>
