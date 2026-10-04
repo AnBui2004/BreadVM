@@ -3,7 +3,6 @@
     <string name="app_name">Bread VM</string>
 
     <!--======================BREAD STRINGS====================-->
-    <string name="qemu_version">Ổn định</string>
     <!-- logger -->
     <string name="startvm">Máy ảo đã chạy!</string>
     <string name="stopvm">Máy ảo đã dừng!</string>
@@ -24,12 +23,8 @@
     <string name="keyboard">Bàn phím</string>
     <string name="name">Tên</string>
     <string name="size">Kích thước:</string>
-    <string name="bread_website">Trang web của Bread</string>
     <string name="about">Giới thiệu</string>
     <string name="settings">Cài đặt</string>
-    <string name="username">Tên người dùng</string>
-    <string name="save">Lưu</string>
-    <string name="memory_usage">Mức sử dụng bộ nhớ</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="external_vnc">VNC ngoài</string>
     <string name="display">Màn hình</string>
@@ -39,16 +34,9 @@
 
     <string name="input_mode_hardware_mouse">Chế độ chuột vật lý</string>
     <string name="rom_name">Tên VM</string>
-    <string name="rom_drive_qcow2_img_etc">Ổ cứng (qcow2, img, etc…)</string>
     <string name="qemu_params">Tham số QEMU</string>
-    <string name="add">Thêm</string>
-    <string name="import_iso">Nhập iso</string>
     <string name="importRom">Nhập rom</string>
-    <string name="mouse_mode">Chế độ chuột</string>
     <string name="export">Xuất</string>
-    <string name="sign_out">Đăng xuất</string>
-
-    <string name="create_a_machine">Tạo một máy ảo</string>
 
     <string name="arrow_down">Mũi tên xuống</string>
     <string name="arrow_left">Mũi tên trái</string>
@@ -100,8 +88,6 @@
     <string name="scaling">Mở rộng</string>
     <string name="scaling_zoomable">Phóng to</string>
 
-    <string name="patreon">Patreon</string>
-
     <!-- Send selected metakey -->
     <string name="send_key_again">Gửi lại phím</string>
     <string name="special_keys">Gửi các phím</string>
@@ -110,45 +96,22 @@
     <string name="terminal">Cửa sổ dòng lệnh</string>
 
     <string name="install">Cài đặt</string>
-    <string name="modify">Thay đổi</string>
 
     <string name="try_again">Thử lại</string>
-    <string name="size_in_gb">Kích thước ở đơn vị GB</string>
-    <string name="create_qcow2">Tạo Qcow2</string>
-    <string name="image_name">Tên ổ cứng</string>
-    <string name="make_image">Tạo ổ cứngh</string>
-    <string name="imported_roms_will_be_shown_here">Các rom đã nhập sẽ hiển thị ở đây</string>
     <string name="version">Phiên bản:</string>
     <string name="arch">Kiến trúc:</string>
     <string name="running">Đang chạy</string>
     <string name="stopped">Đã dừng</string>
-    <string name="service">Dịch vụ:</string>
-    <string name="free_palistine">Cứu lấy Palistine</string>
-    <string name="store">Cửa hàng</string>
-    <string name="no_internet_connection">Bạn đang ngoại tuyến</string>
     <string name="check_your_internet_connection">Hãy kiểm tra xem cá mập có cắn cáp không.</string>
-    <string name="downloading_file">Đang tải xuống tệp…</string>
-    <string name="lenght_of_file">"Kích thước của tệp: "</string>
-    <string name="downloaded_to_path">"Đã tải xuống ở đường dẫn: "</string>
-    <string name="downloaded_successfully">Đã tải xuống hoàn tất.</string>
     <string name="user_interface">Giao diện người dùng</string>
-    <string name="custom_memory">Dung lượng bộ nhớ tuỳ chỉnh</string>
-    <string name="sound_card">Thẻ âm thanh</string>
     <string name="boot_from">Khởi động từ</string>
     <string name="shared_folder">Thư mục được chia sẻ</string>
-    <string name="custom_params">Tuỳ chỉnh các thông số</string>
-    <string name="x11_resolution">Độ phân giải X11</string>
     <string name="night_mode">Chế độ tối</string>
     <string name="description">Mô tả</string>
     <string name="x86_64">x86_64</string>
     <string name="description_html_supported">Mô tả (Có hỗ trợ HTML)</string>
-    <string name="compressing_cvbi">Đang nén CVBI</string>
     <string name="done">Xong</string>
-    <string name="are_removed_successfully">" đã xoá xong!"</string>
-    <string name="change_log">Lịch sử thay đổi</string>
     <string name="language">Ngôn ngữ</string>
-    <string name="save_changes">Lưu các thay đổi</string>
-    <string name="qemu_create_cmd">Tạo lệnh Qemu</string>
     <string name="getit">Nhận</string>
     <string name="killqemu">Dừng QEMU</string>
     <string name="installing">Đang cài đặt…</string>
@@ -186,8 +149,6 @@
     <string name="total_memory">Tổng:</string>
     <string name="used_memory">Đã dùng:</string>
     <string name="free_memory">Khả dụng:</string>
-    <string name="used">đã dùng</string>
-    <string name="there_is_nothing_here_because_there_is_no_vm_running">Không có gì ở đây vì không có máy ảo nào đang chạy.</string>
     <string name="just_a_moment">Đợi một chút…</string>
     <string name="unable_to_connect_to_server">Không thể kết nối đến máy chủ.</string>
     <string name="join_our_community">Tham gia cộng đồng của chúng tôi</string>
@@ -202,7 +163,6 @@
     <string name="cleaning_up">Đang dọn dẹp…</string>
     <string name="clean_up_content">Chà có chút bừa bộn nhỉ? Các rom, tệp và thư mục không còn được sử dụng sẽ bị xoá.</string>
     <string name="go_to_rom_store">Đến cửa hàng rom</string>
-    <string name="file_format_is_not_supported">Có thể sẽ không hoạt động được vì định dạng tệp không được hỗ trợ. Bạn có muốn tiếp tục không?</string>
     <string name="file_format_is_not_supported_hard_drive">Có thể sẽ không hoạt động được vì định dạng tệp không được hỗ trợ. Các định dạng phổ biến được hỗ trợ là qcow2, img, vhd, vhdx, vdi, qcow, vmdk và vpc. Bạn có muốn tiếp tục không?</string>
     <string name="file_format_is_not_supported_optical_drive">Có thể sẽ không hoạt động được vì định dạng tệp không được hỗ trợ. Các định dạng phổ biến được hỗ trợ là iso, img, cdr, và toast. Bạn có muốn tiếp tục không?</string>
     <string name="file_format_is_not_supported_floppy_drive">Có thể sẽ không hoạt động được vì định dạng tệp không được hỗ trợ. Các định dạng phổ biến được hỗ trợ là img, flp và ima. Bạn có muốn tiếp tục không?</string>
@@ -213,8 +173,6 @@
     <string name="restore">Khôi phục</string>
     <string name="restore_content">Các máy ảo đã xóa sẽ sống dậy nếu trước đó bạn đã chọn giữ lại tất cả các tệp.</string>
     <string name="restored">Đã khôi phục</string>
-    <string name="qemu_params_is_empty">Tham số QEMU sao lại trống rỗng thế kia? Một số phần cứng mô phỏng sẽ được QEMU thiết lập mặc định.</string>
-    <string name="cannot_export_with_error">Không thể xuất với lỗi:</string>
     <string name="author">Tác giả</string>
     <string name="saved_in">Lưu ở</string>
     <string name="this_rom_is_missing_too_much_information">Rom này thiếu quá nhiều thông tin và có thể không hoạt động, lỗi này do người đã tạo ra nó không đúng cách.</string>
@@ -224,7 +182,6 @@
     <string name="use_local_time">Dùng thời gian địa phương</string>
     <string name="roms_data_json_fixed_successfully">Sự cố đã được khắc phục thành công. Tuy nhiên, một số máy ảo có thể biến mất và chúng đã được chuyển vào thư mục Thùng rác.</string>
     <string name="roms_data_json_fixed_unsuccessfully">Quá trình sửa lỗi thất bại và tất cả các máy ảo của bạn không còn xuất hiện trong danh sách máy ảo nữa. Chúng đã được chuyển vào thư mục Thùng rác.</string>
-    <string name="use_memory_overcommit">Sử dụng cấp phát bộ nhớ vượt mức</string>
     <string name="harmful_command_was_detected">Đã phát hiện một lệnh có khả năng gây hại và lệnh này đã bị chặn. Vui lòng kiểm tra máy ảo này và thử lại.</string>
     <string name="copy_file">Sao chép tệp</string>
     <string name="copy_file_content">Luôn sao chép tệp đã chọn vào máy ảo thay vì dùng nó trực tiếp.</string>
@@ -240,8 +197,6 @@
     <string name="change">Thay đổi</string>
     <string name="change_hard_drive">Thay đổi ổ cứng</string>
     <string name="do_you_want_to_change_create_or_remove">Bạn muốn thay đổi, tạo hay xoá?</string>
-    <string name="do_you_want_to_change_the_mirror_before_setting_up_the_current_mirror_is">Bạn muốn thay đổi máy chủ trước khi thiết lập?\nMáy chủ hiện tại là:</string>
-    <string name="connecting_to_mirror_in">Đang kết nối đến máy chủ ở</string>
     <string name="mirror">Máy chủ</string>
     <string name="mirrors">Các máy chủ</string>
     <string name="letstart">Bắt đầu nào</string>
@@ -267,10 +222,7 @@
     <string name="dont_miss_out">Đừng bỏ qua!</string>
     <string name="disclaimer_here">Khi bạn nhập bất kỳ rom nào hoặc sử dụng các tệp có chứa bất cứ thứ gì, bạn chấp nhận tất cả các điều khoản này. Nhấp vào đây để đọc toàn bộ.</string>
     <string name="join_now_on_telegram_if_you_want">Chúng tôi luôn ở đây. Bạn có thể tham gia bất cứ lúc nào.</string>
-    <string name="donate">Ủng hộ</string>
-    <string name="donatecontent">Nếu bạn thật sự rất thích Bread VM, bạn có thể cân nhắc ủng hộ chúng tôi trên Patreon! Cảm ơn bạn rất nhiều luôn!</string>
     <string name="you_are_ready_to_go">Bạn đã sẵn sàng để bắt đầu rồi đấy!</string>
-    <string name="shared_folder_is_not_used_because_i386_does_not_support_it">Thư mục được chia sẻ không được sử dụng vì i386 không hỗ trợ nó.</string>
     <string name="use_uefi">Dùng UEFI</string>
     <string name="remove_and_do_not_keep_files">Xoá và không giữ các tệp</string>
     <string name="remove_but_keep_files">Xoá và giữ các tệp</string>
@@ -291,8 +243,6 @@
     <string name="tap_here_to_select_language">Chạm vào đây để chọn ngôn ngữ.</string>
     <string name="memory">Bộ nhớ</string>
     <string name="memory_capacity_mb">Dung lượng bộ nhớ (MB)</string>
-    <string name="hard_drive_interface">Loại giao tiếp ổ cứng</string>
-    <string name="ui_environment">Môi trường giao diện người dùng</string>
     <string name="note_for_selecting_x86_64">Chúng tôi khuyên bạn dùng cái này. Bạn có thể chạy Windows, Linux và nhiều hệ điều hành khác với hiệu năng cao nhất so với các kiến trúc khác.</string>
     <string name="note_for_selecting_aarch64">Bạn có thể chạy Windows, Linux và các hệ điều hành khác dành cho ARM.</string>
     <string name="note_for_selecting_i386">Bạn có thể chạy các hệ điều hành x86 cũ hơn với khả năng tương thích cao hơn so với x86_64.</string>
@@ -333,8 +283,6 @@
     <string name="change_or_eject_other_device">Thay đổi hoặc tháo thiết bị khác</string>
     <string name="change_or_eject_a_device">Thay đổi hoặc tháo một thiết bị</string>
     <string name="change_a_removable_device">Thay đổi một thiết bị tháo rời</string>
-    <string name="change_disk_file">Thay đổi tệp ổ đĩa</string>
-    <string name="you_need_to_enter_the_device_id">Bạn cần nhập ID của thiết bị.</string>
     <string name="this_is_not_a_removable_device">Cứng ngắt! Đây không phải thiết bị tháo rời.</string>
     <string name="power">Nguồn</string>
     <string name="shutdown_or_reset_content">Bạn có muốn tắt máy hay khởi động lại không? Thao tác này có thể gây ra một số sự cố không mong muốn cho máy ảo. Chọn Nguồn để nhấn nút nguồn.</string>
@@ -351,14 +299,12 @@
     <string name="stop">Dừng</string>
     <string name="new_vm">Máy ảo mới</string>
     <string name="invalid_file_path_content">Đường dẫn tệp không hợp lệ, vui lòng chọn tệp từ nơi khác.</string>
-    <string name="invalid_iso_file_path_content">Tệp bạn đã chọn không đúng định dạng, vui lòng chọn tệp ISO.</string>
     <string name="unable_to_copy_file_content">Không thể sao chép tập tin này, hãy thử chọn tập tin này ở nơi khác.</string>
     <string name="unable_to_copy_hard_drive_file_content">Không thể sao chép tập tin ổ cứng, hãy thử chọn tập tin ISO này ở nơi khác.</string>
     <string name="could_not_process_cvbi_file_content">Không thể xử lý tệp cvbi, đường dẫn tệp không hợp lệ hoặc tệp có thể bị hỏng.</string>
     <string name="unable_to_cvbi_file_vm_dir_content">Không thể xử lý tệp cvbi do lỗi tạo thư mục máy ảo.</string>
     <string name="unable_to_process_thumbnail_content">Không thể xử lý ảnh thu nhỏ.</string>
     <string name="very_low_available_storage_space_content">Dung lượng lưu trữ khả dụng trên thiết bị của bạn quá thấp. Vui lòng giải phóng dung lượng.</string>
-    <string name="vm_list_data_is_corrupted_content">Dữ liệu danh sách máy ảo bị lỗi, bạn có muốn sửa chữa không?</string>
     <string name="vm_cache_dir_failed_to_create_content">Không thể tạo thư mục bộ nhớ đệm của máy ảo. Vui lòng thử lại sau.</string>
     <string name="checking_for_updates">Đang iểm tra cập nhật</string>
     <string name="just_a_sec">Đợi một tí…</string>
@@ -385,11 +331,6 @@
     <string name="force_refresh">Buộc làm mới</string>
     <string name="force_refresh_vnc_description">Màn hình VNC sẽ khởi động lại mỗi khi có thay đổi, điều này giúp khắc phục một số sự cố.</string>
     <string name="settings_for_vnc">Chất lượng, tần số làm mới và ngoài.</string>
-    <string name="imported">Đã nhập</string>
-    <string name="file_imported_successfully">Tệp đã được nhập.</string>
-    <string name="file_import_failed">Nhập tệp thất bại.</string>
-    <string name="importing_file">Đang nhập tệp…</string>
-    <string name="replace">Thay thế</string>
     <string name="delete_file_failed_content">Đã xảy ra lỗi khi xóa tệp, vui lòng thử lại sau.</string>
     <string name="file_deleted">Đã xoá tệp.</string>
     <string name="open_main_folder">Mở thư mục chính</string>
@@ -399,12 +340,9 @@
     <string name="open_shared_folder">Mở thư mục được chia sẻ</string>
     <string name="vm_could_not_be_run_content">Đã xảy ra lỗi và máy ảo không thể khởi chạy.</string>
     <string name="error_ANOTHER_PROCESS_USING_IMAGE">Đã xảy ra lỗi và máy ảo không thể khởi động. Một tiến trình khác đang sử dụng một tập tin mà máy ảo này cũng cần. Hãy tìm và chấm dứt tiến trình đó.</string>
-    <string name="could_not_create_dir_to_save_cvbi_content">Đã xảy ra lỗi. Không thể tạo thư mục để lưu tệp cvbi.</string>
     <string name="quick_start">Khởi động nhanh</string>
     <string name="quick_start_description">Để khởi động nhanh hơn vào lần tiếp theo bạn mở Bread VM nếu bạn không gỡ bỏ nó khỏi chế độ đa nhiệm.</string>
-    <string name="cpu_not_support_64_xfce">Hệ điều hành Android hoặc CPU trên thiết bị của bạn không hỗ trợ 64-bit, điều đó có nghĩa là bạn không thể sử dụng tính năng này.</string>
     <string name="the_file_could_not_be_processed_content">Không thể xử lý tệp tin, có thể do đường dẫn tệp tin không hợp lệ hoặc tệp tin bị hỏng. Vui lòng thử lại sau.</string>
-    <string name="focus_or_defocus_the_qemu_window">Tập trung hoặc bỏ tập trung vào cửa sổ QEMU.</string>
     <string name="theme">Chủ đề</string>
     <string name="themes">Các chủ đề</string>
     <string name="light">Kem</string>
@@ -416,8 +354,6 @@
     <string name="completed">Đã xong</string>
     <string name="please_stay_here">Đừng rời đi!</string>
     <string name="exporting">Đang xuất…</string>
-    <string name="developers">Các nhà phát triển</string>
-    <string name="our_social">Các mạng xã hội</string>
     <string name="like">Thích</string>
     <string name="liked">Đã thích</string>
     <string name="unit_of_view">lượt xem</string>
@@ -429,10 +365,8 @@
     <string name="smart_size_calculation_description">Nếu cần, hãy bỏ qua bước tính toán kích thước khi nhập rom để quá trình nhập diễn ra nhanh hơn, nhưng tiến trình nhập sẽ không được hiển thị.</string>
     <string name="cyclic_redundancy_check">Kiểm tra dư thừa tuần hoàn</string>
     <string name="cyclic_redundancy_check_description">Chức năng này kiểm tra và phát hiện lỗi dữ liệu khi xuất rom, bạn có thể tắt nó đi để xuất nhanh hơn.</string>
-    <string name="unable_to_connect_to_alpine_linux_server_content">Thứ gì đó đã ngăn chúng ta kết nối đến máy chủ của Alpine Linux hoặc máy chủ đang ngủ rồi, vui lòng kiểm tra kết nối mạng, thử kết nối với máy chủ khác hoặc thử lại sau vài giờ.</string>
     <string name="system_files_installation_failed_content">Một con ốc đã rơi đâu mất khiến hệ thống không hoạt động được rồi! Bạn có thể thử gỡ cài đặt và cài đặt lại ứng dụng này để khắc phục sự cố.</string>
     <string name="copying_file">Đang sao chép tệp…</string>
-    <string name="cdrom_hint">Đĩa quang (chỉ iso)</string>
     <string name="invalid_file">Tệp không hợp lệ</string>
     <string name="processes">Các tiến trình</string>
     <string name="use_vnc">Dùng VNC</string>
@@ -479,7 +413,6 @@
     <string name="use_sdl_note">Hãy bật tùy chọn này nếu bạn muốn sử dụng 3Dfx và chơi các trò chơi điện tử cổ điển (chỉ dành cho x86_64 và i386).</string>
     <string name="qemu_documentation">Tài liệu QEMU</string>
     <string name="you_need_to_switch_to_sdl_to_use_3dfx">Bạn cần chuyển sang SDL để sử dụng 3Dfx.</string>
-    <string name="device_manager">Quản lý thiết bị</string>
     <string name="show_in_folder">Xem trong thư mục</string>
     <string name="exit">Thoát</string>
     <string name="threedfx">3Dfx</string>
@@ -489,8 +422,6 @@
     <string name="refresh">Làm mới</string>
     <string name="last_crash_note">Xin lỗi nhé! Cơn ngất xỉu đã đến quá bất ngờ.</string>
     <string name="virtual_mouse">Chuột ảo</string>
-    <string name="show_virtual_mouse">Hiện chuột ảo</string>
-    <string name="hide_virtual_mouse">Ẩn chuột ảo</string>
     <string name="this_bootstrap_file_is_invalid">Tệp khởi động này không hợp lệ.</string>
     <string name="vm_has_been_created">Máy ảo đã được tạo.</string>
     <string name="vm_has_been_edited">Máy ảo đã được chỉnh sửa.</string>
@@ -500,7 +431,6 @@
     <string name="edit_with_create_command_content">Bạn có thể chỉnh sửa máy ảo này bằng ứng dụng Tạo lệnh.</string>
     <string name="unable_to_save_please_try_again_later">Không thể lưu, vui lòng thử lại sau.</string>
     <string name="advanced">Nâng cao</string>
-    <string name="boot">Khởi động</string>
     <string name="show_boot_menu">Hiển thị tuỳ chọn khởi động</string>
     <string name="defaulttext">Mặc định</string>
     <string name="hard_disk">Ổ cứng</string>
@@ -537,7 +467,6 @@
     <string name="download_failed_note">Tải xuống thất bại. Hãy thử lại sau.</string>
     <string name="virtio_tools_for_windows_is_now_ready_to_use">Công cụ VirtIO cho Windows đã sẵn sàng để sử dụng</string>
     <string name="do_you_want_to_insert_it_into_the_optical_drive_right_now">Bạn có muốn gắn nó vào ổ đĩa quang ngay không?</string>
-    <string name="try_play_store_version">Thử phiên bản Cửa hàng Play</string>
     <string name="enter_a_command">Nhập một lệnh</string>
     <string name="console">Bảng điều khiển</string>
     <string name="take_screenshot">Chụp màn hình</string>
@@ -551,12 +480,9 @@
     <string name="copy_link">Sao chép liên kết</string>
     <string name="copy_upload_command">Sao chép lệnh tải lên</string>
     <string name="folder_sharing_server">Máy chủ chia sẻ thư mục</string>
-    <string name="mute">Tắt tiếng</string>
-    <string name="unmute">Bỏ tắt tiếng</string>
     <string name="cdrom_1">Đĩa quang 1</string>
     <string name="cdrom_2">Đĩa quang 2</string>
     <string name="locked_and_cannot_be_ejected_content">Thiết bị đã bị khoá và không thể rút ra ngay bây giờ. Hãy thử lại sau. Bạn có thể thử mở trình quản lý thiết bị hoặc quản lý tệp ở hệ điều hành đang chạy trong máy ảo này và yêu cầu rút.</string>
-    <string name="locked_and_cannot_be_changed_content">Thiết bị đã bị khoá và không thể thay đổi ngay bây giờ. Hãy thử lại sau. Bạn có thể thử rút nó và thử thay đổi lại.</string>
     <string name="manage">Quản lý</string>
     <string name="connect">Kết nối</string>
     <string name="shutting_down">Đang tắt…</string>
@@ -568,10 +494,7 @@
     <string name="thread">Luồng</string>
     <string name="threads">Luồng</string>
     <string name="refresh_rate">Tần số quét</string>
-    <string name="low_refresh_rate">Tần số quét thấp</string>
-    <string name="low_refresh_rate_note">Nếu thiết bị quá tải khi phải vẽ quá nhiều khung hình, bạn có thể bật tính năng này để cải thiện hiệu năng cho máy ảo và tần số làm mới giảm còn 30.</string>
     <string name="edge_to_edge">Tràn cạnh</string>
-    <string name="disable_edge_to_edge">Tắt tràn cạnh</string>
     <string name="pinch_to_zoom">Chụm ngón tay để thu phóng</string>
     <string name="vm_picker">Trình chọn máy ảo</string>
     <string name="switchtext">Chuyển đổi</string>
@@ -579,7 +502,6 @@
     <string name="no_vms_are_available">Không có máy ảo nào khả dụng.</string>
     <string name="hard_drive_0">Ổ cứng 0</string>
     <string name="hard_drive_1">Ổ cứng 1</string>
-    <string name="optical_drive">Ổ quang</string>
     <string name="optical_drive_0">Ổ quang 0</string>
     <string name="optical_drive_1">Ổ quang 1</string>
     <string name="vm_creator_this_file_is_already_in_use_content">Tệp này đã được đùng ở một nơi khác của máy ảo. Bạn cần tìm và loại bỏ hoặc đổi tên nó và chọn lại.</string>
@@ -607,7 +529,6 @@
     <string name="filters_settings_note">Tìm kiếm với nhiều sự kiểm soát hơn và duyệt nhanh hơn.</string>
     <string name="reset_uefi_bios">Đặt lại UEFI/BIOS</string>
     <string name="reset_uefi_bios_note">Tất cả các cài đặt của UEFI/BIOS sẽ được đặt lại. Bạn có muốn tiếp tục?</string>
-    <string name="need_to_shut_down_all_running_vm_note">Bạn cần tắt tất cả máy ảo đang chạy để thực hiện hành động này.</string>
     <string name="auto_switch_to_external_mouse">Tự động chuyển sang chuột ngoài</string>
     <string name="auto_switch_to_external_mouse_note">Tự động chuyển đổi khi kết nối và ngắt chuột rời.</string>
     <string name="the_necessary_packages_have_been_installed">Các gói cần thiết đã được cài đặt.</string>
@@ -646,7 +567,6 @@
     <string name="firmware_note">UEFI, khởi động từ, tuỳ chọn khởi động,…</string>
     <string name="advanced_note">Các tham số mở rộng,…</string>
     <string name="card_type">Loại thẻ</string>
-    <string name="network_card">Thẻ mạng</string>
     <string name="none">Trống</string>
     <string name="machine_type">Loại máy</string>
     <string name="machine">Máy</string>
@@ -792,59 +712,23 @@
     <string name="back_to_the_display">Quay lại màn hình</string>
     <string name="x11">X11</string>
     <string name="about_app">Giới thiệu ứng dụng</string>
-    <string name="join_us_on_telegram">Tham gia với chúng tôi trên Telegram</string>
-    <string name="join_us_on_telegram_where_we_publish_all_the_news_and_updates_and_receive_your_opinions_and_bugs">Tham gia với chúng tôi trên Telegram, nơi chúng tôi đăng tải tất cả tin tức, cập nhật và nhận ý kiến cũng như báo lỗi từ bạn.</string>
     <string name="join">Tham gia</string>
     <string name="accept">Chấp nhận</string>
     <string name="dont_show_again">Không hiển thị lại</string>
     <string name="accept_and_dont_show_again">Chấp nhận &amp; không hiện lại</string>
-    <string name="getting_ready_for_you_please_don_t_disconnect_the_network">Đang chuẩn bị cho bạn…\nVui lòng không ngắt kết nối mạng.</string>
-    <string name="completed_10_it_won_t_take_long">Đã hoàn thành 10%\nSẽ không mất nhiều thời gian đâu…</string>
-    <string name="completed_20_it_won_t_take_long">Đã hoàn thành 20%\nSẽ không mất nhiều thời gian đâu…</string>
-    <string name="completed_30_it_won_t_take_long">Đã hoàn thành 30%\nSẽ không mất nhiều thời gian đâu…</string>
-    <string name="completed_40_it_won_t_take_long">Đã hoàn thành 40%\nSẽ không mất nhiều thời gian đâu…</string>
-    <string name="completed_50_it_won_t_take_long">Đã hoàn thành 50%\nSẽ không mất nhiều thời gian đâu…</string>
-    <string name="completed_75_don_t_disconnect">Đã hoàn thành 75%\nĐừng ngắt kết nối…</string>
-    <string name="keep_it_up">Tiếp tục cố gắng nào…</string>
-    <string name="completed_95_keep_it_up">Đã hoàn thành 95%\nTiếp tục cố gắng nào…</string>
-    <string name="almost_there">Sắp xong rồi.</string>
-    <string name="show_advanced_setup">Hiển thị thiết lập nâng cao</string>
     <string name="allow_permissions">Cấp quyền</string>
     <string name="you_need_to_grant_permission_to_access_the_storage_before_use">Bạn cần cấp quyền truy cập vào bộ nhớ trước khi sử dụng.</string>
     <string name="find_and_allow_access_to_storage_in_settings">Tìm và cho phép truy cập vào bộ nhớ trong Cài đặt.</string>
     <string name="you_need_to_grant_permission_to_post_notifications_before_continue">Bạn cần cấp quyền gửi các thông báo trước khi tiếp tục.</string>
     <string name="find_and_grant_permission_to_post_notifications">Tìm và cấp quyền gửi các thông báo.</string>
-    <string name="do_you_want_to_set_it_up_automatically_or_select_the_bootstrap_file_manually">Bạn muốn thiết lập tự động hay chọn tệp bootstrap theo cách thủ công?</string>
-    <string name="auto_setup">Thiết lập tự động</string>
-    <string name="manual">Thủ công</string>
-    <string name="getting_ready_for_you">Đang chuẩn bị cho bạn…</string>
-    <string name="failed">Thất bại!</string>
-    <string name="something_went_wrong_during_setup_would_you_like_to_try_again">Đã xảy ra sự cố trong quá trình thiết lập. Bạn có muốn thử lại không?</string>
-    <string name="show_log">Hiển thị nhật ký</string>
-    <string name="bootstrap_required">Yêu cầu Bootstrap!</string>
-    <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">Bạn có thể chọn giữa tự động tải xuống và thiết lập hoặc thiết lập thủ công bằng cách chọn tệp bootstrap.</string>
-    <string name="manual_setup">Thiết lập thủ công</string>
     <string name="vms_are_running">Các máy ảo đang chạy…</string>
     <string name="no_devices_are_available">Không tìm thấy thiết bị nào.</string>
     <string name="has_been_plugged_in">%s đã được cắm.</string>
     <string name="usb_otg_plug_failed_tips">Bạn có thể tắt máy ảo và thử đổi sang con điều khiển USB khác. Có thể do thiết bị này đang bận vì đang được dùng ở một ứng dụng khác hoặc sự cố có thể xảy ra ở thiết bị.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">Máy ảo này không có trình con điều khiển USB để dùng. Hãy chỉnh sửa máy ảo này và thêm nó.</string>
 
-    <string name="alpine_desktop">Alpine Xfce4</string>
-
-    <string name="settings_extra_keys_config">Cấu hình khóa bổ sung</string>
-    <string name="settings_clipboard_sharing">Chia sẻ bảng tạm</string>
-    <string name="x11_feature_not_supported">X11 không được hỗ trợ</string>
-    <string name="the_x11_feature_is_currently_not_supported_on_android_14_and_above_please_use_a_device_with_android_13_or_below_for_x11_functionality">Tính năng X11 hiện không được hỗ trợ trên Android 14 trở lên. Vui lòng sử dụng thiết bị có Android 13 trở xuống để có chức năng X11.</string>
     <string name="booting_up">Đang khởi động…</string>
-    <string name="press_volume_down_for_right_click">Bấm phím giảm âm lượng để bấm chuột phải</string>
-    <string name="press_volume_up_for_left_click">Bấm phím tăng âm lượng để bấm chuột trái</string>
-    <string name="press_back_button_for_hide_show_controls_ui">Nhấn nút Quay lại để Ẩn/Hiện giao diện điều khiển</string>
 
-    <string name="settings_tag_output">Xuất</string>
-    <string name="settings_tag_point">Con trỏ</string>
-    <string name="settings_tag_keyboard">Bàn phím</string>
-    <string name="settings_tag_other">Khác</string>
     <string name="executing_command_please_wait">Đang thực thi, vui lòng đợi…</string>
 
 

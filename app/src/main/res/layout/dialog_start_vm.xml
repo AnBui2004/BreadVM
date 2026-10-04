@@ -23,7 +23,7 @@
             android:id="@+id/vm_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/vm_action_create_new"
+            android:text="@string/new_vm"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:singleLine="true" />
 

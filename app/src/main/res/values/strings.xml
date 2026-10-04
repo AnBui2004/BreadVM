@@ -3,7 +3,7 @@
     <string name="app_name">Bread VM</string>
 
     <!--======================BREAD STRINGS====================-->
-    <string name="qemu_version" translatable="false">Stable</string>
+
     <!-- logger -->
     <string name="startvm">VM STARTED!</string>
     <string name="stopvm">VM STOPPED!</string>
@@ -26,12 +26,8 @@
     <string name="keyboard">Keyboard</string>
     <string name="name">Name</string>
     <string name="size">size:</string>
-    <string name="bread_website">Bread website</string>
     <string name="about">About</string>
     <string name="settings">Settings</string>
-    <string name="username">USERNAME</string>
-    <string name="save">SAVE</string>
-    <string name="memory_usage">Memory Usage</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="external_vnc">External VNC</string>
     <string name="display">Display</string>
@@ -41,18 +37,9 @@
 
     <string name="input_mode_hardware_mouse">Hardware Mouse Mode</string>
     <string name="rom_name">VM name</string>
-    <string name="rom_drive_qcow2_img_etc">Drive (qcow2, img, etc…)</string>
     <string name="qemu_params">QEMU params</string>
-    <string name="add">ADD</string>
-    <string name="import_iso">Import ISO</string>
     <string name="importRom">Import ROM</string>
-    <string name="mouse_mode">Mouse mode</string>
     <string name="export">Export</string>
-    <string name="sign_out">Sign out</string>
-    <string name="hdd1" translatable="false">HDD1</string>
-    <string name="hdd2" translatable="false">HDD2</string>
-
-    <string name="create_a_machine">Create a Machine</string>
 
     <string name="arrow_down">Down Arrow</string>
     <string name="arrow_left">Left Arrow</string>
@@ -106,8 +93,6 @@
     <string name="scaling">Scaling</string>
     <string name="scaling_zoomable">Zoomable</string>
 
-    <string name="patreon">Patreon</string>
-
     <!-- Send selected metakey -->
     <string name="send_key_again">Send Key Again</string>
     <string name="special_keys">Send Keys</string>
@@ -116,50 +101,27 @@
     <string name="terminal">Terminal</string>
 
     <string name="install">Install</string>
-    <string name="modify">Modify</string>
 
     <string name="try_again">Try again</string>
-    <string name="size_in_gb">SIZE IN GB</string>
-    <string name="create_qcow2">CREATE QCOW2</string>
-    <string name="image_name">IMAGE NAME</string>
-    <string name="make_image">MAKE IMAGE</string>
-    <string name="imported_roms_will_be_shown_here">IMPORTED ROMS WILL BE SHOWN HERE</string>
     <string name="version">Version:</string>
     <string name="qemu" translatable="false">QEMU</string>
     <string name="arch">Arch:</string>
     <string name="running">Running</string>
     <string name="stopped">Stopped</string>
-    <string name="service">SERVICE:</string>
-    <string name="free_palistine">FREE PALISTINE</string>
-    <string name="store">Store</string>
-    <string name="no_internet_connection">no internet connection</string>
     <string name="check_your_internet_connection">Check your internet connection.</string>
-    <string name="downloading_file">Downloading file..</string>
-    <string name="lenght_of_file">"Lenght of file: "</string>
-    <string name="downloaded_to_path">"Downloaded to path: "</string>
-    <string name="downloaded_successfully">Downloaded Successfully!</string>
     <string name="user_interface">User interface</string>
     <string name="vnc" translatable="false">VNC</string>
-    <string name="custom_memory">Custom memory</string>
-    <string name="sound_card">SOUND CARD</string>
     <string name="boot_from">Boot from</string>
     <string name="shared_folder">Shared folder</string>
-    <string name="custom_params">Custom params</string>
-    <string name="x11_resolution">X11 Resolution</string>
     <string name="night_mode">Night mode</string>
     <string name="description">Description</string>
     <string name="powerpc_qemu" translatable="false">PowerPC</string>
     <string name="arm64_qemu" translatable="false">ARM64</string>
-    <string name="x86_64">x86_64</string>
+    <string name="x86_64" translatable="false">x86_64</string>
     <string name="i386_qemu" translatable="false">i386</string>
     <string name="description_html_supported">Description (HTML supported)</string>
-    <string name="compressing_cvbi">Compressing CVBI</string>
     <string name="done">Done</string>
-    <string name="are_removed_successfully">" are removed successfully!"</string>
-    <string name="change_log">Change Log</string>
     <string name="language">Language</string>
-    <string name="save_changes">SAVE CHANGES</string>
-    <string name="qemu_create_cmd">QEMU CREATE CMD</string>
     <string name="getit">Get</string>
     <string name="killqemu">Kill QEMU</string>
     <string name="installing">Installing…</string>
@@ -197,8 +159,6 @@
     <string name="total_memory">Total:</string>
     <string name="used_memory">Used:</string>
     <string name="free_memory">Free:</string>
-    <string name="used">used</string>
-    <string name="there_is_nothing_here_because_there_is_no_vm_running">There is nothing here because there is no VM running.</string>
     <string name="just_a_moment">Just a moment…</string>
     <string name="unable_to_connect_to_server">Unable to connect to server.</string>
     <string name="join_our_community">Join our community</string>
@@ -213,7 +173,6 @@
     <string name="cleaning_up">Cleaning up…</string>
     <string name="clean_up_content">ROMs, files and folders that are no longer in use will be deleted.</string>
     <string name="go_to_rom_store">Go to ROM store</string>
-    <string name="file_format_is_not_supported">Things may not work because the file format is not supported. Do you want to continue?</string>
     <string name="file_format_is_not_supported_hard_drive">Things may not work because the file format is not supported. Commonly supported formats include qcow2, img, vhd, vhdx, vdi, qcow, vmdk and vpc. Do you want to continue?</string>
     <string name="file_format_is_not_supported_optical_drive">Things may not work because the file format is not supported. Commonly supported formats include iso, img, cdr, and toast. Do you want to continue?</string>
     <string name="file_format_is_not_supported_floppy_drive">Things may not work because the file format is not supported. Commonly supported formats include img, flp and ima. Do you want to continue?</string>
@@ -224,8 +183,6 @@
     <string name="restore">Restore</string>
     <string name="restore_content">Deleted virtual machines will be restored if you previously chose to keep all files.</string>
     <string name="restored">Restored</string>
-    <string name="qemu_params_is_empty">QEMU Params is empty. Some hardware to be emulated will be set by default by QEMU.</string>
-    <string name="cannot_export_with_error">Cannot export with error:</string>
     <string name="author">Author</string>
     <string name="saved_in">Saved in</string>
     <string name="this_rom_is_missing_too_much_information">This ROM is missing too much information and it may not work, this error is caused by the person who created it incorrectly.</string>
@@ -235,7 +192,6 @@
     <string name="use_local_time">Use local time</string>
     <string name="roms_data_json_fixed_successfully">Fixed successfully. But some virtual machines may disappear and they were moved to the Recycle bin folder.</string>
     <string name="roms_data_json_fixed_unsuccessfully">The fix fails and all your virtual machines no longer appear in the virtual machine list. They were moved to the Recycle bin folder.</string>
-    <string name="use_memory_overcommit">Use memory overcommit</string>
     <string name="harmful_command_was_detected">A potentially harmful command was detected and it has been blocked. Please check this virtual machine and try again.</string>
     <string name="copy_file">Copy file</string>
     <string name="copy_file_content">Always copy the selected file to the virtual machine instead of using it directly.</string>
@@ -251,8 +207,6 @@
     <string name="change">Change</string>
     <string name="change_hard_drive">Change hard drive</string>
     <string name="do_you_want_to_change_create_or_remove">Do you want to change, create or remove?</string>
-    <string name="do_you_want_to_change_the_mirror_before_setting_up_the_current_mirror_is">Do you want to change the mirror before setting up?\nThe current mirror is:</string>
-    <string name="connecting_to_mirror_in">Connecting to mirror in</string>
     <string name="mirror">Mirror</string>
     <string name="mirrors">Mirrors</string>
     <string name="letstart">Let\'s start</string>
@@ -280,10 +234,7 @@
     <string name="dont_miss_out">Don\'t miss out!</string>
     <string name="disclaimer_here">When you import any ROM or use files that contain anything, you accept all of this. Click here to read it all.</string>
     <string name="join_now_on_telegram_if_you_want">We\'re always here. You can join anytime.</string>
-    <string name="donate">Donate</string>
-    <string name="donatecontent">If you really like Bread VM, you can donate to us on Patreon. Thanks a lot!</string>
     <string name="you_are_ready_to_go">You are ready to go!</string>
-    <string name="shared_folder_is_not_used_because_i386_does_not_support_it">Shared Folder is not used because i386 does not support it.</string>
     <string name="use_uefi">Use UEFI</string>
     <string name="remove_and_do_not_keep_files">Remove and don\'t keep files</string>
     <string name="remove_but_keep_files">Remove and keep files</string>
@@ -304,8 +255,6 @@
     <string name="tap_here_to_select_language">Tap here to select language.</string>
     <string name="memory">Memory</string>
     <string name="memory_capacity_mb">Memory capacity (MB)</string>
-    <string name="hard_drive_interface">Hard drive interface</string>
-    <string name="ui_environment">UI environment</string>
     <string name="note_for_selecting_x86_64">We recommend you to use it. You can run Windows, Linux and more with the highest performance compared to other architectures.</string>
     <string name="note_for_selecting_aarch64">You can run Windows, Linux and other operating systems intended for ARM.</string>
     <string name="note_for_selecting_i386">You can run older x86 operating systems with greater compatibility than x86_64.</string>
@@ -346,8 +295,6 @@
     <string name="change_or_eject_other_device">Change or eject other device</string>
     <string name="change_or_eject_a_device">Change or eject a device</string>
     <string name="change_a_removable_device">Change a removable device</string>
-    <string name="change_disk_file">Change disk file</string>
-    <string name="you_need_to_enter_the_device_id">You need to enter the device ID.</string>
     <string name="this_is_not_a_removable_device">This is not a removable device.</string>
     <string name="power">Power</string>
     <string name="shutdown_or_reset_content">Do you want to shut down or reset? This can cause some unexpected problems for the virtual machine. Select Power to press the power button.</string>
@@ -364,14 +311,12 @@
     <string name="stop">Stop</string>
     <string name="new_vm">New VM</string>
     <string name="invalid_file_path_content">Invalid file path, please select a file from elsewhere.</string>
-    <string name="invalid_iso_file_path_content">The file you selected is not in the correct format, please select an iso file.</string>
     <string name="unable_to_copy_file_content">Unable to copy this file, try selecting this file elsewhere.</string>
     <string name="unable_to_copy_hard_drive_file_content">Unable to copy hard drive file, try selecting this iso file elsewhere.</string>
     <string name="could_not_process_cvbi_file_content">Could not process cvbi file, the file path is invalid or the file may be corrupted.</string>
     <string name="unable_to_cvbi_file_vm_dir_content">Unable to process cvbi file because virtual machine directory creation failed</string>
     <string name="unable_to_process_thumbnail_content">Unable to process thumbnail.</string>
     <string name="very_low_available_storage_space_content">The available storage space on your device is too low. Please clean up.</string>
-    <string name="vm_list_data_is_corrupted_content">The virtual machine list data is corrupted, do you want to repair it?</string>
     <string name="vm_cache_dir_failed_to_create_content">The virtual machine cache directory failed to create. Please try again later.</string>
     <string name="checking_for_updates">Checking for updates</string>
     <string name="just_a_sec">Just a sec…</string>
@@ -398,11 +343,6 @@
     <string name="force_refresh">Force refresh</string>
     <string name="force_refresh_vnc_description">The VNC screen will restart every time there is a change, which helps troubleshoot problems.</string>
     <string name="settings_for_vnc">Quality, refresh rate and external.</string>
-    <string name="imported">Imported</string>
-    <string name="file_imported_successfully">File imported successfully.</string>
-    <string name="file_import_failed">File import failed.</string>
-    <string name="importing_file">Importing file…</string>
-    <string name="replace">Replace</string>
     <string name="delete_file_failed_content">An error occurred while deleting the file, please try again later.</string>
     <string name="file_deleted">File deleted.</string>
     <string name="open_main_folder">Open main folder</string>
@@ -412,12 +352,9 @@
     <string name="open_shared_folder">Open shared folder</string>
     <string name="vm_could_not_be_run_content">An error occurred and the virtual machine could not be run.</string>
     <string name="error_ANOTHER_PROCESS_USING_IMAGE">An error occurred and the virtual machine could not be started. Another process is using a file that this virtual machine also needs. Find and terminate that process.</string>
-    <string name="could_not_create_dir_to_save_cvbi_content">Something went wrong. Could not create directory to save cvbi file.</string>
     <string name="quick_start">Quick start</string>
     <string name="quick_start_description">To start up faster the next time you open Bread VM if you don\'t remove it from multitasking.</string>
-    <string name="cpu_not_support_64_xfce">Your device\'s Android OS or CPU doesn\'t support 64-bit, which means you can\'t use this feature.</string>
     <string name="the_file_could_not_be_processed_content">The file could not be processed, possibly due to an invalid file path or a corrupted file. Please try again later.</string>
-    <string name="focus_or_defocus_the_qemu_window">Focus or defocus the QEMU window</string>
     <string name="theme">Theme</string>
     <string name="themes">Themes</string>
     <string name="light">Light</string>
@@ -429,8 +366,6 @@
     <string name="completed">Completed</string>
     <string name="please_stay_here">Please stay here.</string>
     <string name="exporting">Exporting…</string>
-    <string name="developers">Developers</string>
-    <string name="our_social">Our social</string>
     <string name="like">Like</string>
     <string name="liked">Liked</string>
     <string name="unit_of_view">view</string>
@@ -442,10 +377,8 @@
     <string name="smart_size_calculation_description">Skip size calculation when importing rom if needed for faster import but import progress will not be shown.</string>
     <string name="cyclic_redundancy_check">Cyclic redundancy check</string>
     <string name="cyclic_redundancy_check_description">Check and detect data errors when exporting rom, you can turn it off for faster exporting.</string>
-    <string name="unable_to_connect_to_alpine_linux_server_content">Unable to connect to Alpine Linux server or it is temporarily down, please try checking your network connection, change another mirror or try again in a few hours.</string>
     <string name="system_files_installation_failed_content">An error occurred while installing system files. You can try uninstalling and reinstalling this app to fix it.</string>
     <string name="copying_file">Copying file…</string>
-    <string name="cdrom_hint">CD-ROM (iso file only)</string>
     <string name="invalid_file">Invalid file</string>
     <string name="processes">Processes</string>
     <string name="use_vnc">Use VNC</string>
@@ -492,7 +425,6 @@
     <string name="use_sdl_note">Turn it on if you want to use 3Dfx and play old retro games (only with x86_64 and i386).</string>
     <string name="qemu_documentation">QEMU documentation</string>
     <string name="you_need_to_switch_to_sdl_to_use_3dfx">You need to switch to SDL to use 3Dfx.</string>
-    <string name="device_manager">Device manager</string>
     <string name="show_in_folder">Show in folder</string>
     <string name="exit">Exit</string>
     <string name="threedfx">3dfx</string>
@@ -502,8 +434,6 @@
     <string name="refresh">Refresh</string>
     <string name="last_crash_note">We are very sorry about an incident that occurred and app crashed earlier.</string>
     <string name="virtual_mouse">Virtual mouse</string>
-    <string name="show_virtual_mouse">Show virtual mouse</string>
-    <string name="hide_virtual_mouse">Hide virtual mouse</string>
     <string name="this_bootstrap_file_is_invalid">This bootstrap file is invalid.</string>
     <string name="vm_has_been_created">VM has been created.</string>
     <string name="vm_has_been_edited">VM has been edited.</string>
@@ -513,7 +443,6 @@
     <string name="edit_with_create_command_content">You can edit this VM with Param Notebook app.</string>
     <string name="unable_to_save_please_try_again_later">Unable to save, please try again later.</string>
     <string name="advanced">Advanced</string>
-    <string name="boot">Boot</string>
     <string name="show_boot_menu">Show boot menu</string>
     <string name="defaulttext">Default</string>
     <string name="hard_disk">Hard disk</string>
@@ -550,7 +479,6 @@
     <string name="download_failed_note">Download failed. Please try again later.</string>
     <string name="virtio_tools_for_windows_is_now_ready_to_use">VirtIO tools for Windows is now ready to use</string>
     <string name="do_you_want_to_insert_it_into_the_optical_drive_right_now">Do you want to insert it into the optical drive right now?</string>
-    <string name="try_play_store_version">Try Play Store version</string>
     <string name="enter_a_command">Enter a command</string>
     <string name="console">Console</string>
     <string name="take_screenshot">Take screenshot</string>
@@ -564,12 +492,9 @@
     <string name="copy_link">Copy link</string>
     <string name="copy_upload_command">Copy upload command</string>
     <string name="folder_sharing_server">Folder sharing server</string>
-    <string name="mute">Mute</string>
-    <string name="unmute">Unmute</string>
     <string name="cdrom_1">CD-ROM 1</string>
     <string name="cdrom_2">CD-ROM 2</string>
     <string name="locked_and_cannot_be_ejected_content">The device is locked and cannot be ejected right now. Please try again later. You can try opening device manager or file manager in the operating system running in this virtual machine and requesting eject.</string>
-    <string name="locked_and_cannot_be_changed_content">The device is locked and cannot be changed right now. Please try again later. You can try eject it and then trying to change it again.</string>
     <string name="manage">Manage</string>
     <string name="connect">Connect</string>
     <string name="shutting_down">Shutting down…</string>
@@ -581,10 +506,7 @@
     <string name="thread">Thread</string>
     <string name="threads">Threads</string>
     <string name="refresh_rate">Refresh rate</string>
-    <string name="low_refresh_rate">Low refresh rate</string>
-    <string name="low_refresh_rate_note">If your device is overloaded from drawing many frames, you can enable this feature to improve virtual machine performance and reduce the refresh rate to 30.</string>
     <string name="edge_to_edge">Edge-to-edge</string>
-    <string name="disable_edge_to_edge">Disable edge-to-edge</string>
     <string name="pinch_to_zoom">Pinch to zoom</string>
     <string name="vm_picker">VM picker</string>
     <string name="switchtext">Switch</string>
@@ -592,7 +514,6 @@
     <string name="no_vms_are_available">No virtual machines are available.</string>
     <string name="hard_drive_0">Hard drive 0</string>
     <string name="hard_drive_1">Hard drive 1</string>
-    <string name="optical_drive">Optical drive</string>
     <string name="optical_drive_0">Optical drive 0</string>
     <string name="optical_drive_1">Optical drive 1</string>
     <string name="vm_creator_this_file_is_already_in_use_content">This file is already in use elsewhere on the virtual machine. You need to find and remove or rename it and select it again.</string>
@@ -627,7 +548,6 @@
     <string name="filters_settings_note">Search with more control and browse faster.</string>
     <string name="reset_uefi_bios">Reset UEFI/BIOS</string>
     <string name="reset_uefi_bios_note">All UEFI/BIOS settings will be reset. Do you want to continue?</string>
-    <string name="need_to_shut_down_all_running_vm_note">You need to shut down all running virtual machines to perform this action.</string>
     <string name="auto_switch_to_external_mouse">Auto switch to external mouse</string>
     <string name="auto_switch_to_external_mouse_note">Automatically switches when the mouse is connected and disconnected.</string>
     <string name="the_necessary_packages_have_been_installed">The necessary packages have been installed.</string>
@@ -663,7 +583,6 @@
     <string name="advanced_note">Extra params,…</string>
     <string name="network_note">Network card,…</string>
     <string name="card_type">Card type</string>
-    <string name="network_card">Network card</string>
     <string name="none">None</string>
     <string name="use_external_x11_note">Use the Termux:X11 app instead of the built-in screen.</string>
     <string name="blur_effect">Blur effect</string>
@@ -688,7 +607,6 @@
     <string name="pick">Pick</string>
     <string name="capacity_too_large">Capacity too large.</string>
     <string name="turnip_and_zink">Turnip &amp; Zink</string>
-    <string name="ready_to_install">Ready to install.</string>
     <string name="please_try_again_later">Please try again later.</string>
     <string name="turnip_and_zink_setting_note">Nightly! Leverage the power of your device\'s Adreno GPU to enhance the graphics performance of QEMU 3Dfx and more.</string>
     <string name="has_meets_the_requirements_to_install_content">Your device has met the requirements and is ready to begin installation now.</string>
@@ -809,59 +727,23 @@
     <string name="back_to_the_display">Back to the Display</string>
     <string name="x11">X11</string>
     <string name="about_app">About App</string>
-    <string name="join_us_on_telegram">Join us on Telegram</string>
-    <string name="join_us_on_telegram_where_we_publish_all_the_news_and_updates_and_receive_your_opinions_and_bugs">Join us on Telegram where we publish all the news and updates and receive your opinions and bugs.</string>
     <string name="join">Join</string>
     <string name="accept">Accept</string>
     <string name="dont_show_again">Don\'t show again</string>
     <string name="accept_and_dont_show_again">Accept &amp; don\'t show again</string>
-    <string name="getting_ready_for_you_please_don_t_disconnect_the_network">Getting ready for you…\nPlease don\'t disconnect the network.</string>
-    <string name="completed_10_it_won_t_take_long">Completed 10%\nIt won\'t take long…</string>
-    <string name="completed_20_it_won_t_take_long">Completed 20%\nIt won\'t take long…</string>
-    <string name="completed_30_it_won_t_take_long">Completed 30%\nIt won\'t take long…</string>
-    <string name="completed_40_it_won_t_take_long">Completed 40%\nIt won\'t take long…</string>
-    <string name="completed_50_it_won_t_take_long">Completed 50%\nIt won\'t take long…</string>
-    <string name="completed_75_don_t_disconnect">Completed 75%\nDon\'t disconnect…</string>
-    <string name="keep_it_up">Keep it up…</string>
-    <string name="completed_95_keep_it_up">Completed 95%\nKeep it up…</string>
-    <string name="almost_there">Almost there.</string>
-    <string name="show_advanced_setup">Show advanced setup</string>
     <string name="allow_permissions">Allow permissions</string>
     <string name="you_need_to_grant_permission_to_access_the_storage_before_use">You need to grant permission to access the storage before use.</string>
     <string name="find_and_allow_access_to_storage_in_settings">Find and allow access to storage in Settings.</string>
     <string name="you_need_to_grant_permission_to_post_notifications_before_continue">You need to grant permission to post notifications before continue.</string>
     <string name="find_and_grant_permission_to_post_notifications">Find and grant permission to post notifications.</string>
-    <string name="do_you_want_to_set_it_up_automatically_or_select_the_bootstrap_file_manually">Do you want to set it up automatically or select the bootstrap file manually?</string>
-    <string name="auto_setup">Auto setup</string>
-    <string name="manual">Manual</string>
-    <string name="getting_ready_for_you">Getting ready for you…</string>
-    <string name="failed">Failed!</string>
-    <string name="something_went_wrong_during_setup_would_you_like_to_try_again">Something went wrong during setup. Would you like to try again?</string>
-    <string name="show_log">Show log</string>
-    <string name="bootstrap_required">Bootstrap required!</string>
-    <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">You can choose between auto download and setup or manual setup by choosing bootstrap file.</string>
-    <string name="manual_setup">Manual setup</string>
     <string name="vms_are_running">VMs are running…</string>
     <string name="no_devices_are_available">No devices are available.</string>
     <string name="has_been_plugged_in">%s has been plugged in.</string>
     <string name="usb_otg_plug_failed_tips">You can shut down the virtual machine and try switching to a different USB controller. The device might be busy because it is being used by another app, or there could be an issue with the device itself.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
 
-    <string name="alpine_desktop">Alpine Xfce4</string>
-
-    <string name="settings_extra_keys_config">Extra keys config</string>
-    <string name="settings_clipboard_sharing">Clipboard sharing</string>
-    <string name="x11_feature_not_supported">X11 Feature Not Supported</string>
-    <string name="the_x11_feature_is_currently_not_supported_on_android_14_and_above_please_use_a_device_with_android_13_or_below_for_x11_functionality">The X11 feature is currently not supported on Android 14 and above. Please use a device with Android 13 or below for X11 functionality.</string>
     <string name="booting_up">Booting up…</string>
-    <string name="press_volume_down_for_right_click">Press Volume Down for Right Click</string>
-    <string name="press_volume_up_for_left_click">Press Volume Up for Left Click</string>
-    <string name="press_back_button_for_hide_show_controls_ui">Press Back Button for Hide/Show Controls UI</string>
 
-    <string name="settings_tag_output">Output</string>
-    <string name="settings_tag_point">Pointer</string>
-    <string name="settings_tag_keyboard">Keyboard</string>
-    <string name="settings_tag_other">Other</string>
     <string name="executing_command_please_wait">Executing command, please wait…</string>
 
     <string name="not_connected">Not connected</string>
@@ -1127,134 +1009,4 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="virtio_vga" translatable="false">VirtIO VGA</string>
     <string name="ati" translatable="false">ATi</string>
     <string name="bochs" translatable="false">Bochs</string>
-
-    <!-- Feature: User Profile -->
-
-    <!-- Feature: Settings -->
-    <!-- Common Strings -->
-    <!-- ======================= VIRTUAL MACHINE MANAGEMENT ===================== -->
-
-    <!-- VM Creation & Setup -->
-    <!-- Was: new_vm -->
-    <!-- Was: setup_command -->
-    <!-- Was: who_created_this_rom -->
-    <!-- Was: vm_cache_dir_failed_to_create_content -->
-
-    <!-- VM Details & Information -->
-    <!-- Was: creator -->
-    <!-- Was: architecture -->
-    <!-- Was: sizetext -->
-    <!-- Was: file_name -->
-    <!-- Was: verified -->
-    <!-- Was: verified_content -->
-    <!-- Was: not_verified -->
-    <!-- Was: not_verified_content -->
-
-    <!-- VM Controls & Devices -->
-    <!-- Was: power -->
-    <!-- Was: shutdown_or_reset_content -->
-    <!-- Was: change_removable_devices -->
-    <!-- Was: enter_device_id -->
-    <!-- Was: you_need_to_enter_the_device_id -->
-    <!-- Was: this_is_not_a_removable_device -->
-
-    <!-- VM List & Search -->
-    <!-- Was: no_matching_results_found -->
-    <!-- Was: vm_list_data_is_corrupted_content -->
-    <!-- Was: action_needed -->
-    <!-- Was: repair_vm_list_content -->
-
-    <!-- ========================== GENERAL APP STRINGS ========================== -->
-    <!-- Assuming this could be your app name -->
-    <!-- Added common string -->
-    <!-- "No" often used as a negative confirmation, "Cancel" for dismissing -->
-    <!-- Was: unknow -->
-
-    <!-- ========================== VIRTUAL MACHINE (VM) CORE ========================== -->
-    <!-- VM Creation & Setup -->
-    <string name="vm_action_create_new">New VM</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- Was: verified_content -->
-    <!-- Was: not_verified_content -->
-
-    <!-- VM Controls & Power -->
-    <!-- Was: power -->
-    <!-- Added for clarity -->
-    <!-- Was: shutdown_or_reset_content -->
-
-    <!-- VM Removable Devices (CDROM, Floppy, SD Card) -->
-    <!-- Was: ejected -->
-
-    <!-- VM List & Management -->
-    <!-- Was: no_matching_results_found -->
-    <!-- Was: vm_list_data_is_corrupted_content -->
-    <!-- Was: action_needed -->
-    <!-- Was: repair_vm_list_content -->
-    <!-- Was: start_repair -->
-
-    <!-- ========================== FILE & STORAGE OPERATIONS ========================== -->
-    <!-- Was: invalid_file_path_content -->
-    <!-- Was: invalid_iso_file_path_content -->
-    <!-- Was: unable_to_copy_iso_file_content -->
-    <!-- Was: unable_to_copy_hard_drive_file_content -->
-    <!-- Was: could_not_process_cvbi_file_content -->
-    <!-- Was: unable_to_cvbi_file_vm_dir_content -->
-    <!-- Was: unable_to_process_thumbnail_content -->
-
-    <!-- ========================== DEVICE STORAGE & UPDATES ========================== -->
-    <!-- Was: very_low_available_storage_space_content -->
-    <!-- Was: not_enough_storage_to_set_up_content -->
-
-    <!-- Was: update_now_content -->
-
-    <!-- ========================== VNC / EXTERNAL DISPLAY ========================== -->
-    <!-- Was: external -->
-    <!-- Was: need_to_set_smaller_screen_number -->
-    <!-- Was: the_vnc_server_port_you_set_is_currently_in_use_by_other -->
-    <!-- Was: you_need_to_set_a_number_for_the_display -->
-
-    <!-- ========================== SYSTEM MONITOR ========================== -->
-    <!-- Was: status_qemu -->
-    <!-- Was: port_qemu -->
-    <!-- Was: running_vm_with_vnc_server_content -->
-    <!-- Assuming translatable=false -->
-
-    <!-- TermuxX11Activity -->
-    <!-- Was: msg_storage_permission_not_granted_warning -->
-    <!-- Was: action_grant_storage_permission -->
-
-    <!-- Was: msg_battery_optimization_not_disabled_warning -->
-    <!-- Was: action_disable_battery_optimizations -->
-
-    <!-- Was: msg_display_over_other_apps_permission_not_granted_warning -->
-    <!-- Was: action_grant_display_over_other_apps_permission -->
-
-    <!-- Was: action_already_granted -->
-    <!-- Was: action_already_disabled -->
-
-    <!-- Consider removing leading/trailing spaces if not intentional for specific rendering -->
-    <!-- Same as above -->
-
-    <!-- Log Level -->
-    <!-- Was: log_level_value -->
-
-    <!-- <string name="app_name" translatable="false">My Awesome App</string> -->
-
-    <!-- <string name="shared_user_label" translatable="false">Terminal user</string> -->
-
-    <!-- <string name="run_command_permission_description">execute arbitrary commands within Terminal
-        environment
-    </string> -->
-
-    <!-- <string name="bootstrap_error_not_primary_user_message">Terminal can only be installed on the
-        primary user account.
-    </string> -->
-
-    <!-- <string name="max_terminals_reached_message">Close down existing ones before creating new.
-    </string> -->
-
-
-    <!-- ========================== TERMUX-X11 STRINGS ========================== -->
-    <!-- <string name="plugin_info" translatable="false">lol</string> -->
 </resources>

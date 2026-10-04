@@ -18,12 +18,8 @@
     <string name="name">Имя</string>
     <string name="size">Размер:</string>
     <string name="welcome">"Добро пожаловать!"</string>
-    <string name="bread_website">Сайт Bread</string>
     <string name="about">О приложении</string>
     <string name="settings">Настройки</string>
-    <string name="username">ИМЯ ПОЛЬЗОВАТЕЛЯ</string>
-    <string name="save">СОХРАНИТЬ</string>
-    <string name="memory_usage">Использование памяти</string>
 
     <string name="display">Дисплей</string>
     <string name="remove">Удалить</string>
@@ -31,16 +27,9 @@
 
     <string name="input_mode_hardware_mouse">Режим аппаратной мыши</string>
     <string name="rom_name">ИМЯ ОБРАЗА</string>
-    <string name="rom_drive_qcow2_img_etc">ДИСК ОБРАЗА (qcow2, img, и т.д.)</string>
     <string name="qemu_params">ПАРАМЕТРЫ QEMU</string>
-    <string name="add">ДОБАВИТЬ</string>
-    <string name="import_iso">Импортировать ISO</string>
     <string name="importRom">ИМПОРТ</string>
-    <string name="mouse_mode">Режим мыши</string>
     <string name="export">ЭКСПОРТ</string>
-    <string name="sign_out">Выйти</string>
-
-    <string name="create_a_machine">Создать машину</string>
 
     <string name="arrow_down">Стрелка вниз</string>
     <string name="arrow_left">Стрелка влево</string>
@@ -98,44 +87,21 @@
     <string name="terminal">Терминал</string>
 
     <string name="install">Установить</string>
-    <string name="modify">ИЗМЕНИТЬ</string>
 
     <string name="try_again">Попробовать снова</string>
-    <string name="size_in_gb">РАЗМЕР (ГБ)</string>
-    <string name="create_qcow2">СОЗДАТЬ QCOW2</string>
-    <string name="image_name">ИМЯ ОБРАЗА</string>
-    <string name="make_image">СОЗДАТЬ ОБРАЗ</string>
-    <string name="imported_roms_will_be_shown_here">ИМПОРТИРОВАННЫЕ ОБРАЗЫ БУДУТ ПОКАЗАНЫ ЗДЕСЬ</string>
     <string name="version">ВЕРСИЯ:</string>
     <string name="arch">АРХИТЕКТУРА:</string>
     <string name="running">Работает</string>
     <string name="stopped">Остановлена</string>
-    <string name="service">СЕРВИС:</string>
-    <string name="free_palistine">СВОБОДУ ПАЛЕСТИНЕ</string>
-    <string name="store">Магазин</string>
-    <string name="no_internet_connection">Нет подключения к интернету</string>
     <string name="check_your_internet_connection">Проверьте ваше интернет-соединение</string>
-    <string name="downloading_file">Загрузка файла..</string>
-    <string name="lenght_of_file">"Размер файла: "</string>
-    <string name="downloaded_to_path">"Загружено в: "</string>
-    <string name="downloaded_successfully">Загружено успешно!</string>
     <string name="user_interface">ПОЛЬЗОВАТЕЛЬСКИЙ ИНТЕРФЕЙС</string>
-    <string name="custom_memory">ПОЛЬЗОВАТЕЛЬСКАЯ ПАМЯТЬ</string>
-    <string name="sound_card">ЗВУКОВАЯ КАРТА</string>
     <string name="boot_from">ЗАГРУЗКА С</string>
     <string name="shared_folder">ОБЩАЯ ПАПКА</string>
-    <string name="custom_params">ПОЛЬЗОВАТЕЛЬСКИЕ ПАРАМЕТРЫ</string>
-    <string name="x11_resolution">Разрешение X11</string>
     <string name="night_mode">НОЧНОЙ РЕЖИМ</string>
     <string name="description">Описание</string>
     <string name="description_html_supported">ОПИСАНИЕ (поддерживается HTML)</string>
-    <string name="compressing_cvbi">Сжатие CVBI</string>
     <string name="done">ГОТОВО!</string>
-    <string name="are_removed_successfully">" успешно удалены!"</string>
-    <string name="change_log">Список изменений</string>
     <string name="language">ЯЗЫК</string>
-    <string name="save_changes">СОХРАНИТЬ ИЗМЕНЕНИЯ</string>
-    <string name="qemu_create_cmd">КОМАНДА СОЗДАНИЯ QEMU</string>
     <string name="getit">Получить</string>
     <string name="killqemu">Завершить QEMU</string>
     <string name="installing">Установка...</string>
@@ -173,8 +139,6 @@
     <string name="total_memory">Всего:</string>
     <string name="used_memory">Использовано:</string>
     <string name="free_memory">Свободно:</string>
-    <string name="used">использовано</string>
-    <string name="there_is_nothing_here_because_there_is_no_vm_running">Здесь ничего нет, потому что нет работающих ВМ.</string>
     <string name="just_a_moment">Минутку...</string>
     <string name="unable_to_connect_to_server">Невозможно подключиться к серверу.</string>
     <string name="join_our_community">Присоединяйтесь к нашему сообществу</string>
@@ -187,7 +151,6 @@
     <string name="clean_up">Очистка</string>
     <string name="clean_up_content">Образы, файлы и папки, которые больше не используются, будут удалены.</string>
     <string name="go_to_rom_store">Перейти в магазин образов</string>
-    <string name="file_format_is_not_supported">Некоторые функции могут быть недоступны, так как формат файла не поддерживается. Вы хотите продолжить?</string>
     <string name="error_PROOT_IS_MISSING_0">Работа системы невозможна из-за отсутствия необходимых файлов. Эта проблема может быть вызвана неправильной настройкой. Вы хотите попробовать настройку снова? Код ошибки: PROOT_IS_MISSING_0.</string>
     <string name="error_DRIVE_INDEX_0_EXISTS">Произошла ошибка, и виртуальная машина не может запуститься. Обнаружено два или более дисков, подключенных к одному слоту. Пожалуйста, проверьте настройки вашей виртуальной машины и убедитесь, что все диски не подключены к одному слоту. Код ошибки: DRIVE_INDEX_0_EXISTS.</string>
     <string name="error_X11_NOT_AVAILABLE">Произошла ошибка, и виртуальная машина не может запуститься. X11 не работает. Мы рекомендуем вам переключиться на VNC. Вы хотите переключиться на VNC? Код ошибки: X11_NOT_AVAILABLE.</string>
@@ -195,8 +158,6 @@
     <string name="restore">Восстановить</string>
     <string name="restore_content">Удаленные виртуальные машины будут восстановлены, если вы ранее выбрали сохранение всех файлов.</string>
     <string name="restored">Восстановлено</string>
-    <string name="qemu_params_is_empty">Параметры QEMU пусты. Некоторое оборудование для эмуляции будет установлено по умолчанию QEMU.</string>
-    <string name="cannot_export_with_error">Невозможно экспортировать с ошибкой:</string>
     <string name="author">Автор</string>
     <string name="saved_in">Сохранено в</string>
     <string name="this_rom_is_missing_too_much_information">В этом образе отсутствует слишком много информации, и он может не работать, эта ошибка вызвана тем, кто создал его неправильно.</string>
@@ -206,7 +167,6 @@
     <string name="use_local_time">Использовать местное время</string>
     <string name="roms_data_json_fixed_successfully">Исправлено успешно. Но некоторые виртуальные машины могут исчезнуть, и они были перемещены в папку "Корзина".</string>
     <string name="roms_data_json_fixed_unsuccessfully">Исправление не удалось, и все ваши виртуальные машины больше не отображаются в списке виртуальных машин. Они были перемещены в папку "Корзина".</string>
-    <string name="use_memory_overcommit">Использовать перерасход памяти</string>
     <string name="harmful_command_was_detected">Была обнаружена потенциально опасная команда, и она была заблокирована. Пожалуйста, проверьте эту виртуальную машину и попробуйте снова.</string>
     <string name="copy_file">Копировать файл</string>
     <string name="copy_file_content">Всегда копировать выбранный файл в виртуальную машину вместо того, чтобы использовать его напрямую.</string>
@@ -267,34 +227,11 @@
     <string name="cancel">отмена</string>
     <string name="back_to_the_display">Вернуться к отображению</string>
     <string name="about_app">О приложении</string>
-    <string name="join_us_on_telegram">Присоединиться к нам в Telegram</string>
-    <string name="join_us_on_telegram_where_we_publish_all_the_news_and_updates_and_receive_your_opinions_and_bugs">Присоединяйтесь к нам в Telegram, где мы публикуем все новости и обновления, а также получаем ваши мнения и сообщения об ошибках</string>
     <string name="join">Присоединиться</string>
     <string name="dont_show_again">Больше не показывать</string>
-    <string name="getting_ready_for_you_please_don_t_disconnect_the_network">Подготавливаем всё для вас...\nПожалуйста, не отключайте сеть.</string>
-    <string name="completed_10_it_won_t_take_long">Завершено 10%\nЭто не займет много времени...</string>
-    <string name="completed_20_it_won_t_take_long">Завершено 20%\nЭто не займет много времени...</string>
-    <string name="completed_30_it_won_t_take_long">Завершено 30%\nЭто не займет много времени...</string>
-    <string name="completed_40_it_won_t_take_long">Завершено 40%\nЭто не займет много времени...</string>
-    <string name="completed_50_it_won_t_take_long">Завершено 50%\nЭто не займет много времени...</string>
-    <string name="completed_75_don_t_disconnect">Завершено 75%\nНе отключайтесь...</string>
-    <string name="keep_it_up">Продолжайте в том же духе...</string>
-    <string name="completed_95_keep_it_up">Завершено 95%\nПродолжайте в том же духе...</string>
-    <string name="almost_there">Почти готово.</string>
-    <string name="show_advanced_setup">Показать расширенную настройку</string>
     <string name="allow_permissions">Разрешить доступ</string>
     <string name="you_need_to_grant_permission_to_access_the_storage_before_use">Вам нужно предоставить разрешение на доступ к хранилищу перед использованием.</string>
     <string name="find_and_allow_access_to_storage_in_settings">Найдите и разрешите доступ к хранилищу в Настройках.</string>
-    <string name="do_you_want_to_set_it_up_automatically_or_select_the_bootstrap_file_manually">Вы хотите настроить автоматически или выбрать файл начальной загрузки вручную?</string>
-    <string name="auto_setup">Автоматическая настройка</string>
-    <string name="manual">Вручную</string>
-    <string name="getting_ready_for_you">Подготавливаем всё для вас...</string>
-    <string name="failed">Ошибка!</string>
-    <string name="something_went_wrong_during_setup_would_you_like_to_try_again">Что-то пошло не так во время установки. Хотите попробовать ещё раз?</string>
-    <string name="show_log">Показать журнал</string>
-    <string name="bootstrap_required">ТРЕБУЕТСЯ НАЧАЛЬНАЯ ЗАГРУЗКА!</string>
-    <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">Вы можете выбрать между автоматической загрузкой и настройкой или ручной настройкой, выбрав файл начальной загрузки.</string>
-    <string name="manual_setup">РУЧНАЯ НАСТРОЙКА</string>
 
 </resources>
  

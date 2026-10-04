@@ -22,12 +22,8 @@
     <string name="name">الاسم</string>
     <string name="size">الحجم:</string>
     <string name="welcome">"مرحبًا!"</string>
-    <string name="bread_website">موقع Bread</string>
     <string name="about">حول</string>
     <string name="settings">الإعدادات</string>
-    <string name="username">اسم المستخدم</string>
-    <string name="save">حفظ</string>
-    <string name="memory_usage">استخدام الذاكرة</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="display">الشاشة</string>
     <string name="remove">إزالة</string>
@@ -36,16 +32,9 @@
 
     <string name="input_mode_hardware_mouse">وضع ماوس هاردوير</string>
     <string name="rom_name">اسم الروم</string>
-    <string name="rom_drive_qcow2_img_etc">محرك روم (qcow2، img، إلخ…)</string>
     <string name="qemu_params">معلمات QEMU</string>
-    <string name="add">إضافة</string>
-    <string name="import_iso">استيراد ISO</string>
     <string name="importRom">استيراد</string>
-    <string name="mouse_mode">وضع الماوس</string>
     <string name="export">تصدير</string>
-    <string name="sign_out">تسجيل الخروج</string>
-
-    <string name="create_a_machine">إنشاء آلة</string>
 
     <string name="arrow_down">سهم لأسفل</string>
     <string name="arrow_left">سهم لليسار</string>
@@ -97,8 +86,6 @@
     <string name="scaling">التكبير</string>
     <string name="scaling_zoomable">قابل للتكبير</string>
 
-    <string name="patreon">Patreon</string>
-
     <!-- Send selected metakey -->
     <string name="send_key_again">إرسال المفتاح مرة أخرى</string>
     <string name="special_keys">إرسال المفاتيح</string>
@@ -107,44 +94,21 @@
     <string name="terminal">الوحدة الطرفية</string>
 
     <string name="install">تثبيت</string>
-    <string name="modify">تعديل</string>
 
     <string name="try_again">حاول مرة أخرى</string>
-    <string name="size_in_gb">الحجم بالجيجابايت</string>
-    <string name="create_qcow2">إنشاء QCOW2</string>
-    <string name="image_name">اسم الصورة</string>
-    <string name="make_image">إنشاء صورة</string>
-    <string name="imported_roms_will_be_shown_here">سيتم عرض الرومات المستوردة هنا</string>
     <string name="version">الإصدار:</string>
     <string name="arch">المعمارية:</string>
     <string name="running">قيد التشغيل</string>
     <string name="stopped">متوقف</string>
-    <string name="service">الخدمة:</string>
-    <string name="free_palistine">فلسطين حره</string>
-    <string name="store">المتجر</string>
-    <string name="no_internet_connection">لا يوجد اتصال بالإنترنت</string>
     <string name="check_your_internet_connection">تحقق من اتصالك بالإنترنت</string>
-    <string name="downloading_file">جارٍ تنزيل الملف..</string>
-    <string name="lenght_of_file">"طول الملف: "</string>
-    <string name="downloaded_to_path">"تم تنزيله إلى المسار: "</string>
-    <string name="downloaded_successfully">تم التنزيل بنجاح!</string>
     <string name="user_interface">واجهة المستخدم</string>
-    <string name="custom_memory">ذاكرة مخصصة</string>
-    <string name="sound_card">بطاقة الصوت</string>
     <string name="boot_from">التمهيد من</string>
     <string name="shared_folder">المجلد المشترك</string>
-    <string name="custom_params">معلمات مخصصة</string>
-    <string name="x11_resolution">دقة X11</string>
     <string name="night_mode">وضع الليل</string>
     <string name="description">وصف</string>
     <string name="description_html_supported">الوصف (يدعم HTML)</string>
-    <string name="compressing_cvbi">ضغط CVBI</string>
     <string name="done">تم!</string>
-    <string name="are_removed_successfully">"تمت الإزالة بنجاح!"</string>
-    <string name="change_log">سجل التغييرات</string>
     <string name="language">اللغة</string>
-    <string name="save_changes">حفظ التغييرات</string>
-    <string name="qemu_create_cmd">أمر إنشاء QEMU</string>
     <string name="getit">الحصول عليه</string>
     <string name="killqemu">إيقاف QEMU</string>
     <string name="installing">جارٍ التثبيت...</string>
@@ -182,8 +146,6 @@
     <string name="total_memory">الإجمالي:</string>
     <string name="used_memory">المستخدم:</string>
     <string name="free_memory">الحر:</string>
-    <string name="used">مستخدم</string>
-    <string name="there_is_nothing_here_because_there_is_no_vm_running">لا يوجد شيء هنا لأنه لا توجد آلة افتراضية قيد التشغيل.</string>
     <string name="just_a_moment">لحظة من فضلك...</string>
     <string name="unable_to_connect_to_server">غير قادر على الاتصال بالخادم.</string>
     <string name="join_our_community">انضم إلى مجتمعنا</string>
@@ -196,7 +158,6 @@
     <string name="clean_up">تنظيف</string>
     <string name="clean_up_content">سيتم حذف أقراص ROM والملفات والمجلدات التي لم تعد قيد الاستخدام.</string>
     <string name="go_to_rom_store">انتقل إلى متجر ROM</string>
-    <string name="file_format_is_not_supported">قد لا تعمل الأشياء لأن تنسيق الملف غير مدعوم. هل تريد المتابعة؟</string>
     <string name="error_PROOT_IS_MISSING_0">النظام لا يعمل، الملفات الضرورية مفقودة. قد تكون هذه المشكلة ناجمة عن إعداد غير صحيح. هل تريد تجربة الإعداد مرة أخرى؟ رمز الخطأ: PROOT_IS_MISSING_0.</string>
     <string name="error_DRIVE_INDEX_0_EXISTS">حدث خطأ ولم تتمكن الآلة الافتراضية من بدء التشغيل. هناك محركان أو أكثر لا يمكن توصيلهما بنفس الفتحة. يرجى التحقق من إعدادات الآلة الافتراضية والتأكد من عدم توصيل جميع المحركات بنفس الفتحة. رمز الخطأ: DRIVE_INDEX_0_EXISTS.</string>
     <string name="error_X11_NOT_AVAILABLE">حدث خطأ ولا يمكن بدء تشغيل الجهاز الظاهري. X11 لا يعمل. نوصيك بالتبديل إلى VNC. هل تريد التبديل إلى VNC؟ رمز الخطأ: X11_NOT_AVAILABLE.</string>
@@ -204,8 +165,6 @@
     <string name="restore">يعيد</string>
     <string name="restore_content">سيتم استعادة الأجهزة الافتراضية المحذوفة إذا اخترت مسبقًا الاحتفاظ بجميع الملفات.</string>
     <string name="restored">تم ترميمه</string>
-    <string name="qemu_params_is_empty">معلمات QEMU فارغة. سيتم تعيين بعض الأجهزة التي سيتم محاكاتها على إعدادات QEMU الافتراضية.</string>
-    <string name="cannot_export_with_error">غير قادر على التصدير مع وجود خطأ:</string>
     <string name="author">مؤلف</string>
     <string name="saved_in">تم الحفظ في</string>
     <string name="this_rom_is_missing_too_much_information">يفتقد هذا القرص المضغوط الكثير من المعلومات وقد لا يعمل، ويرجع هذا الخطأ إلى قيام المنشئ بإنشائه بشكل غير صحيح.</string>
@@ -215,7 +174,6 @@
     <string name="use_local_time">استخدم التوقيت المحلي</string>
     <string name="roms_data_json_fixed_successfully">تم إصلاح المشكلة بنجاح. ولكن قد تختفي بعض الأجهزة الافتراضية ويتم نقلها إلى مجلد سلة المحذوفات.</string>
     <string name="roms_data_json_fixed_unsuccessfully">فشلت عملية الإصلاح ولم تعد كل الأجهزة الافتراضية الخاصة بك تظهر في قائمة الأجهزة الافتراضية. لقد تم نقلها إلى مجلد سلة المحذوفات.</string>
-    <string name="use_memory_overcommit">استخدم ذاكرة overcommit</string>
     <string name="harmful_command_was_detected">تم اكتشاف أمر قد يتسبب في حدوث ضرر وتنفيذ سلوك غير مرغوب فيه وتم حظره. الرجاء التحقق من هذا الجهاز الظاهري مرة أخرى والمحاولة مرة أخرى.</string>
     <string name="copy_file">نسخ الملف</string>
     <string name="copy_file_content">قم دائمًا بنسخ الملف المحدد إلى الجهاز الظاهري بدلاً من استخدامه مباشرة.</string>
@@ -291,32 +249,9 @@
     <string name="back_to_the_display">العودة إلى العرض</string>
     <string name="x11">X11</string>
     <string name="about_app">حول التطبيق</string>
-    <string name="join_us_on_telegram">إنضم إلينا على Telegram</string>
-    <string name="join_us_on_telegram_where_we_publish_all_the_news_and_updates_and_receive_your_opinions_and_bugs">انضم إلينا على Telegram حيث ننشر جميع الأخبار والتحديثات ونتلقى آرائكم وملاحظاتكم</string>
     <string name="join">إنضمام</string>
     <string name="dont_show_again">لا تظهر مرة أخرى</string>
-    <string name="getting_ready_for_you_please_don_t_disconnect_the_network">نحن نستعد لك...\nيرجى عدم فصل الشبكة.</string>
-    <string name="completed_10_it_won_t_take_long">اكتمل 10%\nلن يستغرق الأمر طويلاً...</string>
-    <string name="completed_20_it_won_t_take_long">اكتمل 20%\nلن يستغرق الأمر طويلاً...</string>
-    <string name="completed_30_it_won_t_take_long">اكتمل 30%\nلن يستغرق الأمر طويلاً...</string>
-    <string name="completed_40_it_won_t_take_long">اكتمل 40%\nلن يستغرق الأمر طويلاً...</string>
-    <string name="completed_50_it_won_t_take_long">اكتمل 50%\nلن يستغرق الأمر طويلاً...</string>
-    <string name="completed_75_don_t_disconnect">اكتمل 75%\nلا تفصل الاتصال...</string>
-    <string name="keep_it_up">استمر في ذلك...</string>
-    <string name="completed_95_keep_it_up">اكتمل 95%\nاستمر في ذلك...</string>
-    <string name="almost_there">نحن قريبون.</string>
-    <string name="show_advanced_setup">عرض الإعدادات المتقدمة</string>
     <string name="allow_permissions">السماح بالأذونات</string>
     <string name="you_need_to_grant_permission_to_access_the_storage_before_use">يجب عليك منح الإذن للوصول إلى التخزين قبل الاستخدام.</string>
     <string name="find_and_allow_access_to_storage_in_settings">ابحث واسمح بالوصول إلى التخزين في الإعدادات.</string>
-    <string name="do_you_want_to_set_it_up_automatically_or_select_the_bootstrap_file_manually">هل ترغب في إعدادها تلقائيًا أم تحديد ملف Bootstrap يدويًا؟</string>
-    <string name="auto_setup">إعداد تلقائي</string>
-    <string name="manual">يدوي</string>
-    <string name="getting_ready_for_you">نحن نستعد لك...</string>
-    <string name="failed">فشل!</string>
-    <string name="something_went_wrong_during_setup_would_you_like_to_try_again">حدث خطأ أثناء الإعداد. هل ترغب في المحاولة مرة أخرى؟</string>
-    <string name="show_log">إظهار السجل</string>
-    <string name="bootstrap_required">Bootstrap مطلوب!</string>
-    <string name="you_can_choose_between_auto_download_and_setup_or_manual_setup_by_choosing_bootstrap_file">يمكنك الاختيار بين التنزيل التلقائي والإعداد أو الإعداد اليدوي من خلال اختيار ملف Bootstrap.</string>
-    <string name="manual_setup">إعداد يدوي</string>
 </resources>
