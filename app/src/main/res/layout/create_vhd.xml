@@ -32,7 +32,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:hint="@string/file_name"
-        android:theme="@style/AppTheme.TextInput"
         app:startIconDrawable="@drawable/edit_24px"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title">
@@ -53,7 +52,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="@string/size_gb"
-        android:theme="@style/AppTheme.TextInput"
         app:startIconDrawable="@drawable/hard_drive_24px"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"

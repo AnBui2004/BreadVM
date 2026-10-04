@@ -3,24 +3,7 @@
     <style name="AppTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="android:windowBackground">?attr/colorSurfaceContainerLow</item>
         <item name="android:windowContentOverlay">@null</item>
-        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:windowMinWidthMinor">100%</item>
-        <item name="android:windowMinWidthMajor">100%</item>
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:enforceNavigationBarContrast" tools:ignore="NewApi">false</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar" >true</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-        <!-- Customize your theme here. -->
-        <item name="checkboxStyle">@style/MyCheckBoxStyle</item>
-<!--        <item name="android:windowAnimationStyle">@style/ActivityAnimation</item>-->
-        <item name="actionOverflowButtonStyle">@style/AppTheme.Toolbar.OverflowButton</item>
         <item name="fontFamily">@font/googlesansflex</item>
-        <item name="chipStyle">@style/AppTheme.WidgetGroupChip</item>
-        <item name="windowActionModeOverlay">true</item>
-        <item name="windowActionBarOverlay">true</item>
-        <!--<item name="android:fontFamily">@font/quicksand</item>-->
         <item name="alertDialogTheme">@style/MainDialogTheme</item>
         <item name="android:alertDialogTheme">@style/MainDialogTheme</item>
         <item name="android:dialogPreferenceStyle">@style/MainDialogTheme</item>
@@ -39,20 +22,6 @@
     <!-- See https://developer.android.com/training/material/theme.html for how to customize the Material theme. -->
     <!-- NOTE: Cannot use "Light." since it hides the terminal scrollbar on the default black background. -->
 
-
-    <style name="CardViewStyle" parent="CardView">
-        <item name="cardBackgroundColor">#FDFCFF</item>
-        <item name="cardCornerRadius">8dp</item>
-    </style>
-
-    <style name="AppTheme.WidgetGroupChip" parent="Widget.MaterialComponents.Chip.Choice">
-        <item name="chipStrokeWidth">1dp</item>
-    </style>
-
-    <style name="AppTheme.Toolbar.OverflowButton" parent="@style/Widget.AppCompat.ActionButton.Overflow" />
-
-    <style name="AppTheme.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox" />
-
     <style name="Theme.FullScreen" parent="AppTheme">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowTranslucentStatus">true</item>
@@ -61,14 +30,6 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="titleTextColor">@android:color/white</item>
         <item name="android:textColor">@android:color/white</item>
-    </style>
-
-    <style name="MyCheckBoxStyle" parent="Widget.Material3.CompoundButton.CheckBox">
-        <item name="android:theme">@style/MyCheckboxTheme</item>
-    </style>
-
-    <style name="MyCheckboxTheme">
-
     </style>
 
     <style name="MainDialogTheme" parent="AppTheme.MaterialAlertDialog" />
