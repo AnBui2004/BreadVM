@@ -247,7 +247,6 @@
             android:exported="false"
             android:label="@string/application_name"
             android:launchMode="singleTask"
-            android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize|stateAlwaysVisible" />
         <activity
             android:name="com.termux.app.TermuxHelpActivity"
@@ -271,7 +270,6 @@
             android:name=".x11.X11Activity"
             android:configChanges="fontScale|orientation|screenSize|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|screenLayout|touchscreen|uiMode|smallestScreenSize|density"
             android:exported="true"
-            android:resizeableActivity="true"
             android:screenOrientation="sensorLandscape"
             android:supportsPictureInPicture="true"
             android:taskAffinity="hey.bread.vm.x11.X11Activity"
@@ -280,7 +278,6 @@
             android:name=".x11.LoriePreferences"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:resizeableActivity="true"
             android:supportsPictureInPicture="false"
             android:taskAffinity="hey.bread.vm.x11.LoriePreferences">
             <intent-filter>
