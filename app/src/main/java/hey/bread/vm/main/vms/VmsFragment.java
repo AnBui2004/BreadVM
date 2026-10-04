@@ -1,5 +1,7 @@
 package hey.bread.vm.main.vms;
 
+import static hey.bread.vm.utils.FileUtils.isFileExists;
+
 import android.content.res.Configuration;
 import android.os.Bundle;
 
@@ -19,7 +21,9 @@ import android.view.ViewGroup;
 
 import com.google.android.material.transition.MaterialFadeThrough;
 import com.google.gson.Gson;
+import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
@@ -31,6 +35,7 @@ import hey.bread.vm.manager.VmListManager;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
+import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
@@ -126,7 +131,8 @@ public class VmsFragment extends Fragment {
                 if (!isAdded()) return;
 
                 Gson gson = new Gson();
-                Type listType = new TypeToken<List<DataMainRoms>>(){}.getType();
+                Type listType = new TypeToken<List<DataMainRoms>>() {
+                }.getType();
 
                 String json = FileUtils.readFromFile(requireActivity(),
                         new File(AppConfig.romsdatajson));
@@ -161,7 +167,7 @@ public class VmsFragment extends Fragment {
 
                     if (
                             !isAskedSwitch &&
-                            VmListManager.isValid(new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM/roms-data.json").getAbsolutePath())
+                                    VmListManager.isValid(new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM/roms-data.json").getAbsolutePath())
                     ) {
                         if (!isAdded()) return;
                         isAskedSwitch = true;
@@ -179,14 +185,24 @@ public class VmsFragment extends Fragment {
                                     ProgressDialog progressDialog = new ProgressDialog(requireActivity());
                                     progressDialog.show();
                                     new Thread(() -> {
-                                        String oldPath = new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM").getAbsolutePath();
-                                      FileUtils.rename(oldPath, "BreadVM");
-                                      FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", FileUtils.readAFile(AppConfig.romsdatajson).replace(oldPath, AppConfig.maindirpath));
-                                      new Handler(Looper.getMainLooper()).post(() -> {
-                                          if (!isAdded()) return;
-                                          progressDialog.reset();
-                                          sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
-                                      });
+                                        String oldPath = new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM").getAbsolutePath() + "/";
+                                        FileUtils.rename(oldPath, "BreadVM");
+                                        FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", FileUtils.readAFile(AppConfig.romsdatajson).replace(oldPath, AppConfig.maindirpath));
+
+                                        File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
+                                        if (vmFolders != null) {
+                                            for (File f : vmFolders) {
+                                                if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
+                                                    FileUtils.writeToFile(f.getAbsolutePath(), "rom-data.json", FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json").replace(oldPath, AppConfig.maindirpath));
+                                                }
+                                            }
+                                        }
+
+                                        new Handler(Looper.getMainLooper()).post(() -> {
+                                            if (!isAdded()) return;
+                                            progressDialog.reset();
+                                            sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                                        });
                                     }).start();
                                 },
                                 null,
