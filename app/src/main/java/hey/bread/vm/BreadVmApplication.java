@@ -191,8 +191,6 @@ public class BreadVmApplication extends Application {
     }
 
     // X11
-    AtomicBoolean isX11Ready = new AtomicBoolean(false);
-
     public static final int NOTIFICATION_ID = 7892;
     public Prefs builtInPrefs;
     public Prefs secondaryPrefs;
@@ -209,8 +207,7 @@ public class BreadVmApplication extends Application {
 
     @SuppressLint("ObsoleteSdkInt")
     public void initX11() {
-        if (isX11Ready.get()) return;
-        isX11Ready.set(true);
+        if (builtInPrefs != null && secondaryPrefs != null) return;
 
         // A platform-supplied Context can identify as the host app's package in sharedUid builds.
         Context prefsCtx = this;
