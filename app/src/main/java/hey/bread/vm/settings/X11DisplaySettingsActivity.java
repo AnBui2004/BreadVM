@@ -7,6 +7,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityX11DisplaySettingsBinding;
 import hey.bread.vm.main.core.DisplaySystem;
@@ -50,6 +51,7 @@ public class X11DisplaySettingsActivity extends AppCompatActivity {
 
         binding.lnPreferences.setOnClickListener(v -> {
             if (DisplaySystem.isUseBuiltInX11()) {
+                ((BreadVmApplication) getApplication()).initX11();
                 startActivity(new Intent(this, LoriePreferences.class) {{ setAction(Intent.ACTION_MAIN); }});
             } else {
                 if (PackageUtils.isInstalled("com.termux.x11", this)) {
