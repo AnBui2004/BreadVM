@@ -1882,6 +1882,26 @@
     "id": ""
   },
   {
+    "rom_name": "Windows 11 24H2",
+    "rom_icon": "http://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdlvKPSr5FKA0WNydsd-I9pxSndXA6JaDF_GCcn_ZxrA&s",
+    "rom_url": "https://youtu.be/XFoRx55Dm_w",
+    "rom_path": "Windows 11 24H2 R.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "2024 Update",
+    "rom_arch": "X86_64",
+    "rom_kernel": "windows",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nWindows 11 is the latest major release of Microsoft's Windows NT operating system, released on October 5, 2021 as the successor to Windows 10 (2015). It is provided free for any Windows 10 devices that meet the new Windows 11 system requirements. A server version, Windows Server 2025, was released in 2024. Windows 11 is the first major version of Windows NT without a companion mobile version following the discontinuations of Windows Phone with Windows 10 Mobile.",
+    "file_size": "11 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "windows1124h2rcvbi",
+    "id": "99598"
+  },
+  {
     "rom_name": "Windows 11 24H2 ARM64",
     "rom_icon": "https://www.getmyos.com/app_public/files/t/1/2021/06/windows_11_logo_by_getmyos.png",
     "rom_url": "https://youtu.be/WL1uN41VKP0",
