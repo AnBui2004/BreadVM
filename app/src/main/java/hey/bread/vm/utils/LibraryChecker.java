@@ -110,6 +110,7 @@ public class LibraryChecker {
         String command = "apk info";
 
         Terminal2 terminal2 = new Terminal2(context);
+        terminal2.setUseLogger(false);
         terminal2.execute(command, new Terminal2.Terminal2Callback() {
             @Override
             public void onRunning(String command, String newLine) {

@@ -35,6 +35,7 @@ public class Terminal2 {
     String startup = "";
     String logs = "";
     String lastLog = "";
+    boolean useLogger = true;
     boolean isShowProgressDialog;
 
     ProgressDialog progressDialog = null;
@@ -81,6 +82,9 @@ public class Terminal2 {
 
     public void clearLog() {
         logs = "";
+    }
+    public void setUseLogger(boolean useLogger) {
+        this.useLogger = useLogger;
     }
 
     public void setShowProgressDialog(boolean isShow) {
@@ -208,7 +212,7 @@ public class Terminal2 {
             while ((line = reader.readLine()) != null) {
 //                Log.d(TAG, line);
                 line = TextUtils.redactSecrets(line);
-                BreadStatus.logError(line);
+                if (useLogger) BreadStatus.logError(line);
                 output.append(line).append("\n");
                 if (callback != null) callback.onRunning(command, line);
 
