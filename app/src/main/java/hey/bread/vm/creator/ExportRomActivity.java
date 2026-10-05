@@ -87,7 +87,7 @@ public class ExportRomActivity extends AppCompatActivity {
                         }
                     }
 
-                    runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath))));
+                    runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath)), path));
                 }).start()));
             } else {
                 folderPicker.launch(current.itemName + ".cvbi");
@@ -112,7 +112,7 @@ public class ExportRomActivity extends AppCompatActivity {
                 new ActivityResultContracts.CreateDocument("application/octet-stream"),
                 uri -> {
                     if (uri != null) {
-                        startCreate(uri);
+                        startCreate(uri, null);
                     }
                 });
 
@@ -136,7 +136,7 @@ public class ExportRomActivity extends AppCompatActivity {
     }
 
     @SuppressLint("SetTextI18n")
-    private void startCreate(Uri uri) {
+    private void startCreate(Uri uri, String realFolderPath) {
         /*String cvbiFolder = Objects.requireNonNull(getExternalCacheDir()).getAbsolutePath() + "/cvbi/";
         File vDir = new File(cvbiFolder);
         if (!vDir.exists()) {
@@ -322,10 +322,15 @@ public class ExportRomActivity extends AppCompatActivity {
                 cleanUp();
 
                 File file = new File(finalOutputPath);
-                boolean isShowInFolder = !finalOutputPath.isEmpty() && file.getParent() != null && FileUtils.isFileExists(file.getParent());
+                if (realFolderPath != null)
+                    file = new File(realFolderPath, file.getName());
+
+
+                boolean isShowInFolder = file.exists() && file.getParent() != null && FileUtils.isFileExists(file.getParent());
+                File finalFile = file;
                 DialogUtils.threeDialog(ExportRomActivity.this,
                         getString(R.string.done),
-                        !isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + finalOutputPath + ".",
+                        !isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + file.getAbsolutePath() + ".",
                         getString(!isShowInFolder ? R.string.ok : R.string.show_in_folder),
                         getString(R.string.share),
                         getString(R.string.exit),
@@ -337,9 +342,9 @@ public class ExportRomActivity extends AppCompatActivity {
                                 if (MainSettingsManager.getBuiltInFilePicker(ExportRomActivity.this)) {
                                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                                     filePickerDialog.setLockHome(true);
-                                    filePickerDialog.browse(ExportRomActivity.this, file.getParent());
+                                    filePickerDialog.browse(ExportRomActivity.this, finalFile.getParent());
                                 } else {
-                                    FileUtils.openFolder(ExportRomActivity.this, file.getParent());
+                                    FileUtils.openFolder(ExportRomActivity.this, finalFile.getParent());
                                 }
                             }
                         },
