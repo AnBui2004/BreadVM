@@ -33,12 +33,12 @@ import androidx.fragment.app.FragmentTransaction;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
-import hey.bread.vm.Fragment.LoggerDialogFragment;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityX11Binding;
 import hey.bread.vm.databinding.ControlsFragmentBinding;
 import hey.bread.vm.databinding.DesktopControlsBinding;
 import hey.bread.vm.databinding.GameControlsBinding;
+import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VmAudioManager;
@@ -137,18 +137,17 @@ public class AddIn {
 //        });
 
         bindingControls.btnVterm.setOnClickListener(v -> {
-            FragmentTransaction ft = activity.getSupportFragmentManager().beginTransaction();
-            // Create and show the dialog.
-            LoggerDialogFragment newFragment = new LoggerDialogFragment();
-            newFragment.forceLightText = true;
-            newFragment.show(ft, "Logger");
+            Runnable onDismiss = null;
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                activity.getSupportFragmentManager().executePendingTransactions();
-                if (newFragment.getDialog() == null) return;
                 blurLayout();
-                newFragment.getDialog().setOnDismissListener(d -> unBlurLayout());
+                onDismiss = this::unBlurLayout;
             }
+
+            LoggerDialog loggerDialog = new LoggerDialog();
+            loggerDialog.setFixTextColor(true);
+            loggerDialog.setOnDismiss(onDismiss);
+            loggerDialog.show(activity.getSupportFragmentManager(), "logger_dialog");
         });
 
         bindingControls.shutdownBtn.setOnClickListener(v -> activity.finish());

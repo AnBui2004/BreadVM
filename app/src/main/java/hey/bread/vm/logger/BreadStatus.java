@@ -3,6 +3,8 @@ package hey.bread.vm.logger;
 import java.util.LinkedList;
 import java.util.Vector;
 import android.os.Build;
+
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.R;
 import android.content.Intent;
 import android.content.Context;
@@ -132,10 +134,12 @@ public class BreadStatus
     }
 	
 	private static void logInformation() {
-		logInfo(R.string.app_name);
-        logInfo(R.string.app_version);
-        logInfo("Device model: " + Build.MODEL);
-		logInfo("Android API level: " + Build.VERSION.SDK_INT);
+        String text = BreadVmApplication.getContext().getString(R.string.app_name) + "<br>"
+                + BreadVmApplication.getContext().getString(R.string.app_version) + "<br>"
+                + "Device model: " + Build.MODEL + "<br>"
+                + "Android API level: " + Build.VERSION.SDK_INT;
+
+		logInfo(text);
 	}
 
 	

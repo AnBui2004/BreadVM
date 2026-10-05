@@ -55,7 +55,6 @@ import android.widget.TextView;
 import androidx.appcompat.widget.Toolbar;
 
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
-import hey.bread.vm.Fragment.LoggerDialogFragment;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityVncBinding;
 import hey.bread.vm.databinding.ControlsFragmentBinding;
@@ -64,6 +63,7 @@ import hey.bread.vm.databinding.GameControlsBinding;
 import hey.bread.vm.databinding.SendKeyDialogBinding;
 
 import hey.bread.vm.VMManager;
+import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VNCKeyManager;
 import hey.bread.vm.manager.VmAudioManager;
@@ -1101,17 +1101,17 @@ public class MainVNCActivity extends VncCanvasActivity {
         bindingControls.btnPrograms.setVisibility(View.GONE);
 
         bindingControls.btnVterm.setOnClickListener(v -> {
-            FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-            // Create and show the dialog.
-            LoggerDialogFragment newFragment = new LoggerDialogFragment();
-            newFragment.show(ft, "Logger");
+            Runnable onDismiss = null;
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                getSupportFragmentManager().executePendingTransactions();
-                if (newFragment.getDialog() == null) return;
                 blurLayout();
-                newFragment.getDialog().setOnDismissListener(d -> unBlurLayout());
+                onDismiss = this::unBlurLayout;
             }
+
+            LoggerDialog loggerDialog = new LoggerDialog();
+            loggerDialog.setFixTextColor(true);
+            loggerDialog.setOnDismiss(onDismiss);
+            loggerDialog.show(getSupportFragmentManager(), "logger_dialog");
         });
 
         bindingControls.shutdownBtn.setOnClickListener(v -> {

@@ -1,7 +1,6 @@
 package hey.bread.vm.main;
 
 import static android.content.Intent.ACTION_VIEW;
-import static hey.bread.vm.BreadVmApplication.getApp;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -47,6 +46,7 @@ import hey.bread.vm.AboutActivity;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.file.FilePickerDialog;
+import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
@@ -61,18 +61,15 @@ import hey.bread.vm.fcm.FCMManager;
 import hey.bread.vm.main.romstore.RomStoreHomeAdpater;
 import hey.bread.vm.main.softwarestore.SoftwareStoreFragment;
 import hey.bread.vm.main.softwarestore.SoftwareStoreHomeAdapter;
-import hey.bread.vm.databinding.BottomsheetdialogLoggerBinding;
 import hey.bread.vm.main.romstore.DataRoms;
 import hey.bread.vm.creator.SetArchActivity;
 import hey.bread.vm.VMManager;
-import hey.bread.vm.adapter.LogsAdapter;
 import hey.bread.vm.main.core.DisplaySystem;
 import hey.bread.vm.main.core.PendingCommand;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.monitor.SystemMonitorFragment;
 import hey.bread.vm.main.romstore.RomStoreFragment;
 import hey.bread.vm.main.vms.VmsFragment;
-import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.settings.Settings2Activity;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.settings.UpdaterActivity;
@@ -89,16 +86,12 @@ import hey.bread.vm.utils.UniversalPickerDialog;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 public class MainActivity extends AppCompatActivity {
@@ -132,11 +125,6 @@ public class MainActivity extends AppCompatActivity {
     }
     private Fragment currentFragment;
     private boolean isInVmsFragment = true;
-
-    Handler handlerUpdateLog = new Handler(Looper.getMainLooper());
-    Runnable updateLogTask = () -> {
-
-    };
 
     SharedViewModel sharedViewModel;
 
@@ -564,7 +552,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.navigation_item_terminal) {
                 TerminalManager.openTerminal(this);
             } else if (id == R.id.navigation_item_view_logs) {
-                showLogsDialog();
+                new LoggerDialog().show(getSupportFragmentManager(), "logger_dialog");
             } else if (id == R.id.navigation_item_settings) {
                 startActivity(new Intent(this, Settings2Activity.class));
             } else if (id == R.id.navigation_data_explorer) {
@@ -986,63 +974,5 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return suggestionList;
-    }
-
-    private void showLogsDialog() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
-        BottomsheetdialogLoggerBinding bottomsheetdialogLoggerBinding = BottomsheetdialogLoggerBinding.inflate(getLayoutInflater());
-        bottomSheetDialog.setContentView(bottomsheetdialogLoggerBinding.getRoot());
-        bottomSheetDialog.show();
-
-        bottomsheetdialogLoggerBinding.btnClean.setOnClickListener(_v -> {
-                BreadStatus.clearLog();
-                bottomsheetdialogLoggerBinding.recyclerLog.getAdapter().notifyDataSetChanged();
-        });
-
-        LinearLayoutManager layoutManager = new LinearLayoutManager(getApp());
-        LogsAdapter mLogAdapter = new LogsAdapter(layoutManager, getApp(), false);
-        bottomsheetdialogLoggerBinding.recyclerLog.setAdapter(mLogAdapter);
-        bottomsheetdialogLoggerBinding.recyclerLog.setLayoutManager(layoutManager);
-        mLogAdapter.scrollToLastPosition();
-
-        AtomicBoolean isStop = new AtomicBoolean(false);
-
-        try {
-            Process process = Runtime.getRuntime().exec("logcat -e");
-            BufferedReader bufferedReader = new BufferedReader(
-                    new InputStreamReader(process.getInputStream()));
-            Process process2 = Runtime.getRuntime().exec("logcat -w");
-            BufferedReader bufferedReader2 = new BufferedReader(
-                    new InputStreamReader(process2.getInputStream()));
-
-
-            updateLogTask = new Runnable() {
-                @Override
-                public void run() {
-                    if (isStop.get()) return;
-
-                    try {
-                        if (bufferedReader.readLine() != null || bufferedReader2.readLine() != null) {
-                            String logLine = bufferedReader.readLine();
-                            String logLine2 = bufferedReader2.readLine();
-                            BreadStatus.logError("<font color='red'>[E] " + logLine + "</font>");
-                            BreadStatus.logError("<font color='#FFC107'>[W] " + logLine2 + "</font>");
-                        }
-                    } catch (IOException e) {
-                        Log.e(TAG, "Log: ", e);
-                    }
-                    handlerUpdateLog.postDelayed(this, 1000);
-                }
-            };
-
-            handlerUpdateLog.post(updateLogTask);
-        } catch (IOException e) {
-            Log.e(TAG, "Log: ", e);
-        }
-
-        bottomSheetDialog.setOnDismissListener(menuItem1 -> {
-            isStop.set(true);
-            handlerUpdateLog.removeCallbacks(updateLogTask);
-        });
     }
 }

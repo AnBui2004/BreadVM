@@ -1,11 +1,9 @@
-package hey.bread.vm.adapter;
+package hey.bread.vm.logger;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver;
-
-import hey.bread.vm.logger.LogItem;
 
 import java.util.Collections;
 
@@ -32,7 +30,6 @@ import hey.bread.vm.R;
 import android.text.Html;
 import android.view.MotionEvent;
 
-import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.utils.ClipboardUltils;
 
 public class LogsAdapter extends RecyclerView.Adapter<LogsAdapter.logViewHolder>
@@ -65,7 +62,7 @@ public class LogsAdapter extends RecyclerView.Adapter<LogsAdapter.logViewHolder>
     private int mLogLevel = 3;
     private boolean mLockAutoScroll = false;
 
-    private boolean forceLightText;
+    private int textColor = -1;
 
 
     /**
@@ -79,20 +76,22 @@ public class LogsAdapter extends RecyclerView.Adapter<LogsAdapter.logViewHolder>
     }
 
     public class logViewHolder extends RecyclerView.ViewHolder {
+        TextView textTime;
         TextView textLog;
 
         logViewHolder(View itemView) {
             super(itemView);
 
+            this.textTime = itemView.findViewById(R.id.textTime);
             this.textLog = itemView.findViewById(R.id.textLog);
         }
     }
 
 
-    public LogsAdapter(LinearLayoutManager layoutManager, Context context, boolean forceLightText) {
+    public LogsAdapter(LinearLayoutManager layoutManager, Context context, int textColor) {
         this.mContext = context;
         this.mLinearLayoutManager = layoutManager;
-        this.forceLightText = forceLightText;
+        this.textColor = textColor;
 
         setLogLevel(BreadStatus.LogLevel.DEBUG.getInt());
 
@@ -143,8 +142,12 @@ public class LogsAdapter extends RecyclerView.Adapter<LogsAdapter.logViewHolder>
             LogItem logItem = currentLevelEntries.get(position);
             String msg = logItem.getString(mContext);
             String time = getTime(logItem, mTimeFormat);
-            text = (!time.isEmpty() ? String.format("%s | ", time) : "") + msg;
-            if (forceLightText) viewHolder.textLog.setTextColor(android.graphics.Color.WHITE);
+            text = msg;
+            if (textColor != -1) {
+                viewHolder.textTime.setTextColor(textColor);
+                viewHolder.textLog.setTextColor(textColor);
+            }
+            viewHolder.textTime.setText(!time.isEmpty() ? time : "--:--");
             viewHolder.textLog.setText(Html.fromHtml(text));
         } catch (Exception e) {
             BreadStatus.logException(e);
@@ -152,15 +155,9 @@ public class LogsAdapter extends RecyclerView.Adapter<LogsAdapter.logViewHolder>
         }
 
         viewHolder.textLog.setOnClickListener(v -> {
-            if (itemClickListener != null)
-                itemClickListener.onItemClick(v, position, text);
-        });
-
-        viewHolder.textLog.setOnLongClickListener(v -> {
             ClipboardUltils.copyToClipboard(v.getContext(), viewHolder.textLog.getText().toString());
             if (itemClickListener != null)
-                itemClickListener.onItemLongClick(v, position, text);
-            return true;
+                itemClickListener.onItemClick(v, position, text);
         });
     }
 
