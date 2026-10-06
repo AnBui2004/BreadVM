@@ -7,7 +7,9 @@ import java.io.Serializable;
 // Edit in ExportRomActivity and VmListManager.isSameVmConfig too.
 public class DataMainRoms implements Serializable {
     // VM list only
+    public boolean isEnabled = true;
     public boolean pin;
+    public boolean isFolder;
 
     public String vmID = "";
 

@@ -58,5 +58,66 @@
         app:layout_anchorGravity="top|end"
         app:icon="@drawable/add_24px"
         app:layout_behavior="com.google.android.material.behavior.HideViewOnScrollBehavior"
-        tools:ignore="ContentDescription" />
+        tools:ignore="ContentDescription"
+        tools:visibility="gone"/>
+
+    <FrameLayout
+        android:id="@+id/fab_menu_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <View
+            android:id="@+id/fab_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black"
+            android:alpha="0.6" />
+
+        <LinearLayout
+            android:id="@+id/fab_items"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginBottom="88dp"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_new_vm"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="@string/virtual_machine"
+                android:textColor="?attr/colorPrimary"
+                app:icon="@drawable/stack_24px"
+                app:iconTint="?attr/colorPrimary"
+                app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Medium"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_new_folder"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/folder"
+                android:textColor="?attr/colorPrimary"
+                app:icon="@drawable/folder_24px"
+                app:iconTint="?attr/colorPrimary"
+                app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Medium"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_close_create_options"
+                style="@style/Widget.Material3Expressive.Button.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                app:icon="@drawable/close_24px"
+                app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.IconButton.Medium"/>
+        </LinearLayout>
+    </FrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

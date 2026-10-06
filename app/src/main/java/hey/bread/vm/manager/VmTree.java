@@ -1,0 +1,188 @@
+package hey.bread.vm.manager;
+
+import android.util.Log;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonSyntaxException;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Objects;
+
+import hey.bread.vm.AppConfig;
+import hey.bread.vm.VMManager;
+import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.utils.FileUtils;
+import hey.bread.vm.utils.JSONUtils;
+
+public class VmTree {
+    public static final String TAG = "VmTree";
+    public static final String MAIN_BRANCH = "main";
+
+    public static boolean add(String branch, DataMainRoms vmConfig) {
+        if (!FileUtils.isFileExists(getBranchPath(branch))) {
+            if (!FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", "[]"))
+                return false;
+        }
+
+        String vmListJson = FileUtils.readAFile(getBranchPath(branch));
+        if (!JSONUtils.isValidFromString(vmListJson)) return false;
+
+        ArrayList<DataMainRoms> vmList = new Gson().fromJson(vmListJson,
+                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
+
+        if (vmList == null) return false;
+
+        vmList.add(0, vmConfig);
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(vmList));
+    }
+
+    public static boolean edit(String branch, DataMainRoms vmConfig) {
+        if (!FileUtils.isFileExists(getBranchPath(branch))) {
+            if (!FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", "[]"))
+                return false;
+        }
+
+        String vmListJson = FileUtils.readAFile(getBranchPath(branch));
+        if (!JSONUtils.isValidFromString(vmListJson)) return false;
+
+        Gson gson = new Gson();
+
+        ArrayList<DataMainRoms> vmList = gson.fromJson(vmListJson,
+                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
+
+        if (vmList == null) return false;
+
+        int position = getPotision(branch, vmConfig.vmID);
+
+        if (position >= 0 && position < vmList.size()) {
+            vmList.set(position, vmConfig);
+        } else {
+            return add(branch, vmConfig);
+        }
+
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(vmList));
+    }
+
+    public static boolean move(String branch, DataMainRoms vmConfig, String newBranch) {
+        if (!add(newBranch, vmConfig)) return false;
+        return delete(branch, vmConfig.vmID);
+    }
+
+    public static boolean delete(String branch, String vmId) {
+        if (!FileUtils.isFileExists(getBranchPath(branch))) {
+            if (!FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", "[]"))
+                return false;
+        }
+
+        String vmListJson = FileUtils.readAFile(getBranchPath(branch));
+        if (!JSONUtils.isValidFromString(vmListJson)) return false;
+        JsonArray arr = JsonParser.parseString(vmListJson).getAsJsonArray();
+        if (arr == null || arr.isEmpty()) return false;
+        int position = getPotision(branch, vmId);
+        if (position < 0 || position > arr.size() - 1) return false;
+        arr.remove(position);
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(arr));
+    }
+
+    public static boolean delete(String branch, int position) {
+        if (!FileUtils.isFileExists(getBranchPath(branch))) {
+            if (!FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", "[]"))
+                return false;
+        }
+
+        String vmListJson = FileUtils.readAFile(getBranchPath(branch));
+        if (!JSONUtils.isValidFromString(vmListJson)) return false;
+        JsonArray arr = JsonParser.parseString(vmListJson).getAsJsonArray();
+        if (arr == null || arr.isEmpty()) return false;
+        if (position < 0 || position > arr.size() - 1) return false;
+        arr.remove(position);
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(arr));
+    }
+
+    public static boolean delete(String vmId) {
+        File[] branchFiles = new File(AppConfig.vmTree).listFiles();
+        if (branchFiles != null) {
+            for (File f : branchFiles) {
+                if (f.isFile() && f.getName().endsWith(".json")) {
+                    if (delete(f.getName().replace(".json", ""), vmId)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static int getPotision(String branch, String vmId) {
+        String vmJsonListContent = FileUtils.readAFile(getBranchPath(branch));
+
+        if (!JSONUtils.isValidFromString(vmJsonListContent) || vmId.isEmpty()) return -1;
+
+        ArrayList<HashMap<String, Object>> vmList;
+
+        try {
+            vmList = new Gson().fromJson(vmJsonListContent, new TypeToken<ArrayList<HashMap<String, Object>>>() {
+            }.getType());
+        } catch (JsonSyntaxException e) {
+            return -1;
+        }
+
+        if (vmList == null) return -1;
+
+        for (int _repeat = 0; _repeat < vmList.size(); _repeat++) {
+            if (vmList.get(_repeat).containsKey("vmID")
+                    && Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(vmId)) {
+                Log.i(TAG, "findVmPotision: " + vmId + " - YES.");
+                return _repeat;
+            }
+        }
+
+        Log.i(TAG, "findVmPotision: " + vmId + " - NO.");
+        return -1;
+    }
+
+    public static boolean createFolder(String branch, String folderName) {
+        DataMainRoms folderConfig = new DataMainRoms();
+        folderConfig.itemName = folderName;
+        folderConfig.vmID = VMManager.idGenerator() + VMManager.idGenerator();
+        folderConfig.isFolder = true;
+        return add(branch, folderConfig);
+    }
+
+    public static boolean pin(String branch, DataMainRoms folderConfig) {
+        folderConfig.pin = !folderConfig.pin;
+        return edit(branch, folderConfig);
+    }
+
+    public static boolean rename(String branch, DataMainRoms folderConfig, String newFolderName) {
+        folderConfig.itemName = newFolderName;
+        return edit(branch, folderConfig);
+    }
+
+    public static boolean deleteFolder(String branch, String folderId) {
+        List<DataMainRoms> list = VmListManager.getAllVm(getBranchPath(folderId));
+        if (list != null && !list.isEmpty()) {
+            for (int i = 0; i < list.size(); i++) {
+                add(MAIN_BRANCH, list.get(i));
+            }
+        }
+
+        FileUtils.delete(getBranchPath(folderId));
+        return delete(branch, folderId);
+    }
+
+    public static String getBranchPath() {
+        return getBranchPath(null);
+    }
+
+    public static String getBranchPath(String branchName) {
+        return AppConfig.vmTree + (branchName != null && !branchName.isEmpty() ? branchName : MAIN_BRANCH) + ".json";
+    }
+}

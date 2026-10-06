@@ -2,6 +2,7 @@ package hey.bread.vm.main;
 
 import static android.content.Intent.ACTION_VIEW;
 
+import android.animation.TimeInterpolator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -28,6 +29,7 @@ import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -39,6 +41,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.search.SearchView;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -46,11 +49,14 @@ import hey.bread.vm.AboutActivity;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.file.FilePickerDialog;
+import hey.bread.vm.file.NewFolderDialog;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.Event;
+import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.main.vms.VmsSearchAdapter;
+import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.settings.Minitools;
 import hey.bread.vm.R;
 import hey.bread.vm.WebViewActivity;
@@ -152,7 +158,26 @@ public class MainActivity extends AppCompatActivity {
         //Any view
         getWindow().setNavigationBarColor(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurfaceContainer));
 
-        bindingContent.efabCreate.setOnClickListener(view -> startActivity(new Intent(this, SetArchActivity.class)));
+        bindingContent.fabMenuContainer.setOnClickListener(view -> fabMenu());
+
+        bindingContent.efabCreate.setOnClickListener(view -> fabMenu());
+
+        bindingContent.btnCloseCreateOptions.setOnClickListener(view -> fabMenu());
+
+        bindingContent.btnNewVm.setOnClickListener(view -> {
+            startActivity(new Intent(this, SetArchActivity.class));
+            fabMenu();
+        });
+
+        bindingContent.btnNewFolder.setOnClickListener(view -> {
+            NewFolderDialog newFolderDialog = new NewFolderDialog(name -> {
+                VmTree.createFolder(MainConfigs.currentBranch, name);
+                vmsFragment().refresh();
+            });
+
+            newFolderDialog.show(getSupportFragmentManager(), "new_folder_dialog");
+            fabMenu();
+        });
 
         setSupportActionBar(bindingContent.toolbar);
         if (getSupportActionBar() != null) {
@@ -360,11 +385,15 @@ public class MainActivity extends AppCompatActivity {
                     binding.drawerLayout.closeDrawer(GravityCompat.START);
                 } else if (binding.searchview.isShowing()) {
                     binding.searchview.hide();
+                } else if (bindingContent.fabMenuContainer.getVisibility() == View.VISIBLE) {
+                    fabMenu();
                 } else if (bindingContent.bottomNavigation.getSelectedItemId() != R.id.item_home) {
                     bindingContent.bottomNavigation.setSelectedItemId(R.id.item_home);
                     showBottomBarAndFab();
                 } else if (bindingContent.efabCreate.getTranslationX() != 0f) {
                     showBottomBarAndFab();
+                } else if (vmsFragment().backBranchLevel()) {
+                    return;
                 } else if (MainSettingsManager.getQuickStart(MainActivity.this)) {
                     try {
                         Intent intent = new Intent(Intent.ACTION_MAIN);
@@ -974,5 +1003,44 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return suggestionList;
+    }
+
+    void fabMenu() {
+        TimeInterpolator interp = MotionUtils.resolveThemeInterpolator(
+                this, com.google.android.material.R.attr.motionEasingEmphasizedInterpolator,
+                new FastOutSlowInInterpolator());
+        int duration = MotionUtils.resolveThemeDuration(
+                this, com.google.android.material.R.attr.motionDurationMedium2, 300);
+
+        if (bindingContent.fabMenuContainer.getVisibility() == View.GONE) {
+            bindingContent.fabMenuContainer.setVisibility(View.VISIBLE);
+            bindingContent.fabMenuContainer.setAlpha(0f);
+            bindingContent.fabMenuContainer.animate().alpha(1).setDuration(duration).setInterpolator(interp).start();
+
+            bindingContent.btnCloseCreateOptions.setTranslationX(bindingContent.btnCloseCreateOptions.getWidth() * 1.5f);
+            bindingContent.btnNewFolder.setTranslationX(bindingContent.btnNewFolder.getWidth() * 1.5f);
+            bindingContent.btnNewVm.setTranslationX(bindingContent.btnNewVm.getWidth() * 1.5f);
+            bindingContent.btnCloseCreateOptions.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
+            bindingContent.btnNewFolder.animate().translationX(0).setDuration(duration + 10).setInterpolator(interp).start();
+            bindingContent.btnNewVm.animate().translationX(0).setDuration(duration + 20).setInterpolator(interp).start();
+
+            bindingContent.efabCreate.animate().translationX(bindingContent.efabCreate.getWidth() * 1.5f).setDuration(duration).setInterpolator(interp).start();
+            bindingContent.bottomNavigation.animate().translationY(bindingContent.bottomNavigation.getHeight()).setDuration(duration).setInterpolator(interp).start();
+
+            UIUtils.setLightStatusBar(false, this);
+        } else {
+            bindingContent.btnCloseCreateOptions.animate().translationX(bindingContent.btnCloseCreateOptions.getWidth() * 1.5f).setDuration(duration).setInterpolator(interp).start();
+            bindingContent.btnNewFolder.animate().translationX(bindingContent.btnNewFolder.getWidth() * 1.5f).setDuration(duration + 10).setInterpolator(interp).start();
+            bindingContent.btnNewVm.animate().translationX(bindingContent.btnNewVm.getWidth() * 1.5f).setDuration(duration + 20).setInterpolator(interp).start();
+
+            bindingContent.fabMenuContainer.animate().alpha(0).setDuration(duration).setInterpolator(interp).withEndAction(() -> {
+                bindingContent.fabMenuContainer.setVisibility(View.GONE);
+            }).start();
+
+            bindingContent.efabCreate.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
+            bindingContent.bottomNavigation.animate().translationY(0).setDuration(duration).setInterpolator(interp).start();
+
+            UIUtils.setLightStatusBar(UIUtils.isColorLight(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurface)), this);
+        }
     }
 }

@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.main.vms.DataMainRoms;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -47,9 +48,17 @@ public class JSONUtils {
     public static boolean isValidVmList() {
         try {
             String jsonRaw = FileUtils.readAFile(AppConfig.romsdatajson);
-            ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(jsonRaw, new TypeToken<ArrayList<HashMap<String, Object>>>() {
+            return isValidVmList(jsonRaw);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static boolean isValidVmList(String content) {
+        try {
+            ArrayList<DataMainRoms> vmList = new Gson().fromJson(content, new TypeToken<ArrayList<HashMap<String, Object>>>() {
             }.getType());
-            return isValidArray(jsonRaw);
+            return isValidArray(content);
         } catch (Exception e) {
             return false;
         }

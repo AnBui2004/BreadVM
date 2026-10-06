@@ -29,9 +29,11 @@ import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeVmsBinding;
 import hey.bread.vm.main.core.Event;
+import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -50,6 +52,7 @@ public class VmsFragment extends Fragment {
     private final String TAG = "VmsFragment";
     FragmentHomeVmsBinding binding;
     private final List<DataMainRoms> data = new ArrayList<>();
+    private final List<String> branchLevel = new ArrayList<>();
     private VmsHomeAdapter vmsHomeAdapter;
     private int spanCount = 0;
     ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -74,6 +77,12 @@ public class VmsFragment extends Fragment {
     }
 
     @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        MainConfigs.currentBranch = VmTree.MAIN_BRANCH;
+    }
+
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
@@ -85,6 +94,8 @@ public class VmsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        branchLevel.add(MainConfigs.currentBranch);
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
 
@@ -115,6 +126,16 @@ public class VmsFragment extends Fragment {
             binding.wrlRomlist.setRefreshing(false);
         });
 
+        sharedViewModel.loadBranch.observe(requireActivity(), event -> {
+            String branchName = event.getIfNotHandled();
+            if (branchName != null) {
+                MainConfigs.currentBranch = branchName.trim().isEmpty() ? VmTree.MAIN_BRANCH : branchName;
+                branchLevel.add(branchName);
+                checkAndLoad();
+                Log.d(TAG, "Load branch: " + branchName);
+            }
+        });
+
         //Loaded in onResume
         //checkAndLoad();
     }
@@ -123,6 +144,11 @@ public class VmsFragment extends Fragment {
 
         if (!FileUtils.isFileExists(AppConfig.romsdatajson))
             FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+
+        if (!FileUtils.isFileExists(VmTree.getBranchPath(MainConfigs.currentBranch))) {
+            String vmList = FileUtils.readAFile(AppConfig.romsdatajson);
+            FileUtils.writeToFile(AppConfig.vmTree, MainConfigs.currentBranch + ".json", MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && JSONUtils.isValidFromString(vmList) ? vmList : "[]");
+        }
 
         executor.execute(() -> {
             List<DataMainRoms> tempdata = new ArrayList<>();
@@ -134,8 +160,7 @@ public class VmsFragment extends Fragment {
                 Type listType = new TypeToken<List<DataMainRoms>>() {
                 }.getType();
 
-                String json = FileUtils.readFromFile(requireActivity(),
-                        new File(AppConfig.romsdatajson));
+                String json = FileUtils.readAFile(VmTree.getBranchPath(MainConfigs.currentBranch));
 
                 tempdata = gson.fromJson(json, listType);
 
@@ -252,5 +277,16 @@ public class VmsFragment extends Fragment {
             binding.rvRomlist.setLayoutManager(new GridLayoutManager(getContext(), newSpanCount));
         }
         checkAndLoad();
+    }
+
+    public boolean backBranchLevel() {
+        if (branchLevel.size() > 1) {
+            branchLevel.remove(branchLevel.size() - 1);
+            MainConfigs.currentBranch = branchLevel.get(branchLevel.size() - 1);
+            checkAndLoad();
+            return true;
+        } else {
+            return false;
+        }
     }
 }

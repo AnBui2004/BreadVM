@@ -84,6 +84,19 @@ public class VmListManager {
         }
     }
 
+    public static List<DataMainRoms> getAllVm(String filePath) {
+        Gson gson = new Gson();
+        Type listType = new TypeToken<List<DataMainRoms>>(){}.getType();
+
+        String json = FileUtils.readAFile(filePath);
+
+        try {
+            return gson.fromJson(json, listType);
+        } catch (JsonSyntaxException e) {
+            return new ArrayList<>();
+        }
+    }
+
     public static boolean isValidId(String vmId) {
         if (vmId == null || vmId.isEmpty())
             return false;

@@ -29,6 +29,7 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.Event;
+import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
@@ -36,6 +37,7 @@ import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.settings.X11DisplaySettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -449,6 +451,7 @@ public class VMManager {
             vmId = (obj != null && obj.has("vmID")) ? obj.get("vmID").getAsString() : null;
         }
         arr.remove(position);
+        VmTree.delete(MainConfigs.currentBranch, vmId);
 
         vmList = new Gson().toJson(arr);
 
@@ -490,6 +493,7 @@ public class VMManager {
     }
 
     public static boolean deleteVmInList(Context context, String vmId) {
+        VmTree.delete(MainConfigs.currentBranch, vmId);
         return deleteVmInList(context, findVmPotision(vmId));
     }
 
@@ -498,6 +502,7 @@ public class VMManager {
         String vmList = FileUtils.readFromFile(context, new File(AppConfig.maindirpath + "roms-data.json"));
         JsonArray arr = JsonParser.parseString(vmList).getAsJsonArray();
         if (position < 0 || position > arr.size() - 1) return false;
+        VmTree.delete(MainConfigs.currentBranch, position);
         arr.remove(position);
 
         return FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", new Gson().toJson(arr));
@@ -853,10 +858,20 @@ public class VMManager {
                 if (_needfix) {
                     DialogUtils.twoDialog(_context, _context.getString(R.string.problem_has_been_detected), _context.getString(R.string.need_fix_json_before_create), _context.getString(R.string.continuetext), _context.getString(R.string.cancel), true, R.drawable.build_24px, true,
                             () -> {
-                                FileUtils.move(AppConfig.maindirpath + "roms-data.json", AppConfig.maindirpath + "roms-data.old.json");
-                                FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
-                                startFixRomsDataJson();
+                                FileUtils.copyFile(AppConfig.maindirpath + "roms-data.json", AppConfig.maindirpath, "roms-data.old.json");
+                                if (!JSONUtils.isValidVmList()) {
+                                    FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+                                    startFixRomsDataJson();
+                                }
+
+                                FileUtils.move(AppConfig.vmTree, AppConfig.vmTree + ".old");
+                                FileUtils.copyFile(AppConfig.maindirpath + "roms-data.json", AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json");
+
                                 fixRomsDataJsonResult(_context);
+
+                                MainConfigs.currentBranch = VmTree.MAIN_BRANCH;
+                                SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) _context).get(SharedViewModel.class);
+                                sharedViewModel.loadBranch.setValue(new Event<>(MainConfigs.currentBranch));
                             },
                             null, null);
                 }

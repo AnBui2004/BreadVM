@@ -14,4 +14,5 @@ public class SharedViewModel  extends ViewModel {
     public MutableLiveData<Event<Boolean>> openRomStore = new MutableLiveData<>();
 
     public MutableLiveData<Event<Boolean>> requestRefreshVmList = new MutableLiveData<>();
+    public MutableLiveData<Event<String>> loadBranch = new MutableLiveData<>();
 }

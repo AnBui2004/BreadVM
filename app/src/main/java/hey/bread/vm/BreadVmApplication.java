@@ -181,6 +181,7 @@ public class BreadVmApplication extends Application {
         AppConfig.sharedFolder = AppConfig.maindirpath + "SharedFolder/";
         AppConfig.downloadsFolder = AppConfig.maindirpath + "Downloads/";
         AppConfig.romsdatajson = AppConfig.maindirpath + "roms-data.json";
+        AppConfig.vmTree = AppConfig.maindirpath + "tree/";
         AppConfig.vmFolder = AppConfig.maindirpath + "roms/";
         AppConfig.recyclebin = AppConfig.maindirpath + "RecycleBin/";
         AppConfig.cvbiFolder = AppConfig.maindirpath + "cvbi/";

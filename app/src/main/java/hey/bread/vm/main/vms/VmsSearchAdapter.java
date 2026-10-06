@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
@@ -17,7 +19,10 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
+import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.RomOptionsDialog;
+import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmListManager;
 import hey.bread.vm.utils.FileUtils;
@@ -76,28 +81,44 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         }
 
         myHolder.textName.setText(current.itemName);
-        myHolder.textSize.setText(current.itemArch);
-        if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
-            File file = new File(current.itemIcon);
-            Glide.with(myHolder.ivIcon)
-                    .load(file)
-                    .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                    .error(R.drawable.ic_computer_180dp_with_padding)
-                    .into(myHolder.ivIcon);
-        } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
-            File file = new File(VmFileManager.getScreenshotPng(current.vmID));
-            Glide.with(myHolder.ivIcon)
-                    .load(file)
-                    .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                    .error(R.drawable.ic_computer_180dp_with_padding)
-                    .into(myHolder.ivIcon);
-        } else {
-            VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
-        }
 
-        myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));
+        if (current.isFolder) {
+            myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+            myHolder.textSize.setText(R.string.folder);
+
+            myHolder.linearItem.setOnClickListener(v -> {
+                if (activity instanceof MainActivity mainActivity)
+                    mainActivity.binding.searchview.hide();
+
+                SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
+                sharedViewModel.loadBranch.setValue(new Event<>(current.vmID));
+            });
+        } else {
+            myHolder.textSize.setText(current.itemArch);
+            if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
+                File file = new File(current.itemIcon);
+                Glide.with(myHolder.ivIcon)
+                        .load(file)
+                        .signature(new ObjectKey(file.lastModified()))
+                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
+                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .into(myHolder.ivIcon);
+            } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
+                File file = new File(VmFileManager.getScreenshotPng(current.vmID));
+                Glide.with(myHolder.ivIcon)
+                        .load(file)
+                        .signature(new ObjectKey(file.lastModified()))
+                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
+                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .into(myHolder.ivIcon);
+            } else {
+                VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
+            }
+
+            myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));
+
+
+        }
 
         myHolder.textAvail.setVisibility(View.GONE);
     }

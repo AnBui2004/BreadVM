@@ -28,11 +28,13 @@ import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -102,32 +104,43 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         myHolder.textName.setText(current.itemName);
-        myHolder.textArch.setText(current.itemArch);
 
-        MainConfigs.refreshVmIds.remove(current.vmID);
-        if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
-            File file = new File(current.itemIcon);
-            Glide.with(myHolder.ivIcon)
-                    .load(file)
-                    .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                    .error(R.drawable.ic_computer_180dp_with_padding)
-                    .into(myHolder.ivIcon);
-        } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
-            File file = new File(VmFileManager.getScreenshotPng(current.vmID));
-            Glide.with(myHolder.ivIcon)
-                    .load(file)
-                    .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                    .error(R.drawable.ic_computer_180dp_with_padding)
-                    .into(myHolder.ivIcon);
+        if (current.isFolder) {
+            myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+            myHolder.textArch.setText(R.string.folder);
+
+            myHolder.cdRoms.setOnClickListener(v -> {
+                SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
+                sharedViewModel.loadBranch.setValue(new Event<>(current.vmID));
+            });
         } else {
-            VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
+            myHolder.textArch.setText(current.itemArch);
+
+            MainConfigs.refreshVmIds.remove(current.vmID);
+            if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
+                File file = new File(current.itemIcon);
+                Glide.with(myHolder.ivIcon)
+                        .load(file)
+                        .signature(new ObjectKey(file.lastModified()))
+                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
+                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .into(myHolder.ivIcon);
+            } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
+                File file = new File(VmFileManager.getScreenshotPng(current.vmID));
+                Glide.with(myHolder.ivIcon)
+                        .load(file)
+                        .signature(new ObjectKey(file.lastModified()))
+                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
+                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .into(myHolder.ivIcon);
+            } else {
+                VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
+            }
+
+            myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
         myHolder.pin.setVisibility(current.pin ? View.VISIBLE : View.GONE);
-
-        myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
 
         myHolder.cdRoms.setOnLongClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
@@ -180,6 +193,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if (o2 == null) return -1;
             if (o1.pin && !o2.pin) return -1;
             if (!o1.pin && o2.pin) return 1;
+            if (o1.isFolder && !o2.isFolder) return -1;
+            if (!o1.isFolder && o2.isFolder) return 1;
 
             return 0;
         });
@@ -187,10 +202,9 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new VmsDiffUtil(this.data, newData));
         this.data.clear();
         this.data.addAll(newData);
+        diffResult.dispatchUpdatesTo(this);
 
         SharedData.dataVms.clear();
         SharedData.dataVms.addAll(newData);
-
-        diffResult.dispatchUpdatesTo(this);
     }
 }

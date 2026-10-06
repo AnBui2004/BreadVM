@@ -41,6 +41,7 @@ public class AppConfig {
     public static String sharedFolder = maindirpath + "SharedFolder/";
     public static String downloadsFolder = maindirpath + "Downloads/";
     public static String romsdatajson = maindirpath + "roms-data.json";
+    public static String vmTree = maindirpath + "tree/";
     public static String vmFolder = maindirpath + "roms/";
     public static String cvbiFolder = maindirpath + "cvbi/";
     public static String lastCrashLogPath = internalDataDirPath + "logs/lastcrash.txt";

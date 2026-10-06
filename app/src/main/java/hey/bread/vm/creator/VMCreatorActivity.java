@@ -48,6 +48,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
 import hey.bread.vm.VMManager;
@@ -676,6 +677,15 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         if (!VMManager.addVM(current, modify ? VMManager.findVmPotision(current.vmID) : -1)) {
+            DialogUtils.oneDialog(
+                    this,
+                    getString(R.string.oops),
+                    getString(R.string.unable_to_save_please_try_again_later),
+                    R.drawable.error_96px);
+            return;
+        }
+
+        if (!VmTree.edit(MainConfigs.currentBranch, current)) {
             DialogUtils.oneDialog(
                     this,
                     getString(R.string.oops),
