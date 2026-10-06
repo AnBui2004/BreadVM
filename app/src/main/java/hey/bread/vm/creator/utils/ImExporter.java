@@ -101,7 +101,7 @@ public class ImExporter extends DialogFragment {
         if (!isAdded()) return;
 
         if (!VmListManager.isValidId(vmId)) {
-            callback.onError();
+            if (callback != null) callback.onError();
             return;
         }
 
@@ -137,10 +137,10 @@ public class ImExporter extends DialogFragment {
                         processCancel();
                     } else if (result) {
                         if (callback != null) callback.onCompleted();
-                        dismiss();
+                        dismissDialog();
                     } else {
                         if (callback != null) callback.onError();
-                        dismiss();
+                        dismissDialog();
                     }
                 });
             } else {
@@ -160,10 +160,10 @@ public class ImExporter extends DialogFragment {
                         processCancel();
                     } else if (result) {
                         if (callback != null) callback.onCompleted();
-                        dismiss();
+                        dismissDialog();
                     } else {
                         if (callback != null) callback.onError();
-                        dismiss();
+                        dismissDialog();
                     }
                 });
             }
@@ -182,7 +182,7 @@ public class ImExporter extends DialogFragment {
         if (!isAdded()) return;
 
         if (!VmListManager.isValidId(vmId)) {
-            callback.onError();
+            if (callback != null) callback.onError();
             return;
         }
 
@@ -219,10 +219,10 @@ public class ImExporter extends DialogFragment {
                             processCancel();
                         } else if (result) {
                             if (callback != null) callback.onCompleted();
-                            dismiss();
+                            dismissDialog();
                         } else {
                             if (callback != null) callback.onError();
-                            dismiss();
+                            dismissDialog();
                         }
                     });
                 } else if (fileDestination instanceof String filePath) {
@@ -241,10 +241,10 @@ public class ImExporter extends DialogFragment {
                             processCancel();
                         } else if (result) {
                             if (callback != null) callback.onCompleted();
-                            dismiss();
+                            dismissDialog();
                         } else {
                             if (callback != null) callback.onError();
-                            dismiss();
+                            dismissDialog();
                         }
                     });
                 }
@@ -276,7 +276,17 @@ public class ImExporter extends DialogFragment {
             }
         }
 
-        dismiss();
+        dismissDialog();
         if (callback != null) callback.onCanceled();
+    }
+
+    public void dismissDialog() {
+        if (!isAdded()) return;
+
+        if (!isStateSaved()) {
+            dismiss();
+        } else {
+            dismissAllowingStateLoss();
+        }
     }
 }
