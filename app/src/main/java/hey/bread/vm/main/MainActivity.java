@@ -300,6 +300,8 @@ public class MainActivity extends AppCompatActivity {
                 sortItem.setVisible(id == R.id.item_home);
             }
 
+            bindingContent.lnAddressBar.setVisibility(id == R.id.item_home && MainConfigs.historyBranchLevel.size() > 1 ? View.VISIBLE : View.GONE);
+
             if (id == R.id.item_home) {
                 if (!vms.isAdded()) {
                     fragmentTransaction.add(bindingContent.containerView.getId(), vms, TAG_VMS_FRAGMENT);

@@ -3,6 +3,8 @@ package hey.bread.vm.main.core;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import hey.bread.vm.main.vms.DataMainRoms;
+
 public class SharedViewModel  extends ViewModel {
     public MutableLiveData<Event<Boolean>> onVmsLoaded = new MutableLiveData<>();
     public MutableLiveData<Event<Boolean>> onRomStoreLoaded = new MutableLiveData<>();
@@ -14,5 +16,5 @@ public class SharedViewModel  extends ViewModel {
     public MutableLiveData<Event<Boolean>> openRomStore = new MutableLiveData<>();
 
     public MutableLiveData<Event<Boolean>> requestRefreshVmList = new MutableLiveData<>();
-    public MutableLiveData<Event<String>> loadBranch = new MutableLiveData<>();
+    public MutableLiveData<Event<DataMainRoms>> loadBranch = new MutableLiveData<>();
 }

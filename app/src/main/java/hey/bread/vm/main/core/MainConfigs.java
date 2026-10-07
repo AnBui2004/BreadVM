@@ -11,5 +11,5 @@ import hey.bread.vm.manager.VmTree;
 public class MainConfigs {
     public static String currentBranch = VmTree.MAIN_BRANCH;
     public static Set<String> refreshVmIds = new HashSet<>();
-    public static List<String> historyBranchLevel = new ArrayList<>();
+    public static List<DataMainRoms> historyBranchLevel = new ArrayList<>();
 }

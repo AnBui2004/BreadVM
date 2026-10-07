@@ -91,7 +91,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     mainActivity.binding.searchview.hide();
 
                 SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                sharedViewModel.loadBranch.setValue(new Event<>(current.vmID));
+                sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
             myHolder.textSize.setText(current.itemArch);

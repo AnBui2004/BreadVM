@@ -870,8 +870,12 @@ public class VMManager {
                                 fixRomsDataJsonResult(_context);
 
                                 MainConfigs.currentBranch = VmTree.MAIN_BRANCH;
+
+                                DataMainRoms dataMainRoms = new DataMainRoms();
+                                dataMainRoms.vmID = MainConfigs.currentBranch;
+
                                 SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) _context).get(SharedViewModel.class);
-                                sharedViewModel.loadBranch.setValue(new Event<>(MainConfigs.currentBranch));
+                                sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));
                             },
                             null, null);
                 }

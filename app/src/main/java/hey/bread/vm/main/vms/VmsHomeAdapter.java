@@ -111,7 +111,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             myHolder.cdRoms.setOnClickListener(v -> {
                 SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                sharedViewModel.loadBranch.setValue(new Event<>(current.vmID));
+                sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
             myHolder.textArch.setText(current.itemArch);

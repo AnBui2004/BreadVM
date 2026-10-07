@@ -28,6 +28,7 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeVmsBinding;
+import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedData;
@@ -94,7 +95,9 @@ public class VmsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        MainConfigs.historyBranchLevel.add(MainConfigs.currentBranch);
+        DataMainRoms dataMainRoms = new DataMainRoms();
+        dataMainRoms.vmID = MainConfigs.currentBranch;
+        MainConfigs.historyBranchLevel.add(dataMainRoms);
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
 
@@ -126,12 +129,11 @@ public class VmsFragment extends Fragment {
         });
 
         sharedViewModel.loadBranch.observe(requireActivity(), event -> {
-            String branchName = event.getIfNotHandled();
-            if (branchName != null) {
-                MainConfigs.currentBranch = branchName.trim().isEmpty() ? VmTree.MAIN_BRANCH : branchName;
-                MainConfigs.historyBranchLevel.add(branchName);
+            DataMainRoms data = event.getIfNotHandled();
+            if (data != null) {
+                MainConfigs.currentBranch = data.vmID.trim().isEmpty() ? VmTree.MAIN_BRANCH : data.vmID;
+                MainConfigs.historyBranchLevel.add(data);
                 checkAndLoad();
-                Log.d(TAG, "Load branch: " + branchName);
             }
         });
 
@@ -140,7 +142,6 @@ public class VmsFragment extends Fragment {
     }
 
     private void loadDataVbi() {
-
         if (!FileUtils.isFileExists(AppConfig.romsdatajson))
             FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
 
@@ -171,6 +172,8 @@ public class VmsFragment extends Fragment {
                     binding.lnError.setVisibility(View.GONE);
                     sharedViewModel.onVmsLoaded.setValue(new Event<>(true));
                 });
+
+                updateAddressBar();
             } catch (Exception e) {
                 if (!isAdded()) return;
                 requireActivity().runOnUiThread(() -> {
@@ -281,11 +284,35 @@ public class VmsFragment extends Fragment {
     public boolean backBranchLevel() {
         if (MainConfigs.historyBranchLevel.size() > 1) {
             MainConfigs.historyBranchLevel.remove(MainConfigs.historyBranchLevel.size() - 1);
-            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1);
+            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).vmID;
             checkAndLoad();
             return true;
         } else {
             return false;
+        }
+    }
+
+    void updateAddressBar() {
+        if (!isAdded()) return;
+
+        if (requireActivity() instanceof MainActivity activity) {
+            requireActivity().runOnUiThread(() -> {
+                if (MainConfigs.historyBranchLevel.size() <= 1) {
+                    activity.bindingContent.lnAddressBar.setVisibility(View.GONE);
+                    return;
+                }
+
+                activity.bindingContent.lnAddressBar.setVisibility(View.VISIBLE);
+
+                StringBuilder path = new StringBuilder();
+                for (int i = 0; i < MainConfigs.historyBranchLevel.size(); i++) {
+                    if (path.length() > 0) path.append("/");
+                    String name = MainConfigs.historyBranchLevel.get(i).itemName;
+                    path.append(name != null && !name.isEmpty() ? name : getString(R.string.home));
+                }
+
+                activity.bindingContent.tvAddressBar.setText(path);
+            });
         }
     }
 }
