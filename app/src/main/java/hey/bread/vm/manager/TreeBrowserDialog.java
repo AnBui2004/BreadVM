@@ -42,6 +42,7 @@ public class TreeBrowserDialog extends DialogFragment {
     String blockBranch;
     String blockSecondaryBranch;
     int pickType = -1;
+    String chooseButtonText;
 
     boolean isShowHiddenFile;
     boolean isShowHiddenDiviers;
@@ -95,9 +96,7 @@ public class TreeBrowserDialog extends DialogFragment {
             history.clear();
             adapter.load(VmTree.MAIN_BRANCH);
         });
-        binding.btnUp.setOnClickListener(v -> {
-            upLevel();
-        });
+        binding.btnUp.setOnClickListener(v -> upLevel());
 
         binding.btnOpenInOtherApp.setVisibility(View.GONE);
 
@@ -111,6 +110,9 @@ public class TreeBrowserDialog extends DialogFragment {
                 dismiss();
             });
         }
+
+        if (chooseButtonText != null && !chooseButtonText.isEmpty())
+            binding.btnPick.setText(chooseButtonText);
 
         binding.btnClose.setOnClickListener(v -> dismiss());
         
@@ -144,6 +146,10 @@ public class TreeBrowserDialog extends DialogFragment {
 
     public void setBlockSecondaryBranch(String branchId) {
         blockSecondaryBranch = branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId;
+    }
+
+    public void setChooseButtonText(String text) {
+        chooseButtonText = text == null || text.isEmpty() ? getString(R.string.choose_this_folder) : text;
     }
 
     boolean isLoading;

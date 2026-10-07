@@ -192,7 +192,8 @@ public class RomOptionsDialog {
                 TreeBrowserDialog treeBrowserDialog = new TreeBrowserDialog();
                 treeBrowserDialog.setBlockBranch(MainConfigs.currentBranch);
                 if (vmConfig.isFolder) treeBrowserDialog.setBlockSecondaryBranch(vmConfig.vmID);
-                if (MainConfigs.historyBranchLevel.size() > 1)
+                treeBrowserDialog.setChooseButtonText(activity.getString(R.string.paste));
+                if (!MainConfigs.historyBranchLevel.isEmpty())
                     treeBrowserDialog.setHomeBranch(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1));
                 treeBrowserDialog.pick(activity, TreeBrowserDialog.TYPE_BRANCH, id -> {
                     VmTree.move(MainConfigs.currentBranch, vmConfig, id == null || id.isEmpty() ? VmTree.MAIN_BRANCH : id);
