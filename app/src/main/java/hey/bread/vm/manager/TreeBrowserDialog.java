@@ -91,7 +91,6 @@ public class TreeBrowserDialog extends DialogFragment {
         adapter.load((homeBranch != null && !homeBranch.trim().isEmpty() ? VmTree.MAIN_BRANCH : homeBranch));
 
         binding.btnHome.setVisibility(View.VISIBLE);
-        binding.tvFullPath.setVisibility(View.GONE);
         binding.btnHome.setOnClickListener(v -> {
             history.clear();
             adapter.load(VmTree.MAIN_BRANCH);
@@ -168,6 +167,13 @@ public class TreeBrowserDialog extends DialogFragment {
         } else {
             isBacking = false;
         }
+
+        StringBuilder path = new StringBuilder();
+        for (int i = 0; i < history.size(); i++) {
+            if (path.length() > 0) path.append("/");
+            path.append(history.get(i).name);
+        }
+        binding.tvFullPath.setText(path);
 
         new Handler(Looper.getMainLooper()).post(() -> {
             binding.tvTitle.setText(branchName);
