@@ -97,7 +97,6 @@ public class NewFolderDialog extends DialogFragment {
         binding.tvError.setVisibility(!isValid ? View.VISIBLE : View.GONE);
 
         if (name.isEmpty()) return false;
-        if (name.startsWith(".")) return false;
         return isValid;
     }
 }
