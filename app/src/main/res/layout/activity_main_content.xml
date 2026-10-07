@@ -49,6 +49,7 @@
                 android:text="@string/home"/>
 
             <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/dv_address_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 

@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Environment;
 import android.os.Handler;
@@ -101,10 +102,32 @@ public class VmsFragment extends Fragment {
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
 
-        binding.rvRomlist.setLayoutManager(new GridLayoutManager(getContext(), spanCount));
         if (!isAdded()) return;
+        binding.main.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (isAdded() && requireActivity() instanceof MainActivity activity) {
+                activity.bindingContent.dvAddressBar.setVisibility(binding.rvRomlist.canScrollVertically(-1) ? View.VISIBLE : View.GONE);
+            }
+        });
+
+        binding.rvRomlist.setLayoutManager(new GridLayoutManager(getContext(), spanCount));
         vmsHomeAdapter = new VmsHomeAdapter(requireActivity(), data);
         binding.rvRomlist.setAdapter(vmsHomeAdapter);
+
+        binding.rvRomlist.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int _scrollState) {
+                super.onScrollStateChanged(recyclerView, _scrollState);
+
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int _offsetX, int _offsetY) {
+                super.onScrolled(recyclerView, _offsetX, _offsetY);
+                if (isAdded() && requireActivity() instanceof MainActivity activity) {
+                    activity.bindingContent.dvAddressBar.setVisibility(binding.rvRomlist.canScrollVertically(-1) ? View.VISIBLE : View.GONE);
+                }
+            }
+        });
 
         binding.bnRomstore.setOnClickListener(v -> sharedViewModel.openRomStore.setValue(new Event<>(true)));
 
@@ -312,6 +335,7 @@ public class VmsFragment extends Fragment {
                 }
 
                 activity.bindingContent.tvAddressBar.setText(path);
+                activity.bindingContent.dvAddressBar.setVisibility(binding.rvRomlist.canScrollVertically(-1) ? View.VISIBLE : View.GONE);
             });
         }
     }
