@@ -185,8 +185,7 @@
                 android:paddingHorizontal="16dp"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="2dp"
-                android:background="@drawable/object_shape_middle_high"
-                android:tag="only_for_vm">
+                android:background="@drawable/object_shape_middle_high">
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

@@ -52,7 +52,6 @@ public class VmsFragment extends Fragment {
     private final String TAG = "VmsFragment";
     FragmentHomeVmsBinding binding;
     private final List<DataMainRoms> data = new ArrayList<>();
-    private final List<String> branchLevel = new ArrayList<>();
     private VmsHomeAdapter vmsHomeAdapter;
     private int spanCount = 0;
     ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -95,7 +94,7 @@ public class VmsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        branchLevel.add(MainConfigs.currentBranch);
+        MainConfigs.historyBranchLevel.add(MainConfigs.currentBranch);
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
 
@@ -130,7 +129,7 @@ public class VmsFragment extends Fragment {
             String branchName = event.getIfNotHandled();
             if (branchName != null) {
                 MainConfigs.currentBranch = branchName.trim().isEmpty() ? VmTree.MAIN_BRANCH : branchName;
-                branchLevel.add(branchName);
+                MainConfigs.historyBranchLevel.add(branchName);
                 checkAndLoad();
                 Log.d(TAG, "Load branch: " + branchName);
             }
@@ -280,9 +279,9 @@ public class VmsFragment extends Fragment {
     }
 
     public boolean backBranchLevel() {
-        if (branchLevel.size() > 1) {
-            branchLevel.remove(branchLevel.size() - 1);
-            MainConfigs.currentBranch = branchLevel.get(branchLevel.size() - 1);
+        if (MainConfigs.historyBranchLevel.size() > 1) {
+            MainConfigs.historyBranchLevel.remove(MainConfigs.historyBranchLevel.size() - 1);
+            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1);
             checkAndLoad();
             return true;
         } else {

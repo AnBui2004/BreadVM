@@ -114,8 +114,7 @@ public class RomOptionsDialog {
                 if (VmTree.pin(MainConfigs.currentBranch, vmConfig)) {
                     MainConfigs.refreshVmIds.add(vmConfig.vmID);
 
-                    SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                    sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                    requestRefreshVmList(activity, vmConfig.vmID);
 
                     if (activity instanceof MainActivity mainActivity)
                         mainActivity.binding.searchview.hide();
@@ -130,10 +129,7 @@ public class RomOptionsDialog {
                 if (vmConfig.isFolder) {
                     NewFolderDialog newFolderDialog = new NewFolderDialog(vmConfig.itemName, newName -> {
                         VmTree.rename(MainConfigs.currentBranch, vmConfig, newName);
-
-                        MainConfigs.refreshVmIds.add(vmConfig.vmID);
-                        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                        requestRefreshVmList(activity, vmConfig.vmID);
                     });
                     newFolderDialog.show(((FragmentActivity) activity).getSupportFragmentManager(), "new_folder_dialog");
                 } else {
@@ -175,8 +171,7 @@ public class RomOptionsDialog {
                                     progressDialog.reset();
 
                                     if (isCloned) {
-                                        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                                        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                                        requestRefreshVmList(activity, null);
                                     } else {
                                         DialogUtils.oopsDialog(activity, activity.getString(R.string.clone_failed_content));
                                     }
@@ -195,13 +190,13 @@ public class RomOptionsDialog {
 
             v.findViewById(R.id.ln_cut).setOnClickListener(v10 -> {
                 TreeBrowserDialog treeBrowserDialog = new TreeBrowserDialog();
-                treeBrowserDialog.setBlockFolder(MainConfigs.currentBranch);
-                treeBrowserDialog.pick(activity, TreeBrowserDialog.TYPE_FOLDER, id -> {
+                treeBrowserDialog.setBlockBranch(MainConfigs.currentBranch);
+                if (vmConfig.isFolder) treeBrowserDialog.setBlockSecondaryBranch(vmConfig.vmID);
+                if (MainConfigs.historyBranchLevel.size() > 1)
+                    treeBrowserDialog.setHomeBranch(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1));
+                treeBrowserDialog.pick(activity, TreeBrowserDialog.TYPE_BRANCH, id -> {
                     VmTree.move(MainConfigs.currentBranch, vmConfig, id == null || id.isEmpty() ? VmTree.MAIN_BRANCH : id);
-
-                    MainConfigs.refreshVmIds.add(vmConfig.vmID);
-                    SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                    sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                    requestRefreshVmList(activity, vmConfig.vmID);
                 });
                 bottomSheetDialog.cancel();
             });
@@ -278,11 +273,7 @@ public class RomOptionsDialog {
                             true,
                             () -> new Thread(() -> {
                                 VmTree.deleteFolder(MainConfigs.currentBranch, vmConfig.vmID);
-                                activity.runOnUiThread(() -> {
-                                    MainConfigs.refreshVmIds.add(vmConfig.vmID);
-                                    SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
-                                    sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
-                                });
+                                activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.vmID));
                             }).start(),
                             null,
                             null
@@ -299,6 +290,12 @@ public class RomOptionsDialog {
 
             bottomSheetDialog.show();
         }
+    }
+
+    public static void requestRefreshVmList(Activity activity, String vmId) {
+        if (vmId != null) MainConfigs.refreshVmIds.add(vmId);
+        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
+        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
     }
 
     public static void hideOptionsForVmOnly(View view) {

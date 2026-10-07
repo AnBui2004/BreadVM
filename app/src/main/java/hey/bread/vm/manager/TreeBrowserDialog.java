@@ -37,9 +37,10 @@ public class TreeBrowserDialog extends DialogFragment {
     TreeBrowserDialogCallback callback;
     FilePickerSettings settings;
 
-    String currentFolder;
-    String homeFolder;
-    String blockFolder;
+    String currentBranch;
+    String homeBranch;
+    String blockBranch;
+    String blockSecondaryBranch;
     int pickType = -1;
 
     boolean isShowHiddenFile;
@@ -86,7 +87,7 @@ public class TreeBrowserDialog extends DialogFragment {
             }
         });
 
-        adapter.load((homeFolder != null && !homeFolder.trim().isEmpty() ? VmTree.MAIN_BRANCH : homeFolder));
+        adapter.load((homeBranch != null && !homeBranch.trim().isEmpty() ? VmTree.MAIN_BRANCH : homeBranch));
 
         binding.btnHome.setVisibility(View.VISIBLE);
         binding.tvFullPath.setVisibility(View.GONE);
@@ -95,18 +96,18 @@ public class TreeBrowserDialog extends DialogFragment {
             adapter.load(VmTree.MAIN_BRANCH);
         });
         binding.btnUp.setOnClickListener(v -> {
-            upFolder();
+            upLevel();
         });
 
         binding.btnOpenInOtherApp.setVisibility(View.GONE);
 
-        if (pickType == TYPE_FOLDER) {
+        if (pickType == TYPE_BRANCH) {
             binding.btnPick.setVisibility(View.VISIBLE);
 
             binding.btnPick.setOnClickListener(v -> {
                 if (!isAdded()) return;
 
-                if (callback != null) callback.onPicked(currentFolder);
+                if (callback != null) callback.onPicked(currentBranch);
                 dismiss();
             });
         }
@@ -116,8 +117,8 @@ public class TreeBrowserDialog extends DialogFragment {
         return dialog;
     }
 
-    public void setHomeFolder(String path) {
-        homeFolder = new File(path).getAbsolutePath();
+    public void setHomeBranch(String path) {
+        homeBranch = new File(path).getAbsolutePath();
     }
 
     public void browse(Activity activity) {
@@ -126,7 +127,7 @@ public class TreeBrowserDialog extends DialogFragment {
     }
 
     public void browse(Activity activity, String path) {
-        setHomeFolder(path);
+        setHomeBranch(path);
         browse(activity);
     }
 
@@ -137,39 +138,43 @@ public class TreeBrowserDialog extends DialogFragment {
         show(((FragmentActivity) activity).getSupportFragmentManager(), "file_picker");
     }
 
-    public void setBlockFolder(String folder) {
-        blockFolder = folder == null || folder.isEmpty() ? VmTree.MAIN_BRANCH : folder;
+    public void setBlockBranch(String branchId) {
+        blockBranch = branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId;
+    }
+
+    public void setBlockSecondaryBranch(String branchId) {
+        blockSecondaryBranch = branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId;
     }
 
     boolean isLoading;
 
-    private List<DataMainRoms> loadFileList(String folder, String name) {
-        currentFolder = folder;
+    private List<DataMainRoms> loadFileList(String branchId, String name) {
+        currentBranch = branchId;
 
         new Handler(Looper.getMainLooper()).post(() -> binding.btnUp.setVisibility(history.size() > 1 ? View.VISIBLE : View.GONE));
 
-        String folderName = name == null ? (getString(folder == null || folder.isEmpty() || folder.equals(VmTree.MAIN_BRANCH) ? R.string.home : R.string.unknow)) : name;
+        String branchName = name == null ? (getString(branchId == null || branchId.isEmpty() || branchId.equals(VmTree.MAIN_BRANCH) ? R.string.home : R.string.unknow)) : name;
         if (!isBacking) {
             HistoryItem historyItem = new HistoryItem();
-            historyItem.path = folder;
-            historyItem.name = folderName;
+            historyItem.path = branchId;
+            historyItem.name = branchName;
             history.add(historyItem);
         } else {
             isBacking = false;
         }
 
         new Handler(Looper.getMainLooper()).post(() -> {
-            binding.tvTitle.setText(folderName);
-            binding.btnPick.setEnabled(!blockFolder.equals(folder == null || folder.isEmpty() ? VmTree.MAIN_BRANCH : folder));
+            binding.tvTitle.setText(branchName);
+            binding.btnPick.setEnabled(!blockBranch.equals(branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId));
         });
 
-        List<DataMainRoms> list = VmListManager.getAllVm(VmTree.getBranchPath(folder));
+        List<DataMainRoms> list = VmListManager.getAllVm(VmTree.getBranchPath(branchId));
 
         if (list == null || list.isEmpty()) return new ArrayList<>();
 
-        if (pickType == TYPE_FOLDER) {
+        if (pickType == TYPE_BRANCH) {
             for (int i = 0; i < list.size(); i++) {
-                if (!list.get(i).isFolder) {
+                if (!list.get(i).isFolder || list.get(i).vmID.equals(blockSecondaryBranch)) {
                     list.get(i).isEnabled = false;
                 }
             }
@@ -190,8 +195,8 @@ public class TreeBrowserDialog extends DialogFragment {
     }
 
     public static final int BROWSE_MODE = -1;
-    public static final int TYPE_FILE = 0;
-    public static final int TYPE_FOLDER = 1;
+    public static final int TYPE_VM = 0;
+    public static final int TYPE_BRANCH = 1;
     
     public interface TreeBrowserDialogCallback {
         void onPicked(String Id);
@@ -225,7 +230,7 @@ public class TreeBrowserDialog extends DialogFragment {
             TextView text = view.findViewById(R.id.text);
             ImageView icon = view.findViewById(R.id.icon);
             text.setText(data.get(position).itemName);
-            icon.setImageResource(data.get(position).isFolder ? R.drawable.folder_24px : R.drawable.bread_vm_24px);
+            icon.setImageResource(data.get(position).isFolder ? R.drawable.folder_24px : R.drawable.stack_24px);
 
             if (fixTextColor) text.setTextColor(textColor);
 
@@ -310,7 +315,7 @@ public class TreeBrowserDialog extends DialogFragment {
 
     boolean isBacking;
 
-    public boolean upFolder() {
+    public boolean upLevel() {
         isBacking = true;
 
         if (history.size() > 1) {
