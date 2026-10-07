@@ -672,6 +672,7 @@
     <string name="new_folder">New folder</string>
     <string name="new_name">New name</string>
     <string name="rename">Rename</string>
+    <string name="this_name_contains_an_invalid_character">This name contains an invalid character.</string>
     <string name="do_you_want_to_delete_this_folder">Do you want to delete this folder?</string>
     <string name="virtual_machine">Virtual machine</string>
     <string name="cut">Cut</string>

@@ -8,6 +8,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
 import androidx.annotation.NonNull;
@@ -19,6 +20,8 @@ import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogNewFolderBinding;
 
 public class NewFolderDialog extends DialogFragment {
+    final String INVALID_CHARS_REGEX = ".*[\\\\/:*?\"<>|\\x00-\\x1F].*";
+
     DialogNewFolderBinding binding;
     NewFolderDialogCallback callback;
     String oldName;
@@ -52,8 +55,8 @@ public class NewFolderDialog extends DialogFragment {
         }
 
         binding.btnCreate.setOnClickListener(v -> {
-            String folderName = binding.edNewName.getText().toString();
-            if (!folderName.isEmpty()) {
+            String folderName = binding.edNewName.getText().toString().trim();
+            if (isValid(folderName)) {
                 callback.onCreate(folderName);
                 dismiss();
             }
@@ -72,7 +75,7 @@ public class NewFolderDialog extends DialogFragment {
 
             @Override
             public void afterTextChanged(Editable s) {
-                binding.btnCreate.setEnabled(!s.toString().isEmpty() && (oldName == null || !s.toString().equals(oldName)));
+                binding.btnCreate.setEnabled(!s.toString().isEmpty() && isValid(s.toString()) && (oldName == null || !s.toString().equals(oldName)));
             }
         });
 
@@ -87,5 +90,14 @@ public class NewFolderDialog extends DialogFragment {
         }, 400);
 
         return dialog;
+    }
+
+    boolean isValid(String name) {
+        boolean isValid = !name.matches(INVALID_CHARS_REGEX);
+        binding.tvError.setVisibility(!isValid ? View.VISIBLE : View.GONE);
+
+        if (name.isEmpty()) return false;
+        if (name.startsWith(".")) return false;
+        return isValid;
     }
 }

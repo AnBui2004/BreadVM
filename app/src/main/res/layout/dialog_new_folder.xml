@@ -34,8 +34,19 @@
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
                 android:hint="@string/new_name"
+                android:maxLength="25"
                 android:textColor="?attr/colorControlNormal"/>
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/colorError"
+            android:text="@string/this_name_contains_an_invalid_character"
+            android:visibility="gone"
+            tools:visibility="visible"/>
 
         <LinearLayout
             android:layout_width="match_parent"

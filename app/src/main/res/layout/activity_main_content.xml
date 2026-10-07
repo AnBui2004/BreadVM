@@ -46,8 +46,7 @@
                 android:paddingHorizontal="4dp"
                 android:singleLine="true"
                 android:ellipsize="start"
-                android:text="@string/home"
-                android:background="?attr/selectableItemBackground"/>
+                android:text="@string/home"/>
 
             <com.google.android.material.divider.MaterialDivider
                 android:layout_width="match_parent"

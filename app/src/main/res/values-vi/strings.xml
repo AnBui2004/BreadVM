@@ -651,6 +651,7 @@
     <string name="new_folder">Thư mục mới</string>
     <string name="new_name">Tên mới</string>
     <string name="rename">Đổi tên</string>
+    <string name="this_name_contains_an_invalid_character">Tên này đang chứa ký tự không hợp lệ.</string>
     <string name="do_you_want_to_delete_this_folder">Bạn có muốn xoá thư mục này không?</string>
     <string name="virtual_machine">Máy ảo</string>
     <string name="cut">Di chuyển</string>
