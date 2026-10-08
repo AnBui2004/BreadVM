@@ -1,5 +1,6 @@
 package hey.bread.vm.manager;
 
+import android.content.Context;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -10,6 +11,7 @@ import com.google.gson.reflect.TypeToken;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
@@ -17,6 +19,7 @@ import java.util.Objects;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
 
@@ -33,8 +36,7 @@ public class VmTree {
         String vmListJson = FileUtils.readAFile(getBranchPath(branch));
         if (!JSONUtils.isValidFromString(vmListJson)) return false;
 
-        ArrayList<DataMainRoms> vmList = new Gson().fromJson(vmListJson,
-                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
+        ArrayList<DataMainRoms> vmList = getList(branch);
 
         if (vmList == null) return false;
 
@@ -51,10 +53,7 @@ public class VmTree {
         String vmListJson = FileUtils.readAFile(getBranchPath(branch));
         if (!JSONUtils.isValidFromString(vmListJson)) return false;
 
-        Gson gson = new Gson();
-
-        ArrayList<DataMainRoms> vmList = gson.fromJson(vmListJson,
-                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
+        ArrayList<DataMainRoms> vmList = getList(branch);
 
         if (vmList == null) return false;
 
@@ -184,5 +183,155 @@ public class VmTree {
 
     public static String getBranchPath(String branchName) {
         return AppConfig.vmTree + (branchName != null && !branchName.isEmpty() ? branchName : MAIN_BRANCH) + ".json";
+    }
+
+    public static ArrayList<DataMainRoms> getList(String branch) {
+        if (!FileUtils.isFileExists(getBranchPath(branch))) {
+            if (!FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", "[]"))
+                return null;
+        }
+
+        String vmJsonListContent = FileUtils.readAFile(getBranchPath(branch));
+        if (!JSONUtils.isValidFromString(vmJsonListContent)) return new ArrayList<>();
+        return new Gson().fromJson(vmJsonListContent, new TypeToken<ArrayList<DataMainRoms>>() {
+        }.getType());
+    }
+
+    public static ArrayList<DataMainRoms> getSortedList(Context context, String branch) {
+        return sort(context, getList(branch));
+    }
+
+    public static ArrayList<DataMainRoms> getSortedList(Context context, ArrayList<DataMainRoms> list) {
+        return sort(context, list);
+    }
+
+    public static ArrayList<DataMainRoms> sort(Context context, ArrayList<DataMainRoms> list) {
+        if (list == null) return null;
+        if (list.isEmpty()) return list;
+
+        if (SettingsData.sort(context) == AppConfig.SORT_BY_NAME) {
+            Collections.sort(list, (o1, o2) -> {
+                if (o1.itemName == null && o2.itemName == null) return 0;
+                if (o1.itemName == null) return 1;
+                if (o2.itemName == null) return -1;
+
+                return o1.itemName.compareToIgnoreCase(o2.itemName);
+            });
+        }
+
+        Collections.sort(list, (o1, o2) -> {
+            if (o1 == null && o2 == null) return 0;
+            if (o1 == null) return 1;
+            if (o2 == null) return -1;
+            if (o1.pin && !o2.pin) return -1;
+            if (!o1.pin && o2.pin) return 1;
+            if (o1.isFolder && !o2.isFolder) return -1;
+            if (!o1.isFolder && o2.isFolder) return 1;
+
+            return 0;
+        });
+
+        return list;
+    }
+
+    public static int getPinedItemCount(String branch) {
+        int count = 0;
+        List<DataMainRoms> list = getList(branch);
+        if (list == null || list.isEmpty()) return 0;
+        for (DataMainRoms item : list) {
+            if (item.pin) count++;
+        }
+        return count;
+    }
+
+    public static int findPosition(ArrayList<DataMainRoms> list, String vmId) {
+        if (list == null || list.isEmpty()) return -1;
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).vmID.equals(vmId)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static boolean canMoveUp(Context context, String branch, String vmId) {
+        if (SettingsData.sort(context) != AppConfig.SORT_BY_LATEST) return false;
+
+        ArrayList<DataMainRoms> list = getSortedList(context, branch);
+        if (list == null || list.isEmpty()) return false;
+        int position = findPosition(list, vmId);
+        return position > 0 && (list.get(position).pin == list.get(position - 1).pin) && (list.get(position).isFolder == list.get(position - 1).isFolder);
+    }
+
+    public static boolean canMoveDown(Context context, String branch, String vmId) {
+        if (SettingsData.sort(context) != AppConfig.SORT_BY_LATEST) return false;
+
+        ArrayList<DataMainRoms> list = getSortedList(context, branch);
+        if (list == null || list.isEmpty()) return false;
+        int position = findPosition(list, vmId);
+        return position < list.size() - 1 && (list.get(position).pin == list.get(position + 1).pin) && (list.get(position).isFolder == list.get(position + 1).isFolder);
+    }
+
+    public static boolean moveUp(Context context, String branch, String vmId) {
+        if (!canMoveUp(context, branch, vmId)) return false;
+
+        ArrayList<DataMainRoms> list = getList(branch);
+        if (list == null || list.isEmpty()) return false;
+
+        int position = findPosition(list, vmId);
+        if (position < 0) return false;
+
+        ArrayList<DataMainRoms> sortedList = getSortedList(context, list);
+        if (sortedList == null || sortedList.isEmpty()) return false;
+        int positionInSortedList = findPosition(sortedList, vmId);
+        if (positionInSortedList < 0) return false;
+
+        int newPosition = position;
+        DataMainRoms dataItem = list.get(position);
+        while (!VmListManager.isSameVmConfig(sortedList.get(positionInSortedList - 1), dataItem)) {
+            newPosition--;
+
+            if (newPosition < 0) return false;
+
+            DataMainRoms item = list.get(position);
+            list.remove(position);
+            list.add(newPosition, item);
+
+            sortedList = getSortedList(context, list);
+        }
+
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+    }
+
+    public static boolean moveDown(Context context, String branch, String vmId) {
+        if (!canMoveDown(context, branch, vmId)) return false;
+
+        ArrayList<DataMainRoms> list = getList(branch);
+        if (list == null || list.isEmpty()) return false;
+
+        int position = findPosition(list, vmId);
+        if (position < 0) return false;
+
+        ArrayList<DataMainRoms> sortedList = getSortedList(context, list);
+        if (sortedList == null || sortedList.isEmpty()) return false;
+        int positionInSortedList = findPosition(sortedList, vmId);
+        if (positionInSortedList < 0) return false;
+
+        int newPosition = position;
+        DataMainRoms dataItem = list.get(position);
+        while (!VmListManager.isSameVmConfig(sortedList.get(positionInSortedList + 1), dataItem)) {
+            newPosition++;
+
+            if (newPosition > list.size() - 1) return false;
+
+            DataMainRoms item = list.get(position);
+            list.remove(position);
+            list.add(newPosition, item);
+
+            sortedList = getSortedList(context, list);
+        }
+
+        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
 }

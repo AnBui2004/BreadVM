@@ -381,6 +381,7 @@
     <string name="mirror_note">Chọn máy chủ gần bạn nhất để thiết lập nhanh hơn.</string>
     <string name="please_do_not_disconnect_the_network_this_may_take_a_few_minutes">Vui lòng không ngắt kết nối mạng. Quá trình này có thể mất vài phút.</string>
     <string name="something_went_wrong">Có gì đó sai sai</string>
+    <string name="something_went_wrong_please_try_again_later">Có gì đó đã sai, hãy thử lại sau.</string>
     <string name="the_setup_could_not_be_completed_and_below_is_the_log">Quá trình cài đặt không thể hoàn tất và nhật ký lỗi được hiển thị bên dưới.</string>
     <string name="this_option_is_temporarily_unavailable_because_the_server_cannot_be_connected">Tùy chọn này hiện không khả dụng vì không thể kết nối với máy chủ.</string>
     <string name="bread_vm_cannot_run_on_this_device">Bread VM không thể hoạt động trên thiết bị này.</string>
@@ -656,6 +657,8 @@
     <string name="virtual_machine">Máy ảo</string>
     <string name="cut">Di chuyển</string>
     <string name="paste">Dán</string>
+    <string name="move_up">Di chuyển lên</string>
+    <string name="move_down">Di chuyển xuống</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

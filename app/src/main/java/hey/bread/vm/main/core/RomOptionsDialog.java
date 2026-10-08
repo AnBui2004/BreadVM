@@ -125,6 +125,42 @@ public class RomOptionsDialog {
                 bottomSheetDialog.cancel();
             });
 
+            if (VmTree.canMoveUp(activity, MainConfigs.currentBranch, vmConfig.vmID)) {
+                v.findViewById(R.id.ln_move_up).setOnClickListener(v9 -> {
+                    if (!VmTree.moveUp(activity, MainConfigs.currentBranch, vmConfig.vmID)) {
+                        DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
+                        return;
+                    }
+
+                    if (activity instanceof MainActivity mainActivity)
+                        mainActivity.binding.searchview.hide();
+
+                    requestRefreshVmList(activity, null);
+
+                    bottomSheetDialog.cancel();
+                });
+            } else {
+                v.findViewById(R.id.ln_move_up).setVisibility(GONE);
+            }
+
+            if (VmTree.canMoveDown(activity, MainConfigs.currentBranch, vmConfig.vmID)) {
+                v.findViewById(R.id.ln_move_down).setOnClickListener(v9 -> {
+                    if (!VmTree.moveDown(activity, MainConfigs.currentBranch, vmConfig.vmID)) {
+                        DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
+                        return;
+                    }
+
+                    if (activity instanceof MainActivity mainActivity)
+                        mainActivity.binding.searchview.hide();
+
+                    requestRefreshVmList(activity, null);
+
+                    bottomSheetDialog.cancel();
+                });
+            } else {
+                v.findViewById(R.id.ln_move_down).setVisibility(GONE);
+            }
+
             v.findViewById(R.id.ln_edit).setOnClickListener(v3 -> {
                 if (vmConfig.isFolder) {
                     NewFolderDialog newFolderDialog = new NewFolderDialog(vmConfig.itemName, newName -> {

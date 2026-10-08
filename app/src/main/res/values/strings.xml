@@ -393,6 +393,7 @@
     <string name="mirror_note">Choose the mirror closest to you for faster setup.</string>
     <string name="please_do_not_disconnect_the_network_this_may_take_a_few_minutes">Please do not disconnect the network. This may take a few minutes.</string>
     <string name="something_went_wrong">Something went wrong</string>
+    <string name="something_went_wrong_please_try_again_later">Something went wrong, please try again later.</string>
     <string name="the_setup_could_not_be_completed_and_below_is_the_log">The setup could not be completed and below is the log.</string>
     <string name="this_option_is_temporarily_unavailable_because_the_server_cannot_be_connected">This option is temporarily unavailable because the server cannot be connected.</string>
     <string name="bread_vm_cannot_run_on_this_device">Bread VM cannot run on this device.</string>
@@ -677,6 +678,8 @@
     <string name="virtual_machine">Virtual machine</string>
     <string name="cut">Cut</string>
     <string name="paste">Paste</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
 
 
     <!--======================TERMUX STRINGS====================-->
