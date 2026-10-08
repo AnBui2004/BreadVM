@@ -96,9 +96,11 @@ public class VmsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        DataMainRoms dataMainRoms = new DataMainRoms();
-        dataMainRoms.vmID = MainConfigs.currentBranch;
-        MainConfigs.historyBranchLevel.add(dataMainRoms);
+        if (MainConfigs.historyBranchLevel.isEmpty()) {
+            DataMainRoms dataMainRoms = new DataMainRoms();
+            dataMainRoms.vmID = MainConfigs.currentBranch;
+            MainConfigs.historyBranchLevel.add(dataMainRoms);
+        }
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
 
