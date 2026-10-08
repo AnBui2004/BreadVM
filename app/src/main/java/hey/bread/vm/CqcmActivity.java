@@ -13,8 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
 import com.anbui.elephant.verify.ParamNotebookVerifier;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
+
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.PendingCommand;
 import hey.bread.vm.utils.FileUtils;
@@ -22,9 +21,6 @@ import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.TextUtils;
 import hey.bread.vm.utils.UIUtils;
-
-import java.util.HashMap;
-import java.util.Objects;
 
 public class CqcmActivity extends AppCompatActivity {
     private final String TAG = "CqcmActivity";
@@ -64,6 +60,8 @@ public class CqcmActivity extends AppCompatActivity {
             return;
         }
 
+        AppConfig.forceDisableQuickLaunch = true;
+
         if (getIntent().hasExtra("command")) {
             runCommand(getIntent().getStringExtra("command"));
         } else {
@@ -78,30 +76,10 @@ public class CqcmActivity extends AppCompatActivity {
 
         if (JSONUtils.isValidFromFile(AppConfig.romsdatajson)) {
             if (getIntent().hasExtra("content")) {
-                if (getIntent().hasExtra("cqcmcontent")) {
-                    PendingCommand.vmId = getIntent().getStringExtra("vmId");
-                    PendingCommand.vmConfig = getIntent().getStringExtra("content");
-                    PendingCommand.paramsNotebookConfig = getIntent().getStringExtra("cqcmcontent");
-                    PendingCommand.forceCreate = getIntent().getBooleanExtra("forceCreateNew", false);
-                } else {
-                    HashMap<String, Object> mapForCreateNewVM;
-                    String _map;
-
-
-                    if (Objects.requireNonNull(getIntent().getStringExtra("content")).endsWith("}]")) {
-                        _map = Objects.requireNonNull(getIntent().getStringExtra("content")).substring(0, Objects.requireNonNull(getIntent().getStringExtra("content")).length() - 1);
-                    } else {
-                        _map = Objects.requireNonNull(getIntent().getStringExtra("content"));
-                    }
-                    if (JSONUtils.isValidFromString(_map)) {
-                        mapForCreateNewVM = new Gson().fromJson(_map, new TypeToken<HashMap<String, Object>>() {
-                        }.getType());
-                        mapForCreateNewVM.put("vmID", VMManager.startRamdomVMID());
-                        VMManager.addVM(mapForCreateNewVM, -1);
-                    } else {
-                        Toast.makeText(getApplicationContext(), "The data for the new virtual machine is corrupted and cannot be created.", Toast.LENGTH_LONG).show();
-                    }
-                }
+                PendingCommand.vmId = getIntent().getStringExtra("vmId");
+                PendingCommand.vmConfig = getIntent().getStringExtra("content");
+                PendingCommand.paramsNotebookConfig = getIntent().getStringExtra("cqcmcontent");
+                PendingCommand.forceCreate = getIntent().getBooleanExtra("forceCreateNew", false);
             } else {
                 Toast.makeText(getApplicationContext(), "There is no data about the new virtual machine to create.", Toast.LENGTH_LONG).show();
             }

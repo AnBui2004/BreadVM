@@ -318,8 +318,8 @@ public class VmsFragment extends Fragment {
     void updateAddressBar() {
         if (!isAdded()) return;
 
-        if (requireActivity() instanceof MainActivity activity) {
-            requireActivity().runOnUiThread(() -> {
+        requireActivity().runOnUiThread(() -> {
+            if (requireActivity() instanceof MainActivity activity) {
                 if (MainConfigs.historyBranchLevel.size() <= 1) {
                     activity.bindingContent.lnAddressBar.setVisibility(View.GONE);
                     return;
@@ -336,7 +336,14 @@ public class VmsFragment extends Fragment {
 
                 activity.bindingContent.tvAddressBar.setText(path);
                 activity.bindingContent.dvAddressBar.setVisibility(binding.rvRomlist.canScrollVertically(-1) ? View.VISIBLE : View.GONE);
-            });
-        }
+            }
+
+            if (
+                    MainConfigs.historyBranchLevel.size() > 1 &&
+                            MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).vmID.equals(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).vmID)
+            ) {
+                backBranchLevel();
+            }
+        });
     }
 }

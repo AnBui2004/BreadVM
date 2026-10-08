@@ -396,7 +396,7 @@ public class MainActivity extends AppCompatActivity {
                     showBottomBarAndFab();
                 } else if (vmsFragment().backBranchLevel()) {
                     return;
-                } else if (MainSettingsManager.getQuickStart(MainActivity.this)) {
+                } else if (!AppConfig.forceDisableQuickLaunch && MainSettingsManager.getQuickStart(MainActivity.this)) {
                     try {
                         Intent intent = new Intent(Intent.ACTION_MAIN);
                         intent.addCategory(Intent.CATEGORY_HOME);
@@ -406,6 +406,7 @@ public class MainActivity extends AppCompatActivity {
                         finish();
                     }
                 } else {
+                    AppConfig.forceDisableQuickLaunch = false;
                     finish();
                 }
             }

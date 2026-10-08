@@ -86,4 +86,6 @@ public class AppConfig {
 
     public static int SORT_BY_LATEST = 0;
     public static int SORT_BY_NAME = 1;
+
+    public static boolean forceDisableQuickLaunch;
 }
