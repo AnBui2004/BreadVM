@@ -176,16 +176,15 @@ public class BreadVmApplication extends Application {
         AppConfig.appVersion = PackageUtils.getThisVersionName(_context);
         AppConfig.appVersionCode = PackageUtils.getThisVersionCode(_context);
         AppConfig.internalDataDirPath = getFilesDir().getPath() + "/";
-        AppConfig.basefiledir = AppConfig.datadirpath(_context) + "/.qemu/";
+        AppConfig.basefiledir = AppConfig.datadirpath(_context) + AppConfig.basefiledir;
         AppConfig.maindirpath = FileUtils.getExternalFilesDirectory(_context).getPath() + "/";
-        AppConfig.sharedFolder = AppConfig.maindirpath + "SharedFolder/";
-        AppConfig.downloadsFolder = AppConfig.maindirpath + "Downloads/";
-        AppConfig.romsdatajson = AppConfig.maindirpath + "roms-data.json";
-        AppConfig.vmTree = AppConfig.maindirpath + "tree/";
-        AppConfig.vmFolder = AppConfig.maindirpath + "roms/";
-        AppConfig.recyclebin = AppConfig.maindirpath + "RecycleBin/";
-        AppConfig.cvbiFolder = AppConfig.maindirpath + "cvbi/";
-        AppConfig.lastCrashLogPath = AppConfig.internalDataDirPath + "logs/lastcrash.txt";
+        AppConfig.sharedFolder = AppConfig.maindirpath + AppConfig.sharedFolder;
+        AppConfig.romsdatajson = AppConfig.maindirpath + AppConfig.romsdatajson;
+        AppConfig.vmTree = AppConfig.maindirpath + AppConfig.vmTree;
+        AppConfig.vmTreeThumbnail = AppConfig.maindirpath + AppConfig.vmTreeThumbnail;
+        AppConfig.vmFolder = AppConfig.maindirpath + AppConfig.vmFolder;
+        AppConfig.recyclebin = AppConfig.maindirpath + AppConfig.recyclebin;
+        AppConfig.lastCrashLogPath = AppConfig.internalDataDirPath + AppConfig.lastCrashLogPath;
 
         Config.cacheDir = _context.getCacheDir().getAbsolutePath();
         Config.storagedir = Environment.getExternalStorageDirectory().toString();

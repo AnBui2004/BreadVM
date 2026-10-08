@@ -71,21 +71,10 @@ public class SplashActivity extends AppCompatActivity {
             if (!distroDir.mkdirs()) Log.e(TAG, "distro: Directory creation failed!");
         }
 
-        File cvbiDir = new File(FileUtils.getExternalFilesDirectory(this).getPath() + "/cvbi");
-        if (!cvbiDir.exists()) {
-            if (!cvbiDir.mkdirs()) Log.e(TAG, "cvbi: Directory creation failed!");
-        }
-
         File sharedDir = new File(AppConfig.sharedFolder);
         if (!sharedDir.exists()) {
             if (!sharedDir.mkdirs())
                 Log.e(TAG, AppConfig.sharedFolder + ": Directory creation failed!");
-        }
-
-        File downloadsDir = new File(AppConfig.downloadsFolder);
-        if (!downloadsDir.exists()) {
-            if (!downloadsDir.mkdirs())
-                Log.e(TAG, AppConfig.downloadsFolder + ": Directory creation failed!");
         }
 
         File jsonFile = new File(AppConfig.maindirpath

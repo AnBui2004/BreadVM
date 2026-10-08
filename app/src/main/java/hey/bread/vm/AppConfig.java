@@ -29,22 +29,21 @@ public class AppConfig {
     // App config
     public static String datadirpath(Context activity) {
         File f = new File(activity.getExternalFilesDir("data") + "/BreadVM");
-        return activity.getExternalFilesDir("data") + "/VBreadVM";
+        return activity.getExternalFilesDir("data") + "/BreadVM";
         //return FileUtils.getExternalFilesDirectory(activity).getPath();
     }
     public static String internalDataDirPath = "/data/data/hey.bread.vm/files/";
-    public static String basefiledir = "";
+    public static String basefiledir = "/.qemu/";
     public static String maindirpath = "/sdcard/Documents/BreadVM/";
-    public static String recyclebin = maindirpath + "RecycleBin/";
+    public static String recyclebin = maindirpath + "recyclebin/";
     //public static String basefiledir = datadirpath(SplashActivity.activity) + "/.qemu/";
     //public static String maindirpath = FileUtils.getExternalFilesDirectory(SplashActivity.activity).getPath() + "/";
-    public static String sharedFolder = maindirpath + "SharedFolder/";
-    public static String downloadsFolder = maindirpath + "Downloads/";
-    public static String romsdatajson = maindirpath + "roms-data.json";
-    public static String vmTree = maindirpath + "tree/";
-    public static String vmFolder = maindirpath + "roms/";
-    public static String cvbiFolder = maindirpath + "cvbi/";
-    public static String lastCrashLogPath = internalDataDirPath + "logs/lastcrash.txt";
+    public static String sharedFolder = "SharedFolder/";
+    public static String romsdatajson = "roms-data.json";
+    public static String vmTree = "tree/";
+    public static String vmTreeThumbnail = "tree/.thumbnail/";
+    public static String vmFolder = "roms/";
+    public static String lastCrashLogPath = "logs/lastcrash.txt";
 
     public static String neededPkgs() {
         if (DeviceUtils.isArm()) {

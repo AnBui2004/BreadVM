@@ -137,23 +137,6 @@ public class ExportRomActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private void startCreate(Uri uri, String realFolderPath) {
-        /*String cvbiFolder = Objects.requireNonNull(getExternalCacheDir()).getAbsolutePath() + "/cvbi/";
-        File vDir = new File(cvbiFolder);
-        if (!vDir.exists()) {
-            if (!vDir.mkdirs()) {
-                DialogUtils.oneDialog(this,
-                        getString(R.string.oops),
-                        getString(R.string.could_not_create_dir_to_save_cvbi_content),
-                        getString(R.string.ok),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        null,
-                        this::finish
-                );
-            }
-        }*/
-
         String getRomPath = VmFileManager.getPath(current.vmID);
         HashMap<String, Object> vmConfigMap = new HashMap<>();
 
