@@ -139,7 +139,7 @@ public class VmsFragment extends Fragment {
             ProgressDialog progressDialog = new ProgressDialog(requireActivity());
             progressDialog.show();
             executor.execute(() -> {
-                VMManager.startFixRomsDataJson();
+                VmTree.fix(requireActivity(), MainConfigs.currentBranch);
                 if (!isAdded()) return;
                 requireActivity().runOnUiThread(() -> {
                     progressDialog.reset();

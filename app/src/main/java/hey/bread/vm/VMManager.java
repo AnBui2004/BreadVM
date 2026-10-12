@@ -60,7 +60,6 @@ import java.util.Random;
 public class VMManager {
 
     public static final String TAG = "VMManager";
-    public static String pendingDeviceID = "";
     public static String generatedVMId = "";
     public static int restoredVMs = 0;
     public static boolean isKeptSomeFiles = false;
@@ -852,6 +851,7 @@ public class VMManager {
         return isQemuStopedWithError;
     }
 
+    @Deprecated
     public static boolean isRomsDataJsonValid(Boolean _needfix, Activity _context) {
         if (isFileExists(AppConfig.romsdatajson)) {
             if (!JSONUtils.isValidVmList()) {

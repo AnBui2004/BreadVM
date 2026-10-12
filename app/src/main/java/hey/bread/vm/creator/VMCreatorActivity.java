@@ -668,13 +668,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void createNewVM() {
-        if (FileUtils.isFileExists(AppConfig.romsdatajson)) {
-            if (!VMManager.isRomsDataJsonValid(true, this)) {
-                return;
-            }
-        } else {
-            FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
-        }
+        if (!VmTree.checkDataList(this, MainConfigs.currentBranch, true)) return;
 
         if (!VMManager.addVM(current, modify ? VMManager.findVmPotision(current.vmID) : -1)) {
             DialogUtils.oneDialog(

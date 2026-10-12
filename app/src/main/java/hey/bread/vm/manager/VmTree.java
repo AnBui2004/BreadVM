@@ -1,7 +1,13 @@
 package hey.bread.vm.manager;
 
+import android.app.Activity;
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
+
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -13,15 +19,25 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
+import hey.bread.vm.main.core.Event;
+import hey.bread.vm.main.core.MainConfigs;
+import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.SettingsData;
+import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
+import hey.bread.vm.utils.ProgressDialog;
 
 public class VmTree {
     public static final String TAG = "VmTree";
@@ -333,5 +349,94 @@ public class VmTree {
         }
 
         return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+    }
+
+    public static boolean checkDataList(Context context, String branch, boolean showDialog) {
+        if (!JSONUtils.isValidVmList() || !JSONUtils.isValidVmList(FileUtils.readAFile(getBranchPath(branch)))) {
+            if (showDialog) {
+                DialogUtils.twoDialog(context, context.getString(R.string.problem_has_been_detected), context.getString(R.string.need_fix_json_before_create), context.getString(R.string.continuetext), context.getString(R.string.cancel), true, R.drawable.build_24px, true,
+                        () -> {
+                            ProgressDialog progressDialog = new ProgressDialog(context);
+                            progressDialog.show();
+                            new Thread(() -> {
+                                int result = fix(context, branch);
+                                new Handler(Looper.getMainLooper()).post(() -> {
+                                    progressDialog.reset();
+
+                                    VMManager.restoredVMs = result;
+                                    if (context instanceof Activity activity)
+                                        VMManager.fixRomsDataJsonResult(activity);
+
+                                    DataMainRoms dataMainRoms = new DataMainRoms();
+                                    dataMainRoms.vmID = MainConfigs.currentBranch;
+
+                                    SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) context).get(SharedViewModel.class);
+                                    sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));
+                                });
+                            }).start();
+                        },
+                        null, null);
+            }
+
+            return false;
+        }
+
+        return true;
+    }
+
+    public static int fix(Context context, String branch) {
+        String finalBranch = (branch == null || branch.isEmpty()) ? MAIN_BRANCH : branch;
+        if (!JSONUtils.isValidVmList() || finalBranch.equals(MAIN_BRANCH)) {
+            if (!JSONUtils.isValidVmList()) VMManager.startFixRomsDataJson();
+            FileUtils.move(AppConfig.vmTree, AppConfig.vmTree + ".old");
+            FileUtils.copyFile(AppConfig.romsdatajson, getBranchPath());
+            return JSONUtils.isValidVmList(FileUtils.readAFile(getBranchPath())) ? VmListManager.getAllVm(context).size() : -1;
+        }
+
+        File[] listBranchFiles = new File(getBranchPath()).listFiles();
+
+        if (listBranchFiles == null || listBranchFiles.length == 0)
+            return fix(context, MAIN_BRANCH);
+
+        Set<String> availableIds = new HashSet<>();
+        for (File file : listBranchFiles) {
+            if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
+                if (JSONUtils.isValidVmList(FileUtils.readAFile(file.getAbsolutePath()))) {
+                    ArrayList<DataMainRoms> getVmList = getList(file.getName().replace(".json", ""));
+                    if (getVmList != null && !getVmList.isEmpty())
+                        for (DataMainRoms vm : getVmList)
+                            availableIds.add(vm.vmID);
+                } else {
+                    Matcher matcher = Pattern.compile("\"vmID\"\\s*:\\s*\"(.*?)\"").matcher(FileUtils.readAFile(file.getAbsolutePath()));
+                    while (matcher.find()) {
+                        availableIds.add(matcher.group(1));
+                    }
+                }
+            }
+        }
+
+        if (availableIds.isEmpty()) return -1;
+
+        if (!FileUtils.writeToFile(AppConfig.vmTree, finalBranch + ".json", "[]")) return -1;
+
+        for (File file : listBranchFiles) {
+            if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
+                String branchId = file.getName().replace(".json", "");
+                if (!availableIds.contains(branchId) && VmListManager.isValidId(branchId)) {
+                    createFolder(finalBranch, branchId);
+                }
+            }
+        }
+
+        List<DataMainRoms> dataBase = VmListManager.getAllVm(context);
+        if (dataBase == null || dataBase.isEmpty()) return -1;
+
+        for (DataMainRoms vm : dataBase) {
+            if (!availableIds.contains(vm.vmID)) {
+                add(finalBranch, vm);
+            }
+        }
+
+        return JSONUtils.isValidVmList(FileUtils.readAFile(getBranchPath())) ? VmListManager.getAllVm(getBranchPath(finalBranch)).size() : -1;
     }
 }
