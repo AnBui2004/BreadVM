@@ -422,7 +422,7 @@ public class VmTree {
         for (File file : listBranchFiles) {
             if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
                 String branchId = file.getName().replace(".json", "");
-                if (!availableIds.contains(branchId) && VmListManager.isValidId(branchId)) {
+                if (!finalBranch.equals(branchId) && !availableIds.contains(branchId) && VmListManager.isValidId(branchId)) {
                     createFolder(finalBranch, branchId);
                 }
             }
