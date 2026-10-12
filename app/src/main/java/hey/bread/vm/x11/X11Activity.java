@@ -8,6 +8,8 @@ import static android.view.WindowManager.LayoutParams.*;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.ActivityOptions;
+import android.app.AlertDialog;
 import android.app.AppOpsManager;
 import android.app.PictureInPictureParams;
 import android.content.ClipData;
@@ -56,6 +58,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -76,8 +79,15 @@ import hey.bread.vm.x11.utils.KeyInterceptor;
 import hey.bread.vm.x11.utils.TermuxX11ExtraKeys;
 import hey.bread.vm.x11.utils.X11ToolbarViewPager;
 
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.TreeSet;
 
 @SuppressLint("ApplySharedPref")
 @SuppressWarnings({"deprecation", "unused"})
@@ -133,15 +143,146 @@ public class X11Activity extends AppCompatActivity {
         content.invalidate();
     }
 
-    @SuppressLint("StaticFieldLeak")
-    private static X11Activity instance;
+    // "-tag <tag>" windows register here, keyed by tag ("" for the default window). Weakly
+    // held so a window that dies without deregistering isn't pinned in memory.
+    private static final Map<String, WeakReference<X11Activity>> instances = new HashMap<>();
+    private String tag = "";
+    private boolean redirected;
 
-    public X11Activity() {
-        instance = this;
+    /** Redirects a tagged intent that landed on plain X11Activity to X11ActivityTagged. Returns the parsed tag, or null if it relaunched. */
+    private String relaunchAsTaggedIfNeeded(Intent intent, boolean finishSelf) {
+        // Tag comes from the launch Intent's data: either the host of a "termux-x11-window://<tag>"
+        // URI, or a bare schemeless value ("-d <tag>") used as the tag directly.
+        Uri docData = intent.getData();
+        String tag = docData != null && docData.getHost() != null ? docData.getHost()
+                : docData != null && docData.getScheme() == null ? docData.toString() : "";
+
+        if (tag.isEmpty() || this instanceof X11ActivityTagged)
+            return tag;
+
+        if (finishSelf)
+            finish();
+        startTaggedActivity(new Intent(intent));
+        return null;
     }
 
-    public static X11Activity getInstance() {
-        return instance;
+    public String getTag() {
+        return tag;
+    }
+
+    /** The window registered under the given "-tag" argument, or the default window for "". */
+    public static X11Activity getInstance(String tag) {
+        WeakReference<X11Activity> ref = instances.get(tag == null ? "" : tag);
+        return ref != null ? ref.get() : null;
+    }
+
+    /** Whichever window currently has input focus, or null if none does. */
+    public static X11Activity getFocusedInstance() {
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null && a.hasWindowFocus())
+                return a;
+        }
+        return null;
+    }
+
+    /** All windows that are currently alive. */
+    public static List<X11Activity> getInstances() {
+        List<X11Activity> result = new ArrayList<>();
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null)
+                result.add(a);
+        }
+        return result;
+    }
+
+    private void showDisplaysDialog() {
+        Set<String> tagSet = new TreeSet<>();
+        for (Map.Entry<String, WeakReference<X11Activity>> e : instances.entrySet()) {
+            X11Activity a = e.getValue().get();
+            if (a != null && a != this && !e.getKey().isEmpty())
+                tagSet.add(e.getKey());
+        }
+        for (String pendingTag : app.pendingConnections.keySet())
+            if (!pendingTag.isEmpty())
+                tagSet.add(pendingTag);
+        tagSet.remove(tag);
+        if (tagSet.isEmpty()) {
+            Toast.makeText(this, R.string.displays_dialog_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        List<String> tags = new ArrayList<>(tagSet);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.displays_dialog_title)
+                .setItems(tags.toArray(new CharSequence[0]), (dialog, which) -> startTaggedActivity(new Intent().setData(Uri.parse(tags.get(which)))))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Launches (or switches to) the X11ActivityTagged window for the given intent's data. */
+    private void startTaggedActivity(Intent intent) {
+        intent.setClass(this, X11ActivityTagged.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent, freeformActivityOptions());
+    }
+
+    /** ActivityOptions requesting freeform windowing mode. */
+    private static Bundle freeformActivityOptions() {
+        ActivityOptions opts = ActivityOptions.makeBasic();
+        nativeSetLaunchWindowingModeFreeform(opts);
+        return opts.toBundle();
+    }
+
+    /** The focused window, or any window that hasn't been garbage-collected yet, or null if none are alive. */
+    public static X11Activity getFocusedOrAnyInstance() {
+        X11Activity focused = getFocusedInstance();
+        if (focused != null)
+            return focused;
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null)
+                return a;
+        }
+        return null;
+    }
+
+    private final Set<Integer> pressedKeys = new LinkedHashSet<>();
+
+    public void markKeyPressed(int keyCode) {
+        pressedKeys.add(keyCode);
+    }
+
+    public void markKeyReleased(int keyCode) {
+        pressedKeys.remove(keyCode);
+    }
+
+    /** The window that considers the given key code held down, if any. */
+    public static X11Activity getInstanceWithPressedKey(int keyCode) {
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null && a.pressedKeys.contains(keyCode))
+                return a;
+        }
+        return null;
+    }
+
+    /** Whether any window still has a key held down. */
+    public static boolean anyInstanceHasPressedKeys() {
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null && !a.pressedKeys.isEmpty())
+                return true;
+        }
+        return false;
+    }
+
+    public static void clearAllPressedKeys() {
+        for (WeakReference<X11Activity> ref : instances.values()) {
+            X11Activity a = ref.get();
+            if (a != null)
+                a.pressedKeys.clear();
+        }
     }
 
     public AddIn addIn;
@@ -164,6 +305,16 @@ public class X11Activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         app = (BreadVmApplication) getApplication();
+
+        String parsedTag = relaunchAsTaggedIfNeeded(getIntent(), true);
+        if (parsedTag == null) {
+            redirected = true;
+            return;
+        }
+        tag = parsedTag;
+
+        instances.put(tag, new WeakReference<>(this));
+
         prefs = app.getPrefs(this);
         int modeValue = Integer.parseInt(prefs.touchMode.get()) - 1;
         if (modeValue > 2)
@@ -185,6 +336,7 @@ public class X11Activity extends AppCompatActivity {
         }}));
         findViewById(R.id.help_button).setOnClickListener((l) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/termux/termux-x11/blob/master/README.md#running-graphical-applications"))));
         //findViewById(R.id.exit_button).setOnClickListener((l) -> finish());
+        findViewById(R.id.displays_button).setOnClickListener((l) -> showDisplaysDialog());
 
         LorieView lorieView = findViewById(R.id.lorieView);
         View lorieParent = (View) lorieView.getParent();
@@ -243,10 +395,9 @@ public class X11Activity extends AppCompatActivity {
 
         ImeHeightProvider.assistActivity(this);
 
-        if (app.pendingConnection != null) {
-            connectToService(app.pendingConnection);
-            app.pendingConnection = null;
-        }
+        IBinder pendingConnection = app.pendingConnections.remove(tag);
+        if (pendingConnection != null)
+            connectToService(pendingConnection);
 
         if (tryConnect()) {
             final View content = findViewById(android.R.id.content);
@@ -276,6 +427,7 @@ public class X11Activity extends AppCompatActivity {
     protected void onNewIntent(@NonNull Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        relaunchAsTaggedIfNeeded(intent, false);
     }
 
     @Override
@@ -285,7 +437,7 @@ public class X11Activity extends AppCompatActivity {
         handler.removeCallbacks(screenIdleTimeoutCheck);
         if (mInputHandler != null)
             mInputHandler.onDestroy();
-        if (instance == this) instance = null;
+        instances.values().removeIf(ref -> ref.get() == this);
         if (addIn != null) addIn.handleOnDestroy();
         super.onDestroy();
     }
@@ -684,6 +836,8 @@ public class X11Activity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
+        if (redirected)
+            return;
 
         app.onActivityResumed(this);
 
@@ -694,8 +848,22 @@ public class X11Activity extends AppCompatActivity {
         addIn.handleOnResume();
     }
 
+    private static native void nativeSetLaunchWindowingModeFreeform(Object activityOptions);
+
+    static {
+        System.loadLibrary("Xlorie");
+    }
+
+    public static class X11ActivityTagged extends X11Activity {
+    }
+
     @Override
     public void onPause() {
+        if (redirected) {
+            super.onPause();
+            return;
+        }
+
         getLorieView().setKeyboardVisible(false);
 
         orientationListener.disable();
@@ -857,6 +1025,8 @@ public class X11Activity extends AppCompatActivity {
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        if (redirected)
+            return;
 
         if (newConfig.orientation != orientation)
             getLorieView().setKeyboardVisible(false);
@@ -877,7 +1047,7 @@ public class X11Activity extends AppCompatActivity {
         super.onWindowFocusChanged(hasFocus);
         KeyInterceptor.recheck();
         // The system bars come back when the window loses focus.
-        if (hasFocus) {
+        if (hasFocus && !redirected) {
             applyImmersiveMode();
             LorieView.markUserActivity();
             handler.removeCallbacks(screenIdleTimeoutCheck);
@@ -888,6 +1058,9 @@ public class X11Activity extends AppCompatActivity {
     @Override
     public void onUserInteraction() {
         super.onUserInteraction();
+        if (redirected)
+            return;
+
         LorieView.markUserActivity();
         handler.removeCallbacks(screenIdleTimeoutCheck);
         checkScreenIdleTimeout();
@@ -1060,7 +1233,7 @@ public class X11Activity extends AppCompatActivity {
     @Override
     public void onUserLeaveHint() {
         super.onUserLeaveHint();
-        if (!prefs.PIP.get() || !hasPipPermission(this) || !getLorieView().connected())
+        if (redirected || !prefs.PIP.get() || !hasPipPermission(this) || !getLorieView().connected())
             return;
 
         PictureInPictureParams.Builder params = new PictureInPictureParams.Builder();

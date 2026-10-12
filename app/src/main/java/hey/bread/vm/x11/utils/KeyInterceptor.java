@@ -2,7 +2,6 @@ package hey.bread.vm.x11.utils;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
-import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,11 +14,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import hey.bread.vm.x11.X11Activity;
 
-import java.util.LinkedHashSet;
-
 public class KeyInterceptor extends AccessibilityService {
-    LinkedHashSet<Integer> pressedKeys = new LinkedHashSet<>();
-
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static KeyInterceptor self;
     private static boolean launchedAutomatically = false;
@@ -64,7 +59,7 @@ public class KeyInterceptor extends AccessibilityService {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 self.disableSelf();
             }
-            self.pressedKeys.clear();
+            X11Activity.clearAllPressedKeys();
             self = null;
         }
     }
@@ -85,8 +80,8 @@ public class KeyInterceptor extends AccessibilityService {
     }
 
     public static void recheck() {
-        X11Activity a = X11Activity.getInstance();
-        boolean shouldBeEnabled = (a != null && self != null) && (a.hasWindowFocus() || !self.pressedKeys.isEmpty());
+        X11Activity a = X11Activity.getFocusedInstance();
+        boolean shouldBeEnabled = (a != null && self != null) && (a.hasWindowFocus() || X11Activity.anyInstanceHasPressedKeys());
         if (self == null)
             return;
 
@@ -112,23 +107,24 @@ public class KeyInterceptor extends AccessibilityService {
     @Override
     public boolean onKeyEvent(KeyEvent event) {
         boolean ret = false;
-        X11Activity instance = X11Activity.getInstance();
+        X11Activity owner = event.getAction() == KeyEvent.ACTION_UP ? X11Activity.getInstanceWithPressedKey(event.getKeyCode()) : null;
+        X11Activity instance = owner != null ? owner : X11Activity.getFocusedInstance();
 
         if (instance == null)
             return false;
 
         boolean intercept = instance.shouldInterceptKeys();
 
-        if (intercept || (event.getAction() == KeyEvent.ACTION_UP && pressedKeys.contains(event.getKeyCode())))
+        if (intercept || (event.getAction() == KeyEvent.ACTION_UP && owner != null))
             ret = instance.handleKey(event);
 
         if (intercept && event.getAction() == KeyEvent.ACTION_DOWN)
-            pressedKeys.add(event.getKeyCode());
+            instance.markKeyPressed(event.getKeyCode());
         else
             // We should send key releases to activity for the case if user was pressing some keys when Activity lost focus.
             // I.e. if user switched window with Win+Tab or if he was pressing Ctrl while switching activity.
-            if (event.getAction() == KeyEvent.ACTION_UP)
-                pressedKeys.remove(event.getKeyCode());
+            if (event.getAction() == KeyEvent.ACTION_UP && owner != null)
+                owner.markKeyReleased(event.getKeyCode());
 
         recheck();
 

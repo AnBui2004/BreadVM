@@ -45,9 +45,12 @@ import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import hey.bread.vm.crashtracker.CrashHandler;
+import hey.bread.vm.x11.CmdEntryPoint;
 import hey.bread.vm.x11.ICmdEntryInterface;
 import hey.bread.vm.x11.Prefs;
 import hey.bread.vm.x11.X11Activity;
@@ -195,13 +198,12 @@ public class BreadVmApplication extends Application {
     public Prefs builtInPrefs;
     public Prefs secondaryPrefs;
     public NotificationManager notificationManager;
-    public IBinder pendingConnection;
+    public final Map<String, IBinder> pendingConnections = new HashMap<>();
 
     private Notification baseNotification;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener preferencesChangedListener = (__, key) -> {
-        X11Activity activity = X11Activity.getInstance();
-        if (activity != null)
+        for (X11Activity activity : X11Activity.getInstances())
             activity.onPreferencesChanged(key);
     };
 
@@ -270,7 +272,7 @@ public class BreadVmApplication extends Application {
     }
 
     public void refreshNotificationIfShown() {
-        X11Activity activity = X11Activity.getInstance();
+        X11Activity activity = X11Activity.getFocusedOrAnyInstance();
         if (activity == null)
             return;
         for (StatusBarNotification notification : notificationManager.getActiveNotifications())
@@ -287,8 +289,11 @@ public class BreadVmApplication extends Application {
     }
 
     public void onBroadcastReceive(Intent intent) {
-        X11Activity activity = X11Activity.getInstance();
         String action = intent.getAction();
+        String extraTag = ACTION_START.equals(action) || X11Activity.ACTION_STOP.equals(action) || X11Activity.ACTION_CUSTOM.equals(action)
+                ? intent.getStringExtra(CmdEntryPoint.EXTRA_DOCUMENT_TAG) : null;
+        String tag = extraTag == null ? "" : extraTag;
+        X11Activity activity = X11Activity.getInstance(tag);
         if (activity != null)
             activity.prefs = getPrefs(activity);
 
@@ -300,6 +305,7 @@ public class BreadVmApplication extends Application {
                     break;
 
                 IBinder activeService = activity != null && activity.service != null ? activity.service.asBinder() : null;
+                IBinder pendingConnection = pendingConnections.get(tag);
                 boolean sameConnection = binder.equals(activeService) || binder.equals(pendingConnection);
                 if (!sameConnection && ((activeService != null && activeService.isBinderAlive()) || (pendingConnection != null && pendingConnection.isBinderAlive()))) {
                     try {
@@ -314,7 +320,7 @@ public class BreadVmApplication extends Application {
                         binder.linkToDeath(() -> {
                             IBinder deadBinder = binderRef.get();
                             if (deadBinder != null)
-                                onConnectionDied(deadBinder);
+                                onConnectionDied(tag, deadBinder);
                         }, 0);
                     }
                 } catch (RemoteException ignored) {}
@@ -327,7 +333,7 @@ public class BreadVmApplication extends Application {
                         Log.e("BreadVmApplication", "Something went wrong while we extracted connection details from binder.", e);
                     }
                 } else {
-                    pendingConnection = binder;
+                    pendingConnections.put(tag, binder);
                 }
                 break;
             }
@@ -336,8 +342,10 @@ public class BreadVmApplication extends Application {
                     activity.finishAffinity();
                 break;
             case ACTION_PREFERENCES_CHANGED:
-                if (activity != null)
-                    activity.onPreferencesChanged(intent.getStringExtra("key"));
+                for (X11Activity a : X11Activity.getInstances()) {
+                    a.prefs = getPrefs(a);
+                    a.onPreferencesChanged(intent.getStringExtra("key"));
+                }
                 break;
             case X11Activity.ACTION_CUSTOM:
                 Log.d("ACTION_CUSTOM", "action " + intent.getStringExtra("what"));
@@ -348,15 +356,14 @@ public class BreadVmApplication extends Application {
                 break;
         }
 
-        if (activity == null && !ACTION_START.equals(action))
+        if (activity == null && !ACTION_START.equals(action) && !ACTION_PREFERENCES_CHANGED.equals(action))
             Log.w("BreadVmApplication", "Got " + action + " but no X11Activity instance in this process");
     }
 
-    private void onConnectionDied(IBinder binder) {
-        if (pendingConnection == binder)
-            pendingConnection = null;
+    private void onConnectionDied(String tag, IBinder binder) {
+        pendingConnections.remove(tag, binder);
 
-        X11Activity activity = X11Activity.getInstance();
+        X11Activity activity = X11Activity.getInstance(tag);
         if (activity != null && activity.service != null && activity.service.asBinder() == binder)
             activity.disconnectService();
     }

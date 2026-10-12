@@ -103,6 +103,19 @@
                     android:minHeight="10dp" />
 
                 <Button
+                    android:id="@+id/displays_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/displays_button_text"
+                    android:textColor="@android:color/black"
+                    android:backgroundTint="@android:color/white"/>
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="10dp" />
+
+                <Button
                     android:id="@+id/help_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

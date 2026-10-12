@@ -275,6 +275,16 @@
             android:taskAffinity="hey.bread.vm.x11.X11Activity"
             android:windowSoftInputMode="stateHidden|adjustNothing" />
         <activity
+            android:name=".x11.X11Activity$X11ActivityTagged"
+            android:taskAffinity=""
+            android:documentLaunchMode="intoExisting"
+            android:supportsPictureInPicture="true"
+            android:autoRemoveFromRecents="true"
+            android:configChanges="fontScale|orientation|screenSize|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|screenLayout|touchscreen|uiMode|smallestScreenSize|density"
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="stateHidden|adjustNothing"
+            android:exported="false" />
+        <activity
             android:name=".x11.LoriePreferences"
             android:excludeFromRecents="true"
             android:exported="true"

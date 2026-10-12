@@ -20,6 +20,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.hardware.display.DisplayManager;
 import android.hardware.input.InputManager;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Build;
 import android.util.DisplayMetrics;
@@ -36,6 +37,7 @@ import androidx.annotation.IntDef;
 import androidx.core.app.NotificationCompat;
 import androidx.core.math.MathUtils;
 
+import hey.bread.vm.x11.CmdEntryPoint;
 import hey.bread.vm.x11.LoriePreferences;
 import hey.bread.vm.x11.LorieView;
 import hey.bread.vm.x11.X11Activity;
@@ -539,15 +541,20 @@ public class TouchInputHandler {
                     setPackage(ctx.getPackageName());
                     setAction(Intent.ACTION_MAIN);
                 }}, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            case "restart activity":
-                return PendingIntent.getActivity(ctx, requestCode,
-                        Intent.makeRestartActivityTask(new ComponentName(ctx, X11Activity.class)), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            case "restart activity": {
+                X11Activity activity = (X11Activity) ctx;
+                return PendingIntent.getActivity(activity, requestCode,
+                        Intent.makeRestartActivityTask(activity.getComponentName())
+                                .setData(activity.getTag().isEmpty() ? null : Uri.parse(activity.getTag())),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            }
             case "exit":
             case "toggle soft keyboard":
             case "toggle additional key bar":
             case "release pointer and keyboard capture":
                 return PendingIntent.getBroadcast(ctx, requestCode, new Intent(X11Activity.ACTION_CUSTOM) {{
                     putExtra("what", name);
+                    putExtra(CmdEntryPoint.EXTRA_DOCUMENT_TAG, ((X11Activity) ctx).getTag());
                     setPackage(ctx.getPackageName());
                 }}, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             default: return null;
@@ -693,11 +700,6 @@ public class TouchInputHandler {
             }
 
             if (pointerCount == 2 && mSwipePinchDetector.isSwiping()) {
-                if (!(mInputStrategy instanceof InputStrategyInterface.TrackpadInputStrategy)) {
-                    // Ensure the cursor is located at the coordinates of the original event,
-                    // otherwise the target window may not receive the scroll event correctly.
-                    moveCursorToScreenPoint(e1.getX(), e1.getY());
-                }
                 mInputStrategy.onScroll(distanceX, distanceY);
 
                 // Prevent the cursor being moved or flung by the gesture.
