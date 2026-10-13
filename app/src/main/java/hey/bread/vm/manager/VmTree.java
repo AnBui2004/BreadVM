@@ -277,6 +277,7 @@ public class VmTree {
         ArrayList<DataMainRoms> list = getSortedList(context, branch);
         if (list == null || list.isEmpty()) return false;
         int position = findPosition(list, vmId);
+        if (position == -1) return false;
         return position > 0 && (list.get(position).pin == list.get(position - 1).pin) && (list.get(position).isFolder == list.get(position - 1).isFolder);
     }
 
@@ -286,6 +287,7 @@ public class VmTree {
         ArrayList<DataMainRoms> list = getSortedList(context, branch);
         if (list == null || list.isEmpty()) return false;
         int position = findPosition(list, vmId);
+        if (position == -1) return false;
         return position < list.size() - 1 && (list.get(position).pin == list.get(position + 1).pin) && (list.get(position).isFolder == list.get(position + 1).isFolder);
     }
 
