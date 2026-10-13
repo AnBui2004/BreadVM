@@ -705,6 +705,7 @@ public class MainActivity extends AppCompatActivity {
 
     @SuppressLint("NotifyDataSetChanged")
     private void search(String keyword) {
+        String finalKeyword = keyword.toLowerCase().trim();
         Set<String> creatorsTaged = new HashSet<>();
 
         Matcher matcher = Pattern.compile("(?<!\\S)@(\\w+)(?=\\s|$)").matcher(keyword.toLowerCase());
@@ -714,7 +715,6 @@ public class MainActivity extends AppCompatActivity {
                 creatorsTaged.add(matcher.group(1));
         }
 
-        String finalKeyword = keyword.toLowerCase().trim();
         if (finalKeyword.contains("@")) {
             if (finalKeyword.equals("@")) {
                 finalKeyword = "";
@@ -738,7 +738,10 @@ public class MainActivity extends AppCompatActivity {
                                 String romName = (rom.itemName != null) ? rom.itemName : "";
                                 String romKernel = (rom.itemArch != null) ? rom.itemArch : "";
 
-                                return romName.toLowerCase().contains(finalKeyword2) || romKernel.toLowerCase().contains(finalKeyword2);
+                                return (
+                                        romName.toLowerCase().contains(finalKeyword2) ||
+                                                romKernel.toLowerCase().contains(finalKeyword2)
+                                ) && isCreatorTaged(rom.itemArch, creatorsTaged);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -749,7 +752,7 @@ public class MainActivity extends AppCompatActivity {
 
                                 return (romName.toLowerCase().contains(finalKeyword2)
                                         || romKernel.toLowerCase().contains(finalKeyword2))
-                                        && isCreatorTaged(rom, creatorsTaged)
+                                        && isCreatorTaged(rom.creator, creatorsTaged)
                                         && filterSearch(rom.romArch, rom.romKernel,  rom.gui, rom.containsAds);
                             })
                             .collect(Collectors.toList());
@@ -758,8 +761,13 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 if (currentSearchMode == SEARCH_VM) {
                     for (DataMainRoms rom : SharedData.dataVms) {
-                        if (rom.itemName.toLowerCase().contains(finalKeyword) ||
-                                rom.itemArch.toLowerCase().contains(finalKeyword)) {
+                        if (
+                                (
+                                        rom.itemName.toLowerCase().contains(finalKeyword) ||
+                                                rom.itemArch.toLowerCase().contains(finalKeyword)
+                                ) &&
+                                        isCreatorTaged(rom.itemArch, creatorsTaged)
+                        ) {
                             filteredVmsData.add(rom);
                         }
                     }
@@ -767,7 +775,7 @@ public class MainActivity extends AppCompatActivity {
                     for (DataRoms rom : (currentSearchMode == SEARCH_ROM_STORE ? SharedData.dataRomStore : SharedData.dataSoftwareStore)) {
                         if (rom.romName.toLowerCase().contains(finalKeyword) ||
                                 rom.romKernel.toLowerCase().contains(finalKeyword)) {
-                            if (isCreatorTaged(rom, creatorsTaged) && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds)) filteredData.add(rom);
+                            if (isCreatorTaged(rom.creator, creatorsTaged) && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds)) filteredData.add(rom);
                         }
                     }
                 }
@@ -842,14 +850,14 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private static boolean isCreatorTaged(DataRoms rom, Set<String> creatorsTaged) {
+    private static boolean isCreatorTaged(String creator, Set<String> creatorsTaged) {
         if (creatorsTaged.isEmpty()) return true;
 
-        boolean isTaged = creatorsTaged.contains(rom.creator.toLowerCase().replace(" ", ""));
+        boolean isTaged = creatorsTaged.contains(creator.toLowerCase().replace(" ", ""));
 
         if (!isTaged) {
-            for (String creator : creatorsTaged) {
-                if (rom.creator.toLowerCase().replace(" ", "").startsWith(creator)) {
+            for (String creatorTaged : creatorsTaged) {
+                if (creator.toLowerCase().replace(" ", "").startsWith(creatorTaged)) {
                     isTaged = true;
                     break;
                 }
