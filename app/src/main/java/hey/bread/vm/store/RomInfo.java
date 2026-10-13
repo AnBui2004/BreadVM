@@ -29,6 +29,7 @@ import hey.bread.vm.VMManager;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;
 import hey.bread.vm.file.FilePickerDialog;
+import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
@@ -278,14 +279,19 @@ public class RomInfo extends AppCompatActivity {
                 null,
                 null)));
 
-        binding.lnCreator.setOnClickListener((v -> DialogUtils.oneDialog(
+        binding.lnCreator.setOnClickListener((v -> DialogUtils.twoDialog(
                 RomInfo.this,
                 getString(getIntent().hasExtra("isRomInfo") && getIntent().getBooleanExtra("isRomInfo", false) ? R.string.who_created_this_rom : R.string.shared_by),
                 getIntent().getStringExtra("creator") + ".",
-                getString(R.string.ok),
+                getString(R.string.search_with) + " @" + getIntent().getStringExtra("creator").toLowerCase().replace(" ", ""),
+                getString(R.string.close),
                 true,
                 R.drawable.account_circle_24px,
                 true,
+                () -> {
+                    MainActivity.addTagToSearch = getIntent().getStringExtra("creator").toLowerCase().replace(" ", "");
+                    finish();
+                },
                 null,
                 null)));
 

@@ -255,6 +255,7 @@
     <string name="set_arch_universal_note">Bạn nghĩ ở đây có kéo thả? Thử kéo và thả tệp cvbi vào thẻ Nhập thử đi.</string>
     <string name="copy" tools:override="true">Sao chép</string>
     <string name="search">Tìm kiếm</string>
+    <string name="search_with">Tìm kiếm với</string>
     <string name="no_matching_results_found">Ái chà! Sương mù đã tan hết nhưng không có kết quả phù hợp.</string>
     <string name="no_matching_results_found_search_content">Ái chà! Sương mù đã tan hết nhưng không có kết quả phù hợp.\nHãy thử bỏ hoặc thêm các bộ lọc ở dưới.</string>
     <string name="unknow">Không xác định</string>

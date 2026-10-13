@@ -267,6 +267,7 @@
     <string name="set_arch_universal_note">You can drag and drop cvbi file to Import card to import.</string>
     <string name="copy">Copy</string>
     <string name="search">Search</string>
+    <string name="search_with">Search with</string>
     <string name="no_matching_results_found">No matching results found.</string>
     <string name="no_matching_results_found_search_content">No matching results found.\nTry adding or removing the filters below.</string>
     <string name="unknow">Unknown</string>

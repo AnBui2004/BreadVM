@@ -96,7 +96,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -118,6 +117,7 @@ public class MainActivity extends AppCompatActivity {
     public static boolean isNeedRecreate = false;
     public static boolean isOpenHome = false;
     public static boolean isOpenRomStore = false;
+    public static String addTagToSearch;
     public ActivityMainBinding binding;
     public ActivityMainContentBinding bindingContent;
     private VmsSearchAdapter adapterVms;
@@ -539,6 +539,13 @@ public class MainActivity extends AppCompatActivity {
             showBottomBarAndFab();
         }
 
+        if (addTagToSearch != null) {
+            if (!binding.searchview.isShowing()) binding.searchview.show();
+            binding.searchview.setText("@" + addTagToSearch + " " + binding.searchview.getText());
+            binding.searchview.getEditText().setSelection(binding.searchview.getText().length());
+            addTagToSearch = null;
+        }
+
         new Handler(Looper.getMainLooper()).post(() -> DisplaySystem.startTermuxX11(this));
     }
 
@@ -708,11 +715,13 @@ public class MainActivity extends AppCompatActivity {
         String finalKeyword = keyword.toLowerCase().trim();
         Set<String> creatorsTaged = new HashSet<>();
 
-        Matcher matcher = Pattern.compile("(?<!\\S)@(\\w+)(?=\\s|$)").matcher(keyword.toLowerCase());
+        Matcher matcher = Pattern.compile("(?<!\\S)@([\\w.,]+)(?=\\s|$)").matcher(keyword.toLowerCase());
         while (matcher.find()) {
             if (matcher.group(1) != null &&
                     !matcher.group(1).equals("@"))
                 creatorsTaged.add(matcher.group(1));
+
+            Log.d(TAG, "search: " + matcher.group(1));
         }
 
         if (finalKeyword.contains("@")) {
