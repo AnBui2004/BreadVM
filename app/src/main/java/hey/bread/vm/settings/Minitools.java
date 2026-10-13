@@ -233,13 +233,8 @@ public class Minitools extends AppCompatActivity {
     }
 
     private void eraserAllVM() {
-        View progressView = LayoutInflater.from(this).inflate(R.layout.dialog_progress_style, null);
-        TextView progress_text = progressView.findViewById(R.id.progress_text);
-        progress_text.setText(getString(R.string.just_a_moment));
-        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this, R.style.CenteredDialogTheme)
-                .setView(progressView)
-                .setCancelable(false)
-                .create();
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.setText(getString(R.string.just_a_moment));
         progressDialog.show();
 
         new Thread(() -> {
@@ -247,10 +242,12 @@ public class Minitools extends AppCompatActivity {
             MainService.stopService();
             FileUtils.delete(new File(AppConfig.vmFolder));
             FileUtils.delete(new File(AppConfig.recyclebin));
+            FileUtils.delete(new File(AppConfig.vmTree));
             FileUtils.delete(new File(AppConfig.romsdatajson));
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
             FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+            FileUtils.writeToFile(AppConfig.vmTree, "main.json", "[]");
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();
@@ -263,13 +260,8 @@ public class Minitools extends AppCompatActivity {
     }
 
     private void eraserData() {
-        View progressView = LayoutInflater.from(this).inflate(R.layout.dialog_progress_style, null);
-        TextView progress_text = progressView.findViewById(R.id.progress_text);
-        progress_text.setText(getString(R.string.just_a_moment));
-        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this, R.style.CenteredDialogTheme)
-                .setView(progressView)
-                .setCancelable(false)
-                .create();
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.setText(getString(R.string.just_a_moment));
         progressDialog.show();
 
         new Thread(() -> {
@@ -292,13 +284,8 @@ public class Minitools extends AppCompatActivity {
     }
 
     private void eraserSystem() {
-        View progressView = LayoutInflater.from(this).inflate(R.layout.dialog_progress_style, null);
-        TextView progress_text = progressView.findViewById(R.id.progress_text);
-        progress_text.setText(getString(R.string.just_a_moment));
-        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this, R.style.CenteredDialogTheme)
-                .setView(progressView)
-                .setCancelable(false)
-                .create();
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.setText(getString(R.string.just_a_moment));
         progressDialog.show();
 
         new Thread(() -> {
@@ -311,7 +298,7 @@ public class Minitools extends AppCompatActivity {
             FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/usr"));
 
             runOnUiThread(() -> {
-                DialogUtils.safeDismiss(this, progressDialog);
+                progressDialog.dismiss();
                 Intent intent = new Intent();
                 intent.setClass(this, SetupWizard2Activity.class);
                 startActivity(intent);
