@@ -96,8 +96,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class MainActivity extends AppCompatActivity {
@@ -702,7 +705,28 @@ public class MainActivity extends AppCompatActivity {
 
     @SuppressLint("NotifyDataSetChanged")
     private void search(String keyword) {
+        Set<String> creatorsTaged = new HashSet<>();
+
+        Matcher matcher = Pattern.compile("(?<!\\S)@(\\w+)(?=\\s|$)").matcher(keyword.toLowerCase());
+        while (matcher.find()) {
+            if (matcher.group(1) != null &&
+                    !matcher.group(1).equals("@"))
+                creatorsTaged.add(matcher.group(1));
+        }
+
+        String finalKeyword = keyword.toLowerCase().trim();
+        if (finalKeyword.contains("@")) {
+            if (finalKeyword.equals("@")) {
+                finalKeyword = "";
+            } else {
+                for (String creator : creatorsTaged)
+                    finalKeyword = finalKeyword.replace("@" + creator, "").trim();
+            }
+        }
+
         try {
+            String finalKeyword2 = finalKeyword;
+
             // Extract data from JSON and store into ArrayList as class objects
             List<DataMainRoms> filteredVmsData = new ArrayList<>();
             List<DataRoms> filteredData = new ArrayList<>();
@@ -714,7 +738,7 @@ public class MainActivity extends AppCompatActivity {
                                 String romName = (rom.itemName != null) ? rom.itemName : "";
                                 String romKernel = (rom.itemArch != null) ? rom.itemArch : "";
 
-                                return romName.toLowerCase().contains(keyword.toLowerCase()) || romKernel.toLowerCase().contains(keyword.toLowerCase());
+                                return romName.toLowerCase().contains(finalKeyword2) || romKernel.toLowerCase().contains(finalKeyword2);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -723,8 +747,10 @@ public class MainActivity extends AppCompatActivity {
                                 String romName = (rom.romName != null) ? rom.romName : "";
                                 String romKernel = (rom.romKernel != null) ? rom.romKernel : "";
 
-                                return (romName.toLowerCase().contains(keyword.toLowerCase())
-                                        || romKernel.toLowerCase().contains(keyword.toLowerCase())) && filterSearch(rom.romArch, rom.romKernel,  rom.gui, rom.containsAds);
+                                return (romName.toLowerCase().contains(finalKeyword2)
+                                        || romKernel.toLowerCase().contains(finalKeyword2))
+                                        && isCreatorTaged(rom, creatorsTaged)
+                                        && filterSearch(rom.romArch, rom.romKernel,  rom.gui, rom.containsAds);
                             })
                             .collect(Collectors.toList());
                 }
@@ -732,16 +758,16 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 if (currentSearchMode == SEARCH_VM) {
                     for (DataMainRoms rom : SharedData.dataVms) {
-                        if (rom.itemName.toLowerCase().contains(keyword.toLowerCase()) ||
-                                rom.itemArch.toLowerCase().contains(keyword.toLowerCase())) {
+                        if (rom.itemName.toLowerCase().contains(finalKeyword) ||
+                                rom.itemArch.toLowerCase().contains(finalKeyword)) {
                             filteredVmsData.add(rom);
                         }
                     }
                 } else {
                     for (DataRoms rom : (currentSearchMode == SEARCH_ROM_STORE ? SharedData.dataRomStore : SharedData.dataSoftwareStore)) {
-                        if (rom.romName.toLowerCase().contains(keyword.toLowerCase()) ||
-                                rom.romKernel.toLowerCase().contains(keyword.toLowerCase())) {
-                            if (filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds)) filteredData.add(rom);
+                        if (rom.romName.toLowerCase().contains(finalKeyword) ||
+                                rom.romKernel.toLowerCase().contains(finalKeyword)) {
+                            if (isCreatorTaged(rom, creatorsTaged) && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds)) filteredData.add(rom);
                         }
                     }
                 }
@@ -814,6 +840,23 @@ public class MainActivity extends AppCompatActivity {
                 adapterSoftwareStore.submitList(listSearchData);
             }
         }
+    }
+
+    private static boolean isCreatorTaged(DataRoms rom, Set<String> creatorsTaged) {
+        if (creatorsTaged.isEmpty()) return true;
+
+        boolean isTaged = creatorsTaged.contains(rom.creator.toLowerCase().replace(" ", ""));
+
+        if (!isTaged) {
+            for (String creator : creatorsTaged) {
+                if (rom.creator.toLowerCase().replace(" ", "").startsWith(creator)) {
+                    isTaged = true;
+                    break;
+                }
+            }
+        }
+
+        return isTaged;
     }
 
     private final String SEARCH_ARCH_X86_64_TAG = "X86_64";
