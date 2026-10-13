@@ -19,7 +19,6 @@ import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
@@ -49,7 +48,6 @@ import hey.bread.terminal.Terminal2;
 import org.jetbrains.annotations.Contract;
 
 import java.io.File;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -510,6 +508,7 @@ public class VMManager {
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
         JsonArray arr = JsonParser.parseString(FileUtils.readAFile(AppConfig.romsdatajson)).getAsJsonArray();
+        JsonArray arrMainBranch = JsonParser.parseString(FileUtils.readAFile(VmTree.getBranchPath())).getAsJsonArray();
         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
@@ -520,20 +519,24 @@ public class VMManager {
                     if (isVMHidden(f.getAbsolutePath()))
                         unHideVM(f.getAbsolutePath());
                     arr.add(JsonParser.parseString(vmConfig));
+                    arrMainBranch.add(JsonParser.parseString(vmConfig));
                     restoredVms.add(f.getName().replaceAll("_", ""));
                 }
             }
         }
 
         String finalvmList = new Gson().toJson(arr);
+        String mainBranchList = new Gson().toJson(arrMainBranch);
 
         for (int i = 0; i < restoredVms.size(); i++) {
             if (finalvmList.contains(VmFileManager.getPathHide(restoredVms.get(i)))) {
                 finalvmList = VmFileManager.replaceToShow(restoredVms.get(i), finalvmList);
+                mainBranchList = VmFileManager.replaceToShow(restoredVms.get(i), mainBranchList);
             }
         }
 
         FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", finalvmList);
+        FileUtils.writeToFile(AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json", mainBranchList);
         return restoredVms.size();
     }
 
