@@ -77,7 +77,7 @@ public class VmActions {
         vmConfig.fdb = vmConfig.fdb.replace(mainVMFolder, newVMFolder);
         vmConfig.itemExtra = vmConfig.itemExtra.replace(mainVMFolder, newVMFolder);
 
-        if (VMManager.addVM(vmConfig, -1)) {
+        if (VMManager.addVM(vmConfig, -1) && VmTree.add(MainConfigs.currentBranch, vmConfig)) {
             return true;
         } else {
             FileUtils.delete(newVMFolder);
