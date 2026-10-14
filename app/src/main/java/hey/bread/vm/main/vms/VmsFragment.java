@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Environment;
@@ -130,6 +131,11 @@ public class VmsFragment extends Fragment {
                 }
             }
         });
+
+        VmsDropCallback callback = new VmsDropCallback(requireActivity(), vmsHomeAdapter);
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
+        itemTouchHelper.attachToRecyclerView(binding.rvRomlist);
+        vmsHomeAdapter.setItemTouchHelper(itemTouchHelper);
 
         binding.bnRomstore.setOnClickListener(v -> sharedViewModel.openRomStore.setValue(new Event<>(true)));
 

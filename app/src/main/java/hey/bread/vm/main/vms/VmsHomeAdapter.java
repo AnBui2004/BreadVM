@@ -2,6 +2,7 @@ package hey.bread.vm.main.vms;
 
 import android.app.Activity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -12,6 +13,7 @@ import androidx.cardview.widget.CardView;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -43,6 +45,16 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private final LayoutInflater inflater;
     private final List<DataMainRoms> data;
 
+    public DataMainRoms getItem(int position) {
+        if (position < 0 || position >= data.size()) return null;
+        return data.get(position);
+    }
+
+    ItemTouchHelper itemTouchHelper;
+    public void setItemTouchHelper(ItemTouchHelper itemTouchHelper) {
+        this.itemTouchHelper = itemTouchHelper;
+    }
+
     public VmsHomeAdapter(Activity activity, List<DataMainRoms> data) {
         this.activity = activity;
         inflater = LayoutInflater.from(activity);
@@ -63,6 +75,10 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         int position = holder.getBindingAdapterPosition();
         if (position == RecyclerView.NO_POSITION) return;
+
+        holder.itemView.setAlpha(1);
+        holder.itemView.setTranslationX(0);
+        holder.itemView.setTranslationY(0);
 
         // Get current position of item in recyclerview to bind data and assign values from list
         final MyHolder myHolder = (MyHolder) holder;
@@ -140,7 +156,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
-        myHolder.pin.setVisibility(current.pin ? View.VISIBLE : View.GONE);
+        myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.drag_indicator_24px);
 
         myHolder.cdRoms.setOnLongClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
@@ -148,6 +164,16 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             RomOptionsDialog.show(activity, current);
             return true;
+        });
+
+        myHolder.pin.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                if (itemTouchHelper != null) {
+                    itemTouchHelper.startDrag(holder);
+                    return true;
+                }
+            }
+            return false;
         });
     }
 
