@@ -1,6 +1,7 @@
 package hey.bread.vm.main.vms;
 
 import android.content.Context;
+import android.graphics.Canvas;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
@@ -18,10 +19,25 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     Context context;
     final VmsHomeAdapter adapter;
     RecyclerView.ViewHolder targetViewHolder = null;
+    boolean isOverflowTopEdge = false;
 
     public VmsDropCallback(Context context, VmsHomeAdapter adapter) {
         this.context = context;
         this.adapter = adapter;
+    }
+
+    @Override
+    public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView,
+                            @NonNull RecyclerView.ViewHolder viewHolder,
+                            float dX, float dY, int actionState, boolean isCurrentlyActive) {
+        super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+
+        if (isCurrentlyActive) {
+            float currentTop = viewHolder.itemView.getTop() + dY;
+            int viewHeight = viewHolder.itemView.getHeight();
+            float centerY = currentTop + (viewHeight / 2f);
+            isOverflowTopEdge = centerY < 0;
+        }
     }
 
     @Override
@@ -49,13 +65,24 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
         super.clearView(recyclerView, viewHolder);
 
-        if (targetViewHolder != null) {
-            int fromPosition = viewHolder.getAbsoluteAdapterPosition();
+        int fromPosition = viewHolder.getAbsoluteAdapterPosition();
+        DataMainRoms itemFrom = adapter.getItem(fromPosition);
+
+        if (isOverflowTopEdge) {
+            if (!MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && MainConfigs.historyBranchLevel.size() > 1) {
+                viewHolder.itemView.animate().alpha(0).translationY(recyclerView.getHeight() * -1).alpha(0f).setDuration(200).withEndAction(() -> {
+                    if (!VmTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).vmID)) {
+                        viewHolder.itemView.animate().alpha(1).translationX(0).translationY(0).setDuration(200).start();
+                    }
+                    requestRefreshVmList(itemFrom.vmID);
+                }).start();
+            }
+
+            isOverflowTopEdge = false;
+        } else if (targetViewHolder != null) {
             int toPosition = targetViewHolder.getAbsoluteAdapterPosition();
 
             if (fromPosition != RecyclerView.NO_POSITION && toPosition != RecyclerView.NO_POSITION) {
-
-                DataMainRoms itemFrom = adapter.getItem(fromPosition);
                 DataMainRoms itemTo = adapter.getItem(toPosition);
                 if (itemTo.isFolder) {
                     float currentCenterX = viewHolder.itemView.getX() + (viewHolder.itemView.getWidth() / 2f);
@@ -72,14 +99,18 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
                             viewHolder.itemView.animate().alpha(1).translationX(0).translationY(0).setDuration(200).start();
                         }
 
-                        MainConfigs.refreshVmIds.add(itemFrom.vmID);
-                        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) context).get(SharedViewModel.class);
-                        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+                        requestRefreshVmList(itemFrom.vmID);
                     }).start();
                 }
             }
 
             targetViewHolder = null;
         }
+    }
+
+    void requestRefreshVmList(String vmId) {
+        if (vmId != null) MainConfigs.refreshVmIds.add(vmId);
+        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) context).get(SharedViewModel.class);
+        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
     }
 }
