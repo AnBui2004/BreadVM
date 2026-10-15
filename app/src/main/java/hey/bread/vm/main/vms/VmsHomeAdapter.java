@@ -79,6 +79,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         holder.itemView.setAlpha(1);
         holder.itemView.setTranslationX(0);
         holder.itemView.setTranslationY(0);
+        holder.itemView.setScaleY(1);
+        holder.itemView.setScaleX(1);
 
         // Get current position of item in recyclerview to bind data and assign values from list
         final MyHolder myHolder = (MyHolder) holder;
@@ -156,7 +158,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
-        myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.drag_indicator_24px);
+        myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.fiber_manual_record_24px);
 
         myHolder.cdRoms.setOnLongClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
