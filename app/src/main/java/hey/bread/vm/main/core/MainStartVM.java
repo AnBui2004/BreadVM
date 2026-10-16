@@ -21,11 +21,13 @@ import hey.bread.vm.VMManager;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.VmServiceManager;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ExternalVNCSettingsActivity;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
@@ -370,7 +372,7 @@ public class MainStartVM {
         String finalCommand;
 
         try {
-            finalCommand = VMManager.addAudioDevWav(vmID, String.format(runCommandFormat, env));
+            finalCommand = ParamManager.addAudioDevWav(vmID, String.format(runCommandFormat, env));
         } catch (SecurityException e) {
             if (context instanceof Activity activity) {
                 if (!activity.isFinishing() && !activity.isDestroyed())
@@ -380,6 +382,7 @@ public class MainStartVM {
             return;
         }
 
+        String vmCommand = finalCommand;
         finalCommand = "echo ===== COMMAND =====\necho\necho '" + finalCommand.replace("'", "\"") + "'\necho\necho ===== LOGS =====\necho\n" + finalCommand + cleanUpCommand;
 
         if (MainSettingsManager.getVmUi(context).equals("X11")) {
@@ -491,6 +494,8 @@ public class MainStartVM {
                             }
 
                             QmpSender.resume();
+
+                            RunManager.addCommand(vmID, vmCommand);
 
                             if (MainSettingsManager.getVmUi(context).equals("VNC")) {
                                 if (MainSettingsManager.getVncExternal(context)) {

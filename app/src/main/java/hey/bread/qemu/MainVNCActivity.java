@@ -64,11 +64,13 @@ import hey.bread.vm.databinding.SendKeyDialogBinding;
 
 import hey.bread.vm.VMManager;
 import hey.bread.vm.logger.LoggerDialog;
+import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VNCKeyManager;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmControllerDialog;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -232,7 +234,7 @@ public class MainVNCActivity extends VncCanvasActivity {
 
         isPinchToZoom = MainSettingsManager.getVncPinchToZoom(this);
 
-        ConnectionBean.useLocalCursor = MainSettingsManager.getShowVirtualMouse(this) || VMManager.isNeedUseVirtualMouse();
+        ConnectionBean.useLocalCursor = MainSettingsManager.getShowVirtualMouse(this) || ParamManager.isNeedUseVirtualMouse(RunManager.getCommand(Config.vmID));
 
         scaleDetector = new ScaleGestureDetector(this, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override

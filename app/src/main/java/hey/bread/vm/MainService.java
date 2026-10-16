@@ -19,6 +19,7 @@ import androidx.core.app.NotificationCompat;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.manager.VmServiceManager;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.ClipboardUltils;
@@ -84,6 +85,7 @@ public class MainService extends Service {
         if (intent != null && Objects.equals(intent.getAction(), STOP_ACTION)) {
             new Thread(() -> {
                 VMManager.killallqemuprocesses(this);
+                RunManager.clear();
                 UsbKeeper.release();
                 new Handler(Looper.getMainLooper()).post(() -> {
                     stopForeground(true);
@@ -147,6 +149,7 @@ public class MainService extends Service {
                     });
                 }
 
+                RunManager.removeCommand(vmId);
                 UsbKeeper.release(vmId);
                 VmServiceManager.stopService(context);
             }
@@ -174,6 +177,10 @@ public class MainService extends Service {
                     DialogUtils.twoDialog(context, activity.getString(R.string.something_went_wrong), exception.getMessage(), context.getString(R.string.copy), context.getString(R.string.close), true, R.drawable.round_terminal_24, true,
                             () -> ClipboardUltils.copyToClipboard(context, exception.getMessage()), null, null);
                 });
+
+                RunManager.removeCommand(vmId);
+                UsbKeeper.release(vmId);
+                VmServiceManager.stopService(context);
             }
         });
     }

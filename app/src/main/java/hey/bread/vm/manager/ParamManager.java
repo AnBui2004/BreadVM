@@ -1,6 +1,7 @@
 package hey.bread.vm.manager;
 
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.main.vms.DataMainRoms;
 
 import java.util.regex.Pattern;
@@ -41,5 +42,33 @@ public class ParamManager {
                         vmConfigs.keyboard == (vmConfigs.itemArch.equals(MainSettingsManager.ARM64_ARCH) ? 0 : 1)
                 ) &&
                         !hasUsb(vmConfigs.itemExtra);
+    }
+
+    public static boolean isNeedUseVirtualMouse(String param) {
+        return param.contains("-vga qxl") ||
+                param.contains("-vga virtio") ||
+                param.contains("-device qxl-vga") ||
+                param.contains("-device virtio-vga") ||
+                param.contains("-device virtio-gpu");
+    }
+
+    public static String addAudioDevWav(String vmID, String param) {
+        final long audioDevId = System.currentTimeMillis();
+        final String audioDevParam = ",audiodev=audiodev" + audioDevId + " -audiodev wav,id=audiodev" + audioDevId + ",out.frequency=48000,path=" + VmFileManager.getAudioRaw(BreadVmApplication.getContext(), vmID);
+        String result = param;
+        if (param.startsWith("-device hda-duplex ") || param.contains(" -device hda-duplex ") || param.endsWith(" -device hda-duplex")) {
+            result = result.replaceFirst(" -device hda-duplex", " -device hda-duplex" + audioDevParam);
+        } else if (param.startsWith("-device cs4231a ") || param.contains(" -device cs4231a ") || param.endsWith(" -device cs4231a")) {
+            result = result.replaceFirst(" -device cs4231a", " -device cs4231a" + audioDevParam);
+        } else if (param.startsWith("-device ac97 ") || param.contains(" -device ac97 ") || param.endsWith(" -device ac97")) {
+            result = result.replaceFirst(" -device ac97", " -device ac97" + audioDevParam);
+        } else if (param.startsWith("-device es1370 ") || param.contains(" -device es1370 ") || param.endsWith(" -device es1370")) {
+            result = result.replaceFirst(" -device es1370", " -device es1370" + audioDevParam);
+        } else if (param.startsWith("-device sb16 ") || param.contains(" -device sb16 ") || param.endsWith(" -device sb16")) {
+            result = result.replaceFirst(" -device sb16", " -device sb16" + audioDevParam);
+        } else if (param.startsWith("-device adlib ") || param.contains(" -device adlib ") || param.endsWith(" -device adlib")) {
+            result = result.replaceFirst(" -device adlib", " -device adlib" + audioDevParam);
+        }
+        return result;
     }
 }
