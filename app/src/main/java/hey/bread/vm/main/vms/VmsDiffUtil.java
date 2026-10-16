@@ -3,7 +3,7 @@ package hey.bread.vm.main.vms;
 import androidx.recyclerview.widget.DiffUtil;
 
 import hey.bread.vm.main.core.MainConfigs;
-import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.database.VmListManager;
 
 import java.util.List;
 

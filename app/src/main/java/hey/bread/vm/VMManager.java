@@ -19,10 +19,8 @@ import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.google.gson.JsonSyntaxException;
-import com.google.gson.reflect.TypeToken;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.QmpClient;
@@ -32,11 +30,12 @@ import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.DatabaseCenter;
+import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmActions;
-import hey.bread.vm.manager.VmListManager;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.settings.X11DisplaySettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -50,7 +49,6 @@ import org.jetbrains.annotations.Contract;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -58,7 +56,6 @@ import java.util.Random;
 public class VMManager {
 
     public static final String TAG = "VMManager";
-    public static String generatedVMId = "";
     public static int restoredVMs = 0;
     public static boolean isKeptSomeFiles = false;
     public static boolean isQemuStopedWithError = false;
@@ -66,250 +63,8 @@ public class VMManager {
     public static String latestUnsafeCommandReason = "";
     public static String lastQemuCommand = "";
 
-    public static DataMainRoms getVMConfig(int position) {
-        JsonArray arr = JsonParser.parseString(FileUtils.readAFile(AppConfig.romsdatajson)).getAsJsonArray();
-        if (arr.isEmpty()) return new DataMainRoms();
-        return new Gson().fromJson(arr.get(position), DataMainRoms.class);
-    }
-
-    public static boolean isVMExist(String vmId) {
-        String vmJsonListContent = FileUtils.readAFile(AppConfig.romsdatajson);
-
-        if (!JSONUtils.isValidFromString(vmJsonListContent) || vmId.isEmpty()) return false;
-
-        ArrayList<HashMap<String, Object>> vmList;
-
-        try {
-            vmList = new Gson().fromJson(vmJsonListContent, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-            }.getType());
-        } catch (JsonSyntaxException e) {
-            return JSONUtils.isValidFromFile(VmFileManager.getConfigFile(vmId));
-        }
-
-        if (vmList == null) return false;
-
-        for (int _repeat = 0; _repeat < vmList.size(); _repeat++) {
-            if (vmList.get(_repeat).containsKey("vmID")
-                    && Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(vmId)) {
-                Log.i(TAG, "isVMExist: " + vmId + " - YES.");
-                return true;
-            }
-        }
-
-        Log.i(TAG, "isVMExist: " + vmId + " - NO.");
-        return false;
-    }
-
     public static int findVmPotision(String vmId) {
-        String vmJsonListContent = FileUtils.readAFile(AppConfig.romsdatajson);
-
-        if (!JSONUtils.isValidFromString(vmJsonListContent) || vmId.isEmpty()) return -1;
-
-        ArrayList<HashMap<String, Object>> vmList;
-
-        try {
-            vmList = new Gson().fromJson(vmJsonListContent, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-            }.getType());
-        } catch (JsonSyntaxException e) {
-            return -1;
-        }
-
-        if (vmList == null) return -1;
-
-        for (int _repeat = 0; _repeat < vmList.size(); _repeat++) {
-            if (vmList.get(_repeat).containsKey("vmID")
-                    && Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(vmId)) {
-                Log.i(TAG, "findVmPotision: " + vmId + " - YES.");
-                return _repeat;
-            }
-        }
-
-        Log.i(TAG, "findVmPotision: " + vmId + " - NO.");
-        return -1;
-    }
-
-    public static boolean addToVMList(String vmConfigJson, String vmID) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson) || !JSONUtils.isValidFromString(vmConfigJson))
-            return false;
-
-        ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(vmListJson, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-        }.getType());
-
-        if (vmList == null) return false;
-
-        HashMap<String, Object> vmConfigMap = new Gson().fromJson(vmConfigJson, new TypeToken<HashMap<String, Object>>() {
-        }.getType());
-
-        if (!vmID.isEmpty()) {
-            generatedVMId = vmID;
-            vmConfigMap.put("vmID", generatedVMId);
-        }
-
-        vmList.add(0, vmConfigMap);
-        return writeToVMList(new Gson().toJson(vmList)) &&
-                writeToVMConfig(Objects.requireNonNull(vmConfigMap.get("vmID")).toString(), new Gson().toJson(vmConfigMap));
-    }
-
-    public static boolean addToVMList(DataMainRoms vmConfig, String vmID) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson)) return false;
-
-        ArrayList<DataMainRoms> vmList = new Gson().fromJson(vmListJson,
-                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
-
-        if (vmList == null) return false;
-
-        if (!vmID.isEmpty()) {
-            generatedVMId = vmID;
-            vmConfig.vmID = generatedVMId;
-        }
-
-        vmList.add(0, vmConfig);
-        return writeToVMList(new Gson().toJson(vmList)) &&
-                writeToVMConfig(vmConfig.vmID, new Gson().toJson(vmConfig));
-    }
-
-    public static boolean addToVMList(HashMap<String, Object> vmConfigMap, String vmID) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson)) return false;
-
-        ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(vmListJson, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-        }.getType());
-
-        if (vmList == null) return false;
-
-        if (!vmID.isEmpty()) {
-            generatedVMId = vmID;
-            vmConfigMap.put("vmID", generatedVMId);
-        }
-
-        vmList.add(0, vmConfigMap);
-        return writeToVMList(new Gson().toJson(vmList)) &&
-                writeToVMConfig(Objects.requireNonNull(vmConfigMap.get("vmID")).toString(), new Gson().toJson(vmConfigMap));
-    }
-
-    public static boolean replaceToVMList(int postion, String vmId, String vmConfigJson) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson) || !JSONUtils.isValidFromString(vmConfigJson))
-            return false;
-
-        int finalPosition = postion;
-        ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(vmListJson, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-        }.getType());
-
-        if (vmList == null) return false;
-
-        HashMap<String, Object> vmConfigMap = new Gson().fromJson(vmConfigJson, new TypeToken<HashMap<String, Object>>() {
-        }.getType());
-
-        if (postion == -1) {
-            for (int _repeat = 0; _repeat < vmList.size(); _repeat++) {
-                if (vmList.get(_repeat).containsKey("vmID")
-                        && ((!vmId.isEmpty() && Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(vmId)) || Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(Objects.requireNonNull(vmConfigMap.get("vmID")).toString()))) {
-                    finalPosition = _repeat;
-                    break;
-                }
-            }
-        }
-
-        if (finalPosition >= 0 && finalPosition < vmList.size()) {
-            vmList.set(finalPosition, vmConfigMap);
-        } else {
-            return false;
-        }
-
-        return writeToVMList(new Gson().toJson(vmList)) &&
-                writeToVMConfig(Objects.requireNonNull(vmConfigMap.get("vmID")).toString(), new Gson().toJson(vmConfigMap));
-    }
-
-    public static boolean replaceToVMList(int position, String vmId, DataMainRoms vmConfig) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson)) return false;
-
-        Gson gson = new Gson();
-        int finalPosition = position;
-
-        ArrayList<DataMainRoms> vmList = gson.fromJson(vmListJson,
-                new TypeToken<ArrayList<DataMainRoms>>() {}.getType());
-
-        if (vmList == null) return false;
-
-        if (position == -1) {
-            for (int i = 0; i < vmList.size(); i++) {
-                DataMainRoms item = vmList.get(i);
-                if ((!vmId.isEmpty() && item.vmID.equals(vmId)) || item.vmID.equals(vmConfig.vmID)) {
-                    finalPosition = i;
-                    break;
-                }
-            }
-        }
-
-        if (finalPosition >= 0 && finalPosition < vmList.size()) {
-            vmList.set(finalPosition, vmConfig);
-        } else {
-            return false;
-        }
-
-        return writeToVMList(gson.toJson(vmList)) &&
-                writeToVMConfig(vmConfig.vmID, gson.toJson(vmConfig));
-    }
-
-    public static boolean replaceToVMList(int postion, String vmId, HashMap<String, Object> vmConfigMap) {
-        String vmListJson = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidFromString(vmListJson)) return false;
-
-        int finalPosition = postion;
-        ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(vmListJson, new TypeToken<ArrayList<HashMap<String, Object>>>() {
-        }.getType());
-
-        if (vmList == null) return false;
-
-        if (postion == -1) {
-            for (int _repeat = 0; _repeat < vmList.size(); _repeat++) {
-                if (vmList.get(_repeat).containsKey("vmID")
-                        && ((!vmId.isEmpty() && Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(vmId)) || Objects.requireNonNull(vmList.get(_repeat).get("vmID")).toString().equals(Objects.requireNonNull(vmConfigMap.get("vmID")).toString()))) {
-                    finalPosition = _repeat;
-                    break;
-                }
-            }
-        }
-
-        if (finalPosition >= 0 && finalPosition < vmList.size()) {
-            vmList.set(finalPosition, vmConfigMap);
-        } else {
-            return false;
-        }
-
-        return writeToVMList(new Gson().toJson(vmList)) &&
-                writeToVMConfig(Objects.requireNonNull(vmConfigMap.get("vmID")).toString(), new Gson().toJson(vmConfigMap));
-    }
-
-    public static boolean writeToVMList(String content) {
-        return FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", content);
-    }
-
-    public static boolean writeToVMConfig(String vmID, String content) {
-        if (!VmListManager.isValidId(vmID)) return false;
-
-        return FileUtils.writeToFile(AppConfig.maindirpath + "/roms/" + vmID, "rom-data.json", content.replace("\\u003d", "=")) &&
-                FileUtils.writeToFile(AppConfig.maindirpath + "/roms/" + vmID, "vmID.txt", vmID);
-        // TODO: vmID.txt can be removed, it is being retained for backward compatibility.
-    }
-
-    public static boolean pinVm(DataMainRoms vmConfig) {
-        vmConfig.pin = !vmConfig.pin;
-        int position = findVmPotision(vmConfig.vmID);
-        if (position < 0) return false;
-        return addVM(vmConfig, position);
-    }
-
-    public static boolean addVM(HashMap<String, Object> vmConfigMap, int position) {
-        return position == -1 ? addToVMList(vmConfigMap, Objects.requireNonNull(vmConfigMap.get("vmID")).toString()) : replaceToVMList(position, "", vmConfigMap);
-    }
-
-    public static boolean addVM(DataMainRoms vmConfig, int position) {
-        return position == -1 ? addToVMList(vmConfig, vmConfig.vmID) : replaceToVMList(position, "", vmConfig);
+        return DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
     }
 
     public static boolean isVMHidden(String vmPath) {
@@ -323,49 +78,6 @@ public class VMManager {
 
     public static boolean unHideVM(String vmPath) {
         return FileUtils.rename(vmPath, new File(vmPath).getName().replace("_", ""));
-    }
-
-
-    public static boolean createNewVM(String name, String thumbnail, String drive, String arch, String cdrom, String params, String vmID, int port) {
-        HashMap<String, Object> vmConfigMap = new HashMap<>();
-        vmConfigMap.put("imgName", name);
-        vmConfigMap.put("imgIcon", thumbnail);
-        vmConfigMap.put("imgPath", drive);
-        vmConfigMap.put("imgCdrom", cdrom);
-        vmConfigMap.put("imgExtra", params);
-        vmConfigMap.put("imgArch", arch);
-        vmConfigMap.put("vmID", vmID);
-        vmConfigMap.put("qmpPort", port);
-
-        return addToVMList(vmConfigMap, vmID);
-    }
-
-    public static boolean editVM(String name, String thumbnail, String drive, String arch, String cdrom, String params, int position) {
-        ArrayList<HashMap<String, Object>> vmList;
-
-        vmList = new Gson().fromJson(FileUtils.readAFile(AppConfig.romsdatajson), new TypeToken<ArrayList<HashMap<String, Object>>>() {
-        }.getType());
-
-        HashMap<String, Object> vmConfigMap = new HashMap<>();
-        vmConfigMap.put("imgName", name);
-        vmConfigMap.put("imgIcon", thumbnail);
-        vmConfigMap.put("imgPath", drive);
-        vmConfigMap.put("imgCdrom", cdrom);
-        vmConfigMap.put("imgExtra", params);
-        vmConfigMap.put("imgArch", arch);
-        if (!vmList.isEmpty() && vmList.get(position).containsKey("qmpPort")) {
-            vmConfigMap.put("qmpPort", vmList.get(position).get("qmpPort"));
-        } else {
-            vmConfigMap.put("qmpPort", startRandomPort());
-        }
-
-        if (!vmList.isEmpty() && vmList.get(position).containsKey("vmID")) {
-            vmConfigMap.put("vmID", Objects.requireNonNull(vmList.get(position).get("vmID")).toString());
-        } else {
-            vmConfigMap.put("vmID", idGenerator());
-        }
-
-        return replaceToVMList(position, "", vmConfigMap);
     }
 
     public static void deleteVMDialog(String _vmName, String vmId, Activity _activity) {
@@ -427,35 +139,28 @@ public class VMManager {
         return deleteVm(context, position, vmId, isKeepFiles);
     }
 
-    public static boolean deleteVm(Context context, int position, boolean isKeepFiles) {
-        return deleteVm(context, position, null, isKeepFiles);
-    }
-
     private static boolean deleteVm(Context context, int position, String knownVmId, boolean isKeepFiles) {
-        if (!JSONUtils.isValidVmList()) return false;
-        String vmList = FileUtils.readFromFile(context, new File(AppConfig.maindirpath + "roms-data.json"));
-        JsonArray arr = JsonParser.parseString(vmList).getAsJsonArray();
-        if (position < 0 || position > arr.size() - 1) return false;
-        JsonObject obj = arr.get(position).getAsJsonObject();
-        String vmId = (obj != null && obj.has("vmID")) ? obj.get("vmID").getAsString() : null;
-        // A stale position (list changed since the caller captured it) must
-        // never remove a different VM: verify the entry still is the VM the
-        // caller meant, and otherwise re-resolve by ID.
-        if (knownVmId != null && !knownVmId.equals(vmId)) {
-            position = findVmPotision(knownVmId);
-            if (position < 0 || position > arr.size() - 1) return false;
-            obj = arr.get(position).getAsJsonObject();
-            vmId = (obj != null && obj.has("vmID")) ? obj.get("vmID").getAsString() : null;
+        String id = knownVmId;
+
+        ArrayList<DataMainRoms> list = DatabaseCenter.get();
+        if (list == null) return false;
+
+        ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
+        if (listBranch == null) return false;
+
+        if (id != null && !id.isEmpty()) {
+            DatabaseManager.delete(list, id);
+            DatabaseManager.delete(listBranch, id);
+        } else {
+            id = listBranch.get(position).vmID;
+            DatabaseManager.delete(list, id);
+            listBranch.remove(position);
         }
-        arr.remove(position);
-        VmTree.delete(MainConfigs.currentBranch, vmId);
 
-        vmList = new Gson().toJson(arr);
-
-        if (vmId == null || vmId.isEmpty()) return false;
+        if (id == null || id.isEmpty()) return false;
 
         String oldVmId = Config.vmID;
-        Config.vmID = vmId;
+        Config.vmID = id;
 
         QmpSender.shutdown();
 
@@ -465,44 +170,48 @@ public class VMManager {
 
         }
 
+        String rawData = new Gson().toJson(list);
+        String rawDataBranch = new Gson().toJson(listBranch);
+
         boolean isCompleted;
         if (isKeepFiles) {
-            isCompleted = hideVM(vmId);
-            if (isCompleted && isVmFilesInUse(vmId, vmList)) {
-                vmList = VmFileManager.replaceToHide(vmId, vmList);
+            isCompleted = hideVM(id);
+            if (isCompleted && isVmFilesInUse(id, rawData)) {
+                rawData = VmFileManager.replaceToHide(id, rawData);
+                rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
             }
         } else {
-            if (isVmFilesInUse(vmId, vmList)) {
+            if (isVmFilesInUse(id, rawData)) {
                 isKeptSomeFiles = true;
-                isCompleted = hideVM(vmId);
-                if (isCompleted)
-                    vmList = VmFileManager.replaceToHide(vmId, vmList);
+                isCompleted = hideVM(id);
+                if (isCompleted) {
+                    rawData = VmFileManager.replaceToHide(id, rawData);
+                    rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
+                }
             } else {
-                isCompleted = VmFileManager.delete(context, vmId);
+                isCompleted = VmFileManager.delete(context, id);
             }
         }
 
-        if (isCompleted) FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", vmList);
+        if (isCompleted)
+            isCompleted = FileUtils.writeToFile(AppConfig.romsdatajson, rawData);
+
+        if (isCompleted)
+            isCompleted = FileUtils.writeToFile(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
 
         Config.vmID = oldVmId;
 
         return isCompleted;
     }
 
-    public static boolean deleteVmInList(Context context, String vmId) {
-        VmTree.delete(MainConfigs.currentBranch, vmId);
-        return deleteVmInList(context, findVmPotision(vmId));
+    public static boolean deleteVmInList(String vmId) {
+        return DatabaseCenter.delete(vmId);
     }
 
-    public static boolean deleteVmInList(Context context, int position) {
-        if (!JSONUtils.isValidVmList()) return false;
-        String vmList = FileUtils.readFromFile(context, new File(AppConfig.maindirpath + "roms-data.json"));
-        JsonArray arr = JsonParser.parseString(vmList).getAsJsonArray();
-        if (position < 0 || position > arr.size() - 1) return false;
-        VmTree.delete(MainConfigs.currentBranch, position);
-        arr.remove(position);
-
-        return FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", new Gson().toJson(arr));
+    public static boolean deleteVmInList(int position) {
+        ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
+        if (listBranch == null) return false;
+        return DatabaseCenter.delete(listBranch.get(position).vmID);
     }
 
     public static int restoreAll() {
@@ -557,10 +266,6 @@ public class VMManager {
             }
         }
         return cleared;
-    }
-
-    public static boolean isVmFilesInUse(String vmId) {
-        return isVmFilesInUse(vmId, FileUtils.readAFile(AppConfig.romsdatajson));
     }
 
     public static boolean isVmFilesInUse(String vmId, String vmList) {
@@ -655,13 +360,11 @@ public class VMManager {
         if (!_filelist.isEmpty()) {
             for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                 if (_startRepeat < _filelist.size()) {
-                    if (isFileExists(_filelist.get(_startRepeat) + "/vmID.txt")) {
-                        if (isFileExists(_filelist.get(_startRepeat) + "/rom-data.json")) {
-                            tempRomData = FileUtils.readAFile(_filelist.get(_startRepeat) + "/rom-data.json");
-                            if (JSONUtils.isValidFromString(tempRomData)) {
-                                arr.add(JsonParser.parseString(tempRomData));
-                                restoredVMs++;
-                            }
+                    if (isFileExists(_filelist.get(_startRepeat) + "/rom-data.json")) {
+                        tempRomData = FileUtils.readAFile(_filelist.get(_startRepeat) + "/rom-data.json");
+                        if (JSONUtils.isValidFromString(tempRomData)) {
+                            arr.add(JsonParser.parseString(tempRomData));
+                            restoredVMs++;
                         }
                     }
 
@@ -673,14 +376,6 @@ public class VMManager {
             }
 
         }
-    }
-
-    public static String getVMLogFilePath(Context context, String vmID) {
-        File cachePathFile = context.getExternalCacheDir();
-        if (cachePathFile == null) return "/tmp/" + vmID + ".log";
-        String cachePath = cachePathFile.getAbsolutePath();
-        FileUtils.createDirectory(cachePath + "/logs");
-        return cachePath + "/logs/" + vmID + ".log";
     }
 
     public static String quickScanDiskFileInFolder(@NonNull String _foderpath) {
@@ -1238,30 +933,6 @@ public class VMManager {
         } else {
             Log.d(TAG, "setVNCPassword: Failed");
         }
-    }
-
-    @NonNull
-    @Contract(pure = true)
-    public static String changeRemovableDevicesQMPCommand(String _device, String _filepath) {
-        return "{ \n" +
-                "  \"execute\": \"blockdev-change-medium\", \n" +
-                "  \"arguments\": { \n" +
-                "    \"device\": \"" + _device + "\", \n" +
-                "    \"filename\": \"" + _filepath + "\", \n" +
-                "    \"format\": \"raw\" \n" +
-                "  } \n" +
-                "}";
-    }
-
-
-    @NonNull
-    @Contract(pure = true)
-    public static String ejectRemovableDevicesQMPCommand(String _device) {
-        return "{ \"execute\": \"eject\", \"arguments\": { \"device\": \"" + _device + "\" } }";
-    }
-
-    public static String getAllDevicesInQemu() {
-        return QmpClient.sendCommand("{ \"execute\": \"query-block\" }");
     }
 
     public static String changeVNCPasswordQMPCommand(String _password) {

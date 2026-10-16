@@ -29,14 +29,12 @@ import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmListManager;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -105,9 +103,9 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
                         // Prevent accidental deletion if id already exists.
                         if (current != null && current.vmID != null && !current.vmID.isEmpty())
-                            isDeleted = VMManager.deleteVmInList(activity, current.vmID);
+                            isDeleted = VMManager.deleteVmInList(current.vmID);
                         else
-                            isDeleted = VMManager.deleteVmInList(activity, position);
+                            isDeleted = VMManager.deleteVmInList(position);
 
                         if (isDeleted) {
                             SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);

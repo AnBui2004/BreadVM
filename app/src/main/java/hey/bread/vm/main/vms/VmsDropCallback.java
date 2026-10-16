@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.VmTree;
 
 public class VmsDropCallback extends ItemTouchHelper.Callback {
 

@@ -44,7 +44,7 @@ import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.VmPicker;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.sound.StreamAudio;
@@ -466,7 +466,7 @@ public class AddIn {
     }
 
     private void vmController() {
-        ArrayList<HashMap<String, Object>> list = VmListManager.getAllVmForPickRunningNoVncSocketOnly(activity);
+        ArrayList<HashMap<String, Object>> list = VmListManager.getAllVmForPickRunningNoVncSocketOnly();
 
         if (list.isEmpty()) {
             DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_available));

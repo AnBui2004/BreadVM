@@ -3,12 +3,8 @@ package hey.bread.vm.manager;
 import android.androidVNC.ConnectionBean;
 import android.androidVNC.VncCanvas;
 import android.app.Dialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.hardware.usb.UsbDevice;
-import android.hardware.usb.UsbDeviceConnection;
-import android.hardware.usb.UsbManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -34,9 +30,8 @@ import hey.bread.vm.databinding.DialogChangeRemovableDevicesBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.DisplaySystem;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.settings.VNCSettingsActivity;
-import hey.bread.vm.usb.UsbHelper;
-import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
@@ -133,7 +128,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     binding.lnSwitch.setVisibility(View.GONE);
                 } else if (requireActivity() instanceof MainVNCActivity) {
-                    ArrayList<HashMap<String, Object>> list = VmListManager.getAllVmForPickRunningVncSocketOnly(requireActivity());
+                    ArrayList<HashMap<String, Object>> list = VmListManager.getAllVmForPickRunningVncSocketOnly();
 
                     if (list.isEmpty() || (list.size() == 1 && Objects.requireNonNull(list.get(0).get("value")).toString().equals(Config.vmID))) {
                         binding.lnManage.setVisibility(View.GONE);

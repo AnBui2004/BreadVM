@@ -15,7 +15,7 @@ import androidx.fragment.app.FragmentActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogImportBinding;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ZipUtils;
 

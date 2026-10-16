@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.database;
 
 import android.content.Context;
 
@@ -19,8 +19,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class VmListManager {
-    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningNoVncSocketOnly(Context context) {
-        ArrayList<HashMap<String, Object>> listVm = getAllVmForPickRunningOnly(context);
+    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningNoVncSocketOnly() {
+        ArrayList<HashMap<String, Object>> listVm = getAllVmForPickRunningOnly();
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
@@ -32,8 +32,8 @@ public class VmListManager {
         return list;
     }
 
-    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningVncSocketOnly(Context context) {
-        ArrayList<HashMap<String, Object>> listVm = getAllVmForPickRunningOnly(context);
+    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningVncSocketOnly() {
+        ArrayList<HashMap<String, Object>> listVm = getAllVmForPickRunningOnly();
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
@@ -45,8 +45,8 @@ public class VmListManager {
         return list;
     }
 
-    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningOnly(Context context) {
-        ArrayList<HashMap<String, Object>> listVm = getAllVmForPick(context);
+    public static ArrayList<HashMap<String, Object>> getAllVmForPickRunningOnly() {
+        ArrayList<HashMap<String, Object>> listVm = getAllVmForPick();
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
@@ -58,10 +58,10 @@ public class VmListManager {
         return list;
     }
 
-    public static ArrayList<HashMap<String, Object>> getAllVmForPick(Context context) {
+    public static ArrayList<HashMap<String, Object>> getAllVmForPick() {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
-        List<DataMainRoms> data = getAllVm(context);
+        List<DataMainRoms> data = DatabaseCenter.get();
 
         for (int i = 0; i < data.size(); i++) {
             if (data.get(i) != null && data.get(i).itemName != null && data.get(i).vmID != null)
@@ -69,32 +69,6 @@ public class VmListManager {
         }
 
         return list;
-    }
-
-    public static List<DataMainRoms> getAllVm(Context context) {
-        Gson gson = new Gson();
-        Type listType = new TypeToken<List<DataMainRoms>>(){}.getType();
-
-        String json = FileUtils.readFromFile(context, new File(AppConfig.romsdatajson));
-
-        try {
-            return gson.fromJson(json, listType);
-        } catch (JsonSyntaxException e) {
-            return new ArrayList<>();
-        }
-    }
-
-    public static List<DataMainRoms> getAllVm(String filePath) {
-        Gson gson = new Gson();
-        Type listType = new TypeToken<List<DataMainRoms>>(){}.getType();
-
-        String json = FileUtils.readAFile(filePath);
-
-        try {
-            return gson.fromJson(json, listType);
-        } catch (JsonSyntaxException e) {
-            return new ArrayList<>();
-        }
     }
 
     public static boolean isValidId(String vmId) {
@@ -120,7 +94,9 @@ public class VmListManager {
     }
 
     public static boolean isSameVmConfig(DataMainRoms config1, DataMainRoms config2) {
+        if (config1.isEnabled != config2.isEnabled) return false;
         if (config1.pin != config2.pin) return false;
+        if (config1.isFolder != config2.isFolder) return false;
 
         if (!config1.vmID.equals(config2.vmID)) return false;
         if (!config1.itemArch.equals(config2.itemArch)) return false;

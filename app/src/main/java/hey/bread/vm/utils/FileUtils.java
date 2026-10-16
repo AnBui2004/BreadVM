@@ -751,6 +751,11 @@ public class FileUtils {
         return true;
     }
 
+    public static boolean writeToFile(String filePath, String content) {
+        File file = new File(filePath);
+        return writeToFile(file.getParent(), file.getName(), content);
+    }
+
     public static void getAListOfAllFilesAndFoldersInADirectory(String path, ArrayList<String> list) {
         File dir = new File(path);
         if (!dir.exists() || dir.isFile()) return;

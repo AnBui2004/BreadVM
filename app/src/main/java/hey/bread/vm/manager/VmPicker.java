@@ -3,6 +3,7 @@ package hey.bread.vm.manager;
 import android.app.Activity;
 
 import hey.bread.vm.R;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class VmPicker {
     }
 
     public void pick(VMPickerCallback callback) {
-        ArrayList<HashMap<String, Object>> list = listVm != null ? listVm : (isRunningOnly ? VmListManager.getAllVmForPickRunningOnly(activity) : VmListManager.getAllVmForPick(activity));
+        ArrayList<HashMap<String, Object>> list = listVm != null ? listVm : (isRunningOnly ? VmListManager.getAllVmForPickRunningOnly() : VmListManager.getAllVmForPick());
 
         if (list.isEmpty()) callback.onSelected(-1, "", "");
 

@@ -47,8 +47,8 @@ import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
+import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.ParamManager;
-import hey.bread.vm.manager.VmTree;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
 import hey.bread.vm.VMManager;
@@ -668,18 +668,9 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void createNewVM() {
-        if (!VmTree.checkDataList(this, MainConfigs.currentBranch, true)) return;
+        if (!DatabaseCenter.checkDataList(this, MainConfigs.currentBranch, true)) return;
 
-        if (!VMManager.addVM(current, modify ? VMManager.findVmPotision(current.vmID) : -1)) {
-            DialogUtils.oneDialog(
-                    this,
-                    getString(R.string.oops),
-                    getString(R.string.unable_to_save_please_try_again_later),
-                    R.drawable.error_96px);
-            return;
-        }
-
-        if (!VmTree.edit(MainConfigs.currentBranch, current)) {
+        if (modify ? !DatabaseCenter.edit(current) : !DatabaseCenter.add(current)) {
             DialogUtils.oneDialog(
                     this,
                     getString(R.string.oops),

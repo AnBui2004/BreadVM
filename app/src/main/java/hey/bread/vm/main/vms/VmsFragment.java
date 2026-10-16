@@ -23,7 +23,6 @@ import android.view.ViewGroup;
 
 import com.google.android.material.transition.MaterialFadeThrough;
 import com.google.gson.Gson;
-import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 
 import hey.bread.vm.AppConfig;
@@ -35,8 +34,9 @@ import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
-import hey.bread.vm.manager.VmListManager;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.DatabaseCenter;
+import hey.bread.vm.manager.database.VmListManager;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -145,7 +145,7 @@ public class VmsFragment extends Fragment {
             ProgressDialog progressDialog = new ProgressDialog(requireActivity());
             progressDialog.show();
             executor.execute(() -> {
-                VmTree.fix(requireActivity(), MainConfigs.currentBranch);
+                DatabaseCenter.fix(MainConfigs.currentBranch);
                 if (!isAdded()) return;
                 requireActivity().runOnUiThread(() -> {
                     progressDialog.reset();
@@ -224,7 +224,8 @@ public class VmsFragment extends Fragment {
                     sharedViewModel.onVmsLoaded.setValue(new Event<>(false));
 
                     if (
-                            !isAskedSwitch &&
+                            MainConfigs.historyBranchLevel.size() < 2 &&
+                                    !isAskedSwitch &&
                                     VmListManager.isValid(new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM/roms-data.json").getAbsolutePath())
                     ) {
                         if (!isAdded()) return;

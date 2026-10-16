@@ -24,7 +24,7 @@ import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmListManager;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UIUtils;
 

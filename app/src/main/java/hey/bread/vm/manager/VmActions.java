@@ -7,6 +7,7 @@ import hey.bread.qemu.Config;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
 
@@ -77,7 +78,7 @@ public class VmActions {
         vmConfig.fdb = vmConfig.fdb.replace(mainVMFolder, newVMFolder);
         vmConfig.itemExtra = vmConfig.itemExtra.replace(mainVMFolder, newVMFolder);
 
-        if (VMManager.addVM(vmConfig, -1) && VmTree.add(MainConfigs.currentBranch, vmConfig)) {
+        if (DatabaseCenter.add(vmConfig)) {
             return true;
         } else {
             FileUtils.delete(newVMFolder);

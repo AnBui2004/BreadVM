@@ -5,12 +5,11 @@ import com.google.gson.reflect.TypeToken;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.VMManager;
-import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.PendingCommand;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmListManager;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
 
@@ -35,12 +34,12 @@ public class VmEditor {
         DataMainRoms data = new Gson().fromJson(vmConfig, new TypeToken<DataMainRoms>() {
         }.getType());
         data.vmID = vmIdReady;
-        if (!forceCreate && VMManager.isVMExist(vmIdReady)) {
-            if (!VMManager.replaceToVMList(-1, vmIdReady , vmConfig) || !VmTree.edit(MainConfigs.currentBranch, data)) return false;
+        if (!forceCreate && DatabaseCenter.isItemExist(vmIdReady)) {
+            if (!DatabaseCenter.edit(data)) return false;
         } else {
             if (!FileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = VMManager.idGenerator();
             if (!VmListManager.isValidId(vmIdReady)) return false;
-            if (!VMManager.addToVMList(vmConfig, vmIdReady) || !VmTree.add(MainConfigs.currentBranch, data)) return false;
+            if (!DatabaseCenter.add(data)) return false;
 
             PendingCommand.forceCreate = true;
         }

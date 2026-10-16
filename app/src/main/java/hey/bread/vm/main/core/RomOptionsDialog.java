@@ -36,7 +36,7 @@ import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmTree;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
