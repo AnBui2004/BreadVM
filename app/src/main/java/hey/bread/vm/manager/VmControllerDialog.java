@@ -241,65 +241,62 @@ public class VmControllerDialog extends DialogFragment {
 
                 if (infoBlock != null && (infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_1_ID)
                         || infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_2_ID)
-                        || infoBlock.contains(QmpSender.DEFAULT_SECONDARY_OPTICAL_DISC_1_ID)
-                        || infoBlock.contains(QmpSender.DEFAULT_SECONDARY_OPTICAL_DISC_2_ID)
                         || infoBlock.contains(QmpSender.DEFAULT_FLOPPY_DISK_0_ID)
                         || infoBlock.contains(QmpSender.DEFAULT_FLOPPY_DISK_1_ID)
                         || infoBlock.contains(QmpSender.DEFAULT_MEMORY_CARD_ID))) {
 
+                    if (isHavingOpticalDisc()) {
+                        binding.lnCdrom.setOnClickListener(v -> {
+                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                                FilePickerDialog filePickerDialog = new FilePickerDialog();
+                                if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
+                                filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile(Uri.fromFile(new File(path)))));
+                            } else {
+                                isoPicker.launch("*/*");
+                            }
+
+                        });
+
+                        binding.ivEjectcdrom.setOnClickListener(v -> {
+                            QmpSender.ejectOpticalDisc1(requireActivity());
+                            dismiss();
+                        });
+
+                        if (!isHavingSecondaryOpticalDisc())
+                            binding.tvCdrom.setText(R.string.cdrom);
+                    } else {
+                        binding.lnCdrom.setVisibility(View.GONE);
+                    }
+
+                    if (isHavingSecondaryOpticalDisc()) {
+                        binding.lnSecondaryCdrom.setOnClickListener(v -> {
+                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                                FilePickerDialog filePickerDialog = new FilePickerDialog();
+                                if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
+                                filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile2(Uri.fromFile(new File(path)))));
+                            } else {
+                                isoPickerSecondary.launch("*/*");
+                            }
+                        });
+
+                        binding.ivSecondaryEjectcdrom.setOnClickListener(v -> {
+                            QmpSender.ejectOpticalDisc2(requireActivity());
+                            dismiss();
+                        });
+
+                        if (!isHavingOpticalDisc())
+                            binding.tvSecondaryCdrom.setText(R.string.cdrom);
+                    } else {
+                        binding.lnSecondaryCdrom.setVisibility(View.GONE);
+                    }
+
                     if (isHavingOpticalDisc() || isHavingSecondaryOpticalDisc()) {
-
-                        if (isHavingOpticalDisc()) {
-                            binding.lnCdrom.setOnClickListener(v -> {
-                                if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
-                                    FilePickerDialog filePickerDialog = new FilePickerDialog();
-                                    if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
-                                    filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile(Uri.fromFile(new File(path)))));
-                                } else {
-                                    isoPicker.launch("*/*");
-                                }
-
-                            });
-
-                            binding.ivEjectcdrom.setOnClickListener(v -> {
-                                QmpSender.ejectOpticalDisc(requireActivity(), infoBlock);
-                                dismiss();
-                            });
-
-                            if (!isHavingSecondaryOpticalDisc())
-                                binding.tvCdrom.setText(R.string.cdrom);
-                        } else {
-                            binding.lnCdrom.setVisibility(View.GONE);
-                        }
-
-                        if (isHavingSecondaryOpticalDisc()) {
-                            binding.lnSecondaryCdrom.setOnClickListener(v -> {
-                                if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
-                                    FilePickerDialog filePickerDialog = new FilePickerDialog();
-                                    if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
-                                    filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile2(Uri.fromFile(new File(path)))));
-                                } else {
-                                    isoPickerSecondary.launch("*/*");
-                                }
-                            });
-
-                            binding.ivSecondaryEjectcdrom.setOnClickListener(v -> {
-                                QmpSender.ejectSecondaryOpticalDisc(requireActivity(), infoBlock);
-                                dismiss();
-                            });
-
-                            if (!isHavingOpticalDisc())
-                                binding.tvSecondaryCdrom.setText(R.string.cdrom);
-                        } else {
-                            binding.lnSecondaryCdrom.setVisibility(View.GONE);
-                        }
-
                         if (!infoBlock.contains(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
                             binding.ivEject3dfx.setVisibility(View.GONE);
 
                         binding.ln3dfx.setOnClickListener(v -> {
                             if (infoBlock.contains(AppConfig.basefiledir + "3dfx-wrappers-i686.iso")) {
-                                QmpSender.ejectDynamicSecondaryOpticalDisc(requireActivity(), infoBlock);
+                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
                             } else {
                                 ToolsManager.mount3dfxWrappers(requireActivity());
                             }
@@ -311,7 +308,7 @@ public class VmControllerDialog extends DialogFragment {
 
                         binding.lnVirtio.setOnClickListener(v -> {
                             if (infoBlock.contains(AppConfig.basefiledir + "virtio-win.iso")) {
-                                QmpSender.ejectDynamicSecondaryOpticalDisc(requireActivity(), infoBlock);
+                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
                             } else {
                                 ToolsManager.mountVirtIOWin(requireActivity());
                             }
@@ -649,13 +646,11 @@ public class VmControllerDialog extends DialogFragment {
     }
 
     private boolean isHavingOpticalDisc() {
-        return infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_1_ID) ||
-                infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_2_ID);
+        return infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_1_ID);
     }
 
     private boolean isHavingSecondaryOpticalDisc() {
-        return infoBlock.contains(QmpSender.DEFAULT_SECONDARY_OPTICAL_DISC_1_ID) ||
-                (infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_2_ID) && infoBlock.contains(QmpSender.DEFAULT_SECONDARY_OPTICAL_DISC_2_ID));
+        return infoBlock.contains(QmpSender.DEFAULT_OPTICAL_DISC_2_ID);
     }
 
     private final ActivityResultLauncher<String> isoPicker =
@@ -677,7 +672,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeOpticalDisc(requireActivity(), selectedFilePath.getAbsolutePath(), infoBlock);
+                            QmpSender.changeOpticalDisc1(requireActivity(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }
@@ -700,7 +695,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeSecondaryOpticalDisc(requireActivity(), selectedFilePath.getAbsolutePath(), infoBlock);
+                            QmpSender.changeOpticalDisc2(requireActivity(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }

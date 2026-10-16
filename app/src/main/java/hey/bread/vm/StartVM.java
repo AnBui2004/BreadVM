@@ -269,46 +269,38 @@ public class StartVM {
                 params.add(diskparams);
             }
 
+            if (!vmConfigs.imgCdrom.isEmpty() || !vmConfigs.cdrom1.isEmpty()) {
+                params.add("-device");
+                params.add("nec-usb-xhci,id=usb-optical-drive");
+            }
+
+            String cdrom = "";
             if (!vmConfigs.imgCdrom.isEmpty()) {
-                String cdrom = "";
                 if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     cdrom += " -device";
-                    cdrom += " nec-usb-xhci,id=usbopticaldiscreader0";
-                    cdrom += " -device";
-                    cdrom += " usb-storage,bus=usbopticaldiscreader0.0,drive=cdromdrive0";
+                    cdrom += " usb-storage,bus=usb-optical-drive.0,drive=optical-drive0";
                     cdrom += " -drive";
-                    cdrom += " if=none,id=cdromdrive0,format=raw,media=cdrom,file='" + vmConfigs.imgCdrom + "'";
+                    cdrom += " if=none,id=optical-drive0,format=raw,media=cdrom,file='" + vmConfigs.imgCdrom + "'";
                 } else {
-                    if (!extras.contains("-cdrom ")) {
-                        cdrom = "-cdrom";
-                        cdrom += " '" + vmConfigs.imgCdrom + "'";
-                    } else {
-                        // QEMU only accepts media=disk|cdrom, so the drive must be
-                        // defined with if=none plus an id instead of media=cdromdriveN.
-                        cdrom = "-drive";
-                        cdrom += " if=none,id=cdromdrive1,format=raw,media=cdrom";
-                        cdrom += ",file='" + vmConfigs.imgCdrom + "'";
-                    }
+                    cdrom = "-drive";
+                    cdrom += " id=optical-drive0,format=raw,media=cdrom";
+                    cdrom += ",file='" + vmConfigs.imgCdrom + "'";
                 }
                 params.add(cdrom);
             }
 
             if (!vmConfigs.cdrom1.isEmpty()) {
                 String cdromParams;
-                String controllerId = vmConfigs.imgCdrom.isEmpty() ? "usbopticaldiscreader0" : "usbopticaldiscreader1";
 
                 if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     cdromParams = " -device";
-                    cdromParams += " nec-usb-xhci,id=" + controllerId;
-                    cdromParams += " -device";
-                    cdromParams += " usb-storage,bus=" + controllerId + ".0,drive=cdromdrive1";
+                    cdromParams += " usb-storage,bus=usb-optical-drive.0,drive=optical-drive1";
                     cdromParams += " -drive";
-                    cdromParams += " if=none,id=cdromdrive1,format=raw,media=cdrom,file='" + vmConfigs.cdrom1 + "'";
+                    cdromParams += " if=none,id=optical-drive1,format=raw,media=cdrom,file='" + vmConfigs.cdrom1 + "'";
                 } else {
                     cdromParams = "-drive";
-                    cdromParams += " if=none,id=cdromdrive1,format=raw,media=cdrom";
+                    cdromParams += " id=optical-drive1,format=raw,media=cdrom";
                     cdromParams += ",file='" + vmConfigs.cdrom1 + "'";
-                    cdromParams += " -device ide-cd,drive=cdromdrive1";
                 }
                 params.add(cdromParams);
             }

@@ -25,10 +25,8 @@ public class QmpSender {
 
     public static final String SEND_FAILED_MESSAGE = "The command was sent but failed. Please try again later.\r\n";
 
-    public static final String DEFAULT_OPTICAL_DISC_1_ID = "ide1-cd0";
-    public static final String DEFAULT_OPTICAL_DISC_2_ID = "ide2-cd0";
-    public static final String DEFAULT_SECONDARY_OPTICAL_DISC_1_ID = "ide0-cd1";
-    public static final String DEFAULT_SECONDARY_OPTICAL_DISC_2_ID = "ide1-cd0";
+    public static final String DEFAULT_OPTICAL_DISC_1_ID = "optical-drive0";
+    public static final String DEFAULT_OPTICAL_DISC_2_ID = "optical-drive1";
     public static final String DEFAULT_FLOPPY_DISK_0_ID = "floppy0";
     public static final String DEFAULT_FLOPPY_DISK_1_ID = "floppy1";
     public static final String DEFAULT_MEMORY_CARD_ID = "sd0";
@@ -198,93 +196,14 @@ public class QmpSender {
         return "";
     }
 
-    public static boolean isHavingSecondaryOpticalDisc(String infoBlock) {
+    public static String changeDynamicOpticalDisc(Context context, String filePath, String infoBlock) {
         String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-        return device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_1_ID) || (device.contains(DEFAULT_OPTICAL_DISC_2_ID) && device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_2_ID));
+        return changeOpticalDisc(context, filePath, device);
     }
 
-    public static String changeDynamicSecondaryOpticalDisc(Context context, String filePath, String infoBlock) {
+    public static String ejectDynamicOpticalDisc(Context context, String infoBlock) {
         String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-
-        if (isHavingSecondaryOpticalDisc(device)) {
-            changeSecondaryOpticalDisc(context, filePath, device);
-        } else {
-            changeOpticalDisc(context, filePath, device);
-        }
-
-        return "";
-    }
-
-    public static String changeSecondaryOpticalDisc(Context context, String filePath, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-
-        if (device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_1_ID)) {
-            return changeSecondaryOpticalDisc1(context, filePath);
-        } else if (device.contains(DEFAULT_OPTICAL_DISC_2_ID) && device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_2_ID)) {
-            return changeSecondaryOpticalDisc2(context, filePath);
-        }
-
-        return "";
-    }
-
-    public static String ejectDynamicSecondaryOpticalDisc(Context context, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-
-        if (isHavingSecondaryOpticalDisc(device)) {
-            ejectSecondaryOpticalDisc(context, device);
-        } else {
-            ejectOpticalDisc(context, device);
-        }
-
-        return "";
-    }
-
-    public static String ejectSecondaryOpticalDisc(Context context, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-
-        if (device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_1_ID)) {
-            return ejectSecondaryOpticalDisc1(context);
-        } else if (device.contains(DEFAULT_OPTICAL_DISC_2_ID) && device.contains(DEFAULT_SECONDARY_OPTICAL_DISC_2_ID)) {
-            return ejectSecondaryOpticalDisc2(context);
-        }
-
-        return "";
-    }
-
-    public static String changeSecondaryOpticalDisc1(Context context, String filePath) {
-        if (context == null) {
-            return changeDevice(DEFAULT_SECONDARY_OPTICAL_DISC_1_ID, filePath);
-        } else {
-            quickChangeDevice(context, DEFAULT_SECONDARY_OPTICAL_DISC_1_ID, filePath);
-        }
-        return "";
-    }
-
-    public static String ejectSecondaryOpticalDisc1(Context context) {
-        if (context == null) {
-            return ejectDevice(DEFAULT_SECONDARY_OPTICAL_DISC_1_ID);
-        } else {
-            quickEjectDevice(context, DEFAULT_SECONDARY_OPTICAL_DISC_1_ID);
-        }
-        return "";
-    }
-
-    public static String changeSecondaryOpticalDisc2(Context context, String filePath) {
-        if (context == null) {
-            return changeDevice(DEFAULT_SECONDARY_OPTICAL_DISC_2_ID, filePath);
-        } else {
-            quickChangeDevice(context, DEFAULT_SECONDARY_OPTICAL_DISC_2_ID, filePath);
-        }
-        return "";
-    }
-
-    public static String ejectSecondaryOpticalDisc2(Context context) {
-        if (context == null) {
-            return ejectDevice(DEFAULT_SECONDARY_OPTICAL_DISC_2_ID);
-        } else {
-            quickEjectDevice(context, DEFAULT_SECONDARY_OPTICAL_DISC_2_ID);
-        }
-        return "";
+        return ejectOpticalDisc(context, device);
     }
 
     public static String changeFloppyDiskA(Context context, String filePath) {

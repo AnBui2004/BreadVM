@@ -25,7 +25,7 @@ public class ToolsManager {
             if (!FileUtils.isFileExists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
                 SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.basefiledir + "3dfx-wrappers-i686.iso");
 
-            activity.runOnUiThread(() -> QmpSender.changeDynamicSecondaryOpticalDisc(activity, AppConfig.basefiledir + "3dfx-wrappers-i686.iso", ""));
+            activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "3dfx-wrappers-i686.iso", ""));
         }).start();
     }
 
@@ -89,7 +89,7 @@ public class ToolsManager {
                                                     true,
                                                     R.drawable.check_24px,
                                                     true,
-                                                    () -> QmpSender.changeDynamicSecondaryOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", ""),
+                                                    () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", ""),
                                                     null,
                                                     null)
                                             );
@@ -125,7 +125,7 @@ public class ToolsManager {
                         null,
                         null));
             } else {
-                QmpSender.changeDynamicSecondaryOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", "");
+                QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", "");
             }
         }).start();
     }
