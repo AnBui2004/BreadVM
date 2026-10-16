@@ -36,7 +36,7 @@ public class VmsDiffUtil extends DiffUtil.Callback {
         DataMainRoms oldItem = oldList.get(oldItemPosition);
         DataMainRoms newItem = newList.get(newItemPosition);
         if (oldItem == null || newItem == null) return false;
-        return !MainConfigs.refreshVmIds.contains(newItem.vmID) && VmListManager.isSameVmConfig(oldItem, newItem);
+        return !MainConfigs.refreshVmIds.contains(newItem.vmID) && VmListManager.isSameVmConfigWithOnUi(oldItem, newItem);
     }
 }
 
