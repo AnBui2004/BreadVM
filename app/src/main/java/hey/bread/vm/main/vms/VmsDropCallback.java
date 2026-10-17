@@ -53,6 +53,8 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     @Override
     public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
         targetViewHolder = target;
+        DataMainRoms item = adapter.getItem(target.getAbsoluteAdapterPosition());
+        viewHolder.itemView.animate().scaleX(item.isFolder ? 0.9f : 1).scaleY(item.isFolder ? 0.9f : 1).setDuration(200).start();
         return true;
     }
 
@@ -64,6 +66,8 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     @Override
     public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
         super.clearView(recyclerView, viewHolder);
+
+        viewHolder.itemView.animate().scaleX(1).scaleY(1).setDuration(200).start();
 
         int fromPosition = viewHolder.getAbsoluteAdapterPosition();
         DataMainRoms itemFrom = adapter.getItem(fromPosition);
