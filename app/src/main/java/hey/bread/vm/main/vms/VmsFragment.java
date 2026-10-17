@@ -22,8 +22,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.google.android.material.transition.MaterialFadeThrough;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
@@ -45,7 +43,6 @@ import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
 import java.io.File;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -187,15 +184,12 @@ public class VmsFragment extends Fragment {
             try {
                 if (!isAdded()) return;
 
-                Gson gson = new Gson();
-                Type listType = new TypeToken<List<DataMainRoms>>() {
-                }.getType();
-
-                String json = FileUtils.readAFile(VmTree.getBranchPath(MainConfigs.currentBranch));
-
-                tempdata = gson.fromJson(json, listType);
-
+                tempdata = VmTree.getList(MainConfigs.currentBranch);
                 SharedData.dataVms.clear();
+
+                if (tempdata == null)
+                    throw new Exception("Invalid data");
+
                 SharedData.dataVms.addAll(tempdata);
 
                 if (!isAdded()) return;
