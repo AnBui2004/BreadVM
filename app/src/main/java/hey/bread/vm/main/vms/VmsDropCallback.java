@@ -2,6 +2,7 @@ package hey.bread.vm.main.vms;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
@@ -35,10 +36,13 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
         if (isCurrentlyActive) {
             float currentTop = viewHolder.itemView.getTop() + dY;
             int viewHeight = viewHolder.itemView.getHeight();
+            float centerX = currentTop + (viewHeight / 2f);
             float centerY = currentTop + (viewHeight / 2f);
             isOverflowTopEdge = centerY < 0;
 
-            if (Math.abs(dX) < viewHolder.itemView.getWidth() / 4f && Math.abs(dY) < viewHolder.itemView.getHeight() / 4f) {
+            View underView = recyclerView.findChildViewUnder(centerX, centerY);
+
+            if ((Math.abs(dX) < viewHolder.itemView.getWidth() / 4f && Math.abs(dY) < viewHolder.itemView.getHeight() / 4f) || underView == null) {
                 targetViewHolder = null;
                 viewHolder.itemView.animate().scaleX(1).scaleY(1).setDuration(200).start();
             }
