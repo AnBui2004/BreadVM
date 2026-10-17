@@ -37,6 +37,11 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
             int viewHeight = viewHolder.itemView.getHeight();
             float centerY = currentTop + (viewHeight / 2f);
             isOverflowTopEdge = centerY < 0;
+
+            if (Math.abs(dX) < viewHolder.itemView.getWidth() / 4f && Math.abs(dY) < viewHolder.itemView.getHeight() / 4f) {
+                targetViewHolder = null;
+                viewHolder.itemView.animate().scaleX(1).scaleY(1).setDuration(200).start();
+            }
         }
     }
 
