@@ -121,6 +121,7 @@ public class VmListManager {
 
         if (!config1.itemPath.equals(config2.itemPath)) return false;
         if (!config1.hd1.equals(config2.hd1)) return false;
+        if (config1.hdInterface != config2.hdInterface) return false;
         if (config1.hdL2CacheSize != config2.hdL2CacheSize) return false;
 
         if (!config1.imgCdrom.equals(config2.imgCdrom)) return false;

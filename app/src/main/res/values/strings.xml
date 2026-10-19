@@ -681,6 +681,7 @@
     <string name="paste">Paste</string>
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
+    <string name="interface_type">Interface type</string>
 
 
     <!--======================TERMUX STRINGS====================-->
@@ -905,6 +906,14 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="ehci" translatable="false">EHCI</string>
     <string name="qemu_xhci" translatable="false">QEMU XHCI</string>
     <string name="nec_xhci" translatable="false">NEC XHCI</string>
+
+    <!-- Storage interfaces -->
+    <string name="nvme" translatable="false">NVMe</string>
+    <string name="sata" translatable="false">SATA</string>
+    <string name="ide" translatable="false">IDE</string>
+    <string name="virtio_blk" translatable="false">VirtIO BLK</string>
+    <string name="virtio_scsi" translatable="false">VirtIO SCSI</string>
+    <string name="vmware_scsi" translatable="false">VMware SCSI</string>
 
     <!-- CPUs -->
     <string name="max_cpu" translatable="false">Max</string>

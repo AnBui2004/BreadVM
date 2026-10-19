@@ -660,6 +660,7 @@
     <string name="paste">Dán</string>
     <string name="move_up">Di chuyển lên</string>
     <string name="move_down">Di chuyển xuống</string>
+    <string name="interface_type">Loại giao thức</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

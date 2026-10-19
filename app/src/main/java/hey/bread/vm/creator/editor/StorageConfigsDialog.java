@@ -381,6 +381,11 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             }
         });
 
+        binding.sbvInterfaceType.setOnClickListener(v -> VMCreatorSelector.diskInterface(requireActivity(), configs.hdInterface, ((position, name, value) -> {
+            configs.hdInterface = position;
+            binding.sbvInterfaceType.setSubtitle(name);
+        })));
+
         binding.tietL2CacheSize.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -679,6 +684,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         if (configs.hd1 != null && !configs.hd1.isEmpty()) {
             setDrive(SELECT_DISK_1_FILE_MODE, (configs.hd1.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.hd1));
         }
+
+        binding.sbvInterfaceType.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getDiskInterface(requireActivity(), configs.hdInterface).get("name")).toString());
 
         if (configs.hdL2CacheSize > 0) binding.tietL2CacheSize.setText(String.valueOf(configs.hdL2CacheSize));
 

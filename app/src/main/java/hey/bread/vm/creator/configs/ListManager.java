@@ -4,6 +4,7 @@ import android.content.Context;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
+import hey.bread.vm.VMManager;
 import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
@@ -253,6 +254,29 @@ public class ListManager {
         UniversalPickerDialog.putToList(list, 7936);
         UniversalPickerDialog.putToList(list, 8192);
         return list;
+    }
+
+    public static String FILE_MARK = "${file}";
+    public static String DRIVE_ID_MARK = "${drive_id}";
+    public static String CONTROLLER_ID_MARK = "${controller_id}";
+
+    public static ArrayList<HashMap<String, Object>> diskInterfaceTypes(Context context) {
+        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        UniversalPickerDialog.putToList(list, context.getString(R.string.defaulttext), "-drive media=disk,discard=unmap,file=" + FILE_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.nvme), "-device nvme,serial=deadbeef,drive=" + DRIVE_ID_MARK + " -drive file=" + FILE_MARK + ",if=none,id=" + DRIVE_ID_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.sata),  "-device ahci,id=" + CONTROLLER_ID_MARK + " -device ide-hd,drive=" + DRIVE_ID_MARK + ",bus=" + CONTROLLER_ID_MARK + ".0 -drive file=" + FILE_MARK + ",discard=unmap,if=none,id=" + DRIVE_ID_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.ide),  "-device piix4-ide,id=" + CONTROLLER_ID_MARK + " -device ide-hd,drive=" + DRIVE_ID_MARK + ",bus=" + CONTROLLER_ID_MARK + ".0 -drive file=" + FILE_MARK + ",discard=unmap,if=none,id=" + DRIVE_ID_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.virtio_blk), "-device virtio-blk-pci,drive=" + DRIVE_ID_MARK + " -drive file=" + FILE_MARK + ",discard=unmap,if=none,id=" + DRIVE_ID_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.virtio_scsi), "-device virtio-scsi-pci,drive=" + CONTROLLER_ID_MARK + " -device scsi-hd,drive=" + DRIVE_ID_MARK + ",bus=" + CONTROLLER_ID_MARK + ".0 -drive file=" + FILE_MARK + ",discard=unmap,if=none,id=" + DRIVE_ID_MARK);
+        UniversalPickerDialog.putToList(list, context.getString(R.string.vmware_scsi), "-device pvscsi,id=" + CONTROLLER_ID_MARK + " -device scsi-hd,drive=" + DRIVE_ID_MARK + ",bus=" + CONTROLLER_ID_MARK + ".0 -drive file=" + FILE_MARK + ",discard=unmap,if=none,id=" + DRIVE_ID_MARK);
+        return list;
+    }
+
+    public static void refreshMark() {
+        long suffix = System.currentTimeMillis();
+        FILE_MARK = "${file_" + suffix + "}";
+        DRIVE_ID_MARK = "${drive_id_" + suffix + "}";
+        CONTROLLER_ID_MARK = "${controller_id_" + suffix + "}";
     }
 
     public static ArrayList<HashMap<String, Object>> soundCards(Context context) {

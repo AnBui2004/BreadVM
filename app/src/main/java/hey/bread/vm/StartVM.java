@@ -36,6 +36,9 @@ public class StartVM {
     public static String env(Activity activity, DataMainRoms vmData) {
         if (VMManager.isVMRunning(activity, vmData.vmID)) return "";
 
+        ListManager.refreshMark();
+        String suffix = VMManager.idGenerator();
+
         vmConfigs = vmData;
 
         if (VMManager.isNeedLoadMigrate() && FileUtils.isFileExists(VmFileManager.getSnapshotSh(Config.vmID))) {
@@ -171,10 +174,29 @@ public class StartVM {
             graphicsParams = graphics.equals(ListManager.NONE_VALUE) ? " -vga none" : " -device " + graphics;
         }
 
+        String storageParams = "";
+        String storage = Objects.requireNonNull(VMCreatorSelector.getDiskInterface(activity, vmData.hdInterface).get("value")).toString();
+        if (!vmData.itemPath.isEmpty()) {
+            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.itemPath + "'")
+                    .replace(ListManager.DRIVE_ID_MARK, "drive0" + suffix)
+                    .replace(ListManager.CONTROLLER_ID_MARK, "disk-interface0" + suffix);
+
+            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.itemPath))
+                storageParams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
+        }
+        if (!vmData.hd1.isEmpty()) {
+            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.hd1 + "'")
+                    .replace(ListManager.DRIVE_ID_MARK, "drive1" + suffix)
+                    .replace(ListManager.CONTROLLER_ID_MARK, "disk-interface1" + suffix);
+
+            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.hd1))
+                storageParams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
+        }
+
         String networkParams = "";
         String network = Objects.requireNonNull(VMCreatorSelector.getNetworkCard(activity, vmData.networkCard).get("value")).toString();
         if (!network.isEmpty()) {
-            String netDevId = "netdev" + System.currentTimeMillis();
+            String netDevId = "netdev" + suffix;
 
             networkParams = " -device " + network + ",netdev=" + netDevId + " -netdev user,id=" + netDevId;
         }
@@ -182,7 +204,7 @@ public class StartVM {
         String soundParams = "";
         String sound = Objects.requireNonNull(VMCreatorSelector.getSoundCard(activity, vmData.soundCard).get("value")).toString();
         if (!sound.isEmpty()) {
-            String audioDevId = "audiodev" + System.currentTimeMillis();
+            String audioDevId = "audiodev" + suffix;
 
             soundParams = " -device " +
                     sound +
@@ -213,7 +235,7 @@ public class StartVM {
             if (vmData.accelCacheSize > 0) accelParams += ",tb-size=" + vmData.accelCacheSize;
         }
 
-        extraParams = machineParams + inputDevicesParams + cpuParams + memoryParams + bootParams + graphicsParams + networkParams + soundParams + accelParams + " " + extraParams;
+        extraParams = machineParams + inputDevicesParams + cpuParams + memoryParams + bootParams + storageParams + graphicsParams + networkParams + soundParams + accelParams + " " + extraParams;
         return env(activity, extraParams, vmData.itemPath, false);
     }
 
@@ -244,30 +266,6 @@ public class StartVM {
                 params.add("qemu-system-ppc");
 
             params.add(getQmpParams());
-
-
-
-            if (!img.isEmpty()) {
-                String diskparams = "-drive";
-                diskparams += " media=disk";
-                diskparams += ",discard=unmap";
-                if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(img))
-                    diskparams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
-                diskparams += ",file='" + img + "'";
-
-                params.add(diskparams);
-            }
-
-            if (!vmConfigs.hd1.isEmpty()) {
-                String diskparams = "-drive";
-                diskparams += " media=disk";
-                diskparams += ",discard=unmap";
-                if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.hd1))
-                    diskparams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
-                diskparams += ",file='" + vmConfigs.hd1 + "'";
-
-                params.add(diskparams);
-            }
 
             if (!vmConfigs.imgCdrom.isEmpty() || !vmConfigs.cdrom1.isEmpty()) {
                 params.add("-device");

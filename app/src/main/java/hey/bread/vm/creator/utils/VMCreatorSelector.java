@@ -50,6 +50,15 @@ public class VMCreatorSelector {
         showDialog(activity, ListManager.machines(activity, arch), position, callback, activity.getString(R.string.machine));
     }
 
+    public static void diskInterface(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+        showDialog(activity, ListManager.diskInterfaceTypes(activity), position, callback, activity.getString(R.string.types));
+    }
+
+    public static HashMap<String, Object> getDiskInterface(Context context, int position) {
+        ArrayList<HashMap<String, Object>> list = ListManager.diskInterfaceTypes(context);
+        return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
+    }
+
     public static void memory(Activity activity, String arch, boolean limit32bit, int position, boolean markSelected, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
         showDialog(activity, ListManager.memoryCapacity(activity, arch, limit32bit), position, callback, activity.getString(R.string.memory_capacity_mb), markSelected);
     }

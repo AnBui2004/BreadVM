@@ -104,6 +104,15 @@
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <hey.bread.view.SelectBoxView
+                android:id="@+id/sbv_interface_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:title="@string/interface_type"
+                app:subtitle="@string/defaulttext"
+                android:background="@drawable/object_shape_single_high"/>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/cdromField"
                 android:layout_width="match_parent"
