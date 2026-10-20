@@ -48,7 +48,7 @@ public class VmTree {
 
     public static boolean move(String branch, DataMainRoms vmConfig, String newBranch) {
         if (!add(newBranch, vmConfig)) return false;
-        return delete(branch, vmConfig.vmID);
+        return delete(branch, vmConfig.id);
     }
 
     public static boolean delete(String branch, String vmId) {
@@ -76,8 +76,8 @@ public class VmTree {
 
     public static boolean createFolder(String branch, String folderName) {
         DataMainRoms folderConfig = new DataMainRoms();
-        folderConfig.itemName = folderName;
-        folderConfig.vmID = VMManager.idGenerator() + VMManager.idGenerator();
+        folderConfig.name = folderName;
+        folderConfig.id = VMManager.idGenerator() + VMManager.idGenerator();
         folderConfig.isFolder = true;
         return add(branch, folderConfig);
     }
@@ -88,7 +88,7 @@ public class VmTree {
     }
 
     public static boolean rename(String branch, DataMainRoms folderConfig, String newFolderName) {
-        folderConfig.itemName = newFolderName;
+        folderConfig.name = newFolderName;
         return edit(branch, folderConfig);
     }
 
@@ -130,11 +130,11 @@ public class VmTree {
 
         if (SettingsData.sort(context) == AppConfig.SORT_BY_NAME) {
             Collections.sort(list, (o1, o2) -> {
-                if (o1.itemName == null && o2.itemName == null) return 0;
-                if (o1.itemName == null) return 1;
-                if (o2.itemName == null) return -1;
+                if (o1.name == null && o2.name == null) return 0;
+                if (o1.name == null) return 1;
+                if (o2.name == null) return -1;
 
-                return o1.itemName.compareToIgnoreCase(o2.itemName);
+                return o1.name.compareToIgnoreCase(o2.name);
             });
         }
 

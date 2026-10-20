@@ -27,7 +27,7 @@ public class Terminal2 {
     final String TAG = "Terminal2";
     public final int SUCCESS = 0;
     public final int ERROR = 1;
-    Context context;
+    public Context context;
     String user = "root";
     String home = "/root";
     String display = ":0";
@@ -105,10 +105,60 @@ public class Terminal2 {
     }
 
     public void execute(String command, Terminal2Callback callback, boolean isNewThread) {
+        ProcessBuilder processBuilder = new ProcessBuilder();
+        processBuilder.redirectErrorStream(true);
+
+        String filesDir = Objects.requireNonNull(context.getFilesDir().getAbsolutePath());
+        String tmpDir = new File(filesDir, "usr/tmp").getAbsolutePath();
+
+        if (!FileUtils.isFileExists(filesDir + "/distro" + shell)) {
+            setDefaultShell();
+        }
+
+        if (!FileUtils.isFileExists(filesDir + "/distro" + home)) {
+            FileUtils.createDirectory(filesDir + "/distro" + home);
+        }
+
+        processBuilder.environment().put("PROOT_LOADER", getNativeDir("libproot-loader.so"));
+        if (DeviceUtils.is64bit()) processBuilder.environment().put("PROOT_LOADER_32", getNativeDir("libproot-loader32.so"));
+        processBuilder.environment().put("PROOT_TMP_DIR", tmpDir);
+        processBuilder.environment().put("HOME", home);
+        processBuilder.environment().put("USER", user);
+        processBuilder.environment().put("TERM", "xterm-256color");
+        processBuilder.environment().put("TMPDIR", "/tmp");
+        processBuilder.environment().put("SHELL", shell);
+        processBuilder.environment().put("DISPLAY", display);
+        processBuilder.environment().put("XDG_RUNTIME_DIR", "/tmp");
+        processBuilder.environment().put("SDL_VIDEODRIVER", "x11");
+
+        String[] prootCommand = {
+                getNativeDir("libproot.so"),
+                "--kill-on-exit",
+                "--link2symlink",
+                "-0",
+                "-r", filesDir + "/distro",
+                "-b", "/dev",
+                "-b", "/proc",
+                "-b", "/sys",
+                "-b", AppConfig.internalDataDirPath + "distro" + home + ":/dev/shm",
+                "-b", "/sdcard",
+                "-b", "/storage",
+                "-b", "/data",
+                "-b", AppConfig.internalDataDirPath + "usr/tmp:/tmp",
+                "-w", home,
+                shell,
+                "--login"
+        };
+
+        processBuilder.command(prootCommand);
+
+        execute(command, processBuilder, callback, isNewThread);
+    }
+
+    public void execute(String command, ProcessBuilder processBuilder, Terminal2Callback callback, boolean isNewThread) {
         AtomicReference<Process> process = new AtomicReference<>();
 
         Runnable runnable = () -> {
-
             if (isShowProgressDialog) {
                 progressDialog = new ProgressDialog(context);
                 progressDialog.setText(context.getString(R.string.executing_command_please_wait));
@@ -116,54 +166,6 @@ public class Terminal2 {
             }
 
             try {
-                ProcessBuilder processBuilder = new ProcessBuilder();
-                processBuilder.redirectErrorStream(true);
-
-                String filesDir = Objects.requireNonNull(context.getFilesDir().getAbsolutePath());
-                String nativeDir = context.getApplicationInfo().nativeLibraryDir;
-                String prootPath = nativeDir + "/libproot.so";
-                String tmpDir = new File(filesDir, "usr/tmp").getAbsolutePath();
-
-                if (!FileUtils.isFileExists(filesDir + "/distro" + shell)) {
-                    setDefaultShell();
-                }
-
-                if (!FileUtils.isFileExists(filesDir + "/distro" + home)) {
-                    FileUtils.createDirectory(filesDir + "/distro" + home);
-                }
-
-                processBuilder.environment().put("PROOT_LOADER", nativeDir + "/libproot-loader.so");
-                if (DeviceUtils.is64bit()) processBuilder.environment().put("PROOT_LOADER_32", nativeDir + "/libproot-loader32.so");
-                processBuilder.environment().put("PROOT_TMP_DIR", tmpDir);
-                processBuilder.environment().put("HOME", home);
-                processBuilder.environment().put("USER", user);
-                processBuilder.environment().put("TERM", "xterm-256color");
-                processBuilder.environment().put("TMPDIR", "/tmp");
-                processBuilder.environment().put("SHELL", shell);
-                processBuilder.environment().put("DISPLAY", display);
-                processBuilder.environment().put("XDG_RUNTIME_DIR", "/tmp");
-                processBuilder.environment().put("SDL_VIDEODRIVER", "x11");
-
-                String[] prootCommand = {
-                        prootPath,
-                        "--kill-on-exit",
-                        "--link2symlink",
-                        "-0",
-                        "-r", filesDir + "/distro",
-                        "-b", "/dev",
-                        "-b", "/proc",
-                        "-b", "/sys",
-                        "-b", AppConfig.internalDataDirPath + "distro" + home + ":/dev/shm",
-                        "-b", "/sdcard",
-                        "-b", "/storage",
-                        "-b", "/data",
-                        "-b", AppConfig.internalDataDirPath + "usr/tmp:/tmp",
-                        "-w", home,
-                        shell,
-                        "--login"
-                };
-
-                processBuilder.command(prootCommand);
                 process.set(processBuilder.start());
 
                 resultData data = startProcess((startup.isEmpty() ? "" : startup + " && ") + command, process.get(), callback);
@@ -190,7 +192,11 @@ public class Terminal2 {
         }
     }
 
-    private resultData startProcess(String command, Process process, Terminal2Callback callback) {
+    Process runnningProcess;
+
+    resultData startProcess(String command, Process process, Terminal2Callback callback) {
+        runnningProcess = process;
+
         resultData data = new resultData();
         // Start as ERROR so a failure before waitFor() (stream setup,
         // proot dying mid-read) is never mistaken for a clean exit 0.
@@ -259,7 +265,11 @@ public class Terminal2 {
         return data;
     }
 
-    private void addToLogs(String command,String log) {
+    public void destroyProgress() {
+        runnningProcess.destroy();
+    }
+
+    void addToLogs(String command,String log) {
         lastLog = log;
 
         if (!logs.isEmpty()) {
@@ -274,7 +284,22 @@ public class Terminal2 {
             logs = logs.substring(logs.lastIndexOf("\n") + 1);
     }
 
-    private class resultData {
+    String nativeDir;
+
+    public String getNativeDir() {
+        return getNativeDir(null);
+    }
+
+    public String getNativeDir(String lib) {
+        if (nativeDir == null)
+            nativeDir = context.getApplicationInfo().nativeLibraryDir;
+
+        if (nativeDir == null) return null;
+
+        return nativeDir + (lib != null ? ("/" + lib) : "");
+    }
+
+    class resultData {
         StringBuilder log;
         int status;
     }

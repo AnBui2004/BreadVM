@@ -36,12 +36,12 @@ public class ParamManager {
     public static boolean isUsbControllerRequired(DataMainRoms vmConfigs) {
         return (
                 (
-                        vmConfigs.mouse > 0 && vmConfigs.mouse <= (vmConfigs.itemArch.equals(MainSettingsManager.ARM64_ARCH) ? 1 : 2))
+                        vmConfigs.mouse > 0 && vmConfigs.mouse <= (vmConfigs.arch.equals(MainSettingsManager.ARM64_ARCH) ? 1 : 2))
                 ) ||
                 (
-                        vmConfigs.keyboard == (vmConfigs.itemArch.equals(MainSettingsManager.ARM64_ARCH) ? 0 : 1)
+                        vmConfigs.keyboard == (vmConfigs.arch.equals(MainSettingsManager.ARM64_ARCH) ? 0 : 1)
                 ) &&
-                        !hasUsb(vmConfigs.itemExtra);
+                        !hasUsb(vmConfigs.extra);
     }
 
     public static boolean isNeedUseVirtualMouse(String param) {

@@ -11,27 +11,31 @@ public class DataMainRoms implements Serializable {
     public boolean pin;
     public boolean isFolder;
 
-    public String vmID = "";
+    @SerializedName(
+            value = "id",
+            alternate = { "vmID" }
+    )
+    public String id = "";
 
     @SerializedName(
             value = "arch",
-            alternate = { "imgArch" }
+            alternate = { "itemArch", "imgArch" }
     )
-    public String itemArch = "";
+    public String arch = "";
 
     // Personalize
 
     @SerializedName(
-            value = "icon",
-            alternate = { "imgIcon" }
+            value = "thumbnail",
+            alternate = { "icon", "imgIcon", "itemIcon" }
     )
-    public String itemIcon = "";
+    public String thumbnail = "";
 
     @SerializedName(
-            value = "title",
-            alternate = { "imgName" }
+            value = "name",
+            alternate = { "title", "imgName", "itemName" }
     )
-    public String itemName = "";
+    public String name = "";
 
     // Board
     public int machine;
@@ -52,10 +56,10 @@ public class DataMainRoms implements Serializable {
     // Storage
 
     @SerializedName(
-            value = "drive",
-            alternate = { "imgPath" }
+            value = "hd0",
+            alternate = { "itemPath", "imgPath", "drive" }
     )
-    public String itemPath = "";
+    public String hd0 = "";
 
     public String hd1 = "";
     public int hdInterface;
@@ -63,10 +67,10 @@ public class DataMainRoms implements Serializable {
 
 
     @SerializedName(
-            value = "cdrom",
-            alternate = { "imgCdrom" }
+            value = "cdrom0",
+            alternate = { "cdrom", "imgCdrom" }
     )
-    public String imgCdrom = "";
+    public String cdrom0 = "";
 
     public String cdrom1 = "";
 
@@ -117,13 +121,8 @@ public class DataMainRoms implements Serializable {
     // Advanced
 
     @SerializedName(
-            value = "qemu",
-            alternate = { "imgExtra" }
+            value = "extra",
+            alternate = { "qemu", "imgExtra", "itemExtra" }
     )
-    public String itemExtra = "";
-
-    // Deprecated
-
-    @Deprecated
-    public int qmpPort;
+    public String extra = "";
 }

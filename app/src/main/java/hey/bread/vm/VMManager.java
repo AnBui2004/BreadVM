@@ -152,7 +152,7 @@ public class VMManager {
             DatabaseManager.delete(list, id);
             DatabaseManager.delete(listBranch, id);
         } else {
-            id = listBranch.get(position).vmID;
+            id = listBranch.get(position).id;
             DatabaseManager.delete(list, id);
             listBranch.remove(position);
         }
@@ -211,7 +211,7 @@ public class VMManager {
     public static boolean deleteVmInList(int position) {
         ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
         if (listBranch == null) return false;
-        return DatabaseCenter.delete(listBranch.get(position).vmID);
+        return DatabaseCenter.delete(listBranch.get(position).id);
     }
 
     public static int restoreAll() {
@@ -222,8 +222,8 @@ public class VMManager {
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
         for (File f : vmFolders) {
-            if (isVMHidden(f.getAbsolutePath()) && isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
-                String vmConfig = FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json");
+            if (isVMHidden(f.getAbsolutePath()) && isFileExists(VmFileManager.getConfigFile(f.getName()))) {
+                String vmConfig = FileUtils.readAFile(VmFileManager.getConfigFile(f.getName()));
                 if (JSONUtils.isValidFromString(vmConfig)) {
                     if (isVMHidden(f.getAbsolutePath()))
                         unHideVM(f.getAbsolutePath());
@@ -259,7 +259,7 @@ public class VMManager {
                 if (isVMHidden(f.getAbsolutePath())) {
                     FileUtils.delete(new File(f.getAbsolutePath()));
                     cleared++;
-                } else if (!isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
+                } else if (!isFileExists(VmFileManager.getConfigFile(f.getName()))) {
                     FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
                     cleared++;
                 }
@@ -289,7 +289,7 @@ public class VMManager {
             if (vmFolders == null) return 0;
             for (File f : vmFolders) {
                 // If it is not in VM list, is not a hidden VM and the VM's config data is valid.
-                if (!vmList.contains(f.getName()) && !(isVMHidden(f.getAbsolutePath()) && JSONUtils.isValidFromFile(f.getAbsolutePath() + "/rom-data.json"))) {
+                if (!vmList.contains(f.getName()) && !(isVMHidden(f.getAbsolutePath()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
                     FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
                     moved++;
                 }
@@ -327,29 +327,6 @@ public class VMManager {
         return result.toString() + days;
     }
 
-    // TODO: This can be removed because QMP currently uses sockets instead of open ports.
-    @Deprecated
-    public static int startRandomPort() {
-        int _result;
-        Random _random = new Random();
-        int _min = 10000;
-        int _max = 65535;
-        _result = _random.nextInt(_max - _min + 1) + _min;
-
-        if (isFileExists(AppConfig.romsdatajson) || FileUtils.canRead(AppConfig.romsdatajson)) {
-            if (FileUtils.readAFile(AppConfig.romsdatajson).contains("\"qmpPort\":" + _result)) {
-                _result = _random.nextInt(_max - _min + 1) + _min;
-            }
-            if (FileUtils.readAFile(AppConfig.romsdatajson).contains("\"qmpPort\":" + _result)) {
-                _result = _random.nextInt(_max - _min + 1) + _min;
-            }
-        } else {
-            _result = 8080;
-        }
-
-        return _result;
-    }
-
     public static void startFixRomsDataJson() {
         int _startRepeat = 0;
         String tempRomData;
@@ -360,8 +337,8 @@ public class VMManager {
         if (!_filelist.isEmpty()) {
             for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                 if (_startRepeat < _filelist.size()) {
-                    if (isFileExists(_filelist.get(_startRepeat) + "/rom-data.json")) {
-                        tempRomData = FileUtils.readAFile(_filelist.get(_startRepeat) + "/rom-data.json");
+                    if (isFileExists(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()))) {
+                        tempRomData = FileUtils.readAFile(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()));
                         if (JSONUtils.isValidFromString(tempRomData)) {
                             arr.add(JsonParser.parseString(tempRomData));
                             restoredVMs++;
@@ -570,7 +547,7 @@ public class VMManager {
                                 MainConfigs.currentBranch = VmTree.MAIN_BRANCH;
 
                                 DataMainRoms dataMainRoms = new DataMainRoms();
-                                dataMainRoms.vmID = MainConfigs.currentBranch;
+                                dataMainRoms.id = MainConfigs.currentBranch;
 
                                 SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) _context).get(SharedViewModel.class);
                                 sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));

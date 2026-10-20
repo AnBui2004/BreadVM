@@ -31,7 +31,7 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataMainRoms configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.vmID;
+            vmId = configs.id;
         }
     }
 

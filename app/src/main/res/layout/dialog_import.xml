@@ -12,15 +12,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content">
         <LinearLayout
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="104dp"
+            android:layout_height="104dp"
             android:padding="8dp"
             android:gravity="center">
 
             <ImageView
                 android:id="@+id/icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
                 android:src="@drawable/arrow_downward_24px"
                 app:tint="?attr/colorPrimary"/>
 
@@ -30,8 +31,10 @@
             android:id="@+id/progress_bar"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:layout_gravity="center"
             android:indeterminate="true"
-            android:max="100" />
+            android:max="100"
+            app:indicatorSize="96dp"/>
     </FrameLayout>
 
     <TextView

@@ -42,14 +42,14 @@ public class DatabaseCenter {
     }
 
     public static boolean add(DataMainRoms item) {
-        if (item == null || item.vmID == null || item.vmID.isEmpty()) return false;
-        FileUtils.writeToFile(VmFileManager.getConfigFile(item.vmID), new Gson().toJson(item));
+        if (item == null || item.id == null || item.id.isEmpty()) return false;
+        FileUtils.writeToFile(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.add(AppConfig.romsdatajson, item, true) && VmTree.add(MainConfigs.currentBranch, item);
     }
 
     public static boolean edit(DataMainRoms item) {
-        if (item == null || item.vmID == null || item.vmID.isEmpty()) return false;
-        FileUtils.writeToFile(VmFileManager.getConfigFile(item.vmID), new Gson().toJson(item));
+        if (item == null || item.id == null || item.id.isEmpty()) return false;
+        FileUtils.writeToFile(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.set(AppConfig.romsdatajson, item, true) && VmTree.edit(MainConfigs.currentBranch, item);
     }
 
@@ -79,7 +79,7 @@ public class DatabaseCenter {
                                         VMManager.fixRomsDataJsonResult(activity);
 
                                     DataMainRoms dataMainRoms = new DataMainRoms();
-                                    dataMainRoms.vmID = MainConfigs.currentBranch;
+                                    dataMainRoms.id = MainConfigs.currentBranch;
 
                                     SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) context).get(SharedViewModel.class);
                                     sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));
@@ -116,7 +116,7 @@ public class DatabaseCenter {
                     ArrayList<DataMainRoms> getVmList = VmTree.getList(file.getName().replace(".json", ""));
                     if (getVmList != null && !getVmList.isEmpty())
                         for (DataMainRoms vm : getVmList)
-                            availableIds.add(vm.vmID);
+                            availableIds.add(vm.id);
                 } else {
                     Matcher matcher = Pattern.compile("\"vmID\"\\s*:\\s*\"(.*?)\"").matcher(FileUtils.readAFile(file.getAbsolutePath()));
                     while (matcher.find()) {
@@ -143,7 +143,7 @@ public class DatabaseCenter {
         if (dataBase == null || dataBase.isEmpty()) return -1;
 
         for (DataMainRoms vm : dataBase) {
-            if (!availableIds.contains(vm.vmID)) {
+            if (!availableIds.contains(vm.id)) {
                 VmTree.add(finalBranch, vm);
             }
         }

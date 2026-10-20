@@ -86,21 +86,21 @@ public class MainStartVM {
     public static void startNow(Activity activity, DataMainRoms vmConfig) {
         breakNow = false;
 
-        Config.vmID = vmConfig.vmID;
+        Config.vmID = vmConfig.id;
 
-        VMManager.setArch(vmConfig.itemArch, activity);
+        VMManager.setArch(vmConfig.arch, activity);
 
         if (
                 MainSettingsManager.getVmUi(activity).equals("VNC") ||
                         (MainSettingsManager.getVmUi(activity).equals("X11") && !DisplaySystem.isUseBuiltInX11())
         ) {
-            showDialog(activity, vmConfig.vmID, vmConfig.itemName, vmConfig.itemIcon, activity.getString(R.string.preparing));
+            showDialog(activity, vmConfig.id, vmConfig.name, vmConfig.thumbnail, activity.getString(R.string.preparing));
         }
 
         new Thread(() -> {
-            if (!VMManager.isVMRunning(activity, vmConfig.vmID)) {
+            if (!VMManager.isVMRunning(activity, vmConfig.id)) {
                 try {
-                    VmFileManager.removeTemp(activity, vmConfig.vmID);
+                    VmFileManager.removeTemp(activity, vmConfig.id);
                 } catch (SecurityException e) {
                     VMManager.isQemuStopedWithError = true;
 
@@ -115,7 +115,7 @@ public class MainStartVM {
             }
 
             String env = StartVM.env(activity, vmConfig);
-            activity.runOnUiThread(() -> startNow(activity, vmConfig.itemName, env, vmConfig.vmID, vmConfig.itemIcon, dialog));
+            activity.runOnUiThread(() -> startNow(activity, vmConfig.name, env, vmConfig.id, vmConfig.thumbnail, dialog));
         }).start();
     }
 

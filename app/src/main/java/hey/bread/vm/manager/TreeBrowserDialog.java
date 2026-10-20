@@ -190,7 +190,7 @@ public class TreeBrowserDialog extends DialogFragment {
 
         if (pickType == TYPE_BRANCH) {
             for (int i = 0; i < list.size(); i++) {
-                if (!list.get(i).isFolder || list.get(i).vmID.equals(blockSecondaryBranch)) {
+                if (!list.get(i).isFolder || list.get(i).id.equals(blockSecondaryBranch)) {
                     list.get(i).isEnabled = false;
                 }
             }
@@ -200,11 +200,11 @@ public class TreeBrowserDialog extends DialogFragment {
             if (o1.isFolder && !o2.isFolder) return -1;
             if (!o1.isFolder && o2.isFolder) return 1;
 
-            if (o1.itemName == null || o2.itemName == null) {
+            if (o1.name == null || o2.name == null) {
                 return 0;
             }
 
-            return o1.itemName.compareToIgnoreCase(o2.itemName);
+            return o1.name.compareToIgnoreCase(o2.name);
         });
 
         return list;
@@ -245,7 +245,7 @@ public class TreeBrowserDialog extends DialogFragment {
             View view = holder.itemView;
             TextView text = view.findViewById(R.id.text);
             ImageView icon = view.findViewById(R.id.icon);
-            text.setText(data.get(position).itemName);
+            text.setText(data.get(position).name);
             icon.setImageResource(data.get(position).isFolder ? R.drawable.folder_24px : R.drawable.stack_24px);
 
             if (fixTextColor) text.setTextColor(textColor);
@@ -263,7 +263,7 @@ public class TreeBrowserDialog extends DialogFragment {
                         if (pickType == BROWSE_MODE) {
 
                         } else {
-                            if (callback != null) callback.onPicked(data.get(position).vmID);
+                            if (callback != null) callback.onPicked(data.get(position).id);
                             dialog.dismiss();
                         }
                     }
@@ -288,8 +288,8 @@ public class TreeBrowserDialog extends DialogFragment {
 
         public void load(String folderId) {
             DataMainRoms config = new DataMainRoms();
-            config.itemName = null;
-            config.vmID = folderId;
+            config.name = null;
+            config.id = folderId;
             load(config);
         }
 
@@ -301,7 +301,7 @@ public class TreeBrowserDialog extends DialogFragment {
             }, 200);
 
             new Thread(() -> {
-                List<DataMainRoms> data1 = loadFileList(config.vmID, config.itemName);
+                List<DataMainRoms> data1 = loadFileList(config.id, config.name);
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (!isAdded()) return;
 
@@ -338,8 +338,8 @@ public class TreeBrowserDialog extends DialogFragment {
             history.remove(history.size() - 1);
 
             DataMainRoms config = new DataMainRoms();
-            config.itemName = history.get(history.size() - 1).name;
-            config.vmID = history.get(history.size() - 1).path;
+            config.name = history.get(history.size() - 1).name;
+            config.id = history.get(history.size() - 1).path;
             adapter.load(config);
             return true;
         } else {

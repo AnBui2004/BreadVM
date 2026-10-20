@@ -67,7 +67,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         UIUtils.setBackgroundItemInList(myHolder.linearItem, position, displayList.size(), isBrighterItemBackground);
 
-        if (current == null || !VmListManager.isValidId(current.vmID)) {
+        if (current == null || !VmListManager.isValidId(current.id)) {
             myHolder.ivIcon.setImageResource(R.drawable.ic_computer_180dp_with_padding);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textSize.setText(activity.getString(R.string.unknow));
@@ -80,7 +80,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             myHolder.linearItem.setAlpha(1f);
         }
 
-        myHolder.textName.setText(current.itemName);
+        myHolder.textName.setText(current.name);
 
         if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
@@ -94,17 +94,17 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
-            myHolder.textSize.setText(current.itemArch);
-            if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
-                File file = new File(current.itemIcon);
+            myHolder.textSize.setText(current.arch);
+            if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
+                File file = new File(current.thumbnail);
                 Glide.with(myHolder.ivIcon)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
                         .placeholder(R.drawable.ic_computer_180dp_with_padding)
                         .error(R.drawable.ic_computer_180dp_with_padding)
                         .into(myHolder.ivIcon);
-            } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
-                File file = new File(VmFileManager.getScreenshotPng(current.vmID));
+            } else if (VmFileManager.isScreenshotPngExists(current.id)) {
+                File file = new File(VmFileManager.getScreenshotPng(current.id));
                 Glide.with(myHolder.ivIcon)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
@@ -112,7 +112,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                         .error(R.drawable.ic_computer_180dp_with_padding)
                         .into(myHolder.ivIcon);
             } else {
-                VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
+                VMManager.setIconWithName(myHolder.ivIcon, current.name);
             }
 
             myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));

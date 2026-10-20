@@ -123,7 +123,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         } else if (id == R.id.show_in_folder) {
             if (MainSettingsManager.getBuiltInFilePicker(this)) {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
-                filePickerDialog.setHomeName(current.itemName);
+                filePickerDialog.setHomeName(current.name);
                 filePickerDialog.setLockHome(true);
                 filePickerDialog.browse(this, VmFileManager.getPath(vmID));
             } else {
@@ -311,7 +311,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 //                vmID = VMManager.idGenerator();
 //            }
 
-            previousName = current.itemName;
+            previousName = current.name;
         } else {
             checkVMID();
             stopCheckId = true;
@@ -322,7 +322,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
                     setDefault();
                 } else {
-                    current.itemExtra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
+                    current.extra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
                 }
 
                 binding.title.setText(getIntent().getStringExtra("romname"));
@@ -343,9 +343,9 @@ public class VMCreatorActivity extends AppCompatActivity {
                         handleDiskFile(Uri.fromFile(new File((Objects.requireNonNull(getIntent().getStringExtra("rompath"))))), false);
                     }
                     if (!Objects.requireNonNull(getIntent().getStringExtra("addtodrive")).isEmpty()) {
-                        current.itemPath =  VmFileManager.getPath(vmID, getIntent().getStringExtra("romfilename"));
+                        current.hd0 =  VmFileManager.getPath(vmID, getIntent().getStringExtra("romfilename"));
                     } else {
-                        current.itemPath = "";
+                        current.hd0 = "";
                     }
                 }
 
@@ -377,7 +377,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             public void onFinished(String command, String log, int status) {
                                 new Handler(Looper.getMainLooper()).post(() -> {
                                     if (status == terminal2.SUCCESS)
-                                        current.itemPath = VmFileManager.getPath(vmID, "disk.qcow2");
+                                        current.hd0 = VmFileManager.getPath(vmID, "disk.qcow2");
                                 });
                             }
 
@@ -389,7 +389,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         });
                     }
                 } else {
-                    current.itemPath = "";
+                    current.hd0 = "";
                 }
 
             }
@@ -511,43 +511,43 @@ public class VMCreatorActivity extends AppCompatActivity {
     private void loadConfig(DataMainRoms vmConfig) {
         if (vmConfig != null) current = vmConfig;
         if (binding != null && current != null) {
-            if (!current.vmID.isEmpty()) {
-                vmID = current.vmID;
+            if (!current.id.isEmpty()) {
+                vmID = current.id;
                 checkVMID();
             }
 
             utils = new CreatorUtils(this, vmID);
 
-            if (current.itemArch != null) {
-                VMManager.setArch(current.itemArch, this);
+            if (current.arch != null) {
+                VMManager.setArch(current.arch, this);
                 binding.collapsingToolbarLayout.setSubtitle(MainSettingsManager.getArch(this));
             }
 
-            if (current.itemName != null) {
-                binding.title.setText(current.itemName);
+            if (current.name != null) {
+                binding.title.setText(current.name);
             }
 
             ArrayList<HashMap<String, Object>> listCpuCores = ListManager.cores(MainSettingsManager.getArch(this));
             if (current.cores >= listCpuCores.size())
                 current.cores = listCpuCores.size() - 1;
 
-            if (current.itemIcon != null && !current.itemIcon.isEmpty()) {
-                thumbnailPath = (current.itemIcon.contains("/") ? current.itemIcon : VmFileManager.getPath(vmID, current.itemIcon));
+            if (current.thumbnail != null && !current.thumbnail.isEmpty()) {
+                thumbnailPath = (current.thumbnail.contains("/") ? current.thumbnail : VmFileManager.getPath(vmID, current.thumbnail));
             } else {
                 thumbnailPath = "";
             }
 
             updateThumbnailViewer(tempThumbnailFile != null ? tempThumbnailFile : thumbnailPath);
 
-            if (current.itemPath != null && !current.itemPath.isEmpty())
-                current.itemPath = (current.itemPath.contains("/") ? current.itemPath : VmFileManager.getPath(vmID, current.itemPath));
+            if (current.hd0 != null && !current.hd0.isEmpty())
+                current.hd0 = (current.hd0.contains("/") ? current.hd0 : VmFileManager.getPath(vmID, current.hd0));
 
             if (current.hd1 != null && !current.hd1.isEmpty())
                 current.hd1 = (current.hd1.contains("/") ? current.hd1 : VmFileManager.getPath(vmID, current.hd1));
 
 
-            if (current.imgCdrom != null && !current.imgCdrom.isEmpty())
-                current.imgCdrom = (current.imgCdrom.contains("/") ? current.imgCdrom : VmFileManager.getPath(vmID, current.imgCdrom));
+            if (current.cdrom0 != null && !current.cdrom0.isEmpty())
+                current.cdrom0 = (current.cdrom0.contains("/") ? current.cdrom0 : VmFileManager.getPath(vmID, current.cdrom0));
 
             if (current.cdrom1 != null && !current.cdrom1.isEmpty())
                 current.cdrom1 = (current.cdrom1.contains("/") ? current.cdrom1 : VmFileManager.getPath(vmID, current.cdrom1));
@@ -638,22 +638,22 @@ public class VMCreatorActivity extends AppCompatActivity {
     private void startCreateVM() {
         save();
 
-        if (current.itemName.isEmpty()) {
+        if (current.name.isEmpty()) {
             DialogUtils.oneDialog(this, getString(R.string.oops), getString(R.string.need_set_name), getString(R.string.ok), true, R.drawable.error_96px, true, null, null);
         } else {
             String _contentDialog = "";
-//            if (current.itemExtra.isEmpty()) {
+//            if (current.extra.isEmpty()) {
 //                _contentDialog = getResources().getString(R.string.qemu_params_is_empty);
 //            }
 
-            if (isAllDriveEmpty() && !VMManager.isHaveADisk(current.itemExtra)) {
+            if (isAllDriveEmpty() && !VMManager.isHaveADisk(current.extra)) {
 //                if (!_contentDialog.isEmpty()) {
 //                    _contentDialog += "\n\n";
 //                }
                 _contentDialog += getResources().getString(R.string.you_have_not_added_any_storage_devices);
             }
 
-            if (current.graphicCard == 0 && !ParamManager.hasVga(current.itemExtra)) {
+            if (current.graphicCard == 0 && !ParamManager.hasVga(current.extra)) {
                 if (!_contentDialog.isEmpty()) _contentDialog += "\n\n";
                 _contentDialog += getResources().getString(R.string.no_graphics_card_is_attached_content);
             }
@@ -679,6 +679,10 @@ public class VMCreatorActivity extends AppCompatActivity {
             return;
         }
 
+        // Clean up the old rom-data.json after import and save.
+        if (FileUtils.isFileExists(VmFileManager.getOldConfigFile(current.id)))
+            FileUtils.move(VmFileManager.getOldConfigFile(current.id), VmFileManager.quickGetPath(current.id, VmFileManager.CONFIG_FILE_NAME));
+
         created = true;
 
         if (getIntent().hasExtra("addromnow")) {
@@ -686,9 +690,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             MainActivity.isOpenHome = true;
         }
 
-        if (modify) MainConfigs.refreshVmIds.add(current.vmID);
-
-        modify = false;
+        if (modify) MainConfigs.refreshVmIds.add(current.id);
 
         showProgressDialog(getString(R.string.just_a_sec));
         new Thread(() -> {
@@ -713,11 +715,11 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void save() {
-        current.vmID = vmID;
-        current.itemArch = MainSettingsManager.getArch(this);
+        current.id = vmID;
+        current.arch = MainSettingsManager.getArch(this);
 
-        current.itemName = Objects.requireNonNull(binding.title.getText()).toString();
-        current.itemIcon = thumbnailPath;
+        current.name = Objects.requireNonNull(binding.title.getText()).toString();
+        current.thumbnail = thumbnailPath;
     }
 
     String tempThumbnailFile;
@@ -824,7 +826,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             return;
                         }
                         if (_addtodrive) {
-                            current.itemPath = path;
+                            current.hd0 = path;
                         }
                     });
                 } catch (Exception e) {
@@ -860,7 +862,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                                 null,
                                 null);
                     } else {
-                        current.itemPath = path;
+                        current.hd0 = path;
                     }
                 });
             }).start();
@@ -876,7 +878,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         // content provider - exactly the case the URI import path exists
         // for. So the extension must be checked against fileName, which
         // also covers the .cvbi.zip bundle form.
-        if (!(fileName.endsWith(".cvbi") || fileName.endsWith(".cvbi.zip"))) {
+        if (!(fileName.endsWith(".cvbi") || fileName.endsWith(".cvbi.zip") || fileName.endsWith(".cvbi7") || fileName.endsWith(".cvbi7.7z"))) {
             DialogUtils.oneDialog(this,
                     getResources().getString(R.string.problem_has_been_detected),
                     getResources().getString(R.string.format_not_supported_please_select_file_with_format_cvbi),
@@ -969,13 +971,13 @@ public class VMCreatorActivity extends AppCompatActivity {
                         addromnowdone = true;
                         if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
                             setDefault();
-                            current.itemPath = _getDiskFile;
+                            current.hd0 = _getDiskFile;
                         } else {
                             if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).contains(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")))) {
-                                current.itemExtra = Objects.requireNonNull(getIntent().getStringExtra("romextra")).replaceAll(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")), "\"" + _getDiskFile + "\"");
+                                current.extra = Objects.requireNonNull(getIntent().getStringExtra("romextra")).replaceAll(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")), "\"" + _getDiskFile + "\"");
                             } else {
-                                current.itemPath = _getDiskFile;
-                                current.itemExtra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
+                                current.hd0 = _getDiskFile;
+                                current.extra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
                             }
                         }
 
@@ -985,11 +987,11 @@ public class VMCreatorActivity extends AppCompatActivity {
                             handleThumbnail(Uri.parse(getIntent().getStringExtra("romicon")));
                         }
                     } else {
-                        if (current.itemExtra.isEmpty()) setDefault();
+                        if (current.extra.isEmpty()) setDefault();
                         if (Objects.requireNonNull(binding.title.getText()).toString().isEmpty() || binding.title.getText().toString().equals("New VM")) {
                             binding.title.setText(_filename.replace(".cvbi", ""));
                         }
-                        current.itemPath = _getDiskFile;
+                        current.hd0 = _getDiskFile;
                         VMManager.setArch("", this);
                     }
 
@@ -1017,7 +1019,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         return;
                     }
 
-                    newConfigs.itemExtra = VmFileManager.textMarkToPath(this, vmID, newConfigs.itemExtra);
+                    newConfigs.extra = VmFileManager.textMarkToPath(this, vmID, newConfigs.extra);
                     loadConfig(newConfigs);
                     stopCheckId = true;
                 } catch (JsonSyntaxException e) {
@@ -1050,7 +1052,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 } else if (!jObj.isNull("versioncode") && TextUtils.isNumberOnly(jObj.getString("versioncode"))) {
                     // Compatible with older roms to avoid issues where a graphics card is missing.
                     if (jObj.isNull("breadVersionCode") && Integer.parseInt(jObj.getString("versioncode")) < 155)
-                        current.graphicCard = ParamManager.hasVga(current.itemExtra) ? 1 : 2;
+                        current.graphicCard = ParamManager.hasVga(current.extra) ? 1 : 2;
                 }
 
                 if (jObj.has("author") && !jObj.isNull("author") && jObj.has("desc") && !jObj.isNull("desc")) {
@@ -1092,9 +1094,9 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private boolean isAllDriveEmpty() {
-        return (current.itemPath.isEmpty() &&
+        return (current.hd0.isEmpty() &&
                 current.hd1.isEmpty() &&
-                current.imgCdrom.isEmpty() &&
+                current.cdrom0.isEmpty() &&
                 current.cdrom1.isEmpty() &&
                 current.fda.isEmpty() &&
                 current.fdb.isEmpty());

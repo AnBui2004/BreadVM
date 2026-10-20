@@ -34,7 +34,7 @@ public class StartVM {
     private static DataMainRoms vmConfigs;
 
     public static String env(Activity activity, DataMainRoms vmData) {
-        if (VMManager.isVMRunning(activity, vmData.vmID)) return "";
+        if (VMManager.isVMRunning(activity, vmData.id)) return "";
 
         ListManager.refreshMark();
         String suffix = VMManager.idGenerator();
@@ -49,19 +49,19 @@ public class StartVM {
                 snapshotParams = removeDisplayParams(snapshotParams);
                 snapshotParams = getQmpParams() + " " + snapshotParams;
                 snapshotParams = QemuManager.getQemuExecutableFile(activity) + " " + snapshotParams;
-                snapshotParams += " " + getDisplayParams(activity, vmConfigs.itemExtra);
+                snapshotParams += " " + getDisplayParams(activity, vmConfigs.extra);
                 if (!snapshotParams.contains("-incoming defer"))
                     snapshotParams += " -incoming defer";
                 Log.d("StartVM.env", TextUtils.redactSecrets(snapshotParams));
 
-                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.vmID, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.vmID));
-                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.vmID, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.vmID));
+                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
 
                 return snapshotParams;
             }
         }
 
-        String extraParams = vmData.itemExtra;
+        String extraParams = vmData.extra;
 
         String machineParams = "";
         if (!ParamManager.hasMachine(extraParams)) {
@@ -176,12 +176,12 @@ public class StartVM {
 
         String storageParams = "";
         String storage = Objects.requireNonNull(VMCreatorSelector.getDiskInterface(activity, vmData.hdInterface).get("value")).toString();
-        if (!vmData.itemPath.isEmpty()) {
-            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.itemPath + "'")
+        if (!vmData.hd0.isEmpty()) {
+            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.hd0 + "'")
                     .replace(ListManager.DRIVE_ID_MARK, "drive0" + suffix)
                     .replace(ListManager.CONTROLLER_ID_MARK, "disk-interface0" + suffix);
 
-            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.itemPath))
+            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.hd0))
                 storageParams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
         }
         if (!vmData.hd1.isEmpty()) {
@@ -218,7 +218,7 @@ public class StartVM {
                     " -audiodev wav,id=" +
                     audioDevId +
                     ",out.frequency=48000,path=" +
-                    VmFileManager.getAudioRaw(BreadVmApplication.getContext(), vmConfigs.vmID);
+                    VmFileManager.getAudioRaw(BreadVmApplication.getContext(), vmConfigs.id);
         }
 
         String bootFromParams = Objects.requireNonNull(VMCreatorSelector.getBootFrom(activity, vmData.bootFrom).get("value")).toString();
@@ -236,7 +236,7 @@ public class StartVM {
         }
 
         extraParams = machineParams + inputDevicesParams + cpuParams + memoryParams + bootParams + storageParams + graphicsParams + networkParams + soundParams + accelParams + " " + extraParams;
-        return env(activity, extraParams, vmData.itemPath, false);
+        return env(activity, extraParams, vmData.hd0, false);
     }
 
     public static String env(Activity activity, String extras, String img, boolean isQuickRun) {
@@ -267,22 +267,22 @@ public class StartVM {
 
             params.add(getQmpParams());
 
-            if (!vmConfigs.imgCdrom.isEmpty() || !vmConfigs.cdrom1.isEmpty()) {
+            if (!vmConfigs.cdrom0.isEmpty() || !vmConfigs.cdrom1.isEmpty()) {
                 params.add("-device");
                 params.add("nec-usb-xhci,id=usb-optical-drive");
             }
 
             String cdrom = "";
-            if (!vmConfigs.imgCdrom.isEmpty()) {
+            if (!vmConfigs.cdrom0.isEmpty()) {
                 if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     cdrom += " -device";
                     cdrom += " usb-storage,bus=usb-optical-drive.0,drive=optical-drive0";
                     cdrom += " -drive";
-                    cdrom += " if=none,id=optical-drive0,format=raw,media=cdrom,file='" + vmConfigs.imgCdrom + "'";
+                    cdrom += " if=none,id=optical-drive0,format=raw,media=cdrom,file='" + vmConfigs.cdrom0 + "'";
                 } else {
                     cdrom = "-drive";
                     cdrom += " id=optical-drive0,format=raw,media=cdrom";
-                    cdrom += ",file='" + vmConfigs.imgCdrom + "'";
+                    cdrom += ",file='" + vmConfigs.cdrom0 + "'";
                 }
                 params.add(cdrom);
             }
@@ -335,24 +335,24 @@ public class StartVM {
                     bios = "-L ";
                     bios += "pc-bios";
                 } else if (MainSettingsManager.getArch(activity).equals("ARM64")) {
-                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.vmID, "QEMU_VARS.img")))
-                        FileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.vmID));
+                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
+                        FileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.basefiledir + "QEMU_EFI.img,format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
-                    bios += "file=" + VmFileManager.getPath(vmConfigs.vmID, "QEMU_VARS.img") + ",format=raw,if=pflash";
+                    bios += "file=" + VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img") + ",format=raw,if=pflash";
                 } else if (vmConfigs.isUseUefi) {
                     String codeFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-code.fd";
                     String varsFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-vars.fd";
 
-                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.vmID, varsFile)))
-                        FileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.vmID));
+                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.id, varsFile)))
+                        FileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.basefiledir + codeFile + ",format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
-                    bios += "file=" + VmFileManager.getPath(vmConfigs.vmID, varsFile) + ",format=raw,if=pflash";
+                    bios += "file=" + VmFileManager.getPath(vmConfigs.id, varsFile) + ",format=raw,if=pflash";
                 } else {
                     bios = "-bios ";
                     bios += AppConfig.basefiledir + "bios-256k.bin";
@@ -381,13 +381,13 @@ public class StartVM {
         }
 
         if (vmConfigs.battery) {
-            if (BatteryEmulatorManager.setup(activity, vmConfigs.vmID))
-                params.add("-acpitable file=" + VmFileManager.getCompiledBatteryAcpi(activity, vmConfigs.vmID));
+            if (BatteryEmulatorManager.setup(activity, vmConfigs.id))
+                params.add("-acpitable file=" + VmFileManager.getCompiledBatteryAcpi(activity, vmConfigs.id));
         }
 
         if (vmConfigs.wifi) {
-            if (WifiCardEmulatorManager.setup(activity, vmConfigs.vmID))
-                params.add("-acpitable file=" + VmFileManager.getCompiledWifiCardAcpi(activity, vmConfigs.vmID));
+            if (WifiCardEmulatorManager.setup(activity, vmConfigs.id))
+                params.add("-acpitable file=" + VmFileManager.getCompiledWifiCardAcpi(activity, vmConfigs.id));
         }
 
         return String.join(" ", params);

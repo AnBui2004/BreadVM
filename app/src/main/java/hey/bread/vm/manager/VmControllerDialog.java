@@ -110,7 +110,7 @@ public class VmControllerDialog extends DialogFragment {
 //                    binding.lnEdit.setOnClickListener(v -> {
 //                        if (isAdded()) {
 //                            DataMainRoms vmConfig = VMManager.getVMConfig(position);
-//                            startActivity(new Intent(requireActivity(), VMCreatorActivity.class).putExtra("POS", position).putExtra("MODIFY", true).putExtra("VMID", vmConfig.vmID));
+//                            startActivity(new Intent(requireActivity(), VMCreatorActivity.class).putExtra("POS", position).putExtra("MODIFY", true).putExtra("VMID", vmConfig.id));
 //                        }
 //                        dismiss();
 //                    });
@@ -118,7 +118,7 @@ public class VmControllerDialog extends DialogFragment {
                     binding.lnRemove.setOnClickListener(v -> {
                         if (isAdded()) {
                             try {
-                                VMManager.deleteVMDialog(vmConfig.itemName, vmConfig.vmID, requireActivity());
+                                VMManager.deleteVMDialog(vmConfig.name, vmConfig.id, requireActivity());
                             } catch (IllegalStateException | IndexOutOfBoundsException e) {
                                 DialogUtils.oopsDialog(requireActivity(), getString(R.string.an_error_occurred_while_loading_vm_configs));
                             }

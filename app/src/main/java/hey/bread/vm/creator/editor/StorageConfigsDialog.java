@@ -59,7 +59,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataMainRoms configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.vmID;
+            vmId = configs.id;
             if (isAdded()) utils = new CreatorUtils(requireActivity(), vmId);
         }
     }
@@ -556,7 +556,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         CreateImageDialogFragment dialogFragment = new CreateImageDialogFragment();
         dialogFragment.folder = VmFileManager.getPath(vmId);
         dialogFragment.customRom = true;
-        dialogFragment.filename = configs.itemName;
+        dialogFragment.filename = configs.name;
         dialogFragment.drive = peddingTextInputEditText;
         dialogFragment.driveLayout = peddingTextInputLayout;
         dialogFragment.isMarkPendingAdd = true;
@@ -650,7 +650,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         paramCollection += "\n" + Objects.requireNonNull(binding.tieCdrom1.getText());
         paramCollection += "\n" + Objects.requireNonNull(binding.tieFda.getText());
         paramCollection += "\n" + Objects.requireNonNull(binding.tieFdb.getText());
-        paramCollection += "\n" + Objects.requireNonNull(configs.itemExtra);
+        paramCollection += "\n" + Objects.requireNonNull(configs.extra);
 
         return paramCollection.contains(path);
     }
@@ -677,8 +677,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
     }
 
     private void load() {
-        if (configs.itemPath != null && !configs.itemPath.isEmpty()) {
-            setDrive(SELECT_DISK_0_FILE_MODE, (configs.itemPath.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.itemPath));
+        if (configs.hd0 != null && !configs.hd0.isEmpty()) {
+            setDrive(SELECT_DISK_0_FILE_MODE, (configs.hd0.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.hd0));
         }
 
         if (configs.hd1 != null && !configs.hd1.isEmpty()) {
@@ -701,8 +701,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             }
         }
 
-        if (configs.imgCdrom != null && !configs.imgCdrom.isEmpty()) {
-            setDrive(SELECT_CDROM_0_FILE_MODE, (configs.imgCdrom.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.imgCdrom));
+        if (configs.cdrom0 != null && !configs.cdrom0.isEmpty()) {
+            setDrive(SELECT_CDROM_0_FILE_MODE, (configs.cdrom0.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.cdrom0));
         }
 
         if (configs.cdrom1 != null && !configs.cdrom1.isEmpty()) {
@@ -713,7 +713,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
     }
 
     private void save() {
-        configs.itemPath = Objects.requireNonNull(binding.drive.getText()).toString();
+        configs.hd0 = Objects.requireNonNull(binding.drive.getText()).toString();
         configs.hd1 = Objects.requireNonNull(binding.tieHd1.getText()).toString();
 
         configs.hdL2CacheSize = binding.tietL2CacheSize.getText() == null || binding.tietL2CacheSize.getText().toString().isEmpty() ? 0 : Integer.parseInt(binding.tietL2CacheSize.getText().toString());
@@ -721,7 +721,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         configs.fda = Objects.requireNonNull(binding.tieFda.getText()).toString();
         configs.fdb = Objects.requireNonNull(binding.tieFdb.getText()).toString();
 
-        configs.imgCdrom = Objects.requireNonNull(binding.cdrom.getText()).toString();
+        configs.cdrom0 = Objects.requireNonNull(binding.cdrom.getText()).toString();
         configs.cdrom1 = Objects.requireNonNull(binding.tieCdrom1.getText()).toString();
 
         configs.sharedFolder = binding.svSharedFolder.isChecked();

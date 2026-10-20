@@ -47,7 +47,7 @@ public class VmActions {
     }
 
     public static boolean clone(DataMainRoms vmConfig) {
-        String mainVMFolder = VmFileManager.getPath(vmConfig.vmID);
+        String mainVMFolder = VmFileManager.getPath(vmConfig.id);
         File[] files = new File(mainVMFolder).listFiles();
 
         if (files == null) return false;
@@ -69,14 +69,14 @@ public class VmActions {
 
         if (!isCopied) return false;
 
-        vmConfig.vmID = newId;
-        vmConfig.itemPath = vmConfig.itemPath.replace(mainVMFolder, newVMFolder);
+        vmConfig.id = newId;
+        vmConfig.hd0 = vmConfig.hd0.replace(mainVMFolder, newVMFolder);
         vmConfig.hd1 = vmConfig.hd1.replace(mainVMFolder, newVMFolder);
-        vmConfig.imgCdrom = vmConfig.imgCdrom.replace(mainVMFolder, newVMFolder);
+        vmConfig.cdrom0 = vmConfig.cdrom0.replace(mainVMFolder, newVMFolder);
         vmConfig.cdrom1 = vmConfig.cdrom1.replace(mainVMFolder, newVMFolder);
         vmConfig.fda = vmConfig.fda.replace(mainVMFolder, newVMFolder);
         vmConfig.fdb = vmConfig.fdb.replace(mainVMFolder, newVMFolder);
-        vmConfig.itemExtra = vmConfig.itemExtra.replace(mainVMFolder, newVMFolder);
+        vmConfig.extra = vmConfig.extra.replace(mainVMFolder, newVMFolder);
 
         if (DatabaseCenter.add(vmConfig)) {
             return true;

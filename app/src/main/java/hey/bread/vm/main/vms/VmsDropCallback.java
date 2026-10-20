@@ -84,10 +84,10 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
         if (isOverflowTopEdge) {
             if (!MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && MainConfigs.historyBranchLevel.size() > 1) {
                 viewHolder.itemView.animate().alpha(0).translationY(recyclerView.getHeight() * -1).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                    if (!VmTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).vmID)) {
+                    if (!VmTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)) {
                         viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                     }
-                    requestRefreshVmList(itemFrom.vmID);
+                    requestRefreshVmList(itemFrom.id);
                 }).start();
             }
 
@@ -108,11 +108,11 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
                     float dy = targetCenterY - currentCenterY;
 
                     viewHolder.itemView.animate().alpha(0).translationX(dx).translationY(dy).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                        if (!VmTree.move(MainConfigs.currentBranch, itemFrom, itemTo.vmID)) {
+                        if (!VmTree.move(MainConfigs.currentBranch, itemFrom, itemTo.id)) {
                             viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                         }
 
-                        requestRefreshVmList(itemFrom.vmID);
+                        requestRefreshVmList(itemFrom.id);
                     }).start();
                 }
             }

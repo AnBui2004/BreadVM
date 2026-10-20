@@ -11,7 +11,8 @@ import java.util.ArrayList;
 
 public class VmFileManager {
     private static final String TAG = "VmFileManager";
-    public static final String CONFIG_FILE_NAME = "rom-data.json";
+    public static final String OLD_CONFIG_FILE_NAME = "rom-data.json";
+    public static final String CONFIG_FILE_NAME = "config.json";
     public static final String THUMBNAIL_FILE_NAME = "thumbnail.png";
     public static final String SCREENSHOT_PPM_FILE_NAME = "screenshot.ppm";
     public static final String SCREENSHOT_PNG_FILE_NAME = "screenshot.png";
@@ -118,6 +119,10 @@ public class VmFileManager {
         return new File(AppConfig.vmFolder, vmId).getAbsolutePath();
     }
 
+    public static String quickGetPath(String vmId, String childPath) {
+        return new File(AppConfig.vmFolder, vmId + "/" + childPath).getAbsolutePath();
+    }
+
     public static String quickGetPathHide(String vmId) {
         return new File(AppConfig.vmFolder, HIDE_VM_SUFFIX + vmId).getAbsolutePath();
     }
@@ -196,8 +201,14 @@ public class VmFileManager {
     }
 
     public static String getConfigFile(String vmId) {
-        Log.d(TAG, VmFileManager.getPath(vmId, CONFIG_FILE_NAME));
+        if (!FileUtils.isFileExists(VmFileManager.getPath(vmId, CONFIG_FILE_NAME)) && FileUtils.isFileExists(getOldConfigFile(vmId)))
+            return getOldConfigFile(vmId); // It is used for backward compatibility.
+
         return VmFileManager.getPath(vmId, CONFIG_FILE_NAME);
+    }
+
+    public static String getOldConfigFile(String vmId) {
+        return VmFileManager.getPath(vmId, OLD_CONFIG_FILE_NAME);
     }
 
     public static String getThumbnail(String vmId) {

@@ -64,8 +64,8 @@ public class VmListManager {
         List<DataMainRoms> data = DatabaseCenter.get();
 
         for (int i = 0; i < data.size(); i++) {
-            if (data.get(i) != null && data.get(i).itemName != null && data.get(i).vmID != null)
-                UniversalPickerDialog.putToList(list, data.get(i).itemName, data.get(i).vmID);
+            if (data.get(i) != null && data.get(i).name != null && data.get(i).id != null)
+                UniversalPickerDialog.putToList(list, data.get(i).name, data.get(i).id);
         }
 
         return list;
@@ -101,10 +101,10 @@ public class VmListManager {
     }
 
     public static boolean isSameVmConfig(DataMainRoms config1, DataMainRoms config2) {
-        if (!config1.vmID.equals(config2.vmID)) return false;
-        if (!config1.itemArch.equals(config2.itemArch)) return false;
-        if (!config1.itemIcon.equals(config2.itemIcon)) return false;
-        if (!config1.itemName.equals(config2.itemName)) return false;
+        if (!config1.id.equals(config2.id)) return false;
+        if (!config1.arch.equals(config2.arch)) return false;
+        if (!config1.thumbnail.equals(config2.thumbnail)) return false;
+        if (!config1.name.equals(config2.name)) return false;
 
         if (config1.machine != config2.machine) return false;
         if (config1.hpet != config2.hpet) return false;
@@ -119,12 +119,12 @@ public class VmListManager {
         if (config1.battery != config2.battery) return false;
         if (config1.wifi != config2.wifi) return false;
 
-        if (!config1.itemPath.equals(config2.itemPath)) return false;
+        if (!config1.hd0.equals(config2.hd0)) return false;
         if (!config1.hd1.equals(config2.hd1)) return false;
         if (config1.hdInterface != config2.hdInterface) return false;
         if (config1.hdL2CacheSize != config2.hdL2CacheSize) return false;
 
-        if (!config1.imgCdrom.equals(config2.imgCdrom)) return false;
+        if (!config1.cdrom0.equals(config2.cdrom0)) return false;
         if (!config1.cdrom1.equals(config2.cdrom1)) return false;
 
         if (!config1.fda.equals(config2.fda)) return false;
@@ -151,7 +151,7 @@ public class VmListManager {
         if (config1.accel != config2.accel) return false;
         if (config1.accelCacheSize != config2.accelCacheSize) return false;
 
-        if (!config1.itemExtra.equals(config2.itemExtra)) return false;
+        if (!config1.extra.equals(config2.extra)) return false;
 
         return true;
     }

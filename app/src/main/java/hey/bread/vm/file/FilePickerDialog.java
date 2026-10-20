@@ -287,7 +287,7 @@ public class FilePickerDialog extends DialogFragment {
             case ".img", ".qcow2", ".vhd", ".vhdx", ".vdi", ".qcow", ".vmdk", ".vpc" -> DISK_FILE;
             case ".iso", ".cdr", ".toast" -> ISO_FILE;
             case ".flp", ".ima" -> FLOPPY_FILE;
-            case ".cvbi" -> ROM_FILE;
+            case ".cvbi", ".cvbi7" -> ROM_FILE;
             case ".sh", ".cmd", ".bat", ".ps1" -> SHELL_FILE;
             case ".json", ".db", ".sqlite", ".sqlite3", ".dbf", ".accdb", ".mdf", ".ldf", ".ibd", ".frm", ".parquet", ".orc", ".kdbx" -> DB_FILE;
             case ".log" -> LOG_FILE;

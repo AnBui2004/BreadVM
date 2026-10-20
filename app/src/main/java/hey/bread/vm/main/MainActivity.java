@@ -744,13 +744,13 @@ public class MainActivity extends AppCompatActivity {
                 if (currentSearchMode == SEARCH_VM) {
                     filteredVmsData = (SharedData.dataVms.stream())
                             .filter(rom -> {
-                                String romName = (rom.itemName != null) ? rom.itemName : "";
-                                String romKernel = (rom.itemArch != null) ? rom.itemArch : "";
+                                String romName = (rom.name != null) ? rom.name : "";
+                                String romKernel = (rom.arch != null) ? rom.arch : "";
 
                                 return (
                                         romName.toLowerCase().contains(finalKeyword2) ||
                                                 romKernel.toLowerCase().contains(finalKeyword2)
-                                ) && isCreatorTaged(rom.itemArch, creatorsTaged);
+                                ) && isCreatorTaged(rom.arch, creatorsTaged);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -772,10 +772,10 @@ public class MainActivity extends AppCompatActivity {
                     for (DataMainRoms rom : SharedData.dataVms) {
                         if (
                                 (
-                                        rom.itemName.toLowerCase().contains(finalKeyword) ||
-                                                rom.itemArch.toLowerCase().contains(finalKeyword)
+                                        rom.name.toLowerCase().contains(finalKeyword) ||
+                                                rom.arch.toLowerCase().contains(finalKeyword)
                                 ) &&
-                                        isCreatorTaged(rom.itemArch, creatorsTaged)
+                                        isCreatorTaged(rom.arch, creatorsTaged)
                         ) {
                             filteredVmsData.add(rom);
                         }

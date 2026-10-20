@@ -84,7 +84,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         final MyHolder myHolder = (MyHolder) holder;
         final DataMainRoms current = data.get(position);
 
-        if (current == null || !VmListManager.isValidId(current.vmID)) {
+        if (current == null || !VmListManager.isValidId(current.id)) {
             myHolder.ivIcon.setImageResource(R.drawable.ic_computer_180dp_with_padding);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textArch.setText(activity.getString(R.string.unknow));
@@ -102,8 +102,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                         boolean isDeleted;
 
                         // Prevent accidental deletion if id already exists.
-                        if (current != null && current.vmID != null && !current.vmID.isEmpty())
-                            isDeleted = VMManager.deleteVmInList(current.vmID);
+                        if (current != null && current.id != null && !current.id.isEmpty())
+                            isDeleted = VMManager.deleteVmInList(current.id);
                         else
                             isDeleted = VMManager.deleteVmInList(position);
 
@@ -119,7 +119,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             return;
         }
 
-        myHolder.textName.setText(current.itemName);
+        myHolder.textName.setText(current.name);
 
         if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
@@ -130,19 +130,19 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
-            myHolder.textArch.setText(current.itemArch);
+            myHolder.textArch.setText(current.arch);
 
-            MainConfigs.refreshVmIds.remove(current.vmID);
-            if (!current.itemIcon.isEmpty() && FileUtils.isFileExists(current.itemIcon)){
-                File file = new File(current.itemIcon);
+            MainConfigs.refreshVmIds.remove(current.id);
+            if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
+                File file = new File(current.thumbnail);
                 Glide.with(myHolder.ivIcon)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
                         .placeholder(R.drawable.ic_computer_180dp_with_padding)
                         .error(R.drawable.ic_computer_180dp_with_padding)
                         .into(myHolder.ivIcon);
-            } else if (VmFileManager.isScreenshotPngExists(current.vmID)) {
-                File file = new File(VmFileManager.getScreenshotPng(current.vmID));
+            } else if (VmFileManager.isScreenshotPngExists(current.id)) {
+                File file = new File(VmFileManager.getScreenshotPng(current.id));
                 Glide.with(myHolder.ivIcon)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
@@ -150,7 +150,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                         .error(R.drawable.ic_computer_180dp_with_padding)
                         .into(myHolder.ivIcon);
             } else {
-                VMManager.setIconWithName(myHolder.ivIcon, current.itemName);
+                VMManager.setIconWithName(myHolder.ivIcon, current.name);
             }
 
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
@@ -205,11 +205,11 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public void updateData(List<DataMainRoms> newData) {
         if (SettingsData.sort(activity) == AppConfig.SORT_BY_NAME) {
             Collections.sort(newData, (o1, o2) -> {
-                if (o1.itemName == null && o2.itemName == null) return 0;
-                if (o1.itemName == null) return 1;
-                if (o2.itemName == null) return -1;
+                if (o1.name == null && o2.name == null) return 0;
+                if (o1.name == null) return 1;
+                if (o2.name == null) return -1;
 
-                return o1.itemName.compareToIgnoreCase(o2.itemName);
+                return o1.name.compareToIgnoreCase(o2.name);
             });
         }
 

@@ -59,6 +59,7 @@ Play classic games with 3Dfx support on Windows 95, 98, ME, 2000, and XP! Turnip
 Advanced options are [here](ADVANCED.md).
 
 ## ❤️ Thanks to
+- [7-Zip](https://github.com/ip7z/7zip)
 - [Alpine Linux](https://www.alpinelinux.org/)
 - [android-vnc-viewer](https://github.com/antlersoft/android-vnc-viewer)
 - [Glide](https://github.com/bumptech/glide)

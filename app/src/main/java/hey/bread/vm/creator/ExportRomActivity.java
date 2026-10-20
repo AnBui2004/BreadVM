@@ -47,6 +47,8 @@ public class ExportRomActivity extends AppCompatActivity {
     private ActivityResultLauncher<String> folderPicker;
     private DataMainRoms current;
 
+    String outputFileName;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,15 +72,15 @@ public class ExportRomActivity extends AppCompatActivity {
                 filePickerDialog.pick(this, FilePickerDialog.TYPE_FOLDER, (path -> new Thread(() -> {
                     String exportFolder = path + "/";
                     String outputPath;
-                    String outputFileName = current.itemName + ".cvbi";
+                    String outputFileName = current.name + ".cvbi7";
 
-                    if (!FileUtils.isFileExists(exportFolder + current.itemName + ".cvbi")) {
+                    if (!FileUtils.isFileExists(exportFolder + current.name + ".cvbi7")) {
                         outputPath = exportFolder + outputFileName;
                     } else {
                         int prefix = 0;
                         while (true) {
-                            if (!FileUtils.isFileExists(exportFolder + current.itemName + " (" + prefix + ").cvbi")) {
-                                outputFileName = current.itemName + " (" + prefix + ").cvbi";
+                            if (!FileUtils.isFileExists(exportFolder + current.name + " (" + prefix + ").cvbi7")) {
+                                outputFileName = current.name + " (" + prefix + ").cvbi7";
                                 outputPath = exportFolder + outputFileName;
                                 break;
                             } else {
@@ -87,10 +89,13 @@ public class ExportRomActivity extends AppCompatActivity {
                         }
                     }
 
+                    this.outputFileName = outputFileName;
+
                     runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath)), path));
                 }).start()));
             } else {
-                folderPicker.launch(current.itemName + ".cvbi");
+                this.outputFileName = current.name + ".cvbi7";
+                folderPicker.launch(current.name + ".cvbi7");
             }
         });
 
@@ -137,29 +142,29 @@ public class ExportRomActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private void startCreate(Uri uri, String realFolderPath) {
-        String getRomPath = VmFileManager.getPath(current.vmID);
+        String getRomPath = VmFileManager.getPath(current.id);
         HashMap<String, Object> vmConfigMap = new HashMap<>();
 
         vmConfigMap.put("breadVersionCode", PackageUtils.getThisVersionCode(getApplicationContext()));
 
-        vmConfigMap.put("title", current.itemName);
+        vmConfigMap.put("name", current.name);
 
-        if (FileUtils.isFileExists(current.itemIcon)) {
-            vmConfigMap.put("icon", new File(Objects.requireNonNull(Uri.parse(current.itemIcon).getPath())).getName());
+        if (FileUtils.isFileExists(current.thumbnail)) {
+            vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.thumbnail).getPath())).getName());
         } else {
-            vmConfigMap.put("icon", current.itemIcon);
+            vmConfigMap.put("thumbnail", "");
         }
 
         vmConfigMap.put("machine", current.machine);
 
-        if (current.itemArch.equals(MainSettingsManager.X86_64_ARCH) ||
-                current.itemArch.equals(MainSettingsManager.I386_ARCH))
+        if (current.arch.equals(MainSettingsManager.X86_64_ARCH) ||
+                current.arch.equals(MainSettingsManager.I386_ARCH))
             vmConfigMap.put("hpet", current.hpet);
 
         vmConfigMap.put("cpu", current.cpu);
         vmConfigMap.put("cores", current.cores);
         vmConfigMap.put("threads", current.threads);
-        if (!current.itemArch.equals(MainSettingsManager.PPC_ARCH))
+        if (!current.arch.equals(MainSettingsManager.PPC_ARCH))
             vmConfigMap.put("nvirt", current.nvirt);
 
         vmConfigMap.put("memory", current.memory);
@@ -170,12 +175,12 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("mouse", current.mouse);
         vmConfigMap.put("keyboard", current.keyboard);
 
-        boolean isUsingDiskInQemuExtraParams = VMManager.isHaveADisk(current.itemExtra);
+        boolean isUsingDiskInQemuExtraParams = VMManager.isHaveADisk(current.extra);
 
-        if (FileUtils.isFileExists(current.itemPath)) {
-            vmConfigMap.put("drive", new File(Objects.requireNonNull(Uri.parse(current.itemPath).getPath())).getName());
+        if (FileUtils.isFileExists(current.hd0)) {
+            vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.hd0).getPath())).getName());
         } else {
-            vmConfigMap.put("drive", isUsingDiskInQemuExtraParams ? "" : VMManager.quickScanDiskFileInFolder(getRomPath));
+            vmConfigMap.put("hd0", isUsingDiskInQemuExtraParams ? "" : VMManager.quickScanDiskFileInFolder(getRomPath));
         }
 
         if (FileUtils.isFileExists(current.hd1)) {
@@ -185,10 +190,10 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("hdInterface", current.hdInterface);
         vmConfigMap.put("hdL2CacheSize", current.hdL2CacheSize);
 
-        if (FileUtils.isFileExists(current.imgCdrom)) {
-            vmConfigMap.put("cdrom", new File(Objects.requireNonNull(Uri.parse(current.imgCdrom).getPath())).getName());
+        if (FileUtils.isFileExists(current.cdrom0)) {
+            vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.cdrom0).getPath())).getName());
         } else {
-            vmConfigMap.put("cdrom", isUsingDiskInQemuExtraParams || FileUtils.isFileExists(Objects.requireNonNull(vmConfigMap.get("drive")).toString()) ? "" : VMManager.quickScanISOFileInFolder(getRomPath));
+            vmConfigMap.put("cdrom0", isUsingDiskInQemuExtraParams || FileUtils.isFileExists(Objects.requireNonNull(vmConfigMap.get("drive")).toString()) ? "" : VMManager.quickScanISOFileInFolder(getRomPath));
         }
 
         if (FileUtils.isFileExists(current.cdrom1)) {
@@ -229,8 +234,8 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("accel", current.accel);
         vmConfigMap.put("accelCacheSize", current.accelCacheSize);
 
-        vmConfigMap.put("qemu", VmFileManager.pathToTextMark(this, current.vmID, current.itemExtra));
-        vmConfigMap.put("arch", current.itemArch);
+        vmConfigMap.put("extra", VmFileManager.pathToTextMark(this, current.id, current.extra));
+        vmConfigMap.put("arch", current.arch);
 
         if (Objects.requireNonNull(binding.edAuthor.getText()).toString().isEmpty()) {
             vmConfigMap.put("author", "Unknow");
@@ -245,29 +250,29 @@ public class ExportRomActivity extends AppCompatActivity {
 
         vmConfigMap.put("versioncode", PackageUtils.getThisVersionCode(getApplicationContext()));
 
-        String tempFolder = VmFileManager.getTempPath(this, current.vmID + "/export");
+        String tempFolder = VmFileManager.getTempPath(this, current.id + "/export");
 
-        FileUtils.writeToFile(tempFolder, "rom-data.json", new Gson().toJson(vmConfigMap));
+        FileUtils.writeToFile(tempFolder, VmFileManager.CONFIG_FILE_NAME, new Gson().toJson(vmConfigMap));
 
         String[] filePaths = new String[0];
 
         ArrayList<String> _filelist = new ArrayList<>();
-        FileUtils.getAListOfAllFilesAndFoldersInADirectory(VmFileManager.getPath(current.vmID), _filelist);
+        FileUtils.getAListOfAllFilesAndFoldersInADirectory(VmFileManager.getPath(current.id), _filelist);
         if (!_filelist.isEmpty()) {
             ArrayList<String> pathList = new ArrayList<>();
 
             for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
-                if (!_filelist.get(_repeat).endsWith("vmID.txt") &&
+                if (!_filelist.get(_repeat).endsWith("vmID.txt") &&  // It is used for backward compatibility.
                         !_filelist.get(_repeat).endsWith("vmID.old.txt")) {
 
-                    if (_filelist.get(_repeat).endsWith("rom-data.json")) {
-                        pathList.add(tempFolder + "rom-data.json");
+                    if (_filelist.get(_repeat).endsWith(VmFileManager.CONFIG_FILE_NAME) || _filelist.get(_repeat).endsWith(VmFileManager.OLD_CONFIG_FILE_NAME)) {
+                        pathList.add(tempFolder + VmFileManager.CONFIG_FILE_NAME);
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.SNAPSHOT_SH_FILE_NAME)) {
-                        if (VmFileManager.isSnapshotBinExists(current.vmID)) {
+                        if (VmFileManager.isSnapshotBinExists(current.id)) {
                             String snapshotParams = FileUtils.readAFile(_filelist.get(_repeat));
                             snapshotParams = StartVM.removeQmpParams(snapshotParams);
                             snapshotParams = StartVM.removeDisplayParams(snapshotParams);
-                            FileUtils.writeToFile(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.vmID, snapshotParams));
+                            FileUtils.writeToFile(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
                             pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
                         }
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME)) {
@@ -287,7 +292,7 @@ public class ExportRomActivity extends AppCompatActivity {
         String outputPath = FileUtils.getPath(this, uri);
 
         if (outputPath != null) {
-            if (outputPath.startsWith(VmFileManager.quickGetPath(current.vmID))) {
+            if (outputPath.startsWith(VmFileManager.quickGetPath(current.id))) {
                 if (new File(outputPath).isFile()) FileUtils.delete(outputPath);
                 DialogUtils.oopsDialog(this, getString(R.string.cannot_save_here_please_choose_another_location));
                 return;
@@ -298,9 +303,9 @@ public class ExportRomActivity extends AppCompatActivity {
 
         isExporting = true;
 
-        ImExporter importer = new ImExporter(this, current.vmID);
+        ImExporter importer = new ImExporter(this, current.id);
         String finalOutputPath = outputPath;
-        importer.startExport(filePaths, uri, new ImExporter.ImporterCallback() {
+        importer.startExport(filePaths, realFolderPath != null ? realFolderPath + "/" + outputFileName : uri, new ImExporter.ImporterCallback() {
             @Override
             public void onCompleted() {
                 cleanUp();
@@ -367,7 +372,7 @@ public class ExportRomActivity extends AppCompatActivity {
 
     void cleanUp() {
         try {
-            VmFileManager.removeTemp(ExportRomActivity.this, current.vmID);
+            VmFileManager.removeTemp(ExportRomActivity.this, current.id);
         } catch (Exception e) {
             Log.e(TAG, "startCreate: ", e);
         }

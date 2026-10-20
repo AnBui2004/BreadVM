@@ -65,7 +65,7 @@ public class DatabaseManager {
 
         if (list == null) return false;
 
-        int position = getPosition(list, item.vmID);
+        int position = getPosition(list, item.id);
         if (position == NO_POSITION) {
             if (isAutoAdd) {
                 list.add(0, item);
@@ -78,7 +78,7 @@ public class DatabaseManager {
     }
 
     public static void set(ArrayList<DataMainRoms> list, DataMainRoms item) {
-        int position = getPosition(list, item.vmID);
+        int position = getPosition(list, item.id);
         if (position == NO_POSITION) return;
 
         list.set(position, item);
@@ -130,7 +130,7 @@ public class DatabaseManager {
 
         for (int i = 0; i < list.size(); i++) {
             DataMainRoms item = list.get(i);
-            if (item != null && item.vmID != null && Objects.requireNonNull(item.vmID).equals(id))
+            if (item != null && item.id != null && Objects.requireNonNull(item.id).equals(id))
                 return i;
         }
 

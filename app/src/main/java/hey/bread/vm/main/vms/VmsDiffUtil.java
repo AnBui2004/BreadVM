@@ -28,7 +28,7 @@ public class VmsDiffUtil extends DiffUtil.Callback {
 
     @Override
     public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
-        return oldList.get(oldItemPosition) != null && newList.get(newItemPosition) != null && oldList.get(oldItemPosition).vmID.equals(newList.get(newItemPosition).vmID);
+        return oldList.get(oldItemPosition) != null && newList.get(newItemPosition) != null && oldList.get(oldItemPosition).id.equals(newList.get(newItemPosition).id);
     }
 
     @Override
@@ -36,7 +36,7 @@ public class VmsDiffUtil extends DiffUtil.Callback {
         DataMainRoms oldItem = oldList.get(oldItemPosition);
         DataMainRoms newItem = newList.get(newItemPosition);
         if (oldItem == null || newItem == null) return false;
-        return !MainConfigs.refreshVmIds.contains(newItem.vmID) && VmListManager.isSameVmConfigWithOnUi(oldItem, newItem);
+        return !MainConfigs.refreshVmIds.contains(newItem.id) && VmListManager.isSameVmConfigWithOnUi(oldItem, newItem);
     }
 }
 

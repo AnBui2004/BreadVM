@@ -33,7 +33,7 @@ public class VmEditor {
         String vmIdReady = vmId.isEmpty() ? VMManager.idGenerator() : vmId;
         DataMainRoms data = new Gson().fromJson(vmConfig, new TypeToken<DataMainRoms>() {
         }.getType());
-        data.vmID = vmIdReady;
+        data.id = vmIdReady;
         if (!forceCreate && DatabaseCenter.isItemExist(vmIdReady)) {
             if (!DatabaseCenter.edit(data)) return false;
         } else {

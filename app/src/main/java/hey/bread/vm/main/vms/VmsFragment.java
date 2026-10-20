@@ -32,6 +32,7 @@ import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
+import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmTree;
@@ -96,7 +97,7 @@ public class VmsFragment extends Fragment {
 
         if (MainConfigs.historyBranchLevel.isEmpty()) {
             DataMainRoms dataMainRoms = new DataMainRoms();
-            dataMainRoms.vmID = MainConfigs.currentBranch;
+            dataMainRoms.id = MainConfigs.currentBranch;
             MainConfigs.historyBranchLevel.add(dataMainRoms);
         }
 
@@ -159,7 +160,7 @@ public class VmsFragment extends Fragment {
         sharedViewModel.loadBranch.observe(requireActivity(), event -> {
             DataMainRoms data = event.getIfNotHandled();
             if (data != null) {
-                MainConfigs.currentBranch = data.vmID.trim().isEmpty() ? VmTree.MAIN_BRANCH : data.vmID;
+                MainConfigs.currentBranch = data.id.trim().isEmpty() ? VmTree.MAIN_BRANCH : data.id;
                 MainConfigs.historyBranchLevel.add(data);
                 checkAndLoad();
             }
@@ -246,7 +247,7 @@ public class VmsFragment extends Fragment {
                                         if (vmFolders != null) {
                                             for (File f : vmFolders) {
                                                 if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
-                                                    FileUtils.writeToFile(f.getAbsolutePath(), "rom-data.json", FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json").replace(oldPath, AppConfig.maindirpath));
+                                                    FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json").replace(oldPath, AppConfig.maindirpath));
                                                 }
                                             }
                                         }
@@ -310,7 +311,7 @@ public class VmsFragment extends Fragment {
     public boolean backBranchLevel() {
         if (MainConfigs.historyBranchLevel.size() > 1) {
             MainConfigs.historyBranchLevel.remove(MainConfigs.historyBranchLevel.size() - 1);
-            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).vmID;
+            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id;
             checkAndLoad();
             return true;
         } else {
@@ -333,7 +334,7 @@ public class VmsFragment extends Fragment {
                 StringBuilder path = new StringBuilder();
                 for (int i = 0; i < MainConfigs.historyBranchLevel.size(); i++) {
                     if (path.length() > 0) path.append("/");
-                    String name = MainConfigs.historyBranchLevel.get(i).itemName;
+                    String name = MainConfigs.historyBranchLevel.get(i).name;
                     path.append(name != null && !name.isEmpty() ? name : getString(R.string.home));
                 }
 
@@ -343,7 +344,7 @@ public class VmsFragment extends Fragment {
 
             if (
                     MainConfigs.historyBranchLevel.size() > 1 &&
-                            MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).vmID.equals(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).vmID)
+                            MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id.equals(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)
             ) {
                 backBranchLevel();
             }
