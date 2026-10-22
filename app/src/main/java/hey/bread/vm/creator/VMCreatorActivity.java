@@ -56,7 +56,7 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.databinding.ActivityVmCreatorBinding;
 import hey.bread.vm.databinding.DialogProgressStyleBinding;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.manager.FormatManager;
+import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.CpuHelper;

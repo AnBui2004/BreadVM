@@ -29,7 +29,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogFilePickerBinding;
 import hey.bread.vm.databinding.ListFileBinding;
-import hey.bread.vm.manager.FormatManager;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;

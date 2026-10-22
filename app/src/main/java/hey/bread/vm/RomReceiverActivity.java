@@ -19,7 +19,7 @@ import java.net.URLDecoder;
 import java.util.Objects;
 
 import hey.bread.vm.creator.VMCreatorActivity;
-import hey.bread.vm.manager.FormatManager;
+import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.utils.PermissionUtils;
 

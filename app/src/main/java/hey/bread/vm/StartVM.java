@@ -12,7 +12,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.BatteryEmulatorManager;
 import hey.bread.vm.manager.FirmwareManager;
-import hey.bread.vm.manager.FormatManager;
+import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.UsbOtgDirectManager;

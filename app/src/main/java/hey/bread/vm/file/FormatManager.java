@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.file;
 
 public class FormatManager {
     public static boolean isHardDriveFileFormat(String fileName) {

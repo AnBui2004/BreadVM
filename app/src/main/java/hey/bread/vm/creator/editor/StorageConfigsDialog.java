@@ -31,7 +31,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorStorageDialogBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.FormatManager;
+import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
