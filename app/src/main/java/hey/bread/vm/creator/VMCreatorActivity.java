@@ -331,7 +331,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     handleThumbnail(Uri.parse(getIntent().getStringExtra("romicon")));
                 }
 
-                if (Objects.requireNonNull(getIntent().getStringExtra("romfilename")).endsWith(".cvbi")) {
+                if (FormatManager.isRomFormat(Objects.requireNonNull(getIntent().getStringExtra("romfilename")))) {
                     importRom(
                             getIntent().hasExtra("romuri") ?
                                     Uri.parse(getIntent().getStringExtra("romuri")) :
@@ -878,7 +878,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         // content provider - exactly the case the URI import path exists
         // for. So the extension must be checked against fileName, which
         // also covers the .cvbi.zip bundle form.
-        if (!(fileName.endsWith(".cvbi") || fileName.endsWith(".cvbi.zip") || fileName.endsWith(".cvbi7") || fileName.endsWith(".cvbi7.7z"))) {
+        if (!FormatManager.isRomFormat(fileName)) {
             DialogUtils.oneDialog(this,
                     getResources().getString(R.string.problem_has_been_detected),
                     getResources().getString(R.string.format_not_supported_please_select_file_with_format_cvbi),

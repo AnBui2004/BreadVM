@@ -30,6 +30,7 @@ import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.manager.FormatManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
@@ -100,8 +101,7 @@ public class RomInfo extends AppCompatActivity {
 
                     if (getIntent().hasExtra("icon") &&
                             !Objects.requireNonNull(getIntent().getStringExtra("icon")).isEmpty() &&
-                            (!selectedFileName.endsWith(".cvbi")
-                                    || !selectedFileName.endsWith(".cvbi.zip"))) {
+                            !FormatManager.isRomFormat(selectedFileName)) {
 
                         Glide.with(this)
                                 .asBitmap()

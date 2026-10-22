@@ -19,6 +19,7 @@ import java.net.URLDecoder;
 import java.util.Objects;
 
 import hey.bread.vm.creator.VMCreatorActivity;
+import hey.bread.vm.manager.FormatManager;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.utils.PermissionUtils;
 
@@ -56,7 +57,7 @@ public class RomReceiverActivity extends AppCompatActivity {
                 Uri uri = intent.getData();
 
                 if (Intent.ACTION_VIEW.equals(action) && uri != null) {
-                    if (Objects.requireNonNull(uri.getPath()).endsWith(".cvbi")) {
+                    if (FormatManager.isRomFormat(Objects.requireNonNull(uri.getPath()))) {
                         Intent _intent = new Intent();
                         _intent.setClass(this, VMCreatorActivity.class);
                         _intent.putExtra("addromnow", "");
@@ -75,7 +76,7 @@ public class RomReceiverActivity extends AppCompatActivity {
                 } else if (Intent.ACTION_SEND.equals(action)) {
                     uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
                     if (uri != null) {
-                        if (Objects.requireNonNull(uri.getPath()).endsWith(".cvbi")) {
+                        if (FormatManager.isRomFormat(Objects.requireNonNull(uri.getPath()))) {
                             Intent _intent = new Intent();
                             _intent.setClass(this, VMCreatorActivity.class);
                             _intent.putExtra("addromnow", "");

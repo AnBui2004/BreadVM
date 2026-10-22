@@ -30,4 +30,11 @@ public class FormatManager {
     public static boolean isQcow2Format(String fileName) {
         return fileName.toLowerCase().endsWith(".qcow2");
     }
+
+    public static boolean isRomFormat(String fileName) {
+        return fileName.toLowerCase().endsWith(".cvbi") ||
+                fileName.toLowerCase().endsWith(".cvbi.zip") ||
+                fileName.toLowerCase().endsWith(".cvbi7") ||
+                fileName.toLowerCase().endsWith(".cvbi7.7z");
+    }
 }

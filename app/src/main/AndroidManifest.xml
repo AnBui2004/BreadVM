@@ -161,6 +161,10 @@
                 <data android:pathPattern=".*\\..*\\.cvbi" />
                 <data android:pathPattern=".*\\..*\\..*\\.cvbi" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.cvbi" />
+                <data android:pathPattern=".*\\.cvbi7" />
+                <data android:pathPattern=".*\\..*\\.cvbi7" />
+                <data android:pathPattern=".*\\..*\\..*\\.cvbi7" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.cvbi7" />
             </intent-filter>
         </activity>
         <activity
