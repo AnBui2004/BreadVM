@@ -134,65 +134,55 @@ public class ImExporter extends DialogFragment {
 
         new Thread(() -> {
             if (fileSource instanceof String filePath) {
-                if (filePath.endsWith(".cvbi7")) {
-                    SevenZip sevenZip = new SevenZip(requireActivity());
-                    sevenZip.view(filePath, new SevenZip.SevenZipCallback() {
-                        @Override
-                        public void onRunning(String newLine, int progress) {
+                // It can be used for both 7z and zip.
+                SevenZip sevenZip = new SevenZip(requireActivity());
+                sevenZip.view(filePath, new SevenZip.SevenZipCallback() {
+                    @Override
+                    public void onRunning(String newLine, int progress) {
 
-                        }
+                    }
 
-                        @Override
-                        public void onFinished(String log, int status) {
-                            new Handler(Looper.getMainLooper()).post(() -> {
-                                if (isCancel) {
-                                    processCancel();
-                                    return;
-                                }
+                    @Override
+                    public void onFinished(String log, int status) {
+                        new Handler(Looper.getMainLooper()).post(() -> {
+                            if (isCancel) {
+                                processCancel();
+                                return;
+                            }
 
-                                if (status == sevenZip.SUCCESS && (log.contains(VmFileManager.CONFIG_FILE_NAME) || log.contains(VmFileManager.OLD_CONFIG_FILE_NAME))) {
-                                    processImportSevenZip(filePath);
-                                } else {
-                                    if (callback != null) callback.onError();
-                                    dismissDialog();
-                                }
-                            });
-
-                        }
-
-                        @Override
-                        public void onError(Exception exception) {
-                            new Handler(Looper.getMainLooper()).post(() -> {
+                            if (status == sevenZip.SUCCESS && (log.contains(VmFileManager.CONFIG_FILE_NAME) || log.contains(VmFileManager.OLD_CONFIG_FILE_NAME))) {
+                                processImportSevenZip(filePath);
+                            } else {
                                 if (callback != null) callback.onError();
                                 dismissDialog();
-                            });
-                        }
-                    });
-                } else {
-                    boolean result = ZipUtils.extract(
-                            getActivity(),
-                            filePath,
-                            directoryDir != null ? directoryDir : VmFileManager.getPath(vmId),
-                            binding.tvTitle,
-                            binding.progressBar
-                    );
+                            }
+                        });
 
-                    new Handler(Looper.getMainLooper()).post(() -> {
-                        if (!isAdded()) return;
+                    }
 
-                        if (isCancel) {
-                            processCancel();
-                        } else if (result) {
-                            if (callback != null) callback.onCompleted();
-                            dismissDialog();
-                        } else {
+                    @Override
+                    public void onError(Exception exception) {
+                        new Handler(Looper.getMainLooper()).post(() -> {
                             if (callback != null) callback.onError();
                             dismissDialog();
-                        }
-                    });
-                }
+                        });
+                    }
+                });
             } else {
                 Uri fileUri = (Uri) fileSource;
+
+                // Try getting the actual file path to make handling the file easier.
+                String finalPath = null;
+                try {
+                    finalPath = FileUtils.getPath(requireActivity(), fileUri);
+                } catch (Exception ignored) { }
+
+                if (finalPath != null && FileUtils.isFileExists(finalPath)) {
+                    fileSource = finalPath;
+                    new Handler(Looper.getMainLooper()).post(this::processImport);
+                    return;
+                }
+
                 boolean result = ZipUtils.extract(
                         getActivity(),
                         fileUri,
