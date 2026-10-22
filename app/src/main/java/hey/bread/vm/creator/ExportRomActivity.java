@@ -193,13 +193,13 @@ public class ExportRomActivity extends AppCompatActivity {
         if (FileUtils.isFileExists(current.cdrom0)) {
             vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.cdrom0).getPath())).getName());
         } else {
-            vmConfigMap.put("cdrom0", isUsingDiskInQemuExtraParams || FileUtils.isFileExists(Objects.requireNonNull(vmConfigMap.get("drive")).toString()) ? "" : VMManager.quickScanISOFileInFolder(getRomPath));
+            vmConfigMap.put("cdrom0", "");
         }
 
         if (FileUtils.isFileExists(current.cdrom1)) {
             vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.cdrom1).getPath())).getName());
         } else {
-            vmConfigMap.put("cdrom1", isUsingDiskInQemuExtraParams || FileUtils.isFileExists(Objects.requireNonNull(vmConfigMap.get("drive")).toString()) ? "" : VMManager.quickScanISOFileInFolder(getRomPath));
+            vmConfigMap.put("cdrom1", "");
         }
 
         if (FileUtils.isFileExists(current.fda)) {
