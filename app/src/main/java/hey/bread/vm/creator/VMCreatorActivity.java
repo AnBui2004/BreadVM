@@ -319,13 +319,14 @@ public class VMCreatorActivity extends AppCompatActivity {
             utils = new CreatorUtils(this, vmID);
 
             if (getIntent().hasExtra("addromnow")) {
-                if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
+                if (!getIntent().hasExtra("romextra") || Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
                     setDefault();
                 } else {
                     current.extra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
                 }
 
-                binding.title.setText(getIntent().getStringExtra("romname"));
+                if (getIntent().hasExtra("romname"))
+                    binding.title.setText(getIntent().getStringExtra("romname"));
 
                 if (getIntent().hasExtra("romicon") && !Objects.requireNonNull(getIntent().getStringExtra("romicon")).isEmpty()) {
                     handleThumbnail(Uri.parse(getIntent().getStringExtra("romicon")));

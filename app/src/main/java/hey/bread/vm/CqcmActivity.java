@@ -12,7 +12,10 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.anbui.elephant.verify.AnBuiVerifier;
 import com.anbui.elephant.verify.ParamNotebookVerifier;
+
+import java.util.Objects;
 
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.PendingCommand;
@@ -54,13 +57,29 @@ public class CqcmActivity extends AppCompatActivity {
         Log.i("CqcmActivity", "Checking access to storage...");
         if (!PermissionUtils.storagepermission(this,false)) return;
 
+        if (getIntent().hasExtra("rom") && getIntent().getStringExtra("rom") != null) {
+            if (!AnBuiVerifier.verify(this)) {
+                Toast.makeText(getApplicationContext(), "Cannot continue due to an invalid source.", Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
+
+            if (FileUtils.isFileExists(Objects.requireNonNull(getIntent().getStringExtra("rom")))) {
+                PendingCommand.rom = getIntent().getStringExtra("rom");
+                openMainActivity();
+            } else {
+                Toast.makeText(getApplicationContext(), "Cannot continue due to an invalid file.", Toast.LENGTH_LONG).show();
+                finish();
+
+            }
+            return;
+        }
+
         if (!ParamNotebookVerifier.verify(this)) {
             Toast.makeText(getApplicationContext(), "Cannot continue due to an invalid source.", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
-
-        AppConfig.forceDisableQuickLaunch = true;
 
         if (getIntent().hasExtra("command")) {
             runCommand(getIntent().getStringExtra("command"));
@@ -87,15 +106,7 @@ public class CqcmActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "The virtual machine list data is corrupted and new virtual machines cannot be added right now.", Toast.LENGTH_LONG).show();
         }
 
-        if (!MainActivity.isActivate) {
-            startActivity(new Intent(this, SplashActivity.class));
-        } else {
-            Intent intent = new Intent();
-            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-            intent.setClass(this, MainActivity.class);
-            startActivity(intent);
-        }
-        finish();
+        openMainActivity();
     }
 
     private void runCommand(String _command) {
@@ -103,6 +114,11 @@ public class CqcmActivity extends AppCompatActivity {
 
         PendingCommand.command = _command;
 
+        openMainActivity();
+    }
+
+    void openMainActivity() {
+        AppConfig.forceDisableQuickLaunch = true;
         if (!MainActivity.isActivate) {
             startActivity(new Intent(this, SplashActivity.class));
         } else {

@@ -106,4 +106,6 @@ public class PendingCommand {
     public static String vmConfig;
     public static String paramsNotebookConfig;
     public static boolean forceCreate;
+
+    public static String rom;
 }

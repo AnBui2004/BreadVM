@@ -43,6 +43,7 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.search.SearchView;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AboutActivity;
@@ -126,14 +127,18 @@ public class MainActivity extends AppCompatActivity {
     private final List<DataMainRoms> listVmsSearchData = new ArrayList<>();
     private final List<DataRoms> listSearchData = new ArrayList<>();
     private LinearLayoutManager layoutManager;
+
     private VmsFragment vmsFragment() {
         VmsFragment fragment = (VmsFragment) getSupportFragmentManager()
                 .findFragmentByTag(TAG_VMS_FRAGMENT);
         if (fragment == null) fragment = new VmsFragment();
         return fragment;
     }
+
     private Fragment currentFragment;
     private boolean isInVmsFragment = true;
+
+    boolean forceDisableQuickLaunch;
 
     SharedViewModel sharedViewModel;
 
@@ -158,6 +163,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initialize(Bundle savedInstanceState) {
+        forceDisableQuickLaunch = AppConfig.forceDisableQuickLaunch;
+        AppConfig.forceDisableQuickLaunch = false;
+
         //Any view
         getWindow().setNavigationBarColor(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurfaceContainer));
 
@@ -366,7 +374,8 @@ public class MainActivity extends AppCompatActivity {
                     binding.rvSearch.setAdapter(adapterVms);
                 }
 
-                if (!isInVmsFragment && currentFragment != null) fragmentTransaction.remove(currentFragment);
+                if (!isInVmsFragment && currentFragment != null)
+                    fragmentTransaction.remove(currentFragment);
                 fragmentTransaction.add(bindingContent.containerView.getId(), selectedFragment, selectedTag);
 
                 currentFragment = selectedFragment;
@@ -399,7 +408,7 @@ public class MainActivity extends AppCompatActivity {
                     showBottomBarAndFab();
                 } else if (vmsFragment().backBranchLevel()) {
                     return;
-                } else if (!AppConfig.forceDisableQuickLaunch && MainSettingsManager.getQuickStart(MainActivity.this)) {
+                } else if (!forceDisableQuickLaunch && MainSettingsManager.getQuickStart(MainActivity.this)) {
                     try {
                         Intent intent = new Intent(Intent.ACTION_MAIN);
                         intent.addCategory(Intent.CATEGORY_HOME);
@@ -409,7 +418,6 @@ public class MainActivity extends AppCompatActivity {
                         finish();
                     }
                 } else {
-                    AppConfig.forceDisableQuickLaunch = false;
                     finish();
                 }
             }
@@ -433,7 +441,7 @@ public class MainActivity extends AppCompatActivity {
                 });
 
         new LibraryChecker(this).
-        checkMissingLibraries(this);
+                checkMissingLibraries(this);
 
         setupDrawer();
         NotificationUtils.clearAll(this);
@@ -509,9 +517,18 @@ public class MainActivity extends AppCompatActivity {
         Config.ui = MainSettingsManager.getVmUi(this);
 
         DisplaySystem.reLaunchVNC(this);
-        PendingCommand.runNow(this);
 
-        if (
+        if (PendingCommand.command != null && !PendingCommand.command.isEmpty()) {
+            PendingCommand.runNow(this);
+        } else if (PendingCommand.rom != null && FileUtils.isFileExists(PendingCommand.rom)) {
+            Intent intent = new Intent();
+            intent.setClass(this, VMCreatorActivity.class);
+            intent.putExtra("addromnow", "");
+            intent.putExtra("romfilename", ".cvbi");
+            intent.putExtra("rompath", PendingCommand.rom);
+            startActivity(intent);
+            PendingCommand.rom = null;
+        } else if (
                 PendingCommand.vmId != null &&
                         PendingCommand.vmConfig != null &&
                         PendingCommand.paramsNotebookConfig != null
@@ -519,7 +536,7 @@ public class MainActivity extends AppCompatActivity {
             if (VmEditor.handle()) {
                 Toast.makeText(this, getString(PendingCommand.forceCreate ? R.string.vm_has_been_created : R.string.vm_has_been_edited), Toast.LENGTH_LONG).show();
             } else {
-                DialogUtils.oopsDialog(this, getString(PendingCommand.forceCreate ?  R.string.an_error_occurred_and_vm_was_not_created : R.string.an_error_occurred_and_vm_was_not_modified));
+                DialogUtils.oopsDialog(this, getString(PendingCommand.forceCreate ? R.string.an_error_occurred_and_vm_was_not_created : R.string.an_error_occurred_and_vm_was_not_modified));
             }
 
             PendingCommand.vmId = null;
@@ -762,7 +779,7 @@ public class MainActivity extends AppCompatActivity {
                                 return (romName.toLowerCase().contains(finalKeyword2)
                                         || romKernel.toLowerCase().contains(finalKeyword2))
                                         && isCreatorTaged(rom.creator, creatorsTaged)
-                                        && filterSearch(rom.romArch, rom.romKernel,  rom.gui, rom.containsAds);
+                                        && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds);
                             })
                             .collect(Collectors.toList());
                 }
@@ -784,7 +801,8 @@ public class MainActivity extends AppCompatActivity {
                     for (DataRoms rom : (currentSearchMode == SEARCH_ROM_STORE ? SharedData.dataRomStore : SharedData.dataSoftwareStore)) {
                         if (rom.romName.toLowerCase().contains(finalKeyword) ||
                                 rom.romKernel.toLowerCase().contains(finalKeyword)) {
-                            if (isCreatorTaged(rom.creator, creatorsTaged) && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds)) filteredData.add(rom);
+                            if (isCreatorTaged(rom.creator, creatorsTaged) && filterSearch(rom.romArch, rom.romKernel, rom.gui, rom.containsAds))
+                                filteredData.add(rom);
                         }
                     }
                 }
@@ -804,8 +822,8 @@ public class MainActivity extends AppCompatActivity {
         if (currentSearchMode == SEARCH_VM ? listVmsSearchData.isEmpty() : listSearchData.isEmpty()) {
             if (
                     currentSearchMode == SEARCH_VM || ((MainSettingsManager.getSearchFilters(this) ||
-                    MainSettingsManager.getSearchRandomSuggestion(this)) &&
-                    searchArchTags.isEmpty() &&
+                            MainSettingsManager.getSearchRandomSuggestion(this)) &&
+                            searchArchTags.isEmpty() &&
                             searchOsTags.isEmpty() &&
                             searchIsContainsAds == null &&
                             searchIsGui == null)
@@ -848,7 +866,7 @@ public class MainActivity extends AppCompatActivity {
             if (adapterVms != null) {
                 adapterVms.submitList(listVmsSearchData);
             }
-        } else if (currentSearchMode == SEARCH_ROM_STORE ) {
+        } else if (currentSearchMode == SEARCH_ROM_STORE) {
             if (adapterRomStore != null) {
                 adapterRomStore.submitList(listSearchData);
             }
