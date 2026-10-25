@@ -1922,6 +1922,25 @@
     "id": "99630"
   },
   {
+    "rom_name": "Windows 11 24H2 (Retrograde)",
+    "rom_icon": "https://dn710903.ca.archive.org/0/items/windows-11-24-h-2-retrograde/1787696211621.png",
+    "rom_url": "https://anbui.ovh/get/vec/community/win/nt10/1124h2retrograde.html",
+    "rom_path": "Windows 11 24H2 Retrograde.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "Retrograde",
+    "rom_arch": "X86_64",
+    "rom_kernel": "windows",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "From @Rickozzzz on Telegram.\n\nWindows 11 is the latest major release of Microsoft's Windows NT operating system, released on October 5, 2021 as the successor to Windows 10 (2015). It is provided free for any Windows 10 devices that meet the new Windows 11 system requirements. A server version, Windows Server 2025, was released in 2024. Windows 11 is the first major version of Windows NT without a companion mobile version following the discontinuations of Windows Phone with Windows 10 Mobile.",
+    "file_size": "11 GB",
+    "creator": "Rickozzzz",
+    "verified": true,
+    "vecid": "windows1124h2retrogradecvbi",
+    "id": ""
+  },
+  {
     "rom_name": "Windows 11 25H2 ARM64",
     "rom_icon": "https://www.getmyos.com/app_public/files/t/1/2021/06/windows_11_logo_by_getmyos.png",
     "rom_url": "https://youtu.be/U4tFpmrWk2c",
