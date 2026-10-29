@@ -734,7 +734,7 @@ public class VncCanvas extends AppCompatImageView {
 		handleRawRect(x, y, w, h, true);
 	}
 
-	byte[] handleRawRectBuffer = new byte[128];
+	byte[] handleRawRectBuffer = new byte[64 * 1024];
 
 	void handleRawRect(int x, int y, int w, int h, boolean paint) throws IOException {
 		boolean valid = bitmapData.validDraw(x, y, w, h);
