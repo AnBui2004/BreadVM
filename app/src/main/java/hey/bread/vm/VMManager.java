@@ -7,7 +7,6 @@ import static java.lang.Thread.sleep;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -24,6 +23,7 @@ import com.google.gson.JsonParser;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.QmpClient;
+import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
@@ -44,13 +44,9 @@ import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 import hey.bread.terminal.Terminal2;
 
-import org.jetbrains.annotations.Contract;
-
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 
 public class VMManager {
@@ -62,23 +58,6 @@ public class VMManager {
     public static boolean isTryAgain = false;
     public static String latestUnsafeCommandReason = "";
     public static String lastQemuCommand = "";
-
-    public static int findVmPotision(String vmId) {
-        return DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
-    }
-
-    public static boolean isVMHidden(String vmPath) {
-        String folderName = new File(vmPath).getName();
-        return !folderName.equals("_") && folderName.startsWith("_");
-    }
-
-    public static boolean hideVM(String vmId) {
-        return FileUtils.rename(VmFileManager.getPath(vmId), "_" + vmId);
-    }
-
-    public static boolean unHideVM(String vmPath) {
-        return FileUtils.rename(vmPath, new File(vmPath).getName().replace("_", ""));
-    }
 
     public static void deleteVMDialog(String _vmName, String vmId, Activity _activity) {
         DialogUtils.threeDialog(_activity, _activity.getString(R.string.remove) + " " + _vmName, _activity.getString(R.string.remove_vm_content), _activity.getString(R.string.remove_and_do_not_keep_files), _activity.getString(R.string.remove_but_keep_files), _activity.getString(R.string.cancel), true, R.drawable.delete_24px, true,
@@ -134,7 +113,7 @@ public class VMManager {
         // captured position would remove and delete a different VM's entry
         // and folder.
         if (vmId == null || vmId.isEmpty()) return false;
-        int position = findVmPotision(vmId);
+        int position = DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
         if (position < 0) return false;
         return deleteVm(context, position, vmId, isKeepFiles);
     }
@@ -175,15 +154,15 @@ public class VMManager {
 
         boolean isCompleted;
         if (isKeepFiles) {
-            isCompleted = hideVM(id);
-            if (isCompleted && isVmFilesInUse(id, rawData)) {
+            isCompleted = VmFileManager.hide(id);
+            if (isCompleted && VmFileManager.isInUse(id)) {
                 rawData = VmFileManager.replaceToHide(id, rawData);
                 rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
             }
         } else {
-            if (isVmFilesInUse(id, rawData)) {
+            if (VmFileManager.isInUse(id)) {
                 isKeptSomeFiles = true;
-                isCompleted = hideVM(id);
+                isCompleted = VmFileManager.hide(id);
                 if (isCompleted) {
                     rawData = VmFileManager.replaceToHide(id, rawData);
                     rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
@@ -204,16 +183,6 @@ public class VMManager {
         return isCompleted;
     }
 
-    public static boolean deleteVmInList(String vmId) {
-        return DatabaseCenter.delete(vmId);
-    }
-
-    public static boolean deleteVmInList(int position) {
-        ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
-        if (listBranch == null) return false;
-        return DatabaseCenter.delete(listBranch.get(position).id);
-    }
-
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
         JsonArray arr = JsonParser.parseString(FileUtils.readAFile(AppConfig.romsdatajson)).getAsJsonArray();
@@ -222,11 +191,11 @@ public class VMManager {
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
         for (File f : vmFolders) {
-            if (isVMHidden(f.getAbsolutePath()) && isFileExists(VmFileManager.getConfigFile(f.getName()))) {
+            if (VmFileManager.isHidden(f.getName()) && isFileExists(VmFileManager.getConfigFile(f.getName()))) {
                 String vmConfig = FileUtils.readAFile(VmFileManager.getConfigFile(f.getName()));
                 if (JSONUtils.isValidFromString(vmConfig)) {
-                    if (isVMHidden(f.getAbsolutePath()))
-                        unHideVM(f.getAbsolutePath());
+                    if (VmFileManager.isHidden(f.getName()))
+                        VmFileManager.visible(f.getName());
                     arr.add(JsonParser.parseString(vmConfig));
                     arrMainBranch.add(JsonParser.parseString(vmConfig));
                     restoredVms.add(f.getName().replaceAll("_", ""));
@@ -251,12 +220,11 @@ public class VMManager {
 
     public static int cleanUp() {
         int cleared = 0;
-        String vmList = FileUtils.readAFile(AppConfig.romsdatajson);
         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
         if (vmFolders == null) return 0;
         for (File f : vmFolders) {
-            if (!isVmFilesInUse(f.getName(), vmList)) {
-                if (isVMHidden(f.getAbsolutePath())) {
+            if (!VmFileManager.isInUse(f.getName())) {
+                if (VmFileManager.isHidden(f.getName())) {
                     FileUtils.delete(new File(f.getAbsolutePath()));
                     cleared++;
                 } else if (!isFileExists(VmFileManager.getConfigFile(f.getName()))) {
@@ -266,17 +234,6 @@ public class VMManager {
             }
         }
         return cleared;
-    }
-
-    public static boolean isVmFilesInUse(String vmId, String vmList) {
-        File[] files = new File(VmFileManager.quickGetPath(vmId)).listFiles();
-        if (files == null) return false;
-        for (File f : files) {
-            if (vmList.contains(f.getAbsolutePath())) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public static int moveAllBrokenVMRecycleBin() {
@@ -289,7 +246,7 @@ public class VMManager {
             if (vmFolders == null) return 0;
             for (File f : vmFolders) {
                 // If it is not in VM list, is not a hidden VM and the VM's config data is valid.
-                if (!vmList.contains(f.getName()) && !(isVMHidden(f.getAbsolutePath()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
+                if (!vmList.contains(f.getName()) && !(VmFileManager.isHidden(f.getName()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
                     FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
                     moved++;
                 }
@@ -363,7 +320,7 @@ public class VMManager {
             if (!_filelist.isEmpty()) {
                 for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                     if (_startRepeat < _filelist.size()) {
-                        if (isADiskFile(_filelist.get(_startRepeat))) {
+                        if (FormatManager.isHardDriveFileFormat(_filelist.get(_startRepeat))) {
                             return _filelist.get(_startRepeat);
                         }
                     }
@@ -372,17 +329,6 @@ public class VMManager {
             }
         }
         return "";
-    }
-
-    private static final List<String> DISK_FILE_FORMATS = Arrays.asList("qcow2", "img", "vhd", "vhdx", "vdi", "qcow", "vmdk", "vpc");
-
-    public static boolean isADiskFile(@NonNull String _filepath) {
-        if (_filepath.contains(".")) {
-            String _getFileName = Objects.requireNonNull(Uri.parse(_filepath).getLastPathSegment()).toLowerCase();
-            String _getFileFormat = _getFileName.substring(_getFileName.lastIndexOf(".") + 1);
-            return DISK_FILE_FORMATS.contains(_getFileFormat);
-        }
-        return false;
     }
 
     public static String quickScanISOFileInFolder(@NonNull String _foderpath) {
@@ -393,7 +339,7 @@ public class VMManager {
             if (!_filelist.isEmpty()) {
                 for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                     if (_startRepeat < _filelist.size()) {
-                        if (isAISOFile(_filelist.get(_startRepeat))) {
+                        if (FormatManager.isOpticalFileFormat(_filelist.get(_startRepeat))) {
                             return _filelist.get(_startRepeat);
                         }
                     }
@@ -402,15 +348,6 @@ public class VMManager {
             }
         }
         return "";
-    }
-
-    public static boolean isAISOFile(@NonNull String _filepath) {
-        if (_filepath.contains(".")) {
-            String _getFileName = Objects.requireNonNull(Uri.parse(_filepath).getLastPathSegment()).toLowerCase();
-            String _getFileFormat = _getFileName.substring(_getFileName.lastIndexOf(".") + 1);
-            return "iso".equals(_getFileFormat);
-        }
-        return false;
     }
 
     public static void setArch(@NonNull String _arch, Activity _activity) {

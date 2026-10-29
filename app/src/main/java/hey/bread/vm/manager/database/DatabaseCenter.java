@@ -36,6 +36,10 @@ public class DatabaseCenter {
         return DatabaseManager.read(AppConfig.romsdatajson);
     }
 
+    public static String getRaw() {
+        return FileUtils.readAFile(AppConfig.romsdatajson);
+    }
+
     public boolean write(ArrayList<DataMainRoms> list) {
         if (list == null) return false;
         return DatabaseManager.write(AppConfig.romsdatajson, list);
@@ -58,8 +62,26 @@ public class DatabaseCenter {
         return DatabaseManager.delete(AppConfig.romsdatajson, vmId) && VmTree.delete(MainConfigs.currentBranch, vmId);
     }
 
+    public static boolean delete(int position) {
+        ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
+
+        if (
+                listBranch == null
+                || listBranch.get(position) == null
+                || listBranch.get(position).id == null
+                || listBranch.get(position).id.isEmpty()
+        )
+            return false;
+
+        return delete(listBranch.get(position).id);
+    }
+
     public static boolean isItemExist(String vmId) {
         return DatabaseManager.isExist(AppConfig.romsdatajson, vmId);
+    }
+
+    public static int getPosition(String vmId) {
+        return DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
     }
 
     public static boolean checkDataList(Context context, String branch, boolean showDialog) {

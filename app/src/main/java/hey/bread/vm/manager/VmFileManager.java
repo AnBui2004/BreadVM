@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Log;
 
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
@@ -32,8 +33,12 @@ public class VmFileManager {
     public static final String OPTICAL_DISC_0 = "OpticalDisc0.iso";
     public static final String OPTICAL_DISC_1 = "OpticalDisc1.iso";
 
+    public static boolean isHidden(String vmId) {
+        return FileUtils.isFileExists(quickGetPath(HIDE_VM_SUFFIX + vmId)) && !FileUtils.isFileExists(quickGetPath(vmId));
+    }
 
     public static boolean hide(String vmId) {
+        if (vmId.startsWith(HIDE_VM_SUFFIX)) return FileUtils.isFileExists(quickGetPath(vmId));
         return FileUtils.rename(getPath(vmId), HIDE_VM_SUFFIX + vmId);
     }
 
@@ -50,7 +55,7 @@ public class VmFileManager {
     }
 
     public static boolean visible(String vmId) {
-        return FileUtils.rename(getPath(HIDE_VM_SUFFIX + vmId), vmId);
+        return FileUtils.rename(getPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId), vmId);
     }
 
     public static boolean mark(String filePath, String mark) {
@@ -96,8 +101,10 @@ public class VmFileManager {
     }
 
     public static boolean isInUse(String vmId) {
-        if (!FileUtils.isFileExists(quickGetPath(vmId))) return false;
-        return !FileUtils.isEmpty(quickGetPath(vmId));
+        String path = quickGetPath(vmId);
+        if (!FileUtils.isFileExists(path)) return false;
+        if (DatabaseCenter.getRaw().contains(path)) return true;
+        return !FileUtils.isEmpty(path);
     }
 
     public static String getPath(String vmId, String childFilePath) {
