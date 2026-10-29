@@ -717,6 +717,7 @@
 
     <string name="not_connected">Không được kết nối</string>
     <string name="help_button_text">Trợ giúp</string>
+    <string name="no_server_signal">Máy chủ X bị khựng</string>
     <string name="preferences_button_text">Tùy chọn</string>
     <string name="extra_keys_config_desc">Tại đây bạn có thể đặt giá trị của biến extra-keys giống như trong ứng dụng Termux (đọc <a href="http://wiki.termux.com/wiki/Touch_Keyboard#Extra_Keys_Row">tại đây</a>) và nhiều hơn thế nữa (ví dụ: META).
     Để trống nếu muốn sử dụng giá trị mặc định.</string>

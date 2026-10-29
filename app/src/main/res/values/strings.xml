@@ -761,6 +761,7 @@
     <string name="executing_command_please_wait">Executing command, please wait…</string>
 
     <string name="not_connected">Not connected</string>
+    <string name="no_server_signal">X server stalled</string>
     <string name="preferences_button_text">Preferences</string>
     <string name="help_button_text">Help</string>
     <string name="exit_button_text">Exit</string>

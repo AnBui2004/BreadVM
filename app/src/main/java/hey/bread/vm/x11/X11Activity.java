@@ -60,6 +60,7 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
@@ -112,6 +113,11 @@ public class X11Activity extends AppCompatActivity {
     private Rect orientationDeniedAt = null;
     private String screenIdleTimeoutArmedMode = null; // numeric screenIdleTimeout mode the pending idle check reflects, or null if none pending
     private final Runnable screenIdleTimeoutCheck = this::checkScreenIdleTimeout;
+    private static final long SERVER_WATCHDOG_INTERVAL_MS = 200, SERVER_HEARTBEAT_TIMEOUT_MS = 3000;
+    private final Runnable serverWatchdog = this::checkServerHeartbeat;
+    @Keep
+    private long lastServerHeartbeat;
+    private long lastServerWatchdogRun;
     /**
      * Aspect ratios outside of the range the device is configured with are rejected by the system.
      */
@@ -435,6 +441,7 @@ public class X11Activity extends AppCompatActivity {
         if (prefs != null && prefs.get() != null)
             prefs.get().unregisterOnSharedPreferenceChangeListener(preferencesChangedListener);
         handler.removeCallbacks(screenIdleTimeoutCheck);
+        handler.removeCallbacks(serverWatchdog);
         if (mInputHandler != null)
             mInputHandler.onDestroy();
         instances.values().removeIf(ref -> ref.get() == this);
@@ -583,9 +590,18 @@ public class X11Activity extends AppCompatActivity {
         return result;
     }
 
+    private void positionNoServerSignal() {
+        final View parent = (View) frm.getParent();
+        final RectF rect = getVisibleFrmRect();
+        final View overlay = findViewById(R.id.no_server_signal);
+        overlay.setTranslationX(rect.centerX() - parent.getWidth() / 2f);
+        overlay.setTranslationY(rect.bottom - parent.getHeight() - 12 * getResources().getDisplayMetrics().density);
+    }
+
     private void makeSureHelpersAreVisibleAndInScreenBounds() {
         final ViewPager pager = getTerminalToolbarViewPager();
         final RectF frmRect = getVisibleFrmRect();
+        positionNoServerSignal();
         View mouseAuxButtons = findViewById(R.id.mouse_buttons);
         View stylusAuxButtons = findViewById(R.id.mouse_helper_visibility);
         mouseAuxButtons.setX(MathUtils.clamp(mouseAuxButtons.getX(), frmRect.left, frmRect.right - mouseAuxButtons.getWidth()));
@@ -845,7 +861,23 @@ public class X11Activity extends AppCompatActivity {
         setTerminalToolbarView();
         getLorieView().requestFocus();
 
+        lastServerHeartbeat = lastServerWatchdogRun = SystemClock.uptimeMillis();
+        handler.postDelayed(serverWatchdog, SERVER_WATCHDOG_INTERVAL_MS);
+
         addIn.handleOnResume();
+    }
+
+    private void checkServerHeartbeat() {
+        long now = SystemClock.uptimeMillis();
+        // A late run means this thread was stalled, so queued heartbeats have not been read yet.
+        if (now - lastServerWatchdogRun > SERVER_HEARTBEAT_TIMEOUT_MS / 2)
+            lastServerHeartbeat = now;
+        lastServerWatchdogRun = now;
+
+        boolean silent = getLorieView().connected() && now - lastServerHeartbeat > SERVER_HEARTBEAT_TIMEOUT_MS;
+        positionNoServerSignal();
+        findViewById(R.id.no_server_signal).setVisibility(silent ? View.VISIBLE : View.GONE);
+        handler.postDelayed(serverWatchdog, SERVER_WATCHDOG_INTERVAL_MS);
     }
 
     private static native void nativeSetLaunchWindowingModeFreeform(Object activityOptions);
@@ -866,6 +898,8 @@ public class X11Activity extends AppCompatActivity {
 
         getLorieView().setKeyboardVisible(false);
 
+        handler.removeCallbacks(serverWatchdog);
+        findViewById(R.id.no_server_signal).setVisibility(View.GONE);
         orientationListener.disable();
         super.onPause();
 
@@ -1124,6 +1158,7 @@ public class X11Activity extends AppCompatActivity {
     private void applyScreenIdleTimeout() {
         String mode = prefs.screenIdleTimeout.get();
         boolean connected = getLorieView().connected();
+        lastServerHeartbeat = SystemClock.uptimeMillis();
         if (!connected || "never".equals(mode) || "system".equals(mode)) {
             handler.removeCallbacks(screenIdleTimeoutCheck);
             screenIdleTimeoutArmedMode = null;
@@ -1295,6 +1330,7 @@ public class X11Activity extends AppCompatActivity {
             setTerminalToolbarView();
             findViewById(R.id.mouse_buttons).setVisibility(prefs.showMouseHelper.get() && "1".equals(prefs.touchMode.get()) && connected ? View.VISIBLE : View.GONE);
             findViewById(R.id.stub).setVisibility(connected ? View.INVISIBLE : View.VISIBLE);
+            findViewById(R.id.no_server_signal).setVisibility(View.GONE);
             getLorieView().setVisibility(connected ? View.VISIBLE : View.INVISIBLE);
 
             // We should recover connection in the case if file descriptor for some reason was broken...
