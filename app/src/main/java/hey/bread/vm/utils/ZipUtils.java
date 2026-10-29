@@ -55,7 +55,7 @@ public class ZipUtils {
 
         if (MainSettingsManager.getCheckBeforeExtract(context)) {
             updateStatus(statusTextView, progressBar, context.getString(R.string.checking), 0);
-            if (isZipFileCorrupted(context, fileZip)) return false;
+            if (isZipFileCorrupted(fileZip)) return false;
         }
 
         try {
@@ -85,11 +85,7 @@ public class ZipUtils {
 
             ZipInputStream zin = new ZipInputStream(new FileInputStream(fileZip));
             ZipEntry entry;
-            byte[] buffer;
-            if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
-                buffer = new byte[64 * 1024];
-            else
-                buffer = new byte[128 * 1024];
+            byte[] buffer = IOUtils.getBuffer(zipFile.size());
 
             while ((entry = zin.getNextEntry()) != null) {
                 if (isBreak) {
@@ -222,10 +218,12 @@ public class ZipUtils {
             ZipInputStream zin = new ZipInputStream(new BufferedInputStream(inputStream2));
             ZipEntry entry;
             byte[] buffer;
-            if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
+
+            if (totalSize > 0) {
+                buffer = IOUtils.getBuffer(totalSize);
+            } else {
                 buffer = new byte[64 * 1024];
-            else
-                buffer = new byte[128 * 1024];
+            }
 
             while ((entry = zin.getNextEntry()) != null) {
                 if (isBreak) {
@@ -315,17 +313,11 @@ public class ZipUtils {
         }
     }
 
-    public static boolean isZipFileCorrupted(Context context, String path) {
+    public static boolean isZipFileCorrupted(String path) {
         try (ZipFile zip = new ZipFile(path)) {
 
             Enumeration<? extends ZipEntry> entries = zip.entries();
-            byte[] buffer;
-            if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
-                buffer = new byte[64 * 1024];
-            else if (DeviceUtils.totalMemoryCapacity(context) < 11L * 1024 * 1024 * 1024)
-                buffer = new byte[128 * 1024];
-            else
-                buffer = new byte[256 * 1024];
+            byte[] buffer = IOUtils.getBuffer(zip.size());
 
             while (entries.hasMoreElements()) {
                 ZipEntry entry = entries.nextElement();
@@ -422,10 +414,7 @@ public class ZipUtils {
 
                 zos.putNextEntry(entry);
 
-                if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
-                    buffer = new byte[64 * 1024];
-                else
-                    buffer = new byte[128 * 1024];
+                buffer = IOUtils.getBuffer(size);
 
                 int len;
                 long lastProgress = -1;
@@ -490,11 +479,7 @@ public class ZipUtils {
     public static long calculateCrc(Context context, File file) throws IOException {
         CRC32 crc = new CRC32();
         try (FileInputStream fis = new FileInputStream(file)) {
-            byte[] buffer;
-            if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
-                buffer = new byte[64 * 1024];
-            else
-                buffer = new byte[128 * 1024];
+            byte[] buffer = IOUtils.getBuffer(file.length());
             int len;
             while ((len = fis.read(buffer)) > 0) {
                 crc.update(buffer, 0, len);

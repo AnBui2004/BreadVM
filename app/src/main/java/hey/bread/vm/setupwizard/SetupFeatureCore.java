@@ -195,7 +195,7 @@ public class SetupFeatureCore {
     public static boolean copyAssetToFile(Context context, String assetPath, String outputPath) {
         try (InputStream in = context.getAssets().open(assetPath);
              OutputStream out = new FileOutputStream(outputPath)) {
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[16 * 1024];
             int read;
             while ((read = in.read(buffer)) != -1) {
                 out.write(buffer, 0, read);

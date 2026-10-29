@@ -19,6 +19,7 @@ import java.io.OutputStream;
 import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeUnit;
 
+import hey.bread.vm.utils.IOUtils;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
@@ -118,8 +119,8 @@ public class Retrofit2Utils {
                     try (InputStream in = response.body().byteStream();
                          OutputStream out = new FileOutputStream(outputPath)) {
 
-                        byte[] buffer = new byte[8192];
                         long total = response.body().contentLength();
+                        byte[] buffer = IOUtils.getBuffer(total);
                         long downloaded = 0;
 
                         int read;

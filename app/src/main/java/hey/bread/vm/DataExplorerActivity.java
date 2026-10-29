@@ -321,7 +321,7 @@ public class DataExplorerActivity extends AppCompatActivity {
                             OutputStream out = new FileOutputStream(new File(currentDirPath + "/" + selectedFilePath.getName()));
                             try {
                                 // Transfer bytes from in to out
-                                byte[] buf = new byte[1024];
+                                byte[] buf = new byte[16 * 1024];
                                 int len;
                                 while ((len = File.read(buf)) > 0) {
                                     out.write(buf, 0, len);
