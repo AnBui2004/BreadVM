@@ -1349,6 +1349,6 @@ public class MainSettingsManager extends AppCompatActivity
 
     public static Boolean getBuiltInFilePicker(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        return prefs.getBoolean("builtInFilePicker", false);
+        return prefs.getBoolean("builtInFilePicker", true);
     }
 }
