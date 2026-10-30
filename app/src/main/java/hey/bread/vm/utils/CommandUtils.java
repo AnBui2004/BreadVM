@@ -25,14 +25,14 @@ public class CommandUtils {
     public static String getQemuVersionName(Context context) {
         String qemuVersion = getQemuVersion(context);
 
-        if (qemuVersion.toLowerCase().contains("failed") || qemuVersion.toLowerCase().contains("not found"))
+        if (qemuVersion.toLowerCase().contains("killed") || qemuVersion.toLowerCase().contains("failed") || qemuVersion.toLowerCase().contains("not found"))
             return "";
 
         return (qemuVersion.contains("Error") ? qemuVersion.substring(0, qemuVersion.indexOf("Error")) : qemuVersion) + (is3dfxVersion(context) ? " - 3dfx" : "");
     }
 
     public static String getQemuVersion(Context context) {
-        return BreadVmApplication.getContext() == null ? "Unknow" : new Terminal2(context).executeOnThisThread("qemu-system-x86_64 --version | head -n1 | awk '{print $4}'").replaceAll("\n", "");
+        return BreadVmApplication.getContext() == null ? "Unknown" : new Terminal2(context).executeOnThisThread("qemu-system-x86_64 --version | head -n1 | awk '{print $4}'").replace("\n", "");
     }
 
     public static boolean is3dfxVersion(Context context) {
