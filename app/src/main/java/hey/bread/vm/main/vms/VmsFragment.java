@@ -34,6 +34,7 @@ import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.DatabaseCenter;
+import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DeviceUtils;
@@ -247,7 +248,15 @@ public class VmsFragment extends Fragment {
                                         if (vmFolders != null) {
                                             for (File f : vmFolders) {
                                                 if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
+                                                    long lastModified = f.lastModified();
+
                                                     FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json").replace(oldPath, AppConfig.maindirpath));
+
+                                                    DataMainRoms vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/rom-data.json");
+                                                    if (vmConfig != null) {
+                                                        vmConfig.created = lastModified;
+                                                        DatabaseCenter.edit(vmConfig);
+                                                    }
                                                 }
                                             }
                                         }

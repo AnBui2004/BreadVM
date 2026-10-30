@@ -171,6 +171,21 @@ public class DatabaseManager {
         }
     }
 
+    public static DataMainRoms readItem(String path) {
+        return readItemRaw(FileUtils.readAFile(path));
+    }
+
+    public static DataMainRoms readItemRaw(String raw) {
+        if (raw == null) return null;
+
+        try {
+            return new Gson().fromJson(raw, new TypeToken<DataMainRoms>() {
+            }.getType());
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public static boolean write(String path, ArrayList<DataMainRoms> list) {
         return FileUtils.writeToFile(path, new Gson().toJson(list));
     }
