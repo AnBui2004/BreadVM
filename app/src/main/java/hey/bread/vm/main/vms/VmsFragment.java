@@ -277,6 +277,7 @@ public class VmsFragment extends Fragment {
                     binding.rvRomlist.setVisibility(View.VISIBLE);
                     binding.lnNothinghere.setVisibility(View.GONE);
                     vmsHomeAdapter.updateData(finalTempdata);
+                    isAskedSwitch = true;
                 }
             });
         });
