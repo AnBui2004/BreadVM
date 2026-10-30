@@ -95,29 +95,31 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             });
         } else {
             myHolder.textSize.setText(current.arch);
-            if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
-                File file = new File(current.thumbnail);
-                Glide.with(myHolder.ivIcon)
-                        .load(file)
-                        .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
-                        .into(myHolder.ivIcon);
-            } else if (VmFileManager.isScreenshotPngExists(current.id)) {
-                File file = new File(VmFileManager.getScreenshotPng(current.id));
-                Glide.with(myHolder.ivIcon)
-                        .load(file)
-                        .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
-                        .into(myHolder.ivIcon);
-            } else {
-                VMManager.setIconWithName(myHolder.ivIcon, current.name);
-            }
-
             myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));
 
 
+        }
+
+        if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
+            File file = new File(current.thumbnail);
+            Glide.with(myHolder.ivIcon)
+                    .load(file)
+                    .signature(new ObjectKey(file.lastModified()))
+                    .placeholder(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
+                    .error(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
+                    .into(myHolder.ivIcon);
+        } else if (!current.isFolder && VmFileManager.isScreenshotPngExists(current.id)) {
+            File file = new File(VmFileManager.getScreenshotPng(current.id));
+            Glide.with(myHolder.ivIcon)
+                    .load(file)
+                    .signature(new ObjectKey(file.lastModified()))
+                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
+                    .error(R.drawable.ic_computer_180dp_with_padding)
+                    .into(myHolder.ivIcon);
+        } else if (current.isFolder) {
+            myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+        } else {
+            VMManager.setIconWithName(myHolder.ivIcon, current.name);
         }
 
         myHolder.textAvail.setVisibility(View.GONE);
