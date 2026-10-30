@@ -101,9 +101,13 @@ public class VmFileManager {
     }
 
     public static boolean isInUse(String vmId) {
+        return isInUse(vmId, DatabaseCenter.getRaw());
+    }
+
+    public static boolean isInUse(String vmId, String listRaw) {
         String path = quickGetPath(vmId);
         if (!FileUtils.isFileExists(path)) return false;
-        if (DatabaseCenter.getRaw().contains(path)) return true;
+        if (listRaw.contains(path)) return true;
         return !FileUtils.isEmpty(path);
     }
 

@@ -155,12 +155,12 @@ public class VMManager {
         boolean isCompleted;
         if (isKeepFiles) {
             isCompleted = VmFileManager.hide(id);
-            if (isCompleted && VmFileManager.isInUse(id)) {
+            if (isCompleted && DatabaseCenter.isInUseByOther(id, rawData)) {
                 rawData = VmFileManager.replaceToHide(id, rawData);
                 rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
             }
         } else {
-            if (VmFileManager.isInUse(id)) {
+            if (DatabaseCenter.isInUseByOther(id, rawData)) {
                 isKeptSomeFiles = true;
                 isCompleted = VmFileManager.hide(id);
                 if (isCompleted) {

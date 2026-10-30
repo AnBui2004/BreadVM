@@ -88,6 +88,18 @@ public class DatabaseCenter {
         return DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
     }
 
+    public static boolean isInUseByOther(String vmId) {
+        ArrayList<DataMainRoms> list = get();
+        if (list == null || list.isEmpty()) return false;
+        DatabaseManager.delete(list, vmId);
+        String rawData = new Gson().toJson(list);
+        return rawData.contains(VmFileManager.quickGetPath(vmId));
+    }
+
+    public static boolean isInUseByOther(String vmId, String listRaw) {
+        return listRaw.contains(VmFileManager.quickGetPath(vmId));
+    }
+
     public static boolean checkDataList(Context context, String branch, boolean showDialog) {
         if (!JSONUtils.isValidVmList() || !JSONUtils.isValidVmList(FileUtils.readAFile(VmTree.getBranchPath(branch)))) {
             if (showDialog) {
