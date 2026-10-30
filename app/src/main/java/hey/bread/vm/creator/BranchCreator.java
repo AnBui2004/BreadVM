@@ -166,7 +166,7 @@ public class BranchCreator extends DialogFragment {
         new Thread(() -> {
             try {
                 String tempThumbnailFile = VmTree.getTempThumbnailPath(config.id);
-                ImageUtils.convertToPng(requireActivity(), uri, tempThumbnailFile);
+                ImageUtils.convertToPngForThumbnail(requireActivity(), uri, tempThumbnailFile);
                 requireActivity().runOnUiThread(() -> {
                     updateThumbnailViewer(tempThumbnailFile);
                     binding.btnCreate.setEnabled(true);

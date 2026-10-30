@@ -737,7 +737,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
                 tempThumbnailFile = utils.getTempPath(VmFileManager.THUMBNAIL_FILE_NAME);
 
-                ImageUtils.convertToPng(this, uri, tempThumbnailFile);
+                ImageUtils.convertToPngForThumbnail(this, uri, tempThumbnailFile);
 
                 thumbnailPath = VmFileManager.getThumbnail(vmID);
                 runOnUiThread(() -> updateThumbnailViewer(tempThumbnailFile));

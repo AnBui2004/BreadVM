@@ -40,6 +40,50 @@ public class ImageUtils {
 
     }
 
+    public static void convertToPngForThumbnail(Context context, Uri sourceUri, String outputFullPath) throws IOException {
+        File outputFile = new File(outputFullPath);
+
+        if (!Objects.requireNonNull(outputFile.getParentFile()).exists()) {
+            outputFile.getParentFile().mkdirs();
+        }
+
+        BitmapFactory.Options options = new BitmapFactory.Options();
+
+        Bitmap bitmap = BitmapFactory.decodeStream(context.getContentResolver().openInputStream(sourceUri), null, options);
+        if (bitmap == null) {
+            Log.e(TAG, "Failed to decode bitmap from URI: " + sourceUri);
+            return;
+        }
+
+        int[] targetSize = calculateSizeForThumbnail(options);
+        int targetWidth = targetSize[0];
+        int targetHeight = targetSize[1];
+        Bitmap scaledBitmap = Bitmap.createScaledBitmap(bitmap, targetWidth, targetHeight, true);
+
+        if (scaledBitmap != bitmap) {
+            bitmap.recycle();
+        }
+
+        FileOutputStream out = new FileOutputStream(outputFile);
+        scaledBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.flush();
+        out.close();
+        bitmap.recycle();
+    }
+
+    private static int[] calculateSizeForThumbnail(BitmapFactory.Options options) {
+        final int height = options.outHeight;
+        final int width = options.outWidth;
+
+        if (Math.max(height, width) <= 512) {
+            return new int[]{width, height};
+        }
+
+        int rate = (int) (100f / Math.max(height, width) * 512);
+
+        return new int[]{width / 100 * rate, height / 100 * rate};
+    }
+
     public static void saveBitmapToPNGFile(Bitmap bitmap, String saveTo, String fileName) {
         try {
             File folder = new File(saveTo);
