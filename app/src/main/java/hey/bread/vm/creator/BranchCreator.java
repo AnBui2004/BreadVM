@@ -77,6 +77,7 @@ public class BranchCreator extends DialogFragment {
                 if (isPickedNewThumbnail)
                     if (!config.thumbnail.isEmpty() && !VmTree.saveThumbnail(config.id)) {
                         DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                        isEdit = true;
                         return;
                     } else if (config.thumbnail.isEmpty()) {
                         FileUtils.delete(VmTree.getTempThumbnailPath(config.id));
