@@ -1047,10 +1047,6 @@ public class VMCreatorActivity extends AppCompatActivity {
                 if (!_filename.replace(".cvbi", "").isEmpty())
                     FileUtils.move(AppConfig.vmFolder + _filename.replace(".cvbi", ""), VmFileManager.getPath(vmID));
 
-                if (!jObj.has("drive") && !jObj.has("cdrom") && !jObj.has("qemu")) {
-                    DialogUtils.oneDialog(this, getResources().getString(R.string.problem_has_been_detected), getResources().getString(R.string.this_rom_is_missing_too_much_information), R.drawable.warning_24px);
-                }
-
                 if (!jObj.has("versioncode")) {
                     DialogUtils.oneDialog(this, getResources().getString(R.string.problem_has_been_detected), getResources().getString(R.string.this_rom_may_not_be_compatible), R.drawable.warning_24px);
                 } else if (!jObj.isNull("versioncode") && TextUtils.isNumberOnly(jObj.getString("versioncode"))) {

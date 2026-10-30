@@ -149,11 +149,8 @@ public class ExportRomActivity extends AppCompatActivity {
 
         vmConfigMap.put("name", current.name);
 
-        if (FileUtils.isFileExists(current.thumbnail)) {
+        if (FileUtils.isFileExists(current.thumbnail))
             vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.thumbnail).getPath())).getName());
-        } else {
-            vmConfigMap.put("thumbnail", "");
-        }
 
         vmConfigMap.put("machine", current.machine);
 
@@ -175,44 +172,26 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("mouse", current.mouse);
         vmConfigMap.put("keyboard", current.keyboard);
 
-        boolean isUsingDiskInQemuExtraParams = VMManager.isHaveADisk(current.extra);
-
-        if (FileUtils.isFileExists(current.hd0)) {
+        if (FileUtils.isFileExists(current.hd0))
             vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.hd0).getPath())).getName());
-        } else {
-            vmConfigMap.put("hd0", isUsingDiskInQemuExtraParams ? "" : VMManager.quickScanDiskFileInFolder(getRomPath));
-        }
 
-        if (FileUtils.isFileExists(current.hd1)) {
+        if (FileUtils.isFileExists(current.hd1))
             vmConfigMap.put("hd1", new File(Objects.requireNonNull(Uri.parse(current.hd1).getPath())).getName());
-        }
 
         vmConfigMap.put("hdInterface", current.hdInterface);
         vmConfigMap.put("hdL2CacheSize", current.hdL2CacheSize);
 
-        if (FileUtils.isFileExists(current.cdrom0)) {
+        if (FileUtils.isFileExists(current.cdrom0))
             vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.cdrom0).getPath())).getName());
-        } else {
-            vmConfigMap.put("cdrom0", "");
-        }
 
-        if (FileUtils.isFileExists(current.cdrom1)) {
+        if (FileUtils.isFileExists(current.cdrom1))
             vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.cdrom1).getPath())).getName());
-        } else {
-            vmConfigMap.put("cdrom1", "");
-        }
 
-        if (FileUtils.isFileExists(current.fda)) {
+        if (FileUtils.isFileExists(current.fda))
             vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.fda).getPath())).getName());
-        } else {
-            vmConfigMap.put("fda", "");
-        }
 
-        if (FileUtils.isFileExists(current.fdb)) {
+        if (FileUtils.isFileExists(current.fdb))
             vmConfigMap.put("fdb", new File(Objects.requireNonNull(Uri.parse(current.fdb).getPath())).getName());
-        } else {
-            vmConfigMap.put("fdb", "");
-        }
 
         vmConfigMap.put("sharedFolder", current.sharedFolder);
 
@@ -338,7 +317,7 @@ public class ExportRomActivity extends AppCompatActivity {
                             }
                         },
                         () -> share(uri),
-                        null,
+                        () -> finish(),
                         null);
             }
 
