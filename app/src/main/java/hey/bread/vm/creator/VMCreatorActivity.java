@@ -721,6 +721,9 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         current.name = Objects.requireNonNull(binding.title.getText()).toString();
         current.thumbnail = thumbnailPath;
+
+        // Place it here so that it remains functional even when the rom is imported.
+        current.extra = current.extra.trim().replace("\n", " ");
     }
 
     String tempThumbnailFile;
