@@ -84,8 +84,9 @@ public class AppConfig {
 
     public static boolean isGmsAvailable = false;
 
-    public static int SORT_BY_LATEST = 0;
+    public static int SORT_BY_DEFAULT = 0;
     public static int SORT_BY_NAME = 1;
+    public static int SORT_BY_LATEST = 2;
 
     public static boolean forceDisableQuickLaunch;
 }

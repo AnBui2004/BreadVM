@@ -19,7 +19,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 
-import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.core.Event;
@@ -31,12 +30,11 @@ import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.VmListManager;
-import hey.bread.vm.settings.SettingsData;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
-import java.util.Collections;
 import java.util.List;
 
 public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
@@ -206,34 +204,14 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     public void updateData(List<DataMainRoms> newData) {
-        if (SettingsData.sort(activity) == AppConfig.SORT_BY_NAME) {
-            Collections.sort(newData, (o1, o2) -> {
-                if (o1.name == null && o2.name == null) return 0;
-                if (o1.name == null) return 1;
-                if (o2.name == null) return -1;
+        List<DataMainRoms> sortedList = VmTree.sort(activity, newData);
 
-                return o1.name.compareToIgnoreCase(o2.name);
-            });
-        }
-
-        Collections.sort(newData, (o1, o2) -> {
-            if (o1 == null && o2 == null) return 0;
-            if (o1 == null) return 1;
-            if (o2 == null) return -1;
-            if (o1.pin && !o2.pin) return -1;
-            if (!o1.pin && o2.pin) return 1;
-            if (o1.isFolder && !o2.isFolder) return -1;
-            if (!o1.isFolder && o2.isFolder) return 1;
-
-            return 0;
-        });
-
-        DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new VmsDiffUtil(this.data, newData));
+        DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new VmsDiffUtil(this.data, sortedList));
         this.data.clear();
-        this.data.addAll(newData);
+        this.data.addAll(sortedList);
         diffResult.dispatchUpdatesTo(this);
 
         SharedData.dataVms.clear();
-        SharedData.dataVms.addAll(newData);
+        SharedData.dataVms.addAll(sortedList);
     }
 }

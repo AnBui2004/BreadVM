@@ -135,6 +135,39 @@ public class VmTree {
 
                 return o1.name.compareToIgnoreCase(o2.name);
             });
+        } else if (SettingsData.sort(context) == AppConfig.SORT_BY_LATEST) {
+            Collections.sort(list, (o1, o2) -> Long.compare(o2.created, o1.created));
+        }
+
+        Collections.sort(list, (o1, o2) -> {
+            if (o1 == null && o2 == null) return 0;
+            if (o1 == null) return 1;
+            if (o2 == null) return -1;
+            if (o1.pin && !o2.pin) return -1;
+            if (!o1.pin && o2.pin) return 1;
+            if (o1.isFolder && !o2.isFolder) return -1;
+            if (!o1.isFolder && o2.isFolder) return 1;
+
+            return 0;
+        });
+
+        return list;
+    }
+
+    public static List<DataMainRoms> sort(Context context, List<DataMainRoms> list) {
+        if (list == null) return null;
+        if (list.isEmpty()) return list;
+
+        if (SettingsData.sort(context) == AppConfig.SORT_BY_NAME) {
+            Collections.sort(list, (o1, o2) -> {
+                if (o1.name == null && o2.name == null) return 0;
+                if (o1.name == null) return 1;
+                if (o2.name == null) return -1;
+
+                return o1.name.compareToIgnoreCase(o2.name);
+            });
+        } else if (SettingsData.sort(context) == AppConfig.SORT_BY_LATEST) {
+            Collections.sort(list, (o1, o2) -> Long.compare(o2.created, o1.created));
         }
 
         Collections.sort(list, (o1, o2) -> {
@@ -163,7 +196,7 @@ public class VmTree {
     }
 
     public static boolean canMoveUp(Context context, String branch, String vmId) {
-        if (SettingsData.sort(context) != AppConfig.SORT_BY_LATEST) return false;
+        if (SettingsData.sort(context) != AppConfig.SORT_BY_DEFAULT) return false;
 
         ArrayList<DataMainRoms> list = getSortedList(context, branch);
         if (list == null || list.isEmpty()) return false;
@@ -173,7 +206,7 @@ public class VmTree {
     }
 
     public static boolean canMoveDown(Context context, String branch, String vmId) {
-        if (SettingsData.sort(context) != AppConfig.SORT_BY_LATEST) return false;
+        if (SettingsData.sort(context) != AppConfig.SORT_BY_DEFAULT) return false;
 
         ArrayList<DataMainRoms> list = getSortedList(context, branch);
         if (list == null || list.isEmpty()) return false;

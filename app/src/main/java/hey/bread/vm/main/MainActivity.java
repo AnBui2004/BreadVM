@@ -590,8 +590,9 @@ public class MainActivity extends AppCompatActivity {
             int id = menuItem.getItemId();
             if (id == R.id.navigation_item_sort) {
                 ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-                UniversalPickerDialog.putToList(list, getString(R.string.latest));
+                UniversalPickerDialog.putToList(list, getString(R.string.defaulttext));
                 UniversalPickerDialog.putToList(list, getString(R.string.name));
+                UniversalPickerDialog.putToList(list, getString(R.string.latest));
 
                 UniversalPickerDialog.show(this, list, SettingsData.sort(this), ((position, name, value) -> {
                     SettingsData.sort(this, position);
