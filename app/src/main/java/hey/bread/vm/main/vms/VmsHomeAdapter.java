@@ -129,9 +129,6 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             });
         } else {
             myHolder.textArch.setText(current.arch);
-
-            MainConfigs.refreshVmIds.remove(current.id);
-
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
@@ -176,6 +173,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             }
             return false;
         });
+
+        MainConfigs.refreshVmIds.remove(current.id);
     }
 
     // return total item from List
