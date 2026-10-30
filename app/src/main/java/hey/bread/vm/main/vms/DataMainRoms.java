@@ -11,6 +11,9 @@ public class DataMainRoms implements Serializable {
     public boolean pin;
     public boolean isFolder;
 
+    public long edited;
+    public long created;
+
     @SerializedName(
             value = "id",
             alternate = { "vmID" }

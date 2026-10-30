@@ -47,12 +47,16 @@ public class DatabaseCenter {
 
     public static boolean add(DataMainRoms item) {
         if (item == null || item.id == null || item.id.isEmpty()) return false;
+        long now = System.currentTimeMillis();
+        item.created = now;
+        item.edited = now;
         FileUtils.writeToFile(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.add(AppConfig.romsdatajson, item, true) && VmTree.add(MainConfigs.currentBranch, item);
     }
 
     public static boolean edit(DataMainRoms item) {
         if (item == null || item.id == null || item.id.isEmpty()) return false;
+        item.edited = System.currentTimeMillis();
         FileUtils.writeToFile(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.set(AppConfig.romsdatajson, item, true) && VmTree.edit(MainConfigs.currentBranch, item);
     }

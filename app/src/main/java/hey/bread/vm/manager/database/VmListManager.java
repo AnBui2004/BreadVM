@@ -101,6 +101,9 @@ public class VmListManager {
     }
 
     public static boolean isSameVmConfig(DataMainRoms config1, DataMainRoms config2) {
+        if (config1.edited != config2.edited) return false;
+        if (config1.created != config2.created) return false;
+
         if (!config1.id.equals(config2.id)) return false;
         if (!config1.arch.equals(config2.arch)) return false;
         if (!config1.thumbnail.equals(config2.thumbnail)) return false;

@@ -79,6 +79,9 @@ public class VmTree {
         folderConfig.name = folderName;
         folderConfig.id = VMManager.idGenerator() + VMManager.idGenerator();
         folderConfig.isFolder = true;
+        long now = System.currentTimeMillis();
+        folderConfig.created = now;
+        folderConfig.edited = now;
         return add(branch, folderConfig);
     }
 
@@ -89,6 +92,7 @@ public class VmTree {
 
     public static boolean rename(String branch, DataMainRoms folderConfig, String newFolderName) {
         folderConfig.name = newFolderName;
+        folderConfig.edited = System.currentTimeMillis();
         return edit(branch, folderConfig);
     }
 
