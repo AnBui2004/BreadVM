@@ -1093,12 +1093,14 @@ public class MainActivity extends AppCompatActivity {
             bindingContent.fabMenuContainer.setAlpha(0f);
             bindingContent.fabMenuContainer.animate().alpha(1).setDuration(duration).setInterpolator(interp).start();
 
-            bindingContent.btnCloseCreateOptions.setTranslationX(bindingContent.btnCloseCreateOptions.getWidth() * 1.5f);
-            bindingContent.btnNewFolder.setTranslationX(bindingContent.btnNewFolder.getWidth() * 1.5f);
-            bindingContent.btnNewVm.setTranslationX(bindingContent.btnNewVm.getWidth() * 1.5f);
-            bindingContent.btnCloseCreateOptions.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
-            bindingContent.btnNewFolder.animate().translationX(0).setDuration(duration + 10).setInterpolator(interp).start();
-            bindingContent.btnNewVm.animate().translationX(0).setDuration(duration + 20).setInterpolator(interp).start();
+            bindingContent.btnCloseCreateOptions.post(() -> {
+                bindingContent.btnCloseCreateOptions.setTranslationX(bindingContent.btnCloseCreateOptions.getWidth() * 1.5f);
+                bindingContent.btnNewFolder.setTranslationX(bindingContent.btnNewFolder.getWidth() * 1.5f);
+                bindingContent.btnNewVm.setTranslationX(bindingContent.btnNewVm.getWidth() * 1.5f);
+                bindingContent.btnCloseCreateOptions.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
+                bindingContent.btnNewFolder.animate().translationX(0).setDuration(duration + 10).setInterpolator(interp).start();
+                bindingContent.btnNewVm.animate().translationX(0).setDuration(duration + 20).setInterpolator(interp).start();
+            });
 
             bindingContent.efabCreate.animate().translationX(bindingContent.efabCreate.getWidth() * 1.5f).setDuration(duration).setInterpolator(interp).start();
             bindingContent.bottomNavigation.animate().translationY(bindingContent.bottomNavigation.getHeight()).setDuration(duration).setInterpolator(interp).start();
