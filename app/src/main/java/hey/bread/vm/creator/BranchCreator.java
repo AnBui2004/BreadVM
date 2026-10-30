@@ -61,32 +61,30 @@ public class BranchCreator extends DialogFragment {
 
         binding.btnCreate.setOnClickListener(v -> {
             save();
-            if (isValid(config.name)) {
-                if (isEdit) {
-                    if (!VmTree.edit(MainConfigs.currentBranch, config)) {
-                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
-                        return;
-                    }
-                } else {
-                    if (!VmTree.createFolder(MainConfigs.currentBranch, config)) {
-                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
-                        return;
-                    }
+            if (isEdit) {
+                if (!VmTree.edit(MainConfigs.currentBranch, config)) {
+                    DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                    return;
+                }
+            } else {
+                if (!VmTree.createFolder(MainConfigs.currentBranch, config)) {
+                    DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                    return;
+                }
+            }
+
+            if (isPickedNewThumbnail)
+                if (!config.thumbnail.isEmpty() && !VmTree.saveThumbnail(config.id)) {
+                    DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                    isEdit = true;
+                    return;
+                } else if (config.thumbnail.isEmpty()) {
+                    FileUtils.delete(VmTree.getTempThumbnailPath(config.id));
+                    FileUtils.delete(VmTree.getThumbnailPath(config.id));
                 }
 
-                if (isPickedNewThumbnail)
-                    if (!config.thumbnail.isEmpty() && !VmTree.saveThumbnail(config.id)) {
-                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
-                        isEdit = true;
-                        return;
-                    } else if (config.thumbnail.isEmpty()) {
-                        FileUtils.delete(VmTree.getTempThumbnailPath(config.id));
-                        FileUtils.delete(VmTree.getThumbnailPath(config.id));
-                    }
-
-                RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
-                dismiss();
-            }
+            RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
+            dismiss();
         });
 
         binding.edNewName.addTextChangedListener(new TextWatcher() {
@@ -102,7 +100,7 @@ public class BranchCreator extends DialogFragment {
 
             @Override
             public void afterTextChanged(Editable s) {
-                binding.btnCreate.setEnabled(!s.toString().isEmpty() && isValid(s.toString()) && (isEdit && !s.toString().equals(config.name)) || isPickedNewThumbnail);
+                isValid();
             }
         });
 
@@ -135,8 +133,8 @@ public class BranchCreator extends DialogFragment {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             binding.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
                             config.thumbnail = "";
-                            binding.btnCreate.setEnabled(true);
                             isPickedNewThumbnail = true;
+                            isValid();
                         }, null);
             }
         });
@@ -149,8 +147,13 @@ public class BranchCreator extends DialogFragment {
         return dialog;
     }
 
-    boolean isValid(String name) {
-        return !name.trim().isEmpty();
+    void isValid() {
+        String name = binding.edNewName.getText().toString().trim();
+        if (isEdit) {
+            binding.btnCreate.setEnabled(!(name.trim().equals(config.name.trim()) && !isPickedNewThumbnail));
+        } else {
+            binding.btnCreate.setEnabled(!name.isEmpty());
+        }
     }
 
     boolean isPickedNewThumbnail;
@@ -170,8 +173,8 @@ public class BranchCreator extends DialogFragment {
                 ImageUtils.convertToPngForThumbnail(requireActivity(), uri, tempThumbnailFile);
                 requireActivity().runOnUiThread(() -> {
                     updateThumbnailViewer(tempThumbnailFile);
-                    binding.btnCreate.setEnabled(true);
                     isPickedNewThumbnail = true;
+                    isValid();
                 });
             } catch (Exception e) {
                 DialogUtils.oopsDialog(requireActivity(), getString(R.string.unable_to_process_thumbnail_content));
