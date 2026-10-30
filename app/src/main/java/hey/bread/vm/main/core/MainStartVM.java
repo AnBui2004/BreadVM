@@ -23,6 +23,7 @@ import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.database.VmListManager;
@@ -259,11 +260,13 @@ public class MainStartVM {
             }
         }
 
-        if (!VMManager.isthiscommandsafe(env, context.getApplicationContext())) {
+        int safetyCode = SafetyManager.checkCommand(env);
+
+        if (safetyCode != SafetyManager.VALID) {
             DialogUtils.oneDialog(
                     context,
                     context.getString(R.string.problem_has_been_detected),
-                    context.getString(R.string.harmful_command_was_detected) + " " + context.getResources().getString(R.string.reason) + ": " + VMManager.latestUnsafeCommandReason,
+                    context.getString(R.string.harmful_command_was_detected) + " " + context.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(context, safetyCode),
                     R.drawable.verified_user_24px
             );
 

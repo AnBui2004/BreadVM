@@ -56,7 +56,6 @@ public class VMManager {
     public static boolean isKeptSomeFiles = false;
     public static boolean isQemuStopedWithError = false;
     public static boolean isTryAgain = false;
-    public static String latestUnsafeCommandReason = "";
     public static String lastQemuCommand = "";
 
     public static void deleteVMDialog(String _vmName, String vmId, Activity _activity) {
@@ -513,49 +512,6 @@ public class VMManager {
         sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
 
         moveAllBrokenVMRecycleBin();
-    }
-
-    public static boolean isthiscommandsafe(@NonNull String _command, Context _context) {
-        Log.d(TAG, "isthiscommandsafe: " + TextUtils.redactSecrets(_command));
-
-        // The command is written to a bash shell's stdin, so characters that
-        // trigger shell expansion, redirection, or process substitution let a
-        // crafted VM config execute arbitrary code even though the blacklist
-        // below only rejects & \n ; |.
-        String shellMetaCharacters = "$`><";
-        if (_command.contains(shellMetaCharacters.substring(0, 1))
-                || _command.contains(shellMetaCharacters.substring(1, 2))) {
-            latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_shell_expansion);
-            return false;
-        }
-        if (_command.contains(shellMetaCharacters.substring(2, 3))
-                || _command.contains(shellMetaCharacters.substring(3, 4))) {
-            latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_redirection);
-            return false;
-        }
-
-        if (_command.startsWith("qemu")) {
-            if (!_command.contains("&")) {
-                if (!_command.contains("\n")) {
-                    if (!_command.contains(";")) {
-                        if (!_command.contains("|")) {
-                            return true;
-                        } else {
-                            latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_vertical_bars);
-                        }
-                    } else {
-                        latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_semicolons);
-                    }
-                } else {
-                    latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_multiple_lines);
-                }
-            } else {
-                latestUnsafeCommandReason = _context.getString(R.string.command_are_not_allowed_to_contain_amp);
-            }
-        } else {
-            latestUnsafeCommandReason = _context.getString(R.string.not_the_command_to_run_qemu);
-        }
-        return false;
     }
 
     public static boolean isthiscommandsafeimg(@NonNull String _command, Context _context) {

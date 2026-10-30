@@ -15,6 +15,7 @@ import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QemuManager;
+import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.UsbOtgDirectManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.WifiCardEmulatorManager;
@@ -43,7 +44,7 @@ public class StartVM {
 
         if (VMManager.isNeedLoadMigrate() && FileUtils.isFileExists(VmFileManager.getSnapshotSh(Config.vmID))) {
             String snapshotParams = FileUtils.readAFile(VmFileManager.getSnapshotSh(Config.vmID)).replace("\n", "");
-            if (VMManager.isthiscommandsafe(snapshotParams, activity)) {
+            if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
                 snapshotParams = removeQemuSystem(snapshotParams);
                 snapshotParams = removeQmpParams(snapshotParams);
                 snapshotParams = removeDisplayParams(snapshotParams);

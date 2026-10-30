@@ -11,6 +11,7 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.StartVM;
 import hey.bread.vm.VMManager;
+import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -25,11 +26,13 @@ public class PendingCommand {
         if (command != null && !command.isEmpty()) {
             Log.d(TAG, "runNow: " + TextUtils.redactSecrets(command));
 
-            if (!VMManager.isthiscommandsafe(command, activity)) {
+            int safetyCode = SafetyManager.checkCommand(command);
+
+            if (safetyCode != SafetyManager.VALID) {
                 DialogUtils.oneDialog(
                         activity,
                         activity.getString(R.string.problem_has_been_detected),
-                        activity.getString(R.string.harmful_command_was_detected) + " " + activity.getResources().getString(R.string.reason) + ": " + VMManager.latestUnsafeCommandReason,
+                        activity.getString(R.string.harmful_command_was_detected) + " " + activity.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(activity, safetyCode),
                         activity.getString(R.string.ok),
                         true,
                         R.drawable.verified_user_24px,
