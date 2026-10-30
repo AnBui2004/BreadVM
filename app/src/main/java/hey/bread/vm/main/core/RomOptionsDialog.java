@@ -22,12 +22,12 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
+import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.creator.ExportRomActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.file.FilePickerDialog;
-import hey.bread.vm.file.NewFolderDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.FirmwareManager;
@@ -73,25 +73,24 @@ public class RomOptionsDialog {
             arch.setText(vmConfig.isFolder ? activity.getString(R.string.folder) : vmConfig.arch);
 
 
-            if (vmConfig.isFolder) {
-                thumbnail.setImageResource(R.drawable.ic_folder_180dp_with_padding);
-                ((TextView) v.findViewById(R.id.tv_edit)).setText(R.string.rename);
-            } else if (!vmConfig.thumbnail.isEmpty() && FileUtils.isFileExists(vmConfig.thumbnail)){
+            if (!vmConfig.thumbnail.isEmpty() && FileUtils.isFileExists(vmConfig.thumbnail)){
                 File file = new File(vmConfig.thumbnail);
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .placeholder(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
+                        .error(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
                         .into(thumbnail);
             } else if (VmFileManager.isScreenshotPngExists(vmConfig.id)) {
                 File file = new File(VmFileManager.getScreenshotPng(vmConfig.id));
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .placeholder(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
+                        .error(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
                         .into(thumbnail);
+            } else if (vmConfig.isFolder) {
+                thumbnail.setImageResource(R.drawable.ic_folder_180dp_with_padding);
             } else {
                 VMManager.setIconWithName(thumbnail, vmConfig.name);
             }
@@ -163,11 +162,8 @@ public class RomOptionsDialog {
 
             v.findViewById(R.id.ln_edit).setOnClickListener(v3 -> {
                 if (vmConfig.isFolder) {
-                    NewFolderDialog newFolderDialog = new NewFolderDialog(vmConfig.name, newName -> {
-                        VmTree.rename(MainConfigs.currentBranch, vmConfig, newName);
-                        requestRefreshVmList(activity, vmConfig.id);
-                    });
-                    newFolderDialog.show(((FragmentActivity) activity).getSupportFragmentManager(), "new_folder_dialog");
+                    BranchCreator branchCreator = new BranchCreator(vmConfig);
+                    branchCreator.show(((FragmentActivity) activity).getSupportFragmentManager(), "new_folder_dialog");
                 } else {
                     activity.startActivity(new Intent(activity, VMCreatorActivity.class).putExtra("data", vmConfig).putExtra("VMID", vmConfig.id));
                 }

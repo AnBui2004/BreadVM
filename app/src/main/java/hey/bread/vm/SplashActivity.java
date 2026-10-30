@@ -17,6 +17,7 @@ import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.crashtracker.LastCrashActivity;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.VmFileManager;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.FileUtils;
@@ -109,6 +110,7 @@ public class SplashActivity extends AppCompatActivity {
         FileUtils.delete(AppConfig.vmFolder + "QuickRun");
         FileUtils.delete(Config.getCacheDir());
         VmFileManager.quickCleanUp(this);
+        VmTree.quickCleanUp();
     }
 
     private void finishSplash() {

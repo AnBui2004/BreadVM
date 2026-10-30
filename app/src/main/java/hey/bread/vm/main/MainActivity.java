@@ -48,16 +48,15 @@ import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AboutActivity;
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.file.FilePickerDialog;
-import hey.bread.vm.file.NewFolderDialog;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.main.vms.VmsSearchAdapter;
-import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.settings.Minitools;
 import hey.bread.vm.R;
 import hey.bread.vm.WebViewActivity;
@@ -181,12 +180,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         bindingContent.btnNewFolder.setOnClickListener(view -> {
-            NewFolderDialog newFolderDialog = new NewFolderDialog(name -> {
-                VmTree.createFolder(MainConfigs.currentBranch, name);
-                vmsFragment().refresh();
-            });
-
-            newFolderDialog.show(getSupportFragmentManager(), "new_folder_dialog");
+            BranchCreator branchCreator = new BranchCreator(null);
+            branchCreator.show(getSupportFragmentManager(), "new_folder_dialog");
             fabMenu();
         });
 

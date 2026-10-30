@@ -2,41 +2,27 @@ package hey.bread.vm.manager.database;
 
 import static hey.bread.vm.manager.database.DatabaseManager.NO_POSITION;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-
-import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.google.gson.Gson;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Objects;
 
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
-import hey.bread.vm.main.core.Event;
-import hey.bread.vm.main.core.MainConfigs;
-import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.JSONUtils;
-import hey.bread.vm.utils.ProgressDialog;
+import retrofit2.http.PUT;
 
 public class VmTree {
     public static final String TAG = "VmTree";
     public static final String MAIN_BRANCH = "main";
+    public static final String TEMP_SUFFIX = "_temp_";
 
     public static boolean add(String branch, DataMainRoms vmConfig) {
         return DatabaseManager.add(getBranchPath(branch), vmConfig);
@@ -74,6 +60,14 @@ public class VmTree {
         return false;
     }
 
+    public static boolean createFolder(String branch, DataMainRoms folderConfig) {
+        folderConfig.isFolder = true;
+        long now = System.currentTimeMillis();
+        folderConfig.created = now;
+        folderConfig.edited = now;
+        return add(branch, folderConfig);
+    }
+
     public static boolean createFolder(String branch, String folderName) {
         DataMainRoms folderConfig = new DataMainRoms();
         folderConfig.name = folderName;
@@ -105,6 +99,7 @@ public class VmTree {
         }
 
         FileUtils.delete(getBranchPath(folderId));
+        FileUtils.delete(getThumbnailPath(folderId));
         return delete(branch, folderId);
     }
 
@@ -247,5 +242,29 @@ public class VmTree {
         }
 
         return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+    }
+
+    public static boolean saveThumbnail(String branch) {
+        return FileUtils.move(getTempThumbnailPath(branch), getThumbnailPath(branch));
+    }
+
+    public static String getThumbnailPath(String branch) {
+        FileUtils.createDirectory(AppConfig.vmTreeThumbnail);
+        return AppConfig.vmTreeThumbnail + branch + ".png";
+    }
+
+    public static String getTempThumbnailPath(String branch) {
+        FileUtils.createDirectory(AppConfig.vmTreeThumbnail);
+        return AppConfig.vmTreeThumbnail + TEMP_SUFFIX + branch + ".png";
+    }
+
+    public static void quickCleanUp() {
+        File thumbnailDir = new File(AppConfig.vmTreeThumbnail);
+        if (thumbnailDir.listFiles() == null) return;
+        for (File file : Objects.requireNonNull(thumbnailDir.listFiles())) {
+            if (file.getName().startsWith(TEMP_SUFFIX)) {
+                file.delete();
+            }
+        }
     }
 }

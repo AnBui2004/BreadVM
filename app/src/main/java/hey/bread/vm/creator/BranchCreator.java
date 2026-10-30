@@ -1,0 +1,214 @@
+package hey.bread.vm.creator;
+
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.inputmethod.InputMethodManager;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.DialogFragment;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.signature.ObjectKey;
+
+import java.io.File;
+import java.util.Objects;
+
+import hey.bread.vm.R;
+import hey.bread.vm.VMManager;
+import hey.bread.vm.databinding.DialogNewBranchBinding;
+import hey.bread.vm.main.core.MainConfigs;
+import hey.bread.vm.main.core.RomOptionsDialog;
+import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.VmTree;
+import hey.bread.vm.utils.DialogUtils;
+import hey.bread.vm.utils.FileUtils;
+import hey.bread.vm.utils.ImageUtils;
+import hey.bread.vm.utils.ProgressDialog;
+
+public class BranchCreator extends DialogFragment {
+    DialogNewBranchBinding binding;
+    boolean isEdit;
+    DataMainRoms config;
+
+    public BranchCreator(DataMainRoms config) {
+        this.config = config;
+        if (config != null) isEdit = true;
+    }
+
+    @NonNull
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        binding = DialogNewBranchBinding.inflate(getLayoutInflater());
+
+        AlertDialog dialog = new AlertDialog.Builder(requireActivity()).create();
+        dialog.setView(binding.getRoot());
+
+        if (config != null) {
+            binding.tvTitle.setText(R.string.edit);
+            binding.btnCreate.setText(R.string.save);
+            binding.edNewName.setText(config.name);
+            binding.edNewName.setSelection(config.name.length());
+        }
+
+        binding.btnCreate.setOnClickListener(v -> {
+            save();
+            if (isValid(config.name)) {
+                if (isEdit) {
+                    if (!VmTree.edit(MainConfigs.currentBranch, config)) {
+                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                        return;
+                    }
+                } else {
+                    if (!VmTree.createFolder(MainConfigs.currentBranch, config)) {
+                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                        return;
+                    }
+                }
+
+                if (isPickedNewThumbnail)
+                    if (!config.thumbnail.isEmpty() && !VmTree.saveThumbnail(config.id)) {
+                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                        return;
+                    } else if (config.thumbnail.isEmpty()) {
+                        FileUtils.delete(VmTree.getTempThumbnailPath(config.id));
+                        FileUtils.delete(VmTree.getThumbnailPath(config.id));
+                    }
+
+                RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
+                dismiss();
+            }
+        });
+
+        binding.edNewName.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // ignore
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // ignore
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                binding.btnCreate.setEnabled(!s.toString().isEmpty() && isValid(s.toString()) && (isEdit && !s.toString().equals(config.name)) || isPickedNewThumbnail);
+            }
+        });
+
+        binding.btnCancel.setOnClickListener(v -> dismiss());
+
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (!isAdded()) return;
+            binding.edNewName.requestFocus();
+            binding.edNewName.setSelection(Objects.requireNonNull(binding.edNewName.getText()).length());
+            InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showSoftInput(binding.edNewName, InputMethodManager.SHOW_IMPLICIT);
+        }, 400);
+
+        if (config != null)
+            updateThumbnailViewer(config.thumbnail);
+
+        binding.ivIcon.setOnClickListener(v -> {
+            if (config.thumbnail.isEmpty() || !FileUtils.isFileExists(config.thumbnail)) {
+                thumbnailPicker.launch("image/*");
+            } else {
+                DialogUtils.twoDialog(requireActivity(),
+                        getString(R.string.change_thumbnail),
+                        getString(R.string.do_you_want_to_change_or_remove),
+                        getString(R.string.change), getString(R.string.remove),
+                        true,
+                        R.drawable.photo_24px,
+                        true,
+                        () -> thumbnailPicker.launch("image/*"),
+                        () -> {
+                            binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
+                            binding.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+                            config.thumbnail = "";
+                            binding.btnCreate.setEnabled(true);
+                            isPickedNewThumbnail = true;
+                        }, null);
+            }
+        });
+
+        if (!isEdit) {
+            config = new DataMainRoms();
+            config.id = VMManager.idGenerator() + VMManager.idGenerator();
+        }
+
+        return dialog;
+    }
+
+    boolean isValid(String name) {
+        return !name.trim().isEmpty();
+    }
+
+    boolean isPickedNewThumbnail;
+
+    private final ActivityResultLauncher<String> thumbnailPicker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri == null) return;
+                handleThumbnail(uri);
+            });
+
+    private void handleThumbnail(Uri uri) {
+        ProgressDialog progressDialog = new ProgressDialog(requireActivity());
+        progressDialog.show();
+        new Thread(() -> {
+            try {
+                String tempThumbnailFile = VmTree.getTempThumbnailPath(config.id);
+                ImageUtils.convertToPng(requireActivity(), uri, tempThumbnailFile);
+                requireActivity().runOnUiThread(() -> {
+                    updateThumbnailViewer(tempThumbnailFile);
+                    binding.btnCreate.setEnabled(true);
+                    isPickedNewThumbnail = true;
+                });
+            } catch (Exception e) {
+                DialogUtils.oopsDialog(requireActivity(), getString(R.string.unable_to_process_thumbnail_content));
+            } finally {
+                requireActivity().runOnUiThread(progressDialog::reset);
+            }
+        }).start();
+    }
+
+    private void updateThumbnailViewer(String path) {
+        if (!isAdded()) return;
+
+        if (!path.isEmpty()) {
+            binding.ivAddThubnail.setImageResource(R.drawable.edit_24px);
+            File imgFile = new File(path);
+
+            if (imgFile.exists()) {
+                Glide.with(this)
+                        .load(imgFile)
+                        .signature(new ObjectKey(imgFile.lastModified()))
+                        .placeholder(R.drawable.ic_folder_180dp_with_padding)
+                        .error(R.drawable.ic_folder_180dp_with_padding)
+                        .into(binding.ivIcon);
+            } else {
+                binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
+                binding.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+            }
+
+            config.thumbnail = VmTree.getThumbnailPath(config.id);
+        } else {
+            binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
+        }
+    }
+
+    void save() {
+        config.name = binding.edNewName.getText().toString().trim();
+        if (config.thumbnail.isEmpty())
+            FileUtils.delete(VmTree.getThumbnailPath(config.id));
+    }
+}
+
