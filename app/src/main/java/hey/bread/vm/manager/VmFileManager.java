@@ -34,7 +34,7 @@ public class VmFileManager {
     public static final String OPTICAL_DISC_1 = "OpticalDisc1.iso";
 
     public static boolean isHidden(String vmId) {
-        return FileUtils.isFileExists(quickGetPath(HIDE_VM_SUFFIX + vmId)) && !FileUtils.isFileExists(quickGetPath(vmId));
+        return FileUtils.isFileExists(quickGetPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId)) && !FileUtils.isFileExists(quickGetPath(vmId.startsWith(HIDE_VM_SUFFIX) ? vmId.substring(1) : vmId));
     }
 
     public static boolean hide(String vmId) {
