@@ -80,6 +80,14 @@ public class VmTree {
         return add(branch, folderConfig);
     }
 
+    public static boolean editFolder(String branch, DataMainRoms folderConfig) {
+        if (!folderConfig.isFolder) folderConfig.isFolder = true;
+        long now = System.currentTimeMillis();
+        if (folderConfig.created <= 0) folderConfig.created = now;
+        if (folderConfig.edited <= 0) folderConfig.edited = now;
+        return edit(branch, folderConfig);
+    }
+
     public static boolean pin(String branch, DataMainRoms folderConfig) {
         folderConfig.pin = !folderConfig.pin;
         return edit(branch, folderConfig);

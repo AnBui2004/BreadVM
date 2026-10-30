@@ -62,7 +62,7 @@ public class BranchCreator extends DialogFragment {
         binding.btnCreate.setOnClickListener(v -> {
             save();
             if (isEdit) {
-                if (!VmTree.edit(MainConfigs.currentBranch, config)) {
+                if (!VmTree.editFolder(MainConfigs.currentBranch, config)) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
                     return;
                 }
