@@ -247,12 +247,13 @@ public class VmsFragment extends Fragment {
                                         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
                                         if (vmFolders != null) {
                                             for (File f : vmFolders) {
-                                                if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/rom-data.json")) {
+                                                if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME)) {
                                                     long lastModified = f.lastModified();
 
-                                                    FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, FileUtils.readAFile(f.getAbsolutePath() + "/rom-data.json").replace(oldPath, AppConfig.maindirpath));
+                                                    FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, FileUtils.readAFile(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME).replace(oldPath, AppConfig.maindirpath));
+                                                    FileUtils.delete(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
 
-                                                    DataMainRoms vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/rom-data.json");
+                                                    DataMainRoms vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/" + VmFileManager.CONFIG_FILE_NAME);
                                                     if (vmConfig != null) {
                                                         vmConfig.created = lastModified;
                                                         DatabaseCenter.edit(vmConfig);
