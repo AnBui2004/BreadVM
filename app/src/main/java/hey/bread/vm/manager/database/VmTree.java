@@ -15,10 +15,8 @@ import java.util.Objects;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
-import retrofit2.http.PUT;
 
 public class VmTree {
     public static final String TAG = "VmTree";
@@ -26,7 +24,7 @@ public class VmTree {
     public static final String TEMP_SUFFIX = "_temp_";
 
     public static boolean add(String branch, DataMainRoms vmConfig) {
-        return DatabaseManager.add(getBranchPath(branch), vmConfig);
+        return DatabaseManager.add(getBranchPath(branch), vmConfig, true);
     }
 
     public static boolean edit(String branch, DataMainRoms vmConfig) {
