@@ -15,6 +15,7 @@ import java.util.Objects;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
 import retrofit2.http.PUT;
@@ -127,8 +128,10 @@ public class VmTree {
         if (list == null) return null;
         if (list.isEmpty()) return list;
 
+        ArrayList<DataMainRoms> sortedList = new ArrayList<>(list);
+
         if (SettingsData.sort(context) == AppConfig.SORT_BY_NAME) {
-            Collections.sort(list, (o1, o2) -> {
+            Collections.sort(sortedList, (o1, o2) -> {
                 if (o1.name == null && o2.name == null) return 0;
                 if (o1.name == null) return 1;
                 if (o2.name == null) return -1;
@@ -136,10 +139,10 @@ public class VmTree {
                 return o1.name.compareToIgnoreCase(o2.name);
             });
         } else if (SettingsData.sort(context) == AppConfig.SORT_BY_LATEST) {
-            Collections.sort(list, (o1, o2) -> Long.compare(o2.created, o1.created));
+            Collections.sort(sortedList, (o1, o2) -> Long.compare(o2.created, o1.created));
         }
 
-        Collections.sort(list, (o1, o2) -> {
+        Collections.sort(sortedList, (o1, o2) -> {
             if (o1 == null && o2 == null) return 0;
             if (o1 == null) return 1;
             if (o2 == null) return -1;
@@ -151,15 +154,17 @@ public class VmTree {
             return 0;
         });
 
-        return list;
+        return sortedList;
     }
 
     public static List<DataMainRoms> sort(Context context, List<DataMainRoms> list) {
         if (list == null) return null;
         if (list.isEmpty()) return list;
 
+        List<DataMainRoms> sortedList = new ArrayList<>(list);
+
         if (SettingsData.sort(context) == AppConfig.SORT_BY_NAME) {
-            Collections.sort(list, (o1, o2) -> {
+            Collections.sort(sortedList, (o1, o2) -> {
                 if (o1.name == null && o2.name == null) return 0;
                 if (o1.name == null) return 1;
                 if (o2.name == null) return -1;
@@ -167,10 +172,10 @@ public class VmTree {
                 return o1.name.compareToIgnoreCase(o2.name);
             });
         } else if (SettingsData.sort(context) == AppConfig.SORT_BY_LATEST) {
-            Collections.sort(list, (o1, o2) -> Long.compare(o2.created, o1.created));
+            Collections.sort(sortedList, (o1, o2) -> Long.compare(o2.created, o1.created));
         }
 
-        Collections.sort(list, (o1, o2) -> {
+        Collections.sort(sortedList, (o1, o2) -> {
             if (o1 == null && o2 == null) return 0;
             if (o1 == null) return 1;
             if (o2 == null) return -1;
@@ -182,7 +187,7 @@ public class VmTree {
             return 0;
         });
 
-        return list;
+        return sortedList;
     }
 
     public static int getPinedItemCount(String branch) {
@@ -226,22 +231,25 @@ public class VmTree {
 
         ArrayList<DataMainRoms> sortedList = getSortedList(context, list);
         if (sortedList == null || sortedList.isEmpty()) return false;
-        int positionInSortedList = DatabaseManager.getPosition(sortedList, vmId);
-        if (positionInSortedList == NO_POSITION) return false;
 
-        int newPosition = position;
-        DataMainRoms dataItem = list.get(position);
-        while (!VmListManager.isSameVmConfig(sortedList.get(positionInSortedList - 1), dataItem)) {
+        int positionSorted = DatabaseManager.getPosition(sortedList, vmId);
+        if (positionSorted == NO_POSITION) return false;
+
+        if (positionSorted - 1 < 0) return false;
+        String previousItemId = sortedList.get(positionSorted - 1).id;
+        if (!VmListManager.isValidId(previousItemId)) return false;
+
+        int newPosition = DatabaseManager.getPosition(list, previousItemId);
+        if (newPosition == NO_POSITION) return false;
+
+        DataMainRoms item = list.get(position);
+        list.remove(position);
+
+        if (position < newPosition) {
             newPosition--;
-
-            if (newPosition < 0) return false;
-
-            DataMainRoms item = list.get(position);
-            list.remove(position);
-            list.add(newPosition, item);
-
-            sortedList = getSortedList(context, list);
         }
+
+        list.add(newPosition, item);
 
         return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
@@ -257,22 +265,25 @@ public class VmTree {
 
         ArrayList<DataMainRoms> sortedList = getSortedList(context, list);
         if (sortedList == null || sortedList.isEmpty()) return false;
-        int positionInSortedList = DatabaseManager.getPosition(sortedList, vmId);
-        if (positionInSortedList == NO_POSITION) return false;
 
-        int newPosition = position;
-        DataMainRoms dataItem = list.get(position);
-        while (!VmListManager.isSameVmConfig(sortedList.get(positionInSortedList + 1), dataItem)) {
+        int positionSorted = DatabaseManager.getPosition(sortedList, vmId);
+        if (positionSorted == NO_POSITION) return false;
+
+        if (positionSorted + 1 >= sortedList.size()) return false;
+        String nextItemId = sortedList.get(positionSorted + 1).id;
+        if (!VmListManager.isValidId(nextItemId)) return false;
+
+        int newPosition = DatabaseManager.getPosition(list, nextItemId);
+        if (newPosition == NO_POSITION) return false;
+
+        DataMainRoms item = list.get(position);
+        list.remove(position);
+
+        if (position > newPosition) {
             newPosition++;
-
-            if (newPosition > list.size() - 1) return false;
-
-            DataMainRoms item = list.get(position);
-            list.remove(position);
-            list.add(newPosition, item);
-
-            sortedList = getSortedList(context, list);
         }
+
+        list.add(newPosition, item);
 
         return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
