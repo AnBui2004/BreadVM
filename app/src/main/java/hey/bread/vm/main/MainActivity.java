@@ -763,7 +763,7 @@ public class MainActivity extends AppCompatActivity {
                                 return (
                                         romName.toLowerCase().contains(finalKeyword2) ||
                                                 romKernel.toLowerCase().contains(finalKeyword2)
-                                ) && isCreatorTaged(rom.arch, creatorsTaged);
+                                ) && isCreatorTaged(rom.isFolder ? SEARCH_FOLDER_TAG : rom.arch, creatorsTaged);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -788,7 +788,7 @@ public class MainActivity extends AppCompatActivity {
                                         rom.name.toLowerCase().contains(finalKeyword) ||
                                                 rom.arch.toLowerCase().contains(finalKeyword)
                                 ) &&
-                                        isCreatorTaged(rom.arch, creatorsTaged)
+                                        isCreatorTaged(rom.isFolder ? SEARCH_FOLDER_TAG : rom.arch, creatorsTaged)
                         ) {
                             filteredVmsData.add(rom);
                         }
@@ -894,6 +894,8 @@ public class MainActivity extends AppCompatActivity {
     private final String SEARCH_ARCH_ARM64_TAG = "ARM64";
     private final String SEARCH_ARCH_I386_TAG = "I386";
     private final String SEARCH_ARCH_PPC_TAG = "PPC";
+
+    private final String SEARCH_FOLDER_TAG = "folder";
 
     private String searchArchTags = "";
 
