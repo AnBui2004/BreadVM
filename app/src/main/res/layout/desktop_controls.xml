@@ -14,7 +14,7 @@
         android:layout_marginRight="8dp"
         android:layout_marginBottom="8dp"
         android:background="@drawable/background1"
-        android:backgroundTint="?attr/colorPrimary"
+        android:backgroundTint="@android:color/white"
         android:divider="@android:color/transparent"
         android:dividerHeight="0dp"
         android:visibility="gone"
@@ -44,11 +44,11 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:background="@drawable/controls_button1"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:clickable="true"
                 android:focusable="true"
-                android:src="@drawable/ic_arrow_up"
-                app:tint="?attr/colorPrimary" />
+                android:src="@drawable/arrow_upward_24px"
+                app:tint="@android:color/white" />
 
             <ImageButton
                 android:id="@+id/leftBtn"
@@ -56,11 +56,11 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:background="@drawable/controls_button1"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:clickable="true"
                 android:focusable="true"
-                android:src="@drawable/ic_arrow_left"
-                app:tint="?attr/colorPrimary" />
+                android:src="@drawable/arrow_back_24px"
+                app:tint="@android:color/white" />
 
             <ImageButton
                 android:id="@+id/downBtn"
@@ -68,11 +68,11 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:background="@drawable/controls_button1"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:clickable="true"
                 android:focusable="true"
-                android:src="@drawable/ic_arrow_down"
-                app:tint="?attr/colorPrimary" />
+                android:src="@drawable/arrow_downward_24px"
+                app:tint="@android:color/white" />
         </LinearLayout>
 
         <LinearLayout
@@ -87,11 +87,11 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:background="@drawable/controls_button1"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:clickable="true"
                 android:focusable="true"
-                android:src="@drawable/ic_arrow_right"
-                app:tint="?attr/colorPrimary" />
+                android:src="@drawable/arrow_forward_24px"
+                app:tint="@android:color/white" />
         </LinearLayout>
     </LinearLayout>
 
@@ -107,51 +107,50 @@
             android:id="@+id/escBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="2dp"
+            android:layout_marginBottom="4dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:src="@drawable/ic_esc"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@android:color/white" />
 
         <ImageButton
             android:id="@+id/delBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="2dp"
+            android:layout_marginBottom="4dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:src="@drawable/ic_del"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@android:color/white" />
 
         <ImageButton
             android:id="@+id/enterBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="2dp"
+            android:layout_marginBottom="4dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
-            android:src="@drawable/ic_enter"
-            app:tint="?attr/colorPrimary" />
+            android:backgroundTint="@android:color/white"
+            android:src="@drawable/keyboard_return_24px"
+            app:tint="@android:color/white" />
 
         <ImageButton
             android:id="@+id/ctrlBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="2dp"
+            android:layout_marginBottom="4dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:src="@drawable/ic_ctrl"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@android:color/white" />
 
         <ImageButton
             android:id="@+id/altBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="2dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:src="@drawable/ic_alt"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@android:color/white" />
     </LinearLayout>
 
     <LinearLayout
@@ -171,7 +170,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="2dp"
             android:background="@drawable/left_click_btn"
-            android:backgroundTint="?attr/colorPrimary" />
+            app:backgroundTint="@android:color/white" />
 
         <Button
             android:id="@+id/middleBtn"
@@ -179,7 +178,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="2dp"
             android:background="@drawable/middle_click_btn"
-            android:backgroundTint="?attr/colorPrimary" />
+            app:backgroundTint="@android:color/white" />
 
         <Button
             android:id="@+id/rightClickBtn"
@@ -187,7 +186,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="2dp"
             android:background="@drawable/right_click_btn"
-            android:backgroundTint="?attr/colorPrimary" />
+            app:backgroundTint="@android:color/white" />
 
     </LinearLayout>
 
@@ -196,10 +195,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/controls_button1"
-        android:backgroundTint="?attr/colorPrimary"
+        android:backgroundTint="@android:color/white"
         android:layout_margin="15dp"
-        android:src="@drawable/ic_windows"
-        app:tint="?attr/colorPrimary"
+        android:src="@drawable/grid_view_24px"
+        app:tint="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintRight_toRightOf="parent" />
 
@@ -209,17 +208,18 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         tools:ignore="MissingConstraints">
-        <Button
+        <ImageButton
             android:id="@+id/tabBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:paddingHorizontal="24dp"
             android:layout_margin="15dp"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:clickable="true"
             android:focusable="true"
-            android:text="TAB"
-            android:textColor="?attr/colorPrimary"
+            android:src="@drawable/sync_alt_24px"
+            app:tint="@android:color/white"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
 
@@ -233,10 +233,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/controls_button1"
-            android:backgroundTint="?attr/colorPrimary"
+            android:backgroundTint="@android:color/white"
             android:layout_margin="15dp"
-            android:src="@drawable/power_input_24px"
-            app:tint="?attr/colorPrimary"
+            android:src="@drawable/keyboard_onscreen_24px"
+            app:tint="@android:color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent" />
     </LinearLayout>

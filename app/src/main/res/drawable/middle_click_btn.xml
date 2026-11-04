@@ -3,10 +3,10 @@
     <item android:state_pressed="true">
         <shape xmlns:android="http://schemas.android.com/apk/res/android"
             android:shape="rectangle">
-            <solid android:color="#90000000"/>
+            <solid android:color="#90ffffff"/>
             <stroke
                 android:width="2dp"
-                android:color="#90000000" />
+                android:color="#90ffffff" />
             <padding
                 android:top="10dp"
                 android:bottom="10dp"
@@ -18,10 +18,10 @@
     <item android:state_focused="true">
         <shape xmlns:android="http://schemas.android.com/apk/res/android"
             android:shape="rectangle">
-            <solid android:color="#40000000"/>
+            <solid android:color="#40ffffff"/>
             <stroke
                 android:width="2dp"
-                android:color="#90000000" />
+                android:color="#90ffffff" />
             <padding
                 android:top="10dp"
                 android:bottom="10dp"
@@ -32,10 +32,10 @@
     <item>
         <shape xmlns:android="http://schemas.android.com/apk/res/android"
             android:shape="rectangle">
-            <solid android:color="#40000000"/>
+            <solid android:color="#40ffffff"/>
             <stroke
                 android:width="2dp"
-                android:color="#90000000" />
+                android:color="#90ffffff" />
             <padding
                 android:top="10dp"
                 android:bottom="10dp"

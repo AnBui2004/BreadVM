@@ -31,14 +31,14 @@
                 android:keepScreenOn="true" />
         </RelativeLayout>
 
+        <include
+            android:id="@+id/controlsfragment"
+            layout="@layout/controls_fragment" />
+
         <RelativeLayout
             android:id="@+id/vnc_control_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
-            <include
-                android:id="@+id/controlsfragment"
-                layout="@layout/controls_fragment" />
 
             <include
                 android:id="@+id/sendkeysdialog"

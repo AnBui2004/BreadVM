@@ -91,7 +91,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:padding="10dp"
-                android:src="@drawable/ic_copy"
+                android:src="@drawable/content_copy_24px"
                 app:tint="@android:color/black" />
 
             <ImageButton

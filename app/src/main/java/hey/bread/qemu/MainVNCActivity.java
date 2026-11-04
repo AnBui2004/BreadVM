@@ -165,6 +165,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         if (MainSettingsManager.getEdgeToEdgeVnc(this)) {
             UIUtils.edgeToEdge(this);
             UIUtils.setOnApplyWindowInsetsListener(binding.vncControlLayout);
+            UIUtils.setOnApplyWindowInsetsListenerNoIme(bindingControls.mainControl);
         }
 
         initializeControlFragment();

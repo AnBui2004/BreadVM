@@ -23,10 +23,10 @@
                 android:layout_height="100dp"
                 android:layout_margin="8dp"
                 android:background="@drawable/controls_button"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:scaleType="fitXY"
                 android:src="@drawable/gamepad"
-                app:tint="?attr/colorPrimary" />
+                app:tint="@android:color/white" />
 
             <ImageButton
                 android:id="@+id/desktopBtn"
@@ -34,10 +34,10 @@
                 android:layout_height="100dp"
                 android:layout_margin="8dp"
                 android:background="@drawable/controls_button"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:scaleType="fitXY"
                 android:src="@drawable/computer"
-                app:tint="?attr/colorPrimary" />
+                app:tint="@android:color/white" />
 
             <ImageButton
                 android:id="@+id/hideBtn"
@@ -45,10 +45,10 @@
                 android:layout_height="100dp"
                 android:layout_margin="8dp"
                 android:background="@drawable/controls_button"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:scaleType="fitXY"
                 android:src="@drawable/visibility_off"
-                app:tint="?attr/colorPrimary" />
+                app:tint="@android:color/white" />
 
             <ImageButton
                 android:id="@+id/hide_all"
@@ -56,10 +56,10 @@
                 android:layout_height="100dp"
                 android:layout_margin="8dp"
                 android:background="@drawable/controls_button"
-                android:backgroundTint="?attr/colorPrimary"
+                android:backgroundTint="@android:color/white"
                 android:scaleType="fitXY"
                 android:src="@drawable/hide_source_24px"
-                app:tint="?attr/colorPrimary"
+                app:tint="@android:color/white"
                 android:visibility="gone"
                 tools:visibility="visible" />
         </LinearLayout>

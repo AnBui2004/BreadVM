@@ -221,7 +221,7 @@ public final class TermuxService extends Service implements SessionChangedCallba
         Notification.Builder builder = new Notification.Builder(this);
         builder.setContentTitle(getText(R.string.application_name));
         builder.setContentText(contentText);
-        builder.setSmallIcon(R.drawable.ic_service_notification);
+        builder.setSmallIcon(R.drawable.terminal_24px);
         builder.setContentIntent(pendingIntent);
         builder.setOngoing(true);
 
