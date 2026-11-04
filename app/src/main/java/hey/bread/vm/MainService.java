@@ -174,7 +174,7 @@ public class MainService extends Service {
                         return;
                     }
 
-                    DialogUtils.twoDialog(context, activity.getString(R.string.something_went_wrong), exception.getMessage(), context.getString(R.string.copy), context.getString(R.string.close), true, R.drawable.round_terminal_24, true,
+                    DialogUtils.twoDialog(context, activity.getString(R.string.something_went_wrong), exception.getMessage(), context.getString(R.string.copy), context.getString(R.string.close), true, R.drawable.terminal_24px, true,
                             () -> ClipboardUltils.copyToClipboard(context, exception.getMessage()), null, null);
                 });
 

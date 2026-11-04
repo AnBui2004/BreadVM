@@ -95,7 +95,7 @@
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/backgroud_round_only_left_25_black_50_style"
                                 android:padding="4dp"
-                                app:srcCompat="@drawable/round_add_24"
+                                app:srcCompat="@drawable/add_24px"
                                 app:tint="@android:color/white" />
                         </LinearLayout>
                     </RelativeLayout>

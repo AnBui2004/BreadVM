@@ -1284,10 +1284,10 @@ public class MainVNCActivity extends VncCanvasActivity {
         bindingControls.btnQmp.setOnClickListener(v -> {
             if (monitorMode) {
                 onVNC();
-                bindingControls.btnQmp.setImageResource(R.drawable.round_terminal_24);
+                bindingControls.btnQmp.setImageResource(R.drawable.terminal_24px);
             } else {
                 onMonitor();
-                bindingControls.btnQmp.setImageResource(R.drawable.round_computer_24);
+                bindingControls.btnQmp.setImageResource(R.drawable.computer);
             }
         });
 

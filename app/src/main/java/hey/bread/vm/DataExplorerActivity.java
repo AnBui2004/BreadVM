@@ -125,7 +125,7 @@ public class DataExplorerActivity extends AppCompatActivity {
 
                         new AlertDialog.Builder(activity)
 
-                                .setIcon(R.drawable.round_folder_24)
+                                .setIcon(R.drawable.folder_24px)
 
                                 .setTitle("[" + file.getName() + "] folder can't be read!")
 

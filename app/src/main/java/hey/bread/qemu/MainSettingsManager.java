@@ -201,7 +201,7 @@ public class MainSettingsManager extends AppCompatActivity
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
             // Load the Preferences from the XML file
-            setPreferencesFromResource(R.xml.settings, rootKey);
+//            setPreferencesFromResource(R.xml.settings, rootKey);
 
             CollapsingToolbarLayout collapsingToolbarLayout =
                     requireActivity().findViewById(R.id.collapsingToolbarLayout);
@@ -324,7 +324,7 @@ public class MainSettingsManager extends AppCompatActivity
         @Override
         public void onCreatePreferences(Bundle bundle, String root_key) {
             // Load the Preferences from the XML file
-            setPreferencesFromResource(R.xml.userinterface, root_key);
+//            setPreferencesFromResource(R.xml.userinterface, root_key);
             CollapsingToolbarLayout collapsingToolbarLayout =
                     requireActivity().findViewById(R.id.collapsingToolbarLayout);
 
@@ -501,7 +501,7 @@ public class MainSettingsManager extends AppCompatActivity
         @Override
         public void onCreatePreferences(Bundle bundle, String root_key) {
             // Load the Preferences from the XML file
-            setPreferencesFromResource(R.xml.vnc, root_key);
+//            setPreferencesFromResource(R.xml.vnc, root_key);
             CollapsingToolbarLayout collapsingToolbarLayout =
                     requireActivity().findViewById(R.id.collapsingToolbarLayout);
 

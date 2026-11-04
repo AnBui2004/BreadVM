@@ -12,7 +12,7 @@
         android:id="@+id/imageViewKey"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/round_keyboard_24"
+        android:src="@drawable/keyboard_24px"
         android:paddingLeft="16sp"
         android:paddingRight="16sp"
         android:paddingTop="14sp"

@@ -94,7 +94,7 @@
             android:key="autoCreateDisk"
             android:summary="@string/with_size_is_128GB"
             android:title="@string/auto_create_new_hard_drive_when_creating_new_vm"
-            app:icon="@drawable/round_add_24" />
+            app:icon="@drawable/add_24px" />
         <!--<SwitchPreferenceCompat
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
