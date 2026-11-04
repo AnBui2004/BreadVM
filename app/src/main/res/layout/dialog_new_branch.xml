@@ -68,6 +68,7 @@
                 android:padding="8dp"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
+                android:text="@string/new_folder"
                 android:hint="@string/new_name"
                 android:maxLength="25"
                 android:textColor="?attr/colorControlNormal"/>
