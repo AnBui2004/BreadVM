@@ -22,7 +22,7 @@
         app:showAsAction="always"/>
     <item
         android:id="@+id/importrom"
-        android:icon="@drawable/publish_24px"
+        android:icon="@drawable/download_24px"
         android:title="@string/importRom"
         android:contentDescription="@string/importRom"
         app:showAsAction="always"/>
