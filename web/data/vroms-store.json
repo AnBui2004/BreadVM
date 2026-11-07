@@ -715,6 +715,26 @@
     "id": "99621"
   },
   {
+    "rom_name": "Mac OS X Snow Leopard",
+    "rom_icon": "https://images.squarespace-cdn.com/content/v1/5e949a92e17d55230cd1d44f/1724863228807-MYOGXNROYXHWQQ4JO1IQ/SnowLeopardAlt.jpeg",
+    "rom_url": "https://youtu.be/fnmQ06mK9FU",
+    "rom_path": "Mac OS X Snow Leopard.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "10.6",
+    "rom_arch": "X86_64",
+    "rom_kernel": "apple",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nMac OS X Snow Leopard (version 10.6; later referred to as OS X Snow Leopard) is the seventh major release of macOS, Apple's desktop and server operating system for Macintosh computers.",
+    "file_size": "9 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "macosxsnowleopardcvbi",
+    "id": "99587"
+  },
+  {
     "rom_name": "macOS High Sierra",
     "rom_icon": "https://static.wikia.nocookie.net/ipod/images/e/ec/MacOSHighSierraCircle.png/revision/latest/thumbnail/width/360/height/450?cb=20241004222256",
     "rom_url": "https://youtu.be/ZvMxdVennwU",
