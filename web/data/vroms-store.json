@@ -3069,6 +3069,26 @@
     "id": "99688"
   },
   {
+    "rom_name": "Windows Server 2012 build 8075",
+    "rom_icon": "https://vuetiwuvbyxywfukompp.supabase.co/storage/v1/object/public/getmyos/v1/files/2018/09/17/windows-logo_1_926ed76111646acbbe332bc5af0cf2ce.png",
+    "rom_url": "https://youtu.be/-YmSeKo0zUQ",
+    "rom_path": "Windows Server 2012 8075.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "6.2",
+    "rom_arch": "X86_64",
+    "rom_kernel": "windows",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nWindows Server 2012 build 8075 is a build of Windows Server 2012, which was shared on 27 October 2024.",
+    "file_size": "9 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "windowsserver20128075cvbi",
+    "id": "99586"
+  },
+  {
     "rom_name": "Windows Server 2016 build 14300",
     "rom_icon": "https://vuetiwuvbyxywfukompp.supabase.co/storage/v1/object/public/getmyos/v1/files/2018/09/17/windows-logo_1_926ed76111646acbbe332bc5af0cf2ce.png",
     "rom_url": "https://youtu.be/Q5MgUiO_oBo",
