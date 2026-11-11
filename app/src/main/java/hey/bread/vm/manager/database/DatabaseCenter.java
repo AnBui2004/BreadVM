@@ -139,7 +139,8 @@ public class DatabaseCenter {
             if (!JSONUtils.isValidVmList()) VMManager.startFixRomsDataJson();
             FileUtils.move(AppConfig.vmTree, AppConfig.vmTree + ".old");
             FileUtils.copyFile(AppConfig.romsdatajson, VmTree.getBranchPath());
-            return JSONUtils.isValidVmList(FileUtils.readAFile(VmTree.getBranchPath())) ? DatabaseCenter.get().size() : -1;
+            ArrayList<DataMainRoms> list = VmTree.getList();
+            return list != null ? list.size() : -1;
         }
 
         File[] listBranchFiles = new File(VmTree.getBranchPath()).listFiles();

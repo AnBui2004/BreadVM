@@ -118,6 +118,10 @@ public class VmTree {
         return AppConfig.vmTree + (branchName != null && !branchName.isEmpty() ? branchName : MAIN_BRANCH) + ".json";
     }
 
+    public static ArrayList<DataMainRoms> getList() {
+        return DatabaseManager.read(getBranchPath(MAIN_BRANCH), true);
+    }
+
     public static ArrayList<DataMainRoms> getList(String branch) {
         return DatabaseManager.read(getBranchPath(branch), true);
     }
