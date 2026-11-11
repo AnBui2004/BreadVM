@@ -94,7 +94,7 @@ public class VmControllerDialog extends DialogFragment {
                 return;
             }
 
-            long audioFileSize = FileUtils.getFileSize(VmFileManager.findAudioRaw(requireContext(), Config.vmID));
+            long audioFileSize = FileUtils.getSize(VmFileManager.findAudioRaw(requireContext(), Config.vmID));
 
             isGotInfo.set(true);
             new Handler(Looper.getMainLooper()).post(() -> {

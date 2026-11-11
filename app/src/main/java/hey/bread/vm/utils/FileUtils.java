@@ -781,47 +781,37 @@ public class FileUtils {
         return file.length() == 0;
     }
 
-    public static int getFileSize(String _path) {
+    public static long getSize(String _path) {
         try {
             File file = new File(_path);
             if (!file.exists()) {
                 return 0;
             }
-            return (int) file.length();
-        } catch (Exception _e) {
-            return 0;
-        }
-    }
 
-    public static long getFolderSize(String _path) {
-        try {
-            File file = new File(_path);
-            if (!file.exists()) {
-                return 0;
-            }
-            if (!file.isDirectory()) {
-                return (int) file.length();
-            }
-            final List<File> dirs = new LinkedList<>();
-            dirs.add(file);
-            long result = 0;
-            while (!dirs.isEmpty()) {
-                final File dir = dirs.remove(0);
-                if (!dir.exists()) {
-                    continue;
-                }
-                final File[] listFiles = dir.listFiles();
-                if (listFiles == null || listFiles.length == 0) {
-                    continue;
-                }
-                for (final File child : listFiles) {
-                    result += child.length();
-                    if (child.isDirectory()) {
-                        dirs.add(child);
+            if (file.isDirectory()) {
+                final List<File> dirs = new LinkedList<>();
+                dirs.add(file);
+                long totalSize = 0;
+                while (!dirs.isEmpty()) {
+                    final File dir = dirs.remove(0);
+                    if (!dir.exists()) {
+                        continue;
+                    }
+                    final File[] listFiles = dir.listFiles();
+                    if (listFiles == null || listFiles.length == 0) {
+                        continue;
+                    }
+                    for (final File child : listFiles) {
+                        totalSize += child.length();
+                        if (child.isDirectory()) {
+                            dirs.add(child);
+                        }
                     }
                 }
+                return totalSize;
+            } else {
+                return file.length();
             }
-            return result;
         } catch (Exception _e) {
             return 0;
         }
