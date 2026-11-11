@@ -71,7 +71,7 @@
                             android:layout_width="84dp"
                             android:layout_height="84dp"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/ic_computer_180dp_with_padding" />
+                            android:src="@drawable/default_vm_thumbnail" />
                     </com.google.android.material.card.MaterialCardView>
                 </FrameLayout>
 

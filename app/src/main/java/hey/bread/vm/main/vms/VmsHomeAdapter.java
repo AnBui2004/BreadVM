@@ -84,7 +84,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         final DataMainRoms current = data.get(position);
 
         if (current == null || !VmListManager.isValidId(current.id)) {
-            myHolder.ivIcon.setImageResource(R.drawable.ic_computer_180dp_with_padding);
+            myHolder.ivIcon.setImageResource(R.drawable.default_vm_thumbnail);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textArch.setText(activity.getString(R.string.unknow));
 
@@ -137,16 +137,16 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
-                    .error(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.ic_computer_180dp_with_padding)
+                    .placeholder(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
+                    .error(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
         } else if (!current.isFolder && VmFileManager.isScreenshotPngExists(current.id)) {
             File file = new File(VmFileManager.getScreenshotPng(current.id));
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                    .error(R.drawable.ic_computer_180dp_with_padding)
+                    .placeholder(R.drawable.default_vm_thumbnail)
+                    .error(R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
         } else if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);

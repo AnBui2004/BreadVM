@@ -583,7 +583,7 @@ public class VMManager {
         } else if (itemName.contains("android")) {
             imageview.setImageResource(R.drawable.android);
         } else {
-            imageview.setImageResource(R.drawable.ic_computer_180dp_with_padding);
+            imageview.setImageResource(R.drawable.default_vm_thumbnail);
         }
     }
 

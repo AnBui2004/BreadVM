@@ -63,16 +63,16 @@ public class StartVmDialog {
                 Glide.with(activity.getApplicationContext())
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .placeholder(R.drawable.default_vm_thumbnail)
+                        .error(R.drawable.default_vm_thumbnail)
                         .into(ivThumbnail);
             } else if (VmFileManager.isScreenshotPngExists(vmId)) {
                 File file = new File(VmFileManager.getScreenshotPng(vmId));
                 Glide.with(activity.getApplicationContext())
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .placeholder(R.drawable.default_vm_thumbnail)
+                        .error(R.drawable.default_vm_thumbnail)
                         .skipMemoryCache(true)
                         .diskCacheStrategy(DiskCacheStrategy.NONE)
                         .into(ivThumbnail);

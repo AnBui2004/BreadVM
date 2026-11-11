@@ -202,7 +202,7 @@ public class RomInfo extends AppCompatActivity {
         }
 
         if (getIntent().hasExtra("icon")) {
-            Glide.with(this).load(getIntent().getStringExtra("icon")).placeholder(R.drawable.ic_computer_180dp_with_padding).error(R.drawable.ic_computer_180dp_with_padding).into(binding.ivIcon);
+            Glide.with(this).load(getIntent().getStringExtra("icon")).placeholder(R.drawable.default_vm_thumbnail).error(R.drawable.default_vm_thumbnail).into(binding.ivIcon);
         }
 
         if (getIntent().hasExtra("id") &&

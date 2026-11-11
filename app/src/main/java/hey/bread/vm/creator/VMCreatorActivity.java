@@ -772,8 +772,8 @@ public class VMCreatorActivity extends AppCompatActivity {
                 Glide.with(this)
                         .load(imgFile)
                         .signature(new ObjectKey(imgFile.lastModified()))
-                        .placeholder(R.drawable.ic_computer_180dp_with_padding)
-                        .error(R.drawable.ic_computer_180dp_with_padding)
+                        .placeholder(R.drawable.default_vm_thumbnail)
+                        .error(R.drawable.default_vm_thumbnail)
                         .into(binding.ivIcon);
             } else {
                 binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
