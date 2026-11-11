@@ -222,7 +222,7 @@ public class ZipUtils {
             if (totalSize > 0) {
                 buffer = IOUtils.getBuffer(totalSize);
             } else {
-                buffer = new byte[64 * 1024];
+                buffer = IOUtils.getBuffer();
             }
 
             while ((entry = zin.getNextEntry()) != null) {
