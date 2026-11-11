@@ -34,7 +34,7 @@ public class VncCursorView extends View {
     private void init(Context context) {
         cursor = BitmapFactory.decodeResource(
                 context.getResources(),
-                R.drawable.xc_left_ptr
+                R.drawable.pointer_16px
         );
     }
 

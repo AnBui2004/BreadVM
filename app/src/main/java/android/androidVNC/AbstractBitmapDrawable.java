@@ -37,11 +37,11 @@ public class AbstractBitmapDrawable extends DrawableContainer {
 	}
 
     public static final int CURSOR_HEIGHT_DP = 16;
-    public static final int CURSOR_WIDTH_DP = 10;
+    public static final int CURSOR_WIDTH_DP = 14;
 
     private Bitmap cursorBitmap= BitmapFactory.decodeResource(
             BreadVmApplication.getContext().getResources(),
-            R.drawable.xc_left_ptr
+            R.drawable.pointer_16px
     );
 
     AbstractBitmapDrawable(AbstractBitmapData data)
