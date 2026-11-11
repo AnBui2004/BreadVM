@@ -465,15 +465,13 @@ public class FileUtils {
         return new File(filePath.replace("\n", "")).exists();
     }
 
-    public static void copyFileFromUri(Context context, Uri sourceUri, String destFile) throws IOException {
+    public static void copy(Context context, Uri sourceUri, String destFile) throws IOException {
 
-        File file = new File(destFile);
-        if (!Objects.requireNonNull(file.getParentFile()).exists()) {
-            if (!file.getParentFile().mkdirs())
-                throw new IOException("Failed to create directory: " + file.getParentFile().getAbsolutePath());
-        }
+        if (!createDirectory(destFile))
+            throw new IOException("Failed to create directory: " + destFile);
 
-        try (InputStream inputStream = context.getContentResolver().openInputStream(sourceUri); OutputStream outputStream = new FileOutputStream(destFile)) {
+        try (InputStream inputStream = context.getContentResolver().openInputStream(sourceUri);
+             OutputStream outputStream = new FileOutputStream(destFile)) {
             byte[] buffer = new byte[32 * 1024];
             if (DeviceUtils.totalMemoryCapacity(context) < 3L * 1024 * 1024 * 1024) {
                 buffer = new byte[4 * 1024];
@@ -493,7 +491,7 @@ public class FileUtils {
         }
     }
 
-    public static void copyFileToUri(
+    public static void copy(
             Context context,
             String sourcePath,
             Uri uri
@@ -501,24 +499,17 @@ public class FileUtils {
 
         // Streams must be closed for the write to be committed by the
         // document provider and to avoid leaking FDs on error paths.
-        try (InputStream in = new FileInputStream(sourcePath);
-             OutputStream out = context.getContentResolver().openOutputStream(uri)) {
-            byte[] buffer = new byte[32 * 1024];
-            if (DeviceUtils.totalMemoryCapacity(context) < 3L * 1024 * 1024 * 1024) {
-                buffer = new byte[4 * 1024];
-            } else if (DeviceUtils.totalMemoryCapacity(context) < 5L * 1024 * 1024 * 1024) {
-                buffer = new byte[8 * 1024];
-            } else if (DeviceUtils.totalMemoryCapacity(context) < 7L * 1024 * 1024 * 1024) {
-                buffer = new byte[16 * 1024];
+        try (InputStream inputStream  = new FileInputStream(sourcePath);
+             OutputStream outputStream = context.getContentResolver().openOutputStream(uri)) {
+            byte[] buffer = IOUtils.getBuffer(new File(sourcePath).length());
+            int bytesRead;
+            if (outputStream == null) return;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
             }
-            int len;
-            while ((len = in.read(buffer)) != -1) {
-                out.write(buffer, 0, len);
-            }
-            out.flush();
+            outputStream.flush();
         }
     }
-
 
     public static String getFileNameFromUri(Context context, Uri uri) {
         String result = null;

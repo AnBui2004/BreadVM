@@ -25,7 +25,7 @@ public class VmActions {
                             String.valueOf(System.currentTimeMillis())
                     );
 
-                    FileUtils.copyFileFromUri(context, imageFile, VmFileManager.getScreenshotPng(Config.vmID));
+                    FileUtils.copy(context, imageFile, VmFileManager.getScreenshotPng(Config.vmID));
                 } else {
                     ImageUtils.saveBitmapToPNGFile(
                             ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, Config.vmID))),

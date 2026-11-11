@@ -572,7 +572,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                             uiController(STEP_INSTALLING_PACKAGES);
                             new Thread(() -> {
                                 try {
-                                    FileUtils.copyFileFromUri(this, uri, tarPath);
+                                    FileUtils.copy(this, uri, tarPath);
                                     runOnUiThread(() -> {
                                         isCustomSetupMode = true;
                                         startSetup();

@@ -58,7 +58,7 @@ public class CreatorUtils {
             fileName = String.valueOf(System.currentTimeMillis());
         }
 
-        FileUtils.copyFileFromUri(activity, uri, VmFileManager.getTempPath(activity, vmId, PENDING_FOLDER + fileName));
+        FileUtils.copy(activity, uri, VmFileManager.getTempPath(activity, vmId, PENDING_FOLDER + fileName));
         return VmFileManager.getPath(vmId, fileName);
     }
 
