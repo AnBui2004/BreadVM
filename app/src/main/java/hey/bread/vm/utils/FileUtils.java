@@ -333,11 +333,7 @@ public class FileUtils {
             FileOutputStream outputStream = new FileOutputStream(output);
             int read;
 
-            byte[] buffer;
-            if (DeviceUtils.totalMemoryCapacity(context) < 4L * 1024 * 1024 * 1024)
-                buffer = new byte[64 * 1024];
-            else
-                buffer = new byte[128 * 1024];
+            byte[] buffer = IOUtils.getBuffer();
 
             while ((read = inputStream.read(buffer)) != -1) {
                 outputStream.write(buffer, 0, read);
@@ -472,14 +468,7 @@ public class FileUtils {
 
         try (InputStream inputStream = context.getContentResolver().openInputStream(sourceUri);
              OutputStream outputStream = new FileOutputStream(destFile)) {
-            byte[] buffer = new byte[32 * 1024];
-            if (DeviceUtils.totalMemoryCapacity(context) < 3L * 1024 * 1024 * 1024) {
-                buffer = new byte[4 * 1024];
-            } else if (DeviceUtils.totalMemoryCapacity(context) < 5L * 1024 * 1024 * 1024) {
-                buffer = new byte[8 * 1024];
-            } else if (DeviceUtils.totalMemoryCapacity(context) < 7L * 1024 * 1024 * 1024) {
-                buffer = new byte[16 * 1024];
-            }
+            byte[] buffer = IOUtils.getBuffer();
             int bytesRead;
             while (true) {
                 assert inputStream != null;
@@ -612,7 +601,7 @@ public class FileUtils {
                 FileInputStream inStream = new FileInputStream(src);
                 FileOutputStream outStream = new FileOutputStream(dst);
 
-                byte[] buffer = new byte[8192];
+                byte[] buffer = IOUtils.getBuffer(src.length());
                 int length;
                 while ((length = inStream.read(buffer))
                         > 0) {
@@ -924,7 +913,7 @@ public class FileUtils {
 
     public static String getMd5(String filePath) {
         try (InputStream inputStream = new FileInputStream(filePath)) {
-            byte[] buffer = new byte[1024];
+            byte[] buffer = IOUtils.getBuffer(new File(filePath).length());
             MessageDigest digest = MessageDigest.getInstance("MD5");
             int numRead = 0;
             while (numRead != -1) {

@@ -1,6 +1,10 @@
 package hey.bread.vm.utils;
 
 public class IOUtils {
+    public static byte[] getBuffer() {
+        return new byte[64 * 1024];
+    }
+
     public static byte[] getBuffer(long size) {
         long sizeMb = size / (1024 * 1024);
 
