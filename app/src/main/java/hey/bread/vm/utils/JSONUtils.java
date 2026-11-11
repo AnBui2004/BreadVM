@@ -27,7 +27,7 @@ public class JSONUtils {
 
     public static boolean isValidFromFile(String _filepath) {
         if (FileUtils.isFileExists(_filepath)) {
-            return isValidFromString(FileUtils.readAFile(_filepath));
+            return isValidFromString(FileUtils.read(_filepath));
         } else {
             return false;
         }
@@ -47,7 +47,7 @@ public class JSONUtils {
 
     public static boolean isValidVmList() {
         try {
-            String jsonRaw = FileUtils.readAFile(AppConfig.romsdatajson);
+            String jsonRaw = FileUtils.read(AppConfig.romsdatajson);
             return isValidVmList(jsonRaw);
         } catch (Exception e) {
             return false;

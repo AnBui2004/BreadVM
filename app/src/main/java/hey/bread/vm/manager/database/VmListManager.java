@@ -1,9 +1,6 @@
 package hey.bread.vm.manager.database;
 
-import android.content.Context;
-
 import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
@@ -11,8 +8,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
-import java.io.File;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -84,7 +79,7 @@ public class VmListManager {
 
     public static boolean isValid(String filePath) {
         try {
-            ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(FileUtils.readAFile(filePath), new TypeToken<ArrayList<HashMap<String, Object>>>() {
+            ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(FileUtils.read(filePath), new TypeToken<ArrayList<HashMap<String, Object>>>() {
             }.getType());
 
             return vmList != null;

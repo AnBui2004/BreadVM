@@ -20,7 +20,9 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -414,26 +416,32 @@ public class FileUtils {
         }
     }
 
-    public static String readFromFile(Context context, File file) {
-        String contents;
-        try {
-            int length = (int) file.length();
-
-            byte[] bytes = new byte[length];
-
-            FileInputStream in = new FileInputStream(file);
+    public static String read(String path) {
+        if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) {
             try {
-                in.read(bytes);
-            } finally {
-                in.close();
+                return Files.readString(Paths.get(path), StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return null;
             }
+        } else {
+            File file = new File(path);
+            if (!file.exists()) return null;
+            if (file.length() == 0) return "";
+            try {
+                byte[] bytes = new byte[(int) file.length()];
 
-            contents = new String(bytes);
-        } catch (Exception e) {
-            UIUtils.toastLong(context, e.toString());
-            return "error";
+                FileInputStream in = new FileInputStream(file);
+                try {
+                    in.read(bytes);
+                } finally {
+                    in.close();
+                }
+
+                return new String(bytes);
+            } catch (Exception e) {
+                return null;
+            }
         }
-        return contents;
     }
 
     public static boolean isFileExists(String filePath) {
@@ -714,23 +722,6 @@ public class FileUtils {
     public static boolean canRead(String filePath) {
         File file = new File(filePath);
         return file.canRead();
-    }
-
-    public static String readAFile(String filePath) {
-        if (!FileUtils.isFileExists(filePath)) return "";
-
-        StringBuilder content = new StringBuilder();
-        try (FileInputStream inputStream = new FileInputStream(filePath);
-             BufferedReader reader = new BufferedReader(new
-                     InputStreamReader(inputStream))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                content.append(line).append("\n");
-            }
-        } catch (Exception e) {
-            return "";
-        }
-        return content.toString();
     }
 
     public static boolean writeToFile(String folderPath, String fileName, String content) {

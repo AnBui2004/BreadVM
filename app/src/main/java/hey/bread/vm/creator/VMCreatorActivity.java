@@ -1016,7 +1016,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 }
 
                 try {
-                    DataMainRoms newConfigs = new Gson().fromJson(FileUtils.readFromFile(this, new File(VmFileManager.getConfigFile(vmID))), DataMainRoms.class);
+                    DataMainRoms newConfigs = new Gson().fromJson(FileUtils.read(VmFileManager.getConfigFile(vmID)), DataMainRoms.class);
 
                     if (newConfigs == null) {
                         DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI4), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
@@ -1031,7 +1031,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     return;
                 }
 
-                JSONObject jObj = new JSONObject(FileUtils.readFromFile(this, new File(VmFileManager.getConfigFile(vmID))));
+                JSONObject jObj = new JSONObject(Objects.requireNonNull(FileUtils.read(VmFileManager.getConfigFile(vmID))));
 
                 // It is not used due to security concerns, and there have been virtually no situations requiring it.
 //                if (jObj.has("vmID")) {
@@ -1072,13 +1072,16 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         if (VmFileManager.isCreateCommandConfigFileExists(vmID)) {
-            FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.textMarkToPath(this, vmID, FileUtils.readAFile(VmFileManager.getCreateCommandConfigFile(vmID))));
-            checkCreateCommandConfig();
+            String rawParamNotebookConfig = FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID));
+            if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
+                FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.textMarkToPath(this, vmID, FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID))));
+                checkCreateCommandConfig();
+            }
         }
 
         if (VmFileManager.isSnapshotShExists(vmID)) {
-            String snapshotParams = FileUtils.readAFile(VmFileManager.getSnapshotSh(vmID));
-            if (snapshotParams.isEmpty()) return;
+            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(vmID));
+            if (snapshotParams == null || snapshotParams.isEmpty()) return;
             FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.textMarkToPath(this, vmID, snapshotParams));
         }
     }
@@ -1111,7 +1114,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     Intent intentcqcm = new Intent();
                     intentcqcm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     intentcqcm.setComponent(new ComponentName("com.anbui.cqcm.app", "com.anbui.cqcm.app.DownloadActivity"));
-                    intentcqcm.putExtra("content", FileUtils.readAFile(VmFileManager.getCreateCommandConfigFile(vmID)));
+                    intentcqcm.putExtra("content", FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID)));
                     intentcqcm.putExtra("vectrasVMId", vmID);
                     startActivity(intentcqcm);
                     finish();

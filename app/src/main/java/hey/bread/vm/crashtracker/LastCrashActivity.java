@@ -66,9 +66,9 @@ public class LastCrashActivity extends AppCompatActivity {
     }
 
     private void read() {
-        log = FileUtils.isFileExists(AppConfig.lastCrashLogPath) ? FileUtils.readAFile(AppConfig.lastCrashLogPath) : "";
+        log = FileUtils.isFileExists(AppConfig.lastCrashLogPath) ? FileUtils.read(AppConfig.lastCrashLogPath) : "";
 
-        if (log.isEmpty()) {
+        if (log == null || log.isEmpty()) {
             binding.btnReport.setVisibility(View.GONE);
             binding.tvContent.setText(R.string.there_are_no_logs);
             return;

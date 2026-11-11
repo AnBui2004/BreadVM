@@ -21,8 +21,8 @@ public class DatabaseManager {
         if (!FileUtils.isFileExists(path)) {
             return initializeFile(path) ? "[]" : null;
         } else {
-            raw = FileUtils.readAFile(path);
-            if (raw.isEmpty()) {
+            raw = FileUtils.read(path);
+            if (raw == null || raw.isEmpty()) {
                 return initializeFile(path) ? "[]" : null;
             } else {
                 return raw;
@@ -144,8 +144,8 @@ public class DatabaseManager {
             if (!FileUtils.isFileExists(path)) {
                 return initializeFile(path) ? new ArrayList<>() : null;
             } else {
-                raw = FileUtils.readAFile(path);
-                if (raw.isEmpty()) {
+                raw = FileUtils.read(path);
+                if (raw == null || raw.isEmpty()) {
                     return initializeFile(path) ? new ArrayList<>() : null;
                 } else {
                     return readRaw(raw);
@@ -157,7 +157,7 @@ public class DatabaseManager {
     }
 
     public static ArrayList<DataMainRoms> read(String path) {
-        return readRaw(FileUtils.readAFile(path));
+        return readRaw(FileUtils.read(path));
     }
 
     public static ArrayList<DataMainRoms> readRaw(String raw) {
@@ -172,7 +172,7 @@ public class DatabaseManager {
     }
 
     public static DataMainRoms readItem(String path) {
-        return readItemRaw(FileUtils.readAFile(path));
+        return readItemRaw(FileUtils.read(path));
     }
 
     public static DataMainRoms readItemRaw(String raw) {

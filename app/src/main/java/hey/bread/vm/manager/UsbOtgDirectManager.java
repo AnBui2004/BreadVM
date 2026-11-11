@@ -19,6 +19,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.usb.UsbHelper;
 import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.DialogUtils;
@@ -35,7 +36,7 @@ public class UsbOtgDirectManager {
     private static final AtomicInteger usbOtgDirectCount = new AtomicInteger(0);
 
     public static void pick(Activity activity) {
-        if (!ParamManager.hasUsb(FileUtils.readAFile(VmFileManager.getSnapshotSh(Config.vmID)))) {
+        if (!ParamManager.hasUsb(RunManager.getCommand(Config.vmID))) {
             DialogUtils.oopsDialog(activity, activity.getString(R.string.this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one));
             return;
         }

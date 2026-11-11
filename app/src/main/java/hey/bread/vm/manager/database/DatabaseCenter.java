@@ -37,7 +37,7 @@ public class DatabaseCenter {
     }
 
     public static String getRaw() {
-        return FileUtils.readAFile(AppConfig.romsdatajson);
+        return FileUtils.read(AppConfig.romsdatajson);
     }
 
     public boolean write(ArrayList<DataMainRoms> list) {
@@ -101,7 +101,7 @@ public class DatabaseCenter {
     }
 
     public static boolean checkDataList(Context context, String branch, boolean showDialog) {
-        if (!JSONUtils.isValidVmList() || !JSONUtils.isValidVmList(FileUtils.readAFile(VmTree.getBranchPath(branch)))) {
+        if (!JSONUtils.isValidVmList() || !JSONUtils.isValidVmList(FileUtils.read(VmTree.getBranchPath(branch)))) {
             if (showDialog) {
                 DialogUtils.twoDialog(context, context.getString(R.string.problem_has_been_detected), context.getString(R.string.need_fix_json_before_create), context.getString(R.string.continuetext), context.getString(R.string.cancel), true, R.drawable.build_24px, true,
                         () -> {
@@ -151,15 +151,18 @@ public class DatabaseCenter {
         Set<String> availableIds = new HashSet<>();
         for (File file : listBranchFiles) {
             if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
-                if (JSONUtils.isValidVmList(FileUtils.readAFile(file.getAbsolutePath()))) {
+                if (JSONUtils.isValidVmList(FileUtils.read(file.getAbsolutePath()))) {
                     ArrayList<DataMainRoms> getVmList = VmTree.getList(file.getName().replace(".json", ""));
                     if (getVmList != null && !getVmList.isEmpty())
                         for (DataMainRoms vm : getVmList)
                             availableIds.add(vm.id);
                 } else {
-                    Matcher matcher = Pattern.compile("\"vmID\"\\s*:\\s*\"(.*?)\"").matcher(FileUtils.readAFile(file.getAbsolutePath()));
-                    while (matcher.find()) {
-                        availableIds.add(matcher.group(1));
+                    String rawData = FileUtils.read(file.getAbsolutePath());
+                    if (rawData != null) {
+                        Matcher matcher = Pattern.compile("\"vmID\"\\s*:\\s*\"(.*?)\"").matcher(rawData);
+                        while (matcher.find()) {
+                            availableIds.add(matcher.group(1));
+                        }
                     }
                 }
             }
@@ -187,6 +190,6 @@ public class DatabaseCenter {
             }
         }
 
-        return JSONUtils.isValidVmList(FileUtils.readAFile(VmTree.getBranchPath())) ? VmTree.getList(finalBranch).size() : -1;
+        return JSONUtils.isValidVmList(FileUtils.read(VmTree.getBranchPath())) ? VmTree.getList(finalBranch).size() : -1;
     }
 }

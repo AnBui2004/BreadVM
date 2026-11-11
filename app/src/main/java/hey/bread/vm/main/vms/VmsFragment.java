@@ -176,7 +176,7 @@ public class VmsFragment extends Fragment {
             FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
 
         if (!FileUtils.isFileExists(VmTree.getBranchPath(MainConfigs.currentBranch))) {
-            String vmList = FileUtils.readAFile(AppConfig.romsdatajson);
+            String vmList = FileUtils.read(AppConfig.romsdatajson);
             FileUtils.writeToFile(AppConfig.vmTree, MainConfigs.currentBranch + ".json", MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && JSONUtils.isValidFromString(vmList) ? vmList : "[]");
         }
 
@@ -242,7 +242,10 @@ public class VmsFragment extends Fragment {
                                     new Thread(() -> {
                                         String oldPath = new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM").getAbsolutePath() + "/";
                                         FileUtils.rename(oldPath, "BreadVM");
-                                        FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", FileUtils.readAFile(AppConfig.romsdatajson).replace(oldPath, AppConfig.maindirpath));
+
+                                        String rawDatabase = FileUtils.read(AppConfig.romsdatajson);
+                                        if (rawDatabase == null || rawDatabase.isEmpty()) return;
+                                        FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", rawDatabase.replace(oldPath, AppConfig.maindirpath));
 
                                         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
                                         if (vmFolders != null) {
@@ -250,7 +253,9 @@ public class VmsFragment extends Fragment {
                                                 if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME)) {
                                                     long lastModified = f.lastModified();
 
-                                                    FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, FileUtils.readAFile(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME).replace(oldPath, AppConfig.maindirpath));
+                                                    String rawConfig = FileUtils.read(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
+                                                    if (rawConfig == null || rawConfig.isEmpty()) continue;
+                                                    FileUtils.writeToFile(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, rawConfig.replace(oldPath, AppConfig.maindirpath));
                                                     FileUtils.delete(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
 
                                                     DataMainRoms vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/" + VmFileManager.CONFIG_FILE_NAME);

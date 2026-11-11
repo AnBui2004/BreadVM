@@ -43,22 +43,25 @@ public class StartVM {
         vmConfigs = vmData;
 
         if (VMManager.isNeedLoadMigrate() && FileUtils.isFileExists(VmFileManager.getSnapshotSh(Config.vmID))) {
-            String snapshotParams = FileUtils.readAFile(VmFileManager.getSnapshotSh(Config.vmID)).replace("\n", "");
-            if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
-                snapshotParams = removeQemuSystem(snapshotParams);
-                snapshotParams = removeQmpParams(snapshotParams);
-                snapshotParams = removeDisplayParams(snapshotParams);
-                snapshotParams = getQmpParams() + " " + snapshotParams;
-                snapshotParams = QemuManager.getQemuExecutableFile(activity) + " " + snapshotParams;
-                snapshotParams += " " + getDisplayParams(activity, vmConfigs.extra);
-                if (!snapshotParams.contains("-incoming defer"))
-                    snapshotParams += " -incoming defer";
-                Log.d("StartVM.env", TextUtils.redactSecrets(snapshotParams));
+            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(Config.vmID));
+            if (snapshotParams != null && !snapshotParams.isEmpty()) {
+                snapshotParams = snapshotParams.replace("\n", "");
+                if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
+                    snapshotParams = removeQemuSystem(snapshotParams);
+                    snapshotParams = removeQmpParams(snapshotParams);
+                    snapshotParams = removeDisplayParams(snapshotParams);
+                    snapshotParams = getQmpParams() + " " + snapshotParams;
+                    snapshotParams = QemuManager.getQemuExecutableFile(activity) + " " + snapshotParams;
+                    snapshotParams += " " + getDisplayParams(activity, vmConfigs.extra);
+                    if (!snapshotParams.contains("-incoming defer"))
+                        snapshotParams += " -incoming defer";
+                    Log.d("StartVM.env", TextUtils.redactSecrets(snapshotParams));
 
-                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
-                FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                    FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                    FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
 
-                return snapshotParams;
+                    return snapshotParams;
+                }
             }
         }
 

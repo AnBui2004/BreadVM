@@ -21,7 +21,6 @@ import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.StartVM;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
 import hey.bread.vm.file.FilePickerDialog;
@@ -248,15 +247,21 @@ public class ExportRomActivity extends AppCompatActivity {
                         pathList.add(tempFolder + VmFileManager.CONFIG_FILE_NAME);
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.SNAPSHOT_SH_FILE_NAME)) {
                         if (VmFileManager.isSnapshotBinExists(current.id)) {
-                            String snapshotParams = FileUtils.readAFile(_filelist.get(_repeat));
-                            snapshotParams = StartVM.removeQmpParams(snapshotParams);
-                            snapshotParams = StartVM.removeDisplayParams(snapshotParams);
-                            FileUtils.writeToFile(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
-                            pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
+                            String snapshotParams = FileUtils.read(_filelist.get(_repeat));
+                            if (snapshotParams != null && !snapshotParams.isEmpty()) {
+                                snapshotParams = StartVM.removeQmpParams(snapshotParams);
+                                snapshotParams = StartVM.removeDisplayParams(snapshotParams);
+                                FileUtils.writeToFile(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
+                                pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
+                            }
                         }
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME)) {
-                        FileUtils.writeToFile(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, FileUtils.readAFile(_filelist.get(_repeat)).replace(getRomPath, VmFileManager.TEXT_MARK_VM_PATH));
-                        pathList.add(tempFolder + VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME);
+                        String rawParamNotebookConfig = FileUtils.read(_filelist.get(_repeat));
+                        if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
+                            FileUtils.writeToFile(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, rawParamNotebookConfig.replace(getRomPath, VmFileManager.TEXT_MARK_VM_PATH));
+                            pathList.add(tempFolder + VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME);
+                        }
+
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.SCREENSHOT_PNG_FILE_NAME) || _filelist.get(_repeat).endsWith(VmFileManager.AUDIO_STREAM_FILE_NAME)) {
                         //ignore
                     } else {

@@ -184,14 +184,25 @@ public class VMManager {
 
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
-        JsonArray arr = JsonParser.parseString(FileUtils.readAFile(AppConfig.romsdatajson)).getAsJsonArray();
-        JsonArray arrMainBranch = JsonParser.parseString(FileUtils.readAFile(VmTree.getBranchPath())).getAsJsonArray();
+
+        String tempDatabaseRaw = FileUtils.read(AppConfig.romsdatajson);
+        if (!JSONUtils.isValidVmList(tempDatabaseRaw)) return 0;
+        JsonArray arr = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
+
+        tempDatabaseRaw = FileUtils.read(VmTree.getBranchPath());
+        JsonArray arrMainBranch;
+        if (JSONUtils.isValidVmList(tempDatabaseRaw)) {
+            arrMainBranch = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
+        } else {
+            arrMainBranch = new JsonArray();
+        }
+
         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
         for (File f : vmFolders) {
             if (VmFileManager.isHidden(f.getName()) && isFileExists(VmFileManager.getConfigFile(f.getName()))) {
-                String vmConfig = FileUtils.readAFile(VmFileManager.getConfigFile(f.getName()));
+                String vmConfig = FileUtils.read(VmFileManager.getConfigFile(f.getName()));
                 if (JSONUtils.isValidFromString(vmConfig)) {
                     if (VmFileManager.isHidden(f.getName()))
                         VmFileManager.visible(f.getName());
@@ -239,8 +250,8 @@ public class VMManager {
         if (!isFileExists(AppConfig.vmFolder)) return 0;
         int moved = 0;
         FileUtils.createDirectory(AppConfig.recyclebin);
-        String vmList = FileUtils.readAFile(AppConfig.romsdatajson);
-        if (!vmList.isEmpty()) {
+        String vmList = FileUtils.read(AppConfig.romsdatajson);
+        if (vmList != null && !vmList.isEmpty()) {
             File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
             if (vmFolders == null) return 0;
             for (File f : vmFolders) {
@@ -294,7 +305,7 @@ public class VMManager {
             for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                 if (_startRepeat < _filelist.size()) {
                     if (isFileExists(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()))) {
-                        tempRomData = FileUtils.readAFile(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()));
+                        tempRomData = FileUtils.read(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()));
                         if (JSONUtils.isValidFromString(tempRomData)) {
                             arr.add(JsonParser.parseString(tempRomData));
                             restoredVMs++;

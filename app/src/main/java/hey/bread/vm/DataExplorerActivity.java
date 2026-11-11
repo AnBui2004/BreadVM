@@ -264,7 +264,7 @@ public class DataExplorerActivity extends AppCompatActivity {
         // Add the EditText to the dialog
         builder.setView(input);
 
-        input.setText(FileUtils.readFromFile(activity, new File(location)));
+        input.setText(FileUtils.read(location));
 
         // Set a positive button and handle the button click event
         builder.setPositiveButton("SAVE", new DialogInterface.OnClickListener() {
