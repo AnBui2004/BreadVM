@@ -575,7 +575,7 @@ public class VMManager {
     public static void setIconWithName(ImageView imageview, String name) {
         String itemName = name.toLowerCase();
         if (itemName.contains("linux") || itemName.contains("ubuntu") || itemName.contains("debian") || itemName.contains("arch") || itemName.contains("kali")) {
-            imageview.setImageResource(R.drawable.linux);
+            imageview.setImageResource(R.drawable.thumbnail_linux);
         } else if (itemName.contains("windows")) {
             imageview.setImageResource(R.drawable.thumbnail_windows);
         } else if (itemName.contains("macos") || itemName.contains("mac os")) {
