@@ -581,7 +581,7 @@ public class VMManager {
         } else if (itemName.contains("macos") || itemName.contains("mac os")) {
             imageview.setImageResource(R.drawable.macos);
         } else if (itemName.contains("android")) {
-            imageview.setImageResource(R.drawable.android);
+            imageview.setImageResource(R.drawable.thumbnail_android);
         } else {
             imageview.setImageResource(R.drawable.default_vm_thumbnail);
         }
