@@ -19,7 +19,7 @@ public class WifiCardEmulatorManager {
         try {
             String wifiAsl = SetupFeatureCore.readTextFromAssets(context, "asl/wifi.asl");
 
-            FileUtils.writeToFile(vmTemp.getAbsolutePath(), "wifi.asl", wifiAsl);
+            FileUtils.writeString(vmTemp.getAbsolutePath(), "wifi.asl", wifiAsl);
 
             if (FileUtils.isFileExists(VmFileManager.getTempPath(context, vmId, "wifi.asl"))) {
                 String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl wifi.asl && echo Compiled");

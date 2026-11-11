@@ -230,7 +230,7 @@ public class ExportRomActivity extends AppCompatActivity {
 
         String tempFolder = VmFileManager.getTempPath(this, current.id + "/export");
 
-        FileUtils.writeToFile(tempFolder, VmFileManager.CONFIG_FILE_NAME, new Gson().toJson(vmConfigMap));
+        FileUtils.writeString(tempFolder, VmFileManager.CONFIG_FILE_NAME, new Gson().toJson(vmConfigMap));
 
         String[] filePaths = new String[0];
 
@@ -251,14 +251,14 @@ public class ExportRomActivity extends AppCompatActivity {
                             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                                 snapshotParams = StartVM.removeQmpParams(snapshotParams);
                                 snapshotParams = StartVM.removeDisplayParams(snapshotParams);
-                                FileUtils.writeToFile(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
+                                FileUtils.writeString(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
                                 pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
                             }
                         }
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME)) {
                         String rawParamNotebookConfig = FileUtils.read(_filelist.get(_repeat));
                         if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
-                            FileUtils.writeToFile(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, rawParamNotebookConfig.replace(getRomPath, VmFileManager.TEXT_MARK_VM_PATH));
+                            FileUtils.writeString(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, rawParamNotebookConfig.replace(getRomPath, VmFileManager.TEXT_MARK_VM_PATH));
                             pathList.add(tempFolder + VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME);
                         }
 

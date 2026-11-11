@@ -1074,7 +1074,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (VmFileManager.isCreateCommandConfigFileExists(vmID)) {
             String rawParamNotebookConfig = FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID));
             if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
-                FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.textMarkToPath(this, vmID, FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID))));
+                FileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmID), VmFileManager.textMarkToPath(this, vmID, rawParamNotebookConfig));
                 checkCreateCommandConfig();
             }
         }
@@ -1082,7 +1082,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (VmFileManager.isSnapshotShExists(vmID)) {
             String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(vmID));
             if (snapshotParams == null || snapshotParams.isEmpty()) return;
-            FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.textMarkToPath(this, vmID, snapshotParams));
+            FileUtils.writeString(VmFileManager.getSnapshotSh(vmID), VmFileManager.textMarkToPath(this, vmID, snapshotParams));
         }
     }
 

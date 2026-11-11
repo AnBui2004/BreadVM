@@ -26,7 +26,7 @@ public class VmEditor {
 
     public static boolean handle(String vmId, String vmConfig, String paramsNotebookConfig, boolean forceCreate) {
         if (!FileUtils.isFileExists(AppConfig.romsdatajson))
-            if (!FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]")) return false;
+            if (!FileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
 
         if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;
 
@@ -44,6 +44,6 @@ public class VmEditor {
             PendingCommand.forceCreate = true;
         }
 
-        return FileUtils.writeToFile(VmFileManager.getPath(vmIdReady), VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, paramsNotebookConfig);
+        return FileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmIdReady), paramsNotebookConfig);
     }
 }

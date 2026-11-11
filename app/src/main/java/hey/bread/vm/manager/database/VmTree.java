@@ -261,7 +261,7 @@ public class VmTree {
 
         list.add(newPosition, item);
 
-        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+        return FileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
 
     public static boolean moveDown(Context context, String branch, String vmId) {
@@ -295,7 +295,7 @@ public class VmTree {
 
         list.add(newPosition, item);
 
-        return FileUtils.writeToFile(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+        return FileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
 
     public static boolean saveThumbnail(String branch) {

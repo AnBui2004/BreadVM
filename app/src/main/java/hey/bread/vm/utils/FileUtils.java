@@ -405,14 +405,31 @@ public class FileUtils {
         return "com.google.android.apps.docs.storage".equals(uri.getAuthority()) || "com.google.android.apps.docs.storage.legacy".equals(uri.getAuthority());
     }
 
-    public static void writeToFile(String data, File file, Context context) {
-        try {
-            FileOutputStream fileOutStream = new FileOutputStream(file);
-            OutputStreamWriter outputWriter = new OutputStreamWriter(fileOutStream);
-            outputWriter.write(data);
-            outputWriter.close();
-        } catch (Exception e) {
-            e.printStackTrace();
+    public static boolean writeString(String parentPath, String file, String data) {
+        return writeString(new File(parentPath, file).getAbsolutePath(), data);
+    }
+
+    public static boolean writeString(String path, String data) {
+        File file = new File(path);
+        if (!createDirectory(file.getParent())) return false;
+
+        if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) {
+            try {
+                Files.writeString(Paths.get(path), data, StandardCharsets.UTF_8);
+                return true;
+            } catch (IOException e) {
+                return false;
+            }
+        } else {
+            try {
+                FileOutputStream fileOutStream = new FileOutputStream(file);
+                OutputStreamWriter outputWriter = new OutputStreamWriter(fileOutStream);
+                outputWriter.write(data);
+                outputWriter.close();
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
         }
     }
 
@@ -722,29 +739,6 @@ public class FileUtils {
     public static boolean canRead(String filePath) {
         File file = new File(filePath);
         return file.canRead();
-    }
-
-    public static boolean writeToFile(String folderPath, String fileName, String content) {
-        File vDir = new File(folderPath);
-        if (!vDir.exists()) {
-            if (!vDir.mkdirs()) return false;
-        }
-        File file = new File(folderPath, fileName);
-        FileOutputStream outputStream;
-        try {
-            outputStream = new FileOutputStream(file);
-            outputStream.write(content.getBytes());
-            outputStream.close();
-        } catch (IOException e) {
-            Log.e(TAG, "writeToFile: ", e);
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean writeToFile(String filePath, String content) {
-        File file = new File(filePath);
-        return writeToFile(file.getParent(), file.getName(), content);
     }
 
     public static void getAListOfAllFilesAndFoldersInADirectory(String path, ArrayList<String> list) {

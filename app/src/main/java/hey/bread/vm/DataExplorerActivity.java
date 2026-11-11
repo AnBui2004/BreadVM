@@ -270,8 +270,8 @@ public class DataExplorerActivity extends AppCompatActivity {
         builder.setPositiveButton("SAVE", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                String text = String.valueOf(input.getText());
-                FileUtils.writeToFile(text, new File(location), activity);
+                String text = input.getText().toString();
+                FileUtils.writeString(location, text);
             }
         });
 

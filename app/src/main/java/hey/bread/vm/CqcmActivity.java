@@ -90,7 +90,7 @@ public class CqcmActivity extends AppCompatActivity {
 
     private void startAdd() {
         if (!FileUtils.isFileExists(AppConfig.romsdatajson)) {
-            FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+            FileUtils.writeString(AppConfig.romsdatajson, "[]");
         }
 
         if (JSONUtils.isValidFromFile(AppConfig.romsdatajson)) {

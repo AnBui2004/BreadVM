@@ -189,7 +189,7 @@ public class SplashActivity extends AppCompatActivity {
 
                             builder.append(traceText);
 
-                            if (FileUtils.writeToFile(file.getParent(), file.getName(), builder.toString())) {
+                            if (FileUtils.writeString(file.getAbsolutePath(), builder.toString())) {
                                 MainSettingsManager.setShowLastCrashLog(this, true);
                                 crashTrackerData.setLastANR(anrTimestamp);
                             }

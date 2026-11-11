@@ -32,7 +32,7 @@ public class SevenZip extends Terminal2 {
         }
 
         String cacheDir = context.getCacheDir().getAbsolutePath() + "/7zz" + cacheId;
-        FileUtils.writeToFile(cacheDir, "paths.txt", pathstr);
+        FileUtils.writeString(cacheDir, "paths.txt", pathstr);
 
         String[] command = {
                 getNativeDir("lib7zz.so"),

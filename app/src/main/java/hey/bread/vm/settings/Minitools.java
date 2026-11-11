@@ -30,6 +30,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivityMinitoolsBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
@@ -246,8 +247,8 @@ public class Minitools extends AppCompatActivity {
             FileUtils.delete(new File(AppConfig.romsdatajson));
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
-            FileUtils.writeToFile(AppConfig.vmTree, "main.json", "[]");
+            FileUtils.writeString(AppConfig.romsdatajson, "[]");
+            FileUtils.writeString(VmTree.getBranchPath(), "[]");
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();
@@ -270,7 +271,7 @@ public class Minitools extends AppCompatActivity {
             FileUtils.delete(new File(AppConfig.maindirpath));
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+            FileUtils.writeString(AppConfig.romsdatajson, "[]");
 
            runOnUiThread(() -> {
                 progressDialog.dismiss();

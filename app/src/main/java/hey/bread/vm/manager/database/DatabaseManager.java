@@ -13,7 +13,7 @@ public class DatabaseManager {
     public static final int NO_POSITION = -1;
 
     public static boolean initializeFile(String path) {
-        return FileUtils.writeToFile(path, "[]");
+        return FileUtils.writeString(path, "[]");
     }
 
     public static String checkAndInitializeFile(String path) {
@@ -187,6 +187,6 @@ public class DatabaseManager {
     }
 
     public static boolean write(String path, ArrayList<DataMainRoms> list) {
-        return FileUtils.writeToFile(path, new Gson().toJson(list));
+        return FileUtils.writeString(path, new Gson().toJson(list));
     }
 }

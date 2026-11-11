@@ -172,10 +172,10 @@ public class VMManager {
         }
 
         if (isCompleted)
-            isCompleted = FileUtils.writeToFile(AppConfig.romsdatajson, rawData);
+            isCompleted = FileUtils.writeString(AppConfig.romsdatajson, rawData);
 
         if (isCompleted)
-            isCompleted = FileUtils.writeToFile(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
+            isCompleted = FileUtils.writeString(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
 
         Config.vmID = oldVmId;
 
@@ -223,8 +223,8 @@ public class VMManager {
             }
         }
 
-        FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", finalvmList);
-        FileUtils.writeToFile(AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json", mainBranchList);
+        FileUtils.writeString(AppConfig.romsdatajson, finalvmList);
+        FileUtils.writeString(VmTree.getBranchPath(), mainBranchList);
         return restoredVms.size();
     }
 
@@ -314,7 +314,7 @@ public class VMManager {
 
                     _startRepeat++;
                     if (_startRepeat == _filelist.size()) {
-                        FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", restoredVMs > 0 ? arr.toString() : "[]");
+                        FileUtils.writeString(AppConfig.romsdatajson, restoredVMs > 0 ? arr.toString() : "[]");
                     }
                 }
             }
@@ -482,7 +482,7 @@ public class VMManager {
                             () -> {
                                 FileUtils.copyFile(AppConfig.maindirpath + "roms-data.json", AppConfig.maindirpath, "roms-data.old.json");
                                 if (!JSONUtils.isValidVmList()) {
-                                    FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+                                    FileUtils.writeString(AppConfig.romsdatajson, "[]");
                                     startFixRomsDataJson();
                                 }
 
@@ -506,7 +506,7 @@ public class VMManager {
                 return true;
             }
         } else {
-            FileUtils.writeToFile(AppConfig.maindirpath, "roms-data.json", "[]");
+            FileUtils.writeString(AppConfig.romsdatajson, "[]");
             return true;
         }
     }

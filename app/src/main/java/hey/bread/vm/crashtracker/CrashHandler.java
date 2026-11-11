@@ -44,7 +44,7 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
 
         File file = new File(AppConfig.lastCrashLogPath);
 
-        FileUtils.writeToFile(file.getParent(), file.getName(), builder.toString());
+        FileUtils.writeString(file.getAbsolutePath(), builder.toString());
         MainSettingsManager.setShowLastCrashLog(context.getApplicationContext(), true);
 
         defaultHandler.uncaughtException(t, e);

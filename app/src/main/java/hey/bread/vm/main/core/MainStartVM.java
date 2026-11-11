@@ -524,7 +524,7 @@ public class MainStartVM {
                                 });
                             }
 
-                            FileUtils.writeToFile(VmFileManager.getPath(vmID), VmFileManager.SNAPSHOT_SH_FILE_NAME, env);
+                            FileUtils.writeString(VmFileManager.getSnapshotSh(vmID), env);
 
                             Log.i(TAG, "Virtual machine running.");
 
