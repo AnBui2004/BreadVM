@@ -600,7 +600,11 @@ public class VmControllerDialog extends DialogFragment {
                 }
 
                 Toast.makeText(requireActivity().getApplicationContext(), getString(isSaved ? R.string.saved_to_the_gallery : R.string.unable_to_take_a_screenshot), Toast.LENGTH_SHORT).show();
-                dismiss();
+                if (!isStateSaved()) {
+                    dismiss();
+                } else {
+                    dismissAllowingStateLoss();
+                }
             });
         }).start();
     }
