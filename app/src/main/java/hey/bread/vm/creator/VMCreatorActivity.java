@@ -112,7 +112,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             try {
                 if (MainSettingsManager.getBuiltInFilePicker(this)) {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
-                    filePickerDialog.pick(this, FilePickerDialog.TYPE_FILE, (path -> handleAddFile(Uri.fromFile(new File (path)))));
+                    filePickerDialog.pick(this, FilePickerDialog.TYPE_FILE, (this::handleAddFile));
                 } else {
                     filePicker.launch("*/*");
                 }
@@ -468,45 +468,82 @@ public class VMCreatorActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private final ActivityResultLauncher<String> filePicker =
-            registerForActivityResult(new ActivityResultContracts.GetContent(), this::handleAddFile);
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri == null)
+                    return;
 
-    public void handleAddFile(Uri uri) {
-        if (uri == null) return;
+                handleAddFile(uri);
+            });
+
+    public void handleAddFile(Object path) {
         showProgressDialog(getString(R.string.copying_file));
+        isProcessingFile = true;
 
-        executor.execute(() -> {
-            try {
-                isProcessingFile = true;
+        if (path instanceof Uri uri) {
+            executor.execute(() -> {
+                try {
+                    String filePath = utils.copyToTemp(uri);
 
-                String filePath = utils.copyToTemp(uri);
+                    runOnUiThread(() -> DialogUtils.twoDialog(this,
+                            getString(R.string.file_added),
+                            filePath,
+                            getString(R.string.copy_full_path),
+                            getString(R.string.close),
+                            true,
+                            R.drawable.check_24px,
+                            true,
+                            () -> ClipboardUltils.copyToClipboard(this, filePath),
+                            null,
+                            null));
+                } catch (Exception e) {
+                    runOnUiThread(() -> DialogUtils.oneDialog(this,
+                            getString(R.string.oops),
+                            getString(R.string.adding_file_failed_content),
+                            getString(R.string.ok),
+                            true,
+                            R.drawable.error_96px,
+                            true,
+                            null,
+                            null));
+                    Log.e(TAG, "filePicker: " + e.getMessage());
+                } finally {
+                    isProcessingFile = false;
+                    runOnUiThread(() -> DialogUtils.safeDismiss(this, progressDialog));
+                }
+            });
+        } else {
+            executor.execute(() -> {
+                String finalPath = utils.copyToTemp(path.toString());
+                runOnUiThread(() -> {
+                    if (finalPath != null) {
+                        DialogUtils.twoDialog(this,
+                                getString(R.string.file_added),
+                                finalPath,
+                                getString(R.string.copy_full_path),
+                                getString(R.string.close),
+                                true,
+                                R.drawable.check_24px,
+                                true,
+                                () -> ClipboardUltils.copyToClipboard(this, finalPath),
+                                null,
+                                null);
+                    } else {
+                        DialogUtils.oneDialog(this,
+                                getString(R.string.oops),
+                                getString(R.string.adding_file_failed_content),
+                                getString(R.string.ok),
+                                true,
+                                R.drawable.error_96px,
+                                true,
+                                null,
+                                null);
+                    }
 
-                runOnUiThread(() -> DialogUtils.twoDialog(this,
-                        getString(R.string.file_added),
-                        filePath,
-                        getString(R.string.copy_full_path),
-                        getString(R.string.close),
-                        true,
-                        R.drawable.check_24px,
-                        true,
-                        () -> ClipboardUltils.copyToClipboard(this, filePath),
-                        null,
-                        null));
-            } catch (Exception e) {
-                runOnUiThread(() -> DialogUtils.oneDialog(this,
-                        getString(R.string.oops),
-                        getString(R.string.adding_file_failed_content),
-                        getString(R.string.ok),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        null,
-                        null));
-                Log.e(TAG, "filePicker: " + e.getMessage());
-            } finally {
-                isProcessingFile = false;
-                runOnUiThread(() -> DialogUtils.safeDismiss(this, progressDialog));
-            }
-        });
+                    isProcessingFile = false;
+                    DialogUtils.safeDismiss(this, progressDialog);
+                });
+            });
+        }
     }
 
     private void loadConfig(DataMainRoms vmConfig) {

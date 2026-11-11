@@ -165,61 +165,84 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             });
 
 
-    private void handleFile(Uri uri) {
+    private void handleFile(Object path) {
         if (!isAdded()) return;
 
         if (MainSettingsManager.copyFile(requireActivity())) {
             utils.showProgressDialog(getString(R.string.copying_file));
 
             executor.execute(() -> {
-                try {
+                if (path instanceof Uri uri) {
+                    try {
 
-                    String path = utils.copyToTemp(uri);
+                        String finalPath = utils.copyToTemp(uri);
 
-                    if (isAdded())
-                        requireActivity().runOnUiThread(() -> setDrive(PENDING_SELECT_FILE_MODE, path));
-                } catch (Exception e) {
-                    if (isAdded())
+                        if (isAdded())
+                            requireActivity().runOnUiThread(() -> setDrive(PENDING_SELECT_FILE_MODE, finalPath));
+                    } catch (Exception e) {
+                        if (isAdded())
+                            requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
+                                    getString(R.string.oops),
+                                    getString(R.string.unable_to_copy_file_content),
+                                    getString(R.string.ok),
+                                    true,
+                                    R.drawable.warning_48px,
+                                    true,
+                                    null,
+                                    null));
+                        Log.e(TAG, "isoPicker: " + e.getMessage());
+                    }
+                } else {
+                    String finalPath = utils.copyToTemp(path.toString());
+                    if (finalPath != null) {
+                        if (isAdded())
+                            requireActivity().runOnUiThread(() -> setDrive(PENDING_SELECT_FILE_MODE, finalPath));
+                    } else {
+                        if (isAdded())
+                            requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
+                                    getString(R.string.oops),
+                                    getString(R.string.unable_to_copy_file_content),
+                                    getString(R.string.ok),
+                                    true,
+                                    R.drawable.warning_48px,
+                                    true,
+                                    null,
+                                    null));
+                    }
+                }
+
+                if (isAdded())
+                    requireActivity().runOnUiThread(() -> utils.dissmissProgressDialog());
+            });
+        } else {
+            if (path instanceof Uri uri) {
+                executor.execute(() -> {
+                    CreatorUtils.FilePathData filePathData = utils.getFilePath(uri);
+
+                    if (!isAdded()) return;
+
+                    if (!filePathData.isValid) {
                         requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                                getString(R.string.oops),
-                                getString(R.string.unable_to_copy_file_content),
+                                getString(R.string.problem_has_been_detected),
+                                getString(R.string.invalid_file_path_content),
                                 getString(R.string.ok),
                                 true,
                                 R.drawable.warning_48px,
                                 true,
                                 null,
-                                null));
-                    Log.e(TAG, "isoPicker: " + e.getMessage());
-                } finally {
-                    if (isAdded())
-                        requireActivity().runOnUiThread(() -> utils.dissmissProgressDialog());
-                }
-            });
-        } else {
-            executor.execute(() -> {
-                CreatorUtils.FilePathData filePathData = utils.getFilePath(uri);
-
-                if (!isAdded()) return;
-
-                if (!filePathData.isValid) {
-                    requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                            getString(R.string.problem_has_been_detected),
-                            getString(R.string.invalid_file_path_content),
-                            getString(R.string.ok),
-                            true,
-                            R.drawable.warning_48px,
-                            true,
-                            null,
-                            null)
-                    );
-                } else {
-                    requireActivity().runOnUiThread(() -> utils.showProgressDialog(getString(R.string.just_a_moment)));
-                    requireActivity().runOnUiThread(() -> {
-                        setDrive(PENDING_SELECT_FILE_MODE, new File(filePathData.path).getAbsolutePath());
-                        utils.dissmissProgressDialog();
-                    });
-                }
-            });
+                                null)
+                        );
+                    } else {
+                        requireActivity().runOnUiThread(() -> utils.showProgressDialog(getString(R.string.just_a_moment)));
+                        requireActivity().runOnUiThread(() -> {
+                            setDrive(PENDING_SELECT_FILE_MODE, new File(filePathData.path).getAbsolutePath());
+                            utils.dissmissProgressDialog();
+                        });
+                    }
+                });
+            } else {
+                setDrive(PENDING_SELECT_FILE_MODE, path.toString());
+            }
         }
     }
 
@@ -673,7 +696,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             finalMode = FilePickerDialog.FIT_PICK_FLOPPY_FILE_MODE;
         }
 
-        filePickerDialog.pick(requireActivity(), finalMode, (path -> handleFile(Uri.fromFile(new File(path)))));
+        filePickerDialog.pick(requireActivity(), finalMode, this::handleFile);
     }
 
     private void load() {

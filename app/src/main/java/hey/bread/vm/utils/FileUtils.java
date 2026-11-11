@@ -467,7 +467,7 @@ public class FileUtils {
 
     public static void copy(Context context, Uri sourceUri, String destFile) throws IOException {
 
-        if (!createDirectory(destFile))
+        if (!createDirectory(new File(destFile).getParent()))
             throw new IOException("Failed to create directory: " + destFile);
 
         try (InputStream inputStream = context.getContentResolver().openInputStream(sourceUri);

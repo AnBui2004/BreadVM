@@ -51,6 +51,13 @@ public class CreatorUtils {
         return VmFileManager.removeTemp(activity, vmId, PENDING_FOLDER);
     }
 
+    public String copyToTemp(String path) {
+        if (FileUtils.copyFile(path, VmFileManager.getTempPath(activity, vmId, PENDING_FOLDER)))
+            return VmFileManager.getPath(vmId, new File(path).getName());
+        else
+            return null;
+    }
+
     public String copyToTemp(Uri uri) throws IOException {
         String fileName = FileUtils.getFileNameFromUri(activity, uri);
 
