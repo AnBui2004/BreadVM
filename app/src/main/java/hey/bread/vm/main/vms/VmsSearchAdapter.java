@@ -83,7 +83,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         myHolder.textName.setText(current.name);
 
         if (current.isFolder) {
-            myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+            myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             myHolder.textSize.setText(R.string.folder);
 
             myHolder.linearItem.setOnClickListener(v -> {
@@ -105,8 +105,8 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
-                    .error(current.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
+                    .placeholder(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                    .error(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
         } else if (!current.isFolder && VmFileManager.isScreenshotPngExists(current.id)) {
             File file = new File(VmFileManager.getScreenshotPng(current.id));
@@ -117,7 +117,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     .error(R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
         } else if (current.isFolder) {
-            myHolder.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+            myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
             VMManager.setIconWithName(myHolder.ivIcon, current.name);
         }

@@ -131,7 +131,7 @@ public class BranchCreator extends DialogFragment {
                         () -> thumbnailPicker.launch("image/*"),
                         () -> {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                            binding.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+                            binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
                             config.thumbnail = "";
                             isPickedNewThumbnail = true;
                             isValid();
@@ -195,12 +195,12 @@ public class BranchCreator extends DialogFragment {
                 Glide.with(this)
                         .load(imgFile)
                         .signature(new ObjectKey(imgFile.lastModified()))
-                        .placeholder(R.drawable.ic_folder_180dp_with_padding)
-                        .error(R.drawable.ic_folder_180dp_with_padding)
+                        .placeholder(R.drawable.default_folder_thumbnail)
+                        .error(R.drawable.default_folder_thumbnail)
                         .into(binding.ivIcon);
             } else {
                 binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                binding.ivIcon.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+                binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             }
 
             config.thumbnail = VmTree.getThumbnailPath(config.id);

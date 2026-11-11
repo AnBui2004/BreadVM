@@ -34,7 +34,7 @@
                     android:layout_height="match_parent"
                     android:background="?attr/selectableItemBackground"
                     android:scaleType="centerCrop"
-                    app:srcCompat="@drawable/ic_folder_180dp_with_padding" />
+                    app:srcCompat="@drawable/default_folder_thumbnail" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

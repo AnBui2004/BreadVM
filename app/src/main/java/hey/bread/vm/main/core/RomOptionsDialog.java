@@ -78,19 +78,19 @@ public class RomOptionsDialog {
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
-                        .error(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
+                        .placeholder(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .error(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                         .into(thumbnail);
             } else if (VmFileManager.isScreenshotPngExists(vmConfig.id)) {
                 File file = new File(VmFileManager.getScreenshotPng(vmConfig.id));
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
-                        .error(vmConfig.isFolder ? R.drawable.ic_folder_180dp_with_padding : R.drawable.default_vm_thumbnail)
+                        .placeholder(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .error(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                         .into(thumbnail);
             } else if (vmConfig.isFolder) {
-                thumbnail.setImageResource(R.drawable.ic_folder_180dp_with_padding);
+                thumbnail.setImageResource(R.drawable.default_folder_thumbnail);
             } else {
                 VMManager.setIconWithName(thumbnail, vmConfig.name);
             }
