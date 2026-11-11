@@ -419,7 +419,7 @@ public class MainStartVM {
         tickForLaunch = new Runnable() {
             @Override
             public void run() {
-                if (breakNow || VMManager.isQemuStopedWithError || FileUtils.isFileExists(Config.getLocalQMPSocketPath())) {
+                if (breakNow || VMManager.isQemuStopedWithError || FileUtils.exists(Config.getLocalQMPSocketPath())) {
                     handlerForLaunch.removeCallbacks(this);
 
                     Activity activity = context instanceof Activity ? (Activity) context : null;

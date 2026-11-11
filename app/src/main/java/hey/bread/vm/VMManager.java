@@ -1,7 +1,5 @@
 package hey.bread.vm;
 
-import static hey.bread.vm.utils.FileUtils.isFileExists;
-
 import static java.lang.Thread.sleep;
 
 import android.app.Activity;
@@ -201,7 +199,7 @@ public class VMManager {
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
         for (File f : vmFolders) {
-            if (VmFileManager.isHidden(f.getName()) && isFileExists(VmFileManager.getConfigFile(f.getName()))) {
+            if (VmFileManager.isHidden(f.getName()) && FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
                 String vmConfig = FileUtils.read(VmFileManager.getConfigFile(f.getName()));
                 if (JSONUtils.isValidFromString(vmConfig)) {
                     if (VmFileManager.isHidden(f.getName()))
@@ -237,7 +235,7 @@ public class VMManager {
                 if (VmFileManager.isHidden(f.getName())) {
                     FileUtils.delete(new File(f.getAbsolutePath()));
                     cleared++;
-                } else if (!isFileExists(VmFileManager.getConfigFile(f.getName()))) {
+                } else if (!FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
                     FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
                     cleared++;
                 }
@@ -247,7 +245,7 @@ public class VMManager {
     }
 
     public static int moveAllBrokenVMRecycleBin() {
-        if (!isFileExists(AppConfig.vmFolder)) return 0;
+        if (!FileUtils.exists(AppConfig.vmFolder)) return 0;
         int moved = 0;
         FileUtils.createDirectory(AppConfig.recyclebin);
         String vmList = FileUtils.read(AppConfig.romsdatajson);
@@ -268,11 +266,11 @@ public class VMManager {
     public static String idGenerator() {
         String _result = startRamdomVMID();
 
-        if (isFileExists(AppConfig.maindirpath + "/roms/" + _result)) {
+        if (FileUtils.exists(AppConfig.maindirpath + "/roms/" + _result)) {
             _result = startRamdomVMID();
         }
 
-        if (isFileExists(AppConfig.maindirpath + "/roms/" + _result)) {
+        if (FileUtils.exists(AppConfig.maindirpath + "/roms/" + _result)) {
             _result = startRamdomVMID();
         }
 
@@ -304,7 +302,7 @@ public class VMManager {
         if (!_filelist.isEmpty()) {
             for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                 if (_startRepeat < _filelist.size()) {
-                    if (isFileExists(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()))) {
+                    if (FileUtils.exists(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()))) {
                         tempRomData = FileUtils.read(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()));
                         if (JSONUtils.isValidFromString(tempRomData)) {
                             arr.add(JsonParser.parseString(tempRomData));
@@ -475,7 +473,7 @@ public class VMManager {
 
     @Deprecated
     public static boolean isRomsDataJsonValid(Boolean _needfix, Activity _context) {
-        if (isFileExists(AppConfig.romsdatajson)) {
+        if (FileUtils.exists(AppConfig.romsdatajson)) {
             if (!JSONUtils.isValidVmList()) {
                 if (_needfix) {
                     DialogUtils.twoDialog(_context, _context.getString(R.string.problem_has_been_detected), _context.getString(R.string.need_fix_json_before_create), _context.getString(R.string.continuetext), _context.getString(R.string.cancel), true, R.drawable.build_24px, true,
@@ -642,11 +640,11 @@ public class VMManager {
     }
 
     public static boolean isNeedLoadMigrate(String vmId) {
-        return isFileExists(VmFileManager.getSnapshotBin(vmId));
+        return FileUtils.exists(VmFileManager.getSnapshotBin(vmId));
     }
 
     public static boolean isNeedLoadMigrate() {
-        return isFileExists(VmFileManager.getSnapshotBin(Config.vmID));
+        return FileUtils.exists(VmFileManager.getSnapshotBin(Config.vmID));
     }
 
     public static boolean deleteMigrate() {

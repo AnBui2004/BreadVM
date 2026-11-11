@@ -50,7 +50,7 @@ public class DisplaySystem {
 
     public static void reLaunchVNC(Activity activity) {
         if (MainSettingsManager.getVmUi(activity).equals("VNC") &&
-                FileUtils.isFileExists(Config.getLocalQMPSocketPath()) &&
+                FileUtils.exists(Config.getLocalQMPSocketPath()) &&
                 !activity.isFinishing() &&
                 MainVNCActivity.started)
             activity.startActivity(new Intent(activity, MainVNCActivity.class));

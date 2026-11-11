@@ -73,7 +73,7 @@ public class FileUtils {
 
                 if ("primary".equalsIgnoreCase(type)) {
                     String path = Environment.getExternalStorageDirectory() + "/" + split[1];
-                    if (isFileExists(path)) return path;
+                    if (exists(path)) return path;
                 }
             }
         } catch (Exception ignored) {
@@ -98,7 +98,7 @@ public class FileUtils {
                 path = new File(Uri.decode(path).substring("file://".length())).getAbsolutePath();
             }
 
-            if (isFileExists(path)) return path;
+            if (exists(path)) return path;
         }
 
 
@@ -461,9 +461,8 @@ public class FileUtils {
         }
     }
 
-    public static boolean isFileExists(String filePath) {
-        File file = new File(filePath.replaceAll("\n", ""));
-        return file.exists();
+    public static boolean exists(String filePath) {
+        return new File(filePath.replace("\n", "")).exists();
     }
 
     public static void copyFileFromUri(Context context, Uri sourceUri, String destFile) throws IOException {
@@ -570,7 +569,7 @@ public class FileUtils {
     }
 
     public static boolean rename(String path, String newName) {
-        if (!isFileExists(path) || newName.isEmpty()) return false;
+        if (!exists(path) || newName.isEmpty()) return false;
         String parent = new File(path).getParent();
         if (parent == null) return false;
         return move(path, parent + "/" + newName);

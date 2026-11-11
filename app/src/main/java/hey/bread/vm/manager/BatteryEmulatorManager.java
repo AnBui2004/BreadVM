@@ -50,7 +50,7 @@ public class BatteryEmulatorManager {
 
             FileUtils.writeString(vmTemp.getAbsolutePath(), "battery.asl", batteryAsl);
 
-            if (FileUtils.isFileExists(VmFileManager.getTempPath(context, vmId, "battery.asl"))) {
+            if (FileUtils.exists(VmFileManager.getTempPath(context, vmId, "battery.asl"))) {
                 String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl battery.asl && echo Compiled");
                 //Log.d(TAG, respond);
                 return respond.contains("Compiled");

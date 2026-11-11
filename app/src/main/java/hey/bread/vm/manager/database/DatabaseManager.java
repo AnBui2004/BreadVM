@@ -18,7 +18,7 @@ public class DatabaseManager {
 
     public static String checkAndInitializeFile(String path) {
         String raw;
-        if (!FileUtils.isFileExists(path)) {
+        if (!FileUtils.exists(path)) {
             return initializeFile(path) ? "[]" : null;
         } else {
             raw = FileUtils.read(path);
@@ -141,7 +141,7 @@ public class DatabaseManager {
         String raw;
 
         if (isInitializeIfNeeded) {
-            if (!FileUtils.isFileExists(path)) {
+            if (!FileUtils.exists(path)) {
                 return initializeFile(path) ? new ArrayList<>() : null;
             } else {
                 raw = FileUtils.read(path);

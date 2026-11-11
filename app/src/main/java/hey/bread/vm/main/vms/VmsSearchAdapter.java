@@ -100,7 +100,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         }
 
-        if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
+        if (!current.thumbnail.isEmpty() && FileUtils.exists(current.thumbnail)){
             File file = new File(current.thumbnail);
             Glide.with(myHolder.ivIcon)
                     .load(file)

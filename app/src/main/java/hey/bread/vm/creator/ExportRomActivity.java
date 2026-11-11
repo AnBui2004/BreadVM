@@ -73,12 +73,12 @@ public class ExportRomActivity extends AppCompatActivity {
                     String outputPath;
                     String outputFileName = current.name + ".cvbi7";
 
-                    if (!FileUtils.isFileExists(exportFolder + current.name + ".cvbi7")) {
+                    if (!FileUtils.exists(exportFolder + current.name + ".cvbi7")) {
                         outputPath = exportFolder + outputFileName;
                     } else {
                         int prefix = 0;
                         while (true) {
-                            if (!FileUtils.isFileExists(exportFolder + current.name + " (" + prefix + ").cvbi7")) {
+                            if (!FileUtils.exists(exportFolder + current.name + " (" + prefix + ").cvbi7")) {
                                 outputFileName = current.name + " (" + prefix + ").cvbi7";
                                 outputPath = exportFolder + outputFileName;
                                 break;
@@ -148,7 +148,7 @@ public class ExportRomActivity extends AppCompatActivity {
 
         vmConfigMap.put("name", current.name);
 
-        if (FileUtils.isFileExists(current.thumbnail))
+        if (FileUtils.exists(current.thumbnail))
             vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.thumbnail).getPath())).getName());
 
         vmConfigMap.put("machine", current.machine);
@@ -171,25 +171,25 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("mouse", current.mouse);
         vmConfigMap.put("keyboard", current.keyboard);
 
-        if (FileUtils.isFileExists(current.hd0))
+        if (FileUtils.exists(current.hd0))
             vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.hd0).getPath())).getName());
 
-        if (FileUtils.isFileExists(current.hd1))
+        if (FileUtils.exists(current.hd1))
             vmConfigMap.put("hd1", new File(Objects.requireNonNull(Uri.parse(current.hd1).getPath())).getName());
 
         vmConfigMap.put("hdInterface", current.hdInterface);
         vmConfigMap.put("hdL2CacheSize", current.hdL2CacheSize);
 
-        if (FileUtils.isFileExists(current.cdrom0))
+        if (FileUtils.exists(current.cdrom0))
             vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.cdrom0).getPath())).getName());
 
-        if (FileUtils.isFileExists(current.cdrom1))
+        if (FileUtils.exists(current.cdrom1))
             vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.cdrom1).getPath())).getName());
 
-        if (FileUtils.isFileExists(current.fda))
+        if (FileUtils.exists(current.fda))
             vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.fda).getPath())).getName());
 
-        if (FileUtils.isFileExists(current.fdb))
+        if (FileUtils.exists(current.fdb))
             vmConfigMap.put("fdb", new File(Objects.requireNonNull(Uri.parse(current.fdb).getPath())).getName());
 
         vmConfigMap.put("sharedFolder", current.sharedFolder);
@@ -299,7 +299,7 @@ public class ExportRomActivity extends AppCompatActivity {
                     file = new File(realFolderPath, file.getName());
 
 
-                boolean isShowInFolder = file.exists() && file.getParent() != null && FileUtils.isFileExists(file.getParent());
+                boolean isShowInFolder = file.exists() && file.getParent() != null && FileUtils.exists(file.getParent());
                 File finalFile = file;
                 DialogUtils.threeDialog(ExportRomActivity.this,
                         getString(R.string.done),

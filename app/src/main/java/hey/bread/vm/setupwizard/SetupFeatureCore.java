@@ -33,16 +33,16 @@ public class SetupFeatureCore {
     }
 
     public static boolean isInstalledTermuxX11Assets(Context context) {
-        return FileUtils.isFileExists(context.getFilesDir().getAbsolutePath() + "/usr/share/pkgconfig/xkeyboard-config.pc");
+        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/usr/share/pkgconfig/xkeyboard-config.pc");
     }
 
     public static boolean isInstalledDistro(Context context) {
-        return FileUtils.isFileExists(context.getFilesDir().getAbsolutePath() + "/distro/bin/busybox");
+        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/bin/busybox");
     }
 
     public static boolean isInstalledQemu(Context context) {
-        return FileUtils.isFileExists(context.getFilesDir().getAbsolutePath() + "/distro/usr/local/bin/qemu-system-x86_64") ||
-                FileUtils.isFileExists(context.getFilesDir().getAbsolutePath() + "/distro/usr/bin/qemu-system-x86_64");
+        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/local/bin/qemu-system-x86_64") ||
+                FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/bin/qemu-system-x86_64");
     }
 
     public static boolean startExtractSystemFiles(Context context) {

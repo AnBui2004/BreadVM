@@ -19,7 +19,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (!FileUtils.isFileExists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (!FileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }
@@ -32,7 +32,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (FileUtils.isFileExists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (FileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }
@@ -45,7 +45,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (FileUtils.isFileExists(Config.getLocalQMPSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (FileUtils.exists(Config.getLocalQMPSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }

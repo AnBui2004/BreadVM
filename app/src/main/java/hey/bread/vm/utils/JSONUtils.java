@@ -26,7 +26,7 @@ public class JSONUtils {
     }
 
     public static boolean isValidFromFile(String _filepath) {
-        if (FileUtils.isFileExists(_filepath)) {
+        if (FileUtils.exists(_filepath)) {
             return isValidFromString(FileUtils.read(_filepath));
         } else {
             return false;

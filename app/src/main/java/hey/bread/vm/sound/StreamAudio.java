@@ -105,7 +105,7 @@ public class StreamAudio {
         new Thread(() -> {
             Log.d(TAG, "Play: " + filePath);
 
-            while (isPlay && !FileUtils.isFileExists(filePath)) {
+            while (isPlay && !FileUtils.exists(filePath)) {
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e) {

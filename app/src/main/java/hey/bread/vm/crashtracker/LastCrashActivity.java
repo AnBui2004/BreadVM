@@ -66,7 +66,7 @@ public class LastCrashActivity extends AppCompatActivity {
     }
 
     private void read() {
-        log = FileUtils.isFileExists(AppConfig.lastCrashLogPath) ? FileUtils.read(AppConfig.lastCrashLogPath) : "";
+        log = FileUtils.exists(AppConfig.lastCrashLogPath) ? FileUtils.read(AppConfig.lastCrashLogPath) : "";
 
         if (log == null || log.isEmpty()) {
             binding.btnReport.setVisibility(View.GONE);
@@ -82,7 +82,7 @@ public class LastCrashActivity extends AppCompatActivity {
         progressDialog.setText(getString(R.string.sending));
         progressDialog.show();
 
-        if (FileUtils.isFileExists(AppConfig.lastCrashLogPath)) {
+        if (FileUtils.exists(AppConfig.lastCrashLogPath)) {
             new Thread(() -> {
                 String fileName = getResources().getInteger(R.integer.app_version_code) + "_" + System.currentTimeMillis() + ".txt";
 

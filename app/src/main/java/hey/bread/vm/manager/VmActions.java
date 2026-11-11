@@ -34,7 +34,7 @@ public class VmActions {
                     );
                 }
 
-                if (FileUtils.isFileExists(VmFileManager.getThumbnail(Config.vmID)))
+                if (FileUtils.exists(VmFileManager.getThumbnail(Config.vmID)))
                     MainConfigs.refreshVmIds.add(Config.vmID);
             } catch (Exception e) {
                 isSaved = false;
@@ -53,7 +53,7 @@ public class VmActions {
         if (files == null) return false;
 
         String newId = VMManager.idGenerator();
-        while (FileUtils.isFileExists(VmFileManager.quickGetPath(newId))) {
+        while (FileUtils.exists(VmFileManager.quickGetPath(newId))) {
             newId = VMManager.idGenerator();
         }
 

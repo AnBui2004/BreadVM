@@ -22,7 +22,7 @@ import java.io.File;
 public class ToolsManager {
     public static void mount3dfxWrappers(Activity activity) {
         new Thread(() -> {
-            if (!FileUtils.isFileExists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
+            if (!FileUtils.exists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
                 SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.basefiledir + "3dfx-wrappers-i686.iso");
 
             activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "3dfx-wrappers-i686.iso", ""));
@@ -31,7 +31,7 @@ public class ToolsManager {
 
     public static void mountVirtIOWin(Activity activity) {
         new Thread(() -> {
-            if (!FileUtils.isFileExists(AppConfig.basefiledir + "virtio-win.iso")) {
+            if (!FileUtils.exists(AppConfig.basefiledir + "virtio-win.iso")) {
                 FileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
                 activity.runOnUiThread(() -> DialogUtils.twoDialog(
                         activity,

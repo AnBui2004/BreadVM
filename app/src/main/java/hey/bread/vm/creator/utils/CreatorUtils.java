@@ -94,7 +94,7 @@ public class CreatorUtils {
         try {
             String filePath = FileUtils.getDirectoryPath(activity, uri);
 
-            if (filePath != null && FileUtils.isFileExists(filePath)) {
+            if (filePath != null && FileUtils.exists(filePath)) {
                 return new FilePathData() {
                     {
                         isValid = true;

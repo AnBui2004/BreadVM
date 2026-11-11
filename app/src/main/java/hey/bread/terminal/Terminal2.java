@@ -111,11 +111,11 @@ public class Terminal2 {
         String filesDir = Objects.requireNonNull(context.getFilesDir().getAbsolutePath());
         String tmpDir = new File(filesDir, "usr/tmp").getAbsolutePath();
 
-        if (!FileUtils.isFileExists(filesDir + "/distro" + shell)) {
+        if (!FileUtils.exists(filesDir + "/distro" + shell)) {
             setDefaultShell();
         }
 
-        if (!FileUtils.isFileExists(filesDir + "/distro" + home)) {
+        if (!FileUtils.exists(filesDir + "/distro" + home)) {
             FileUtils.createDirectory(filesDir + "/distro" + home);
         }
 

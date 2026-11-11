@@ -64,7 +64,7 @@ public class CqcmActivity extends AppCompatActivity {
                 return;
             }
 
-            if (FileUtils.isFileExists(Objects.requireNonNull(getIntent().getStringExtra("rom")))) {
+            if (FileUtils.exists(Objects.requireNonNull(getIntent().getStringExtra("rom")))) {
                 PendingCommand.rom = getIntent().getStringExtra("rom");
                 openMainActivity();
             } else {
@@ -89,7 +89,7 @@ public class CqcmActivity extends AppCompatActivity {
     }
 
     private void startAdd() {
-        if (!FileUtils.isFileExists(AppConfig.romsdatajson)) {
+        if (!FileUtils.exists(AppConfig.romsdatajson)) {
             FileUtils.writeString(AppConfig.romsdatajson, "[]");
         }
 

@@ -1,7 +1,5 @@
 package hey.bread.vm.main.vms;
 
-import static hey.bread.vm.utils.FileUtils.isFileExists;
-
 import android.content.res.Configuration;
 import android.os.Bundle;
 
@@ -172,10 +170,10 @@ public class VmsFragment extends Fragment {
     }
 
     private void loadDataVbi() {
-        if (!FileUtils.isFileExists(AppConfig.romsdatajson))
+        if (!FileUtils.exists(AppConfig.romsdatajson))
             FileUtils.writeString(AppConfig.romsdatajson, "[]");
 
-        if (!FileUtils.isFileExists(VmTree.getBranchPath(MainConfigs.currentBranch))) {
+        if (!FileUtils.exists(VmTree.getBranchPath(MainConfigs.currentBranch))) {
             String vmList = FileUtils.read(AppConfig.romsdatajson);
             FileUtils.writeString(VmTree.getBranchPath(MainConfigs.currentBranch), MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && JSONUtils.isValidFromString(vmList) ? vmList : "[]");
         }
@@ -250,7 +248,7 @@ public class VmsFragment extends Fragment {
                                         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
                                         if (vmFolders != null) {
                                             for (File f : vmFolders) {
-                                                if (f.isDirectory() && isFileExists(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME)) {
+                                                if (f.isDirectory() && FileUtils.exists(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME)) {
                                                     long lastModified = f.lastModified();
 
                                                     String rawConfig = FileUtils.read(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);

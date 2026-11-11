@@ -58,7 +58,7 @@ public class StartVmDialog {
         if (thumbnailFile != null) {
             ImageView ivThumbnail = progressView.findViewById(R.id.iv_thumbnail);
 
-            if (!thumbnailFile.isEmpty() && FileUtils.isFileExists(thumbnailFile)) {
+            if (!thumbnailFile.isEmpty() && FileUtils.exists(thumbnailFile)) {
                 File file = new File(thumbnailFile);
                 Glide.with(activity.getApplicationContext())
                         .load(file)

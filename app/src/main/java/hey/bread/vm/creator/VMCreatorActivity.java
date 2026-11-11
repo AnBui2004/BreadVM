@@ -187,7 +187,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         binding.title.addTextChangedListener(afterTextChangedListener);
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (thumbnailPath.isEmpty() || !FileUtils.isFileExists(thumbnailPath)) {
+            if (thumbnailPath.isEmpty() || !FileUtils.exists(thumbnailPath)) {
                 thumbnailPicker.launch("image/*");
             } else {
                 DialogUtils.twoDialog(this,
@@ -204,7 +204,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             VMManager.setIconWithName(binding.ivIcon, Objects.requireNonNull(binding.title.getText()).toString());
 
-                            if (FileUtils.isFileExists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
+                            if (FileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
                         }, null);
             }
         });
@@ -681,7 +681,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         // Clean up the old rom-data.json after import and save.
-        if (FileUtils.isFileExists(VmFileManager.getOldConfigFile(current.id)))
+        if (FileUtils.exists(VmFileManager.getOldConfigFile(current.id)))
             FileUtils.move(VmFileManager.getOldConfigFile(current.id), VmFileManager.quickGetPath(current.id, VmFileManager.CONFIG_FILE_NAME));
 
         created = true;
@@ -735,7 +735,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             try {
                 isProcessingFile = true;
 
-                if (FileUtils.isFileExists(VmFileManager.getThumbnail(vmID)))
+                if (FileUtils.exists(VmFileManager.getThumbnail(vmID)))
                     VmFileManager.markPendingDelete(VmFileManager.getThumbnail(vmID));
 
                 tempThumbnailFile = utils.getTempPath(VmFileManager.THUMBNAIL_FILE_NAME);
@@ -898,7 +898,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         boolean isUseUri;
 
-        if (filePath.isEmpty() || !FileUtils.isFileExists(filePath)) {
+        if (filePath.isEmpty() || !FileUtils.exists(filePath)) {
             if (fileUri != null && !fileUri.toString().isEmpty()) {
                 isUseUri = true;
             } else {
@@ -1106,7 +1106,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void checkCreateCommandConfig() {
-        if (PackageUtils.getVersionCode("com.anbui.cqcm.app", this) < 735 || !FileUtils.isFileExists(VmFileManager.getCreateCommandConfigFile(vmID))) {
+        if (PackageUtils.getVersionCode("com.anbui.cqcm.app", this) < 735 || !FileUtils.exists(VmFileManager.getCreateCommandConfigFile(vmID))) {
             binding.opencqcm.setVisibility(View.GONE);
         } else {
             binding.opencqcm.setOnClickListener(v -> {

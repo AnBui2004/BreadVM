@@ -515,7 +515,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (PendingCommand.command != null && !PendingCommand.command.isEmpty()) {
             PendingCommand.runNow(this);
-        } else if (PendingCommand.rom != null && FileUtils.isFileExists(PendingCommand.rom)) {
+        } else if (PendingCommand.rom != null && FileUtils.exists(PendingCommand.rom)) {
             Intent intent = new Intent();
             intent.setClass(this, VMCreatorActivity.class);
             intent.putExtra("addromnow", "");
@@ -625,7 +625,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             } else if (id == R.id.navigation_qemu_doc) {
                 Intent intent = new Intent();
-                if (FileUtils.isFileExists(getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html")) {
+                if (FileUtils.exists(getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html")) {
                     intent.putExtra("url", "file://" + getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html");
                     intent.setClass(this, WebViewActivity.class);
                 } else {

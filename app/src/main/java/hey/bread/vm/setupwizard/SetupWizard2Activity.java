@@ -518,7 +518,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                                 " echo \"Just a sec...\";" +
                                 " mkdir -p ~/.vnc && echo -e \"555555\\n555555\" | vncpasswd -f > ~/.vnc/passwd && chmod 0600 ~/.vnc/passwd;";
                     } else {
-                        if (FileUtils.isFileExists(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz"))
+                        if (FileUtils.exists(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz"))
                             FileUtils.delete(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz");
 
                         cmd +=  " echo \"Downloading Qemu...\";" +

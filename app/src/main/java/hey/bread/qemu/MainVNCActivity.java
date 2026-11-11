@@ -986,7 +986,7 @@ public class MainVNCActivity extends VncCanvasActivity {
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Future<Boolean> future = executor.submit(() ->
-                FileUtils.isFileExists(Config.getLocalQMPSocketPath())
+                FileUtils.exists(Config.getLocalQMPSocketPath())
         );
 
         new Thread(() -> {

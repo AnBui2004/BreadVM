@@ -34,11 +34,11 @@ public class VmFileManager {
     public static final String OPTICAL_DISC_1 = "OpticalDisc1.iso";
 
     public static boolean isHidden(String vmId) {
-        return FileUtils.isFileExists(quickGetPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId)) && !FileUtils.isFileExists(quickGetPath(vmId.startsWith(HIDE_VM_SUFFIX) ? vmId.substring(1) : vmId));
+        return FileUtils.exists(quickGetPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId)) && !FileUtils.exists(quickGetPath(vmId.startsWith(HIDE_VM_SUFFIX) ? vmId.substring(1) : vmId));
     }
 
     public static boolean hide(String vmId) {
-        if (vmId.startsWith(HIDE_VM_SUFFIX)) return FileUtils.isFileExists(quickGetPath(vmId));
+        if (vmId.startsWith(HIDE_VM_SUFFIX)) return FileUtils.exists(quickGetPath(vmId));
         return FileUtils.rename(getPath(vmId), HIDE_VM_SUFFIX + vmId);
     }
 
@@ -106,7 +106,7 @@ public class VmFileManager {
 
     public static boolean isInUse(String vmId, String listRaw) {
         String path = quickGetPath(vmId);
-        if (!FileUtils.isFileExists(path)) return false;
+        if (!FileUtils.exists(path)) return false;
         if (listRaw.contains(path)) return true;
         return !FileUtils.isEmpty(path);
     }
@@ -208,11 +208,11 @@ public class VmFileManager {
     }
 
     public static boolean isConfigFileExists(String vmId) {
-        return FileUtils.isFileExists(getConfigFile(vmId));
+        return FileUtils.exists(getConfigFile(vmId));
     }
 
     public static String getConfigFile(String vmId) {
-        if (!FileUtils.isFileExists(VmFileManager.getPath(vmId, CONFIG_FILE_NAME)) && FileUtils.isFileExists(getOldConfigFile(vmId)))
+        if (!FileUtils.exists(VmFileManager.getPath(vmId, CONFIG_FILE_NAME)) && FileUtils.exists(getOldConfigFile(vmId)))
             return getOldConfigFile(vmId); // It is used for backward compatibility.
 
         return VmFileManager.getPath(vmId, CONFIG_FILE_NAME);
@@ -241,7 +241,7 @@ public class VmFileManager {
     // Find the location of the ppm file if getExternalCacheDir() is null.
     public static String findScreenshotPpm(Context context, String vmId) {
         String ppmFilePath = VmFileManager.getInternalTempPath(context, vmId, SCREENSHOT_PPM_FILE_NAME);
-        if (FileUtils.isFileExists(ppmFilePath)) return ppmFilePath;
+        if (FileUtils.exists(ppmFilePath)) return ppmFilePath;
         return VmFileManager.getScreenshotPpm(context, vmId);
     }
 
@@ -250,7 +250,7 @@ public class VmFileManager {
     }
 
     public static boolean isScreenshotPngExists(String vmId) {
-        return FileUtils.isFileExists(getScreenshotPng(vmId));
+        return FileUtils.exists(getScreenshotPng(vmId));
     }
 
     public static String getScreenshotPng(String vmId) {
@@ -264,7 +264,7 @@ public class VmFileManager {
     // Find the location of the audio file if getExternalCacheDir() is null.
     public static String findAudioRaw(Context context, String vmId) {
         String audioFilePath = VmFileManager.getInternalTempPath(context, vmId, AUDIO_STREAM_FILE_NAME);
-        if (FileUtils.isFileExists(audioFilePath)) return audioFilePath;
+        if (FileUtils.exists(audioFilePath)) return audioFilePath;
         return VmFileManager.getAudioRaw(context, vmId);
     }
 
@@ -275,7 +275,7 @@ public class VmFileManager {
     // Find the location of the aml file if getExternalCacheDir() is null.
     public static String findCompiledBatteryAcpi(Context context, String vmId) {
         String amlFilePath = VmFileManager.getInternalTempPath(context, vmId, COMPILED_BATERRY_ACPI_FILE_NAME);
-        if (FileUtils.isFileExists(amlFilePath)) return amlFilePath;
+        if (FileUtils.exists(amlFilePath)) return amlFilePath;
         return VmFileManager.getCompiledBatteryAcpi(context, vmId);
     }
 
@@ -286,7 +286,7 @@ public class VmFileManager {
     // Find the location of the aml file if getExternalCacheDir() is null.
     public static String findCompiledWifiCardAcpi(Context context, String vmId) {
         String amlFilePath = VmFileManager.getInternalTempPath(context, vmId, COMPILED_WIFI_CARD_ACPI_FILE_NAME);
-        if (FileUtils.isFileExists(amlFilePath)) return amlFilePath;
+        if (FileUtils.exists(amlFilePath)) return amlFilePath;
         return VmFileManager.getCompiledWifiCardAcpi(context, vmId);
     }
 
@@ -295,7 +295,7 @@ public class VmFileManager {
     }
 
     public static boolean isSnapshotShExists(String vmId) {
-        return FileUtils.isFileExists(getSnapshotSh(vmId));
+        return FileUtils.exists(getSnapshotSh(vmId));
     }
 
     public static String getSnapshotSh(String vmId) {
@@ -303,7 +303,7 @@ public class VmFileManager {
     }
 
     public static boolean isSnapshotBinExists(String vmId) {
-        return FileUtils.isFileExists(getSnapshotBin(vmId));
+        return FileUtils.exists(getSnapshotBin(vmId));
     }
 
     public static String getSnapshotBin(String vmId) {
@@ -315,7 +315,7 @@ public class VmFileManager {
     }
 
     public static boolean isCreateCommandConfigFileExists(String vmId) {
-        return FileUtils.isFileExists(getCreateCommandConfigFile(vmId));
+        return FileUtils.exists(getCreateCommandConfigFile(vmId));
     }
 
     public static String getCreateCommandConfigFile(String vmId) {

@@ -118,7 +118,7 @@ public class BranchCreator extends DialogFragment {
             updateThumbnailViewer(config.thumbnail);
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (config.thumbnail.isEmpty() || !FileUtils.isFileExists(config.thumbnail)) {
+            if (config.thumbnail.isEmpty() || !FileUtils.exists(config.thumbnail)) {
                 thumbnailPicker.launch("image/*");
             } else {
                 DialogUtils.twoDialog(requireActivity(),

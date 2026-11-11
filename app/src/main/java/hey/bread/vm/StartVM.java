@@ -42,7 +42,7 @@ public class StartVM {
 
         vmConfigs = vmData;
 
-        if (VMManager.isNeedLoadMigrate() && FileUtils.isFileExists(VmFileManager.getSnapshotSh(Config.vmID))) {
+        if (VMManager.isNeedLoadMigrate() && FileUtils.exists(VmFileManager.getSnapshotSh(Config.vmID))) {
             String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(Config.vmID));
             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                 snapshotParams = snapshotParams.replace("\n", "");
@@ -339,7 +339,7 @@ public class StartVM {
                     bios = "-L ";
                     bios += "pc-bios";
                 } else if (MainSettingsManager.getArch(activity).equals("ARM64")) {
-                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
+                    if (!FileUtils.exists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
                         FileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
@@ -350,7 +350,7 @@ public class StartVM {
                     String codeFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-code.fd";
                     String varsFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-vars.fd";
 
-                    if (!FileUtils.isFileExists(VmFileManager.getPath(vmConfigs.id, varsFile)))
+                    if (!FileUtils.exists(VmFileManager.getPath(vmConfigs.id, varsFile)))
                         FileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";

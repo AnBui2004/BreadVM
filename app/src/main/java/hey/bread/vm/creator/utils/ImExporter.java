@@ -177,7 +177,7 @@ public class ImExporter extends DialogFragment {
                     finalPath = FileUtils.getPath(requireActivity(), fileUri);
                 } catch (Exception ignored) { }
 
-                if (finalPath != null && FileUtils.isFileExists(finalPath)) {
+                if (finalPath != null && FileUtils.exists(finalPath)) {
                     fileSource = finalPath;
                     new Handler(Looper.getMainLooper()).post(this::processImport);
                     return;

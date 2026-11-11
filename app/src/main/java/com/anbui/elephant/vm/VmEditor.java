@@ -25,7 +25,7 @@ public class VmEditor {
     }
 
     public static boolean handle(String vmId, String vmConfig, String paramsNotebookConfig, boolean forceCreate) {
-        if (!FileUtils.isFileExists(AppConfig.romsdatajson))
+        if (!FileUtils.exists(AppConfig.romsdatajson))
             if (!FileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
 
         if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;

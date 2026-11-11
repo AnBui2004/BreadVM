@@ -132,7 +132,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
-        if (!current.thumbnail.isEmpty() && FileUtils.isFileExists(current.thumbnail)){
+        if (!current.thumbnail.isEmpty() && FileUtils.exists(current.thumbnail)){
             File file = new File(current.thumbnail);
             Glide.with(myHolder.ivIcon)
                     .load(file)

@@ -73,7 +73,7 @@ public class RomOptionsDialog {
             arch.setText(vmConfig.isFolder ? activity.getString(R.string.folder) : vmConfig.arch);
 
 
-            if (!vmConfig.thumbnail.isEmpty() && FileUtils.isFileExists(vmConfig.thumbnail)){
+            if (!vmConfig.thumbnail.isEmpty() && FileUtils.exists(vmConfig.thumbnail)){
                 File file = new File(vmConfig.thumbnail);
                 Glide.with(thumbnail)
                         .load(file)
