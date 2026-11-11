@@ -577,7 +577,7 @@ public class VMManager {
         if (itemName.contains("linux") || itemName.contains("ubuntu") || itemName.contains("debian") || itemName.contains("arch") || itemName.contains("kali")) {
             imageview.setImageResource(R.drawable.linux);
         } else if (itemName.contains("windows")) {
-            imageview.setImageResource(R.drawable.windows);
+            imageview.setImageResource(R.drawable.thumbnail_windows);
         } else if (itemName.contains("macos") || itemName.contains("mac os")) {
             imageview.setImageResource(R.drawable.thumbnail_macos);
         } else if (itemName.contains("android")) {
