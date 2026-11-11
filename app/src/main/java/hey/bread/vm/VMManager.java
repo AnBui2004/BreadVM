@@ -579,7 +579,7 @@ public class VMManager {
         } else if (itemName.contains("windows")) {
             imageview.setImageResource(R.drawable.windows);
         } else if (itemName.contains("macos") || itemName.contains("mac os")) {
-            imageview.setImageResource(R.drawable.macos);
+            imageview.setImageResource(R.drawable.thumbnail_macos);
         } else if (itemName.contains("android")) {
             imageview.setImageResource(R.drawable.thumbnail_android);
         } else {
