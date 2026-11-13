@@ -395,7 +395,13 @@ public class VmControllerDialog extends DialogFragment {
 
                 binding.lnUsbOtg.setOnClickListener(v -> {
                     if (!isAdded() || getActivity() == null) return;
-                    UsbOtgDirectManager.pick(getActivity());
+                    UsbOtgDirectManager.pick(getActivity(), true);
+                    dismiss();
+                });
+
+                binding.ivEjectUsbOtg.setOnClickListener(v -> {
+                    if (!isAdded() || getActivity() == null) return;
+                    UsbOtgDirectManager.pick(getActivity(), false);
                     dismiss();
                 });
 

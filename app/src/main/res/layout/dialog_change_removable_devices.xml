@@ -458,8 +458,15 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="8dp"
+                        android:layout_weight="1"
                         android:textColor="?attr/colorControlNormal"
                         android:text="@string/usb_otg"/>
+                    <com.google.android.material.button.MaterialButton
+                        style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+                        android:id="@+id/iv_eject_usb_otg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:icon="@drawable/eject_24px"/>
                 </LinearLayout>
             </LinearLayout>
 

@@ -683,6 +683,25 @@
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
     <string name="interface_type">Interface type</string>
+    <string name="cancel">Cancel</string>
+    <string name="back_to_the_display">Back to the Display</string>
+    <string name="x11">X11</string>
+    <string name="about_app">About App</string>
+    <string name="join">Join</string>
+    <string name="accept">Accept</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="accept_and_dont_show_again">Accept &amp; don\'t show again</string>
+    <string name="allow_permissions">Allow permissions</string>
+    <string name="you_need_to_grant_permission_to_access_the_storage_before_use">You need to grant permission to access the storage before use.</string>
+    <string name="find_and_allow_access_to_storage_in_settings">Find and allow access to storage in Settings.</string>
+    <string name="you_need_to_grant_permission_to_post_notifications_before_continue">You need to grant permission to post notifications before continue.</string>
+    <string name="find_and_grant_permission_to_post_notifications">Find and grant permission to post notifications.</string>
+    <string name="vms_are_running">VMs are running…</string>
+    <string name="no_devices_are_available">No devices are available.</string>
+    <string name="has_been_plugged_in">%s has been plugged in.</string>
+    <string name="has_been_disconnected">%s has been disconnected.</string>
+    <string name="usb_otg_plug_failed_tips">You can shut down the virtual machine and try switching to a different USB controller. The device might be busy because it is being used by another app, or there could be an issue with the device itself.</string>
+    <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
 
 
     <!--======================TERMUX STRINGS====================-->
@@ -738,25 +757,6 @@
     <!--======================TERMUX-X11 STRINGS====================-->
 
     <!-- Log Level -->
-    <string name="cancel">Cancel</string>
-    <string name="back_to_the_display">Back to the Display</string>
-    <string name="x11">X11</string>
-    <string name="about_app">About App</string>
-    <string name="join">Join</string>
-    <string name="accept">Accept</string>
-    <string name="dont_show_again">Don\'t show again</string>
-    <string name="accept_and_dont_show_again">Accept &amp; don\'t show again</string>
-    <string name="allow_permissions">Allow permissions</string>
-    <string name="you_need_to_grant_permission_to_access_the_storage_before_use">You need to grant permission to access the storage before use.</string>
-    <string name="find_and_allow_access_to_storage_in_settings">Find and allow access to storage in Settings.</string>
-    <string name="you_need_to_grant_permission_to_post_notifications_before_continue">You need to grant permission to post notifications before continue.</string>
-    <string name="find_and_grant_permission_to_post_notifications">Find and grant permission to post notifications.</string>
-    <string name="vms_are_running">VMs are running…</string>
-    <string name="no_devices_are_available">No devices are available.</string>
-    <string name="has_been_plugged_in">%s has been plugged in.</string>
-    <string name="usb_otg_plug_failed_tips">You can shut down the virtual machine and try switching to a different USB controller. The device might be busy because it is being used by another app, or there could be an issue with the device itself.</string>
-    <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
-
     <string name="booting_up">Booting up…</string>
 
     <string name="executing_command_please_wait">Executing command, please wait…</string>

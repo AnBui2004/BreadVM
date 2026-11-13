@@ -740,6 +740,7 @@
     <string name="vms_are_running">Các máy ảo đang chạy…</string>
     <string name="no_devices_are_available">Không tìm thấy thiết bị nào.</string>
     <string name="has_been_plugged_in">%s đã được cắm.</string>
+    <string name="has_been_disconnected">%s đã được ngắt.</string>
     <string name="usb_otg_plug_failed_tips">Bạn có thể tắt máy ảo và thử đổi sang con điều khiển USB khác. Có thể do thiết bị này đang bận vì đang được dùng ở một ứng dụng khác hoặc sự cố có thể xảy ra ở thiết bị.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">Máy ảo này không có trình con điều khiển USB để dùng. Hãy chỉnh sửa máy ảo này và thêm nó.</string>
 

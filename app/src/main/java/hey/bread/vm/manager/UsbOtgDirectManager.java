@@ -12,18 +12,20 @@ import org.json.JSONObject;
 
 import java.io.FileDescriptor;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Set;
+import java.util.UUID;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.memory.RunManager;
+import hey.bread.vm.manager.memory.UsbOtgMemoryData;
 import hey.bread.vm.usb.UsbHelper;
 import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 public class UsbOtgDirectManager {
@@ -33,11 +35,14 @@ public class UsbOtgDirectManager {
     public static final String DEFAULT_CONTROLLER_ID = "usb-otg-hub";
     public static final String DEFAULT_BUS = "0";
 
-    private static final AtomicInteger usbOtgDirectCount = new AtomicInteger(0);
+    public interface UsbOtgDirectManagerPickCallBack {
+        void onPicked(PickItemData pickItemData);
+    }
 
-    public static void pick(Activity activity) {
+    public static void pick(Activity activity, boolean isPlugIn) {
         if (!ParamManager.hasUsb(RunManager.getCommand(Config.vmID))) {
             DialogUtils.oopsDialog(activity, activity.getString(R.string.this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one));
+            RunManager.removeOtg(Config.vmID);
             return;
         }
 
@@ -45,6 +50,13 @@ public class UsbOtgDirectManager {
         HashMap<String, UsbDevice> deviceList = usbManager.getDeviceList();
 
         if (deviceList == null || deviceList.isEmpty()) {
+            DialogUtils.oopsDialog(activity, activity.getString(R.string.no_devices_are_available));
+            RunManager.removeOtg(Config.vmID);
+            return;
+        }
+
+        Set<UsbOtgMemoryData> usbOtgMemoryData = RunManager.getOtg(Config.vmID);
+        if (!isPlugIn && (usbOtgMemoryData == null || usbOtgMemoryData.isEmpty())) {
             DialogUtils.oopsDialog(activity, activity.getString(R.string.no_devices_are_available));
             return;
         }
@@ -61,8 +73,19 @@ public class UsbOtgDirectManager {
                     if (deviceName == null) deviceName = device.getManufacturerName();
                     if (deviceName == null) deviceName = device.getDeviceName();
 
+                    String deviceKey = device.getSerialNumber() != null ? UUID.nameUUIDFromBytes(device.getSerialNumber().getBytes(StandardCharsets.UTF_8)).toString() : UUID.nameUUIDFromBytes(((deviceName == null ? "" : deviceName) + device.getDeviceId()).getBytes(StandardCharsets.UTF_8)).toString();
+
+                    if (!isPlugIn) {
+                        boolean isPluggedIn = false;
+                        for (UsbOtgMemoryData data : usbOtgMemoryData) {
+                            isPluggedIn = data.id.equals(deviceKey);
+                        }
+                        if (!isPluggedIn) return;
+                    }
+
                     PickItemData pickData = new PickItemData();
                     pickData.deviceName = deviceName;
+                    pickData.deviceKey = deviceKey;
                     pickData.device = device;
                     pickData.connection = connection;
 
@@ -70,7 +93,12 @@ public class UsbOtgDirectManager {
                     completedCount[0]++;
 
                     if (completedCount[0] == deviceList.size()) {
-                        showPickDialog(activity, grantedList);
+                        showPickDialog(activity, grantedList, pickItemData -> {
+                            if (isPlugIn)
+                                startPlugIn(activity, pickItemData);
+                            else
+                                startUnPlug(activity, pickItemData);
+                        });
                     }
                 }
 
@@ -79,23 +107,21 @@ public class UsbOtgDirectManager {
                     completedCount[0]++;
 
                     if (completedCount[0] == deviceList.size()) {
-                        showPickDialog(activity, grantedList);
+                        showPickDialog(activity, grantedList, pickItemData -> {
+                            if (isPlugIn)
+                                startPlugIn(activity, pickItemData);
+                            else
+                                startUnPlug(activity, pickItemData);
+                        });
                     }
                 }
             });
         }
     }
 
-    public static void showPickDialog(Activity activity, ArrayList<PickItemData> connectionList) {
+    public static void showPickDialog(Activity activity, ArrayList<PickItemData> connectionList, UsbOtgDirectManagerPickCallBack callBack) {
         if (connectionList.size() == 1) {
-            UsbKeeper.hold(Config.vmID, connectionList.get(0).connection);
-
-            if (UsbOtgDirectManager.plugIn(connectionList.get(0).connection)) {
-                Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, connectionList.get(0).deviceName), Toast.LENGTH_SHORT).show();
-            } else {
-                DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
-            }
-
+            callBack.onPicked(connectionList.get(0));
             return;
         }
 
@@ -106,18 +132,21 @@ public class UsbOtgDirectManager {
         }
 
         UniversalPickerDialog.show(activity, list, -1, (position, name, value) -> {
-            UsbKeeper.hold(Config.vmID, connectionList.get(position).connection);
-
-            if (UsbOtgDirectManager.plugIn(connectionList.get(position).connection)) {
-                Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, name), Toast.LENGTH_SHORT).show();
-            } else {
-                DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
-            }
-
+            callBack.onPicked(connectionList.get(position));
         }, activity.getString(R.string.devices));
     }
 
-    public static boolean plugIn(UsbDeviceConnection connection) {
+    public static void startPlugIn(Activity activity, PickItemData pickItemData) {
+        UsbKeeper.hold(Config.vmID, pickItemData.connection);
+
+        if (UsbOtgDirectManager.plugIn(pickItemData.connection, pickItemData.deviceName, pickItemData.deviceKey)) {
+            Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, pickItemData.deviceName), Toast.LENGTH_SHORT).show();
+        } else {
+            DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
+        }
+    }
+
+    public static boolean plugIn(UsbDeviceConnection connection, String name, String id) {
         int usbFd = connection.getFileDescriptor();
         if (usbFd < 0) {
             return false;
@@ -137,11 +166,15 @@ public class UsbOtgDirectManager {
                     .getJSONObject("return")
                     .getInt("fd");
 
+            String deviceId = DEFAULT_DEVICE_ID + id;
+
             reponse = QmpSender.sendRawJson("{\"execute\":\"device_add\",\"arguments\":{"
                     + "\"driver\":\"usb-host\","
-                    + "\"id\":\"" + DEFAULT_DEVICE_ID + usbOtgDirectCount.incrementAndGet() + "\","
+                    + "\"id\":\"" + deviceId + "\","
                     + "\"fd\":" + qemuFd + ","
                     + "\"bus\":\"" + DEFAULT_CONTROLLER_ID + "." + DEFAULT_BUS + "\"}}", true);
+
+            RunManager.addOtg(Config.vmID, name, id);
 
             Log.d(TAG, "plugIn: " + reponse);
 
@@ -153,8 +186,22 @@ public class UsbOtgDirectManager {
         return false;
     }
 
+    public static void startUnPlug(Activity activity, PickItemData pickItemData) {
+        if (unPlug(pickItemData.deviceKey)) {
+            RunManager.removeOtgDevice(Config.vmID, pickItemData.deviceKey);
+            Toast.makeText(activity, activity.getString(R.string.has_been_disconnected, pickItemData.deviceName), Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(activity, activity.getString(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static boolean unPlug(String id) {
+        return QmpSender.isSuccess(QmpSender.send("device_del " + DEFAULT_DEVICE_ID + id));
+    }
+
     public static class PickItemData {
         String deviceName;
+        String deviceKey;
         UsbDevice device;
         UsbDeviceConnection connection;
     }

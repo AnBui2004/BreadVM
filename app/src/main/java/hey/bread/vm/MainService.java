@@ -149,7 +149,7 @@ public class MainService extends Service {
                     });
                 }
 
-                RunManager.removeCommand(vmId);
+                RunManager.remove(vmId);
                 UsbKeeper.release(vmId);
                 VmServiceManager.stopService(context);
             }
@@ -178,7 +178,7 @@ public class MainService extends Service {
                             () -> ClipboardUltils.copyToClipboard(context, exception.getMessage()), null, null);
                 });
 
-                RunManager.removeCommand(vmId);
+                RunManager.remove(vmId);
                 UsbKeeper.release(vmId);
                 VmServiceManager.stopService(context);
             }
