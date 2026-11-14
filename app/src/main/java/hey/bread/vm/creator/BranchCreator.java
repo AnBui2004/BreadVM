@@ -141,7 +141,10 @@ public class BranchCreator extends DialogFragment {
 
         if (!isEdit) {
             config = new DataMainRoms();
-            config.id = VMManager.idGenerator() + VMManager.idGenerator();
+
+            do config.id = VMManager.idGenerator() + VMManager.idGenerator();
+            while (FileUtils.exists(VmTree.getBranchPath(config.id)));
+
             binding.btnCreate.setEnabled(true);
         }
 
