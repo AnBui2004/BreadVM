@@ -31,6 +31,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
+import android.os.RemoteException;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
@@ -45,6 +46,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.view.PointerIcon;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
@@ -117,6 +119,7 @@ public class X11Activity extends AppCompatActivity {
     private final Runnable serverWatchdog = this::checkServerHeartbeat;
     @Keep
     private long lastServerHeartbeat;
+    private boolean surfacePending;
     private long lastServerWatchdogRun;
     /**
      * Aspect ratios outside of the range the device is configured with are rejected by the system.
@@ -753,6 +756,20 @@ public class X11Activity extends AppCompatActivity {
         }
     }
 
+    /** The X server draws into the surface itself. */
+    void windowChanged(Surface surface) {
+        // The call waits for the server to take the surface, which a stalled one never does.
+        surfacePending = serverStalled();
+        if (service == null || surfacePending)
+            return;
+
+        try {
+            service.windowChanged(surface);
+        } catch (RemoteException e) {
+            Log.e("MainActivity", "Failed to hand the surface over to the X server", e);
+        }
+    }
+
     public void disconnectService() {
         service = null;
 
@@ -778,9 +795,10 @@ public class X11Activity extends AppCompatActivity {
             if (fd != null) {
                 Log.v("X11Activity", "Extracting X connection socket.");
                 getLorieView().connect(fd.detachFd());
+                clientConnectedStateChanged();
+                getLorieView().sendSurface();
                 finishStartupDraw();
                 getLorieView().triggerCallback();
-                clientConnectedStateChanged();
                 getLorieView().reloadPreferences(prefs);
             } else
                 scheduleConnect();
@@ -867,6 +885,10 @@ public class X11Activity extends AppCompatActivity {
         addIn.handleOnResume();
     }
 
+    private boolean serverStalled() {
+        return getLorieView().connected() && SystemClock.uptimeMillis() - lastServerHeartbeat > SERVER_HEARTBEAT_TIMEOUT_MS;
+    }
+
     private void checkServerHeartbeat() {
         long now = SystemClock.uptimeMillis();
         // A late run means this thread was stalled, so queued heartbeats have not been read yet.
@@ -874,9 +896,11 @@ public class X11Activity extends AppCompatActivity {
             lastServerHeartbeat = now;
         lastServerWatchdogRun = now;
 
-        boolean silent = getLorieView().connected() && now - lastServerHeartbeat > SERVER_HEARTBEAT_TIMEOUT_MS;
+        boolean stalled = serverStalled();
+        if (surfacePending && !stalled)
+            getLorieView().sendSurface();
         positionNoServerSignal();
-        findViewById(R.id.no_server_signal).setVisibility(silent ? View.VISIBLE : View.GONE);
+        findViewById(R.id.no_server_signal).setVisibility(stalled ? View.VISIBLE : View.GONE);
         handler.postDelayed(serverWatchdog, SERVER_WATCHDOG_INTERVAL_MS);
     }
 

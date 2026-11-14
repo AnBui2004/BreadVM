@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
 import android.util.Log;
+import android.view.Surface;
 
 import androidx.annotation.Keep;
 
@@ -177,6 +178,7 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
     }
 
     public native boolean start(String[] args);
+    public native void windowChanged(Surface surface);
     public native ParcelFileDescriptor getXConnection();
     public native ParcelFileDescriptor getLogcatOutput();
     public native void reportFatalError(String message);
