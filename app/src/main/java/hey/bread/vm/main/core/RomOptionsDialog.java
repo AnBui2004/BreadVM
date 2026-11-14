@@ -305,7 +305,7 @@ public class RomOptionsDialog {
                             R.drawable.delete_24px,
                             true,
                             () -> new Thread(() -> {
-                                VmTree.deleteFolder(MainConfigs.currentBranch, vmConfig.id);
+                                VmTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
                                 activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
                             }).start(),
                             null,

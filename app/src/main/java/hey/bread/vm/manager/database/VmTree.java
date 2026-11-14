@@ -59,45 +59,45 @@ public class VmTree {
         return false;
     }
 
-    public static boolean createFolder(String branch, DataMainRoms folderConfig) {
-        folderConfig.isFolder = true;
+    public static boolean createBranch(String branch, DataMainRoms branchConfig) {
+        branchConfig.isFolder = true;
         long now = System.currentTimeMillis();
-        folderConfig.created = now;
-        folderConfig.edited = now;
-        return add(branch, folderConfig);
+        branchConfig.created = now;
+        branchConfig.edited = now;
+        return add(branch, branchConfig);
     }
 
-    public static boolean createFolder(String branch, String folderName) {
-        DataMainRoms folderConfig = new DataMainRoms();
-        folderConfig.name = folderName;
-        folderConfig.id = VMManager.idGenerator() + VMManager.idGenerator();
-        folderConfig.isFolder = true;
+    public static boolean createBranch(String branch, String branchName) {
+        DataMainRoms branchConfig = new DataMainRoms();
+        branchConfig.name = branchName;
+        branchConfig.id = VMManager.idGenerator() + VMManager.idGenerator();
+        branchConfig.isFolder = true;
         long now = System.currentTimeMillis();
-        folderConfig.created = now;
-        folderConfig.edited = now;
-        return add(branch, folderConfig);
+        branchConfig.created = now;
+        branchConfig.edited = now;
+        return add(branch, branchConfig);
     }
 
-    public static boolean editFolder(String branch, DataMainRoms folderConfig) {
-        if (!folderConfig.isFolder) folderConfig.isFolder = true;
+    public static boolean editBranch(String branch, DataMainRoms branchConfig) {
+        if (!branchConfig.isFolder) branchConfig.isFolder = true;
         long now = System.currentTimeMillis();
-        if (folderConfig.created <= 0) folderConfig.created = now;
-        if (folderConfig.edited <= 0) folderConfig.edited = now;
-        return edit(branch, folderConfig);
+        if (branchConfig.created <= 0) branchConfig.created = now;
+        if (branchConfig.edited <= 0) branchConfig.edited = now;
+        return edit(branch, branchConfig);
     }
 
-    public static boolean pin(String branch, DataMainRoms folderConfig) {
-        folderConfig.pin = !folderConfig.pin;
-        return edit(branch, folderConfig);
+    public static boolean pin(String branch, DataMainRoms config) {
+        config.pin = !config.pin;
+        return edit(branch, config);
     }
 
-    public static boolean rename(String branch, DataMainRoms folderConfig, String newFolderName) {
-        folderConfig.name = newFolderName;
-        folderConfig.edited = System.currentTimeMillis();
-        return edit(branch, folderConfig);
+    public static boolean rename(String branch, DataMainRoms config, String newName) {
+        config.name = newName;
+        config.edited = System.currentTimeMillis();
+        return edit(branch, config);
     }
 
-    public static boolean deleteFolder(String branch, String folderId) {
+    public static boolean deleteBranch(String branch, String folderId) {
         List<DataMainRoms> list = getList(folderId);
         if (list != null && !list.isEmpty()) {
             for (int i = 0; i < list.size(); i++) {

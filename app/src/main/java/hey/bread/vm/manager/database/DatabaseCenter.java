@@ -176,7 +176,7 @@ public class DatabaseCenter {
             if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
                 String branchId = file.getName().replace(".json", "");
                 if (!finalBranch.equals(branchId) && !availableIds.contains(branchId) && VmListManager.isValidId(branchId)) {
-                    VmTree.createFolder(finalBranch, branchId);
+                    VmTree.createBranch(finalBranch, branchId);
                 }
             }
         }
