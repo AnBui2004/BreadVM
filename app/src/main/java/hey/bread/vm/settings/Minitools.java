@@ -184,7 +184,7 @@ public class Minitools extends AppCompatActivity {
         progressDialog.show();
 
         new Thread(() -> {
-            int result = VMManager.cleanUp();
+            int result = UniversalActions.cleanUp();
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();

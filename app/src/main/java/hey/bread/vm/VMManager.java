@@ -175,24 +175,6 @@ public class VMManager {
         return isCompleted;
     }
 
-    public static int cleanUp() {
-        int cleared = 0;
-        File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
-        if (vmFolders == null) return 0;
-        for (File f : vmFolders) {
-            if (!VmFileManager.isInUse(f.getName())) {
-                if (VmFileManager.isHidden(f.getName())) {
-                    FileUtils.delete(new File(f.getAbsolutePath()));
-                    cleared++;
-                } else if (!FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                    FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
-                    cleared++;
-                }
-            }
-        }
-        return cleared;
-    }
-
     public static String idGenerator() {
         String _result = startRamdomVMID();
 

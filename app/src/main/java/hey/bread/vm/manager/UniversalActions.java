@@ -60,6 +60,24 @@ public class UniversalActions {
         return restoredVms.size();
     }
 
+    public static int cleanUp() {
+        int cleared = 0;
+        File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
+        if (vmFolders == null) return 0;
+        for (File f : vmFolders) {
+            if (!VmFileManager.isInUse(f.getName())) {
+                if (VmFileManager.isHidden(f.getName())) {
+                    FileUtils.delete(new File(f.getAbsolutePath()));
+                    cleared++;
+                } else if (!FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
+                    FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
+                    cleared++;
+                }
+            }
+        }
+        return cleared;
+    }
+
     public static int moveAllBrokenToRecycleBin() {
         if (!FileUtils.exists(AppConfig.vmFolder)) return 0;
         int moved = 0;
