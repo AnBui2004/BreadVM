@@ -1,4 +1,4 @@
-package hey.bread.vm;
+package hey.bread.vm.manager;
 
 import android.app.Activity;
 import android.content.Context;
@@ -7,19 +7,15 @@ import android.util.Log;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.RamInfo;
+import hey.bread.vm.AppConfig;
+import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
-import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.file.FormatManager;
-import hey.bread.vm.manager.ParamManager;
-import hey.bread.vm.manager.QemuManager;
-import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
-import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
@@ -33,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 
-public class StartVM {
+public class ParamGenerator {
     public static String cache;
     private static DataMainRoms vmConfigs;
 
@@ -58,7 +54,7 @@ public class StartVM {
                     snapshotParams += " " + getDisplayParams(activity, vmConfigs.extra);
                     if (!snapshotParams.contains("-incoming defer"))
                         snapshotParams += " -incoming defer";
-                    Log.d("StartVM.env", TextUtils.redactSecrets(snapshotParams));
+                    Log.d("ParamGenerator.env", TextUtils.redactSecrets(snapshotParams));
 
                     FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
                     FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));

@@ -20,7 +20,7 @@ import androidx.core.content.FileProvider;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
-import hey.bread.vm.StartVM;
+import hey.bread.vm.manager.ParamGenerator;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
 import hey.bread.vm.file.FilePickerDialog;
@@ -249,8 +249,8 @@ public class ExportRomActivity extends AppCompatActivity {
                         if (VmFileManager.isSnapshotBinExists(current.id)) {
                             String snapshotParams = FileUtils.read(_filelist.get(_repeat));
                             if (snapshotParams != null && !snapshotParams.isEmpty()) {
-                                snapshotParams = StartVM.removeQmpParams(snapshotParams);
-                                snapshotParams = StartVM.removeDisplayParams(snapshotParams);
+                                snapshotParams = ParamGenerator.removeQmpParams(snapshotParams);
+                                snapshotParams = ParamGenerator.removeDisplayParams(snapshotParams);
                                 FileUtils.writeString(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
                                 pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
                             }

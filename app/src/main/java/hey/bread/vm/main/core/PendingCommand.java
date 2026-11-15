@@ -9,7 +9,7 @@ import android.widget.Toast;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.StartVM;
+import hey.bread.vm.manager.ParamGenerator;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.IdManager;
@@ -77,7 +77,7 @@ public class PendingCommand {
                     new Thread(() -> {
                         VmFileManager.removeTemp(activity, Config.vmID);
 
-                        String env = StartVM.env(activity, command, "", true);
+                        String env = ParamGenerator.env(activity, command, "", true);
                         FileUtils.createDirectory(AppConfig.vmFolder + Config.vmID);
                         activity.runOnUiThread(() -> {
                             MainStartVM.startNow(activity, "Quick run", env, Config.vmID, null, null);

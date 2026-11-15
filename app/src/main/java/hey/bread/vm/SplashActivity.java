@@ -16,6 +16,7 @@ import hey.bread.vm.crashtracker.CrashTrackerData;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.crashtracker.LastCrashActivity;
 import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.manager.ParamGenerator;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
@@ -100,7 +101,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private void setupFolders() {
         try {
-            StartVM.cache = getCacheDir().getAbsolutePath();
+            ParamGenerator.cache = getCacheDir().getAbsolutePath();
         } catch (Exception e) {
             Log.e(TAG, getCacheDir().getAbsolutePath() + ": Directory creation failed!", e);
         }
