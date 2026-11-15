@@ -91,24 +91,24 @@ public class MainStartVM {
 
         UniversalActions.setArch(vmConfig.arch, activity);
 
-        if (
-                MainSettingsManager.getVmUi(activity).equals("VNC") ||
-                        (MainSettingsManager.getVmUi(activity).equals("X11") && !DisplaySystem.isUseBuiltInX11())
-        ) {
-            showDialog(activity, vmConfig.id, vmConfig.name, vmConfig.thumbnail, activity.getString(R.string.preparing));
-        }
-
         new Thread(() -> {
             if (!RunManager.exist(vmConfig.id)) {
+                activity.runOnUiThread(() -> {
+                    if (
+                            MainSettingsManager.getVmUi(activity).equals("VNC") ||
+                                    (MainSettingsManager.getVmUi(activity).equals("X11") && !DisplaySystem.isUseBuiltInX11())
+                    ) {
+                        showDialog(activity, vmConfig.id, vmConfig.name, vmConfig.thumbnail, activity.getString(R.string.preparing));
+                    }
+                });
+
                 try {
                     VmFileManager.removeTemp(activity, vmConfig.id);
                 } catch (SecurityException e) {
                     LogAnalyzer.isStopedWithError = true;
 
                     if (
-                            activity != null &&
-                                    !activity.isFinishing() &&
-                                    !activity.isDestroyed()
+                            !activity.isFinishing() && !activity.isDestroyed()
                     )
                         activity.runOnUiThread(() -> CrashTrackerUtils.showCoreFeatureErrorDialog(activity, e));
                     return;
