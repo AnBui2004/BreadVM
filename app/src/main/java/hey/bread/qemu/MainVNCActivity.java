@@ -67,7 +67,7 @@ import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.qmp.QmpHumanInterfaceSender;
 import hey.bread.vm.manager.qmp.QmpSender;
-import hey.bread.vm.manager.VNCKeyManager;
+import hey.bread.vm.manager.vnc.VNCKeyManager;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmControllerDialog;

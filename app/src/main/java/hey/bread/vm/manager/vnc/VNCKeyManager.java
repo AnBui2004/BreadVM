@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.vnc;
 
 import android.androidVNC.VncCanvas;
 import android.util.Log;
