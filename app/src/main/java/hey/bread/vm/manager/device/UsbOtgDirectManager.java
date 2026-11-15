@@ -21,7 +21,7 @@ import java.util.UUID;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.memory.UsbOtgMemoryData;

@@ -1,10 +1,10 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.param;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.VmFileManager;
 
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ParamManager {

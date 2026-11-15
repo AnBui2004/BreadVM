@@ -63,7 +63,7 @@ import hey.bread.vm.databinding.GameControlsBinding;
 import hey.bread.vm.databinding.SendKeyDialogBinding;
 
 import hey.bread.vm.logger.LoggerDialog;
-import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.qmp.QmpHumanInterfaceSender;
 import hey.bread.vm.manager.qmp.QmpSender;

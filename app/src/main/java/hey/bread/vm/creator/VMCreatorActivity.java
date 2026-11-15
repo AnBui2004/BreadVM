@@ -50,7 +50,7 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.store.RomInfo;

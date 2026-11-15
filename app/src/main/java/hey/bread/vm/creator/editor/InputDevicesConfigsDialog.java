@@ -15,7 +15,7 @@ import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorInputDevicesDialogBinding;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.util.Objects;
