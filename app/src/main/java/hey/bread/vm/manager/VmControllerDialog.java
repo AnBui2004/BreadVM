@@ -122,7 +122,7 @@ public class VmControllerDialog extends DialogFragment {
                     binding.lnRemove.setOnClickListener(v -> {
                         if (isAdded()) {
                             try {
-                                VMManager.deleteVMDialog(vmConfig.name, vmConfig.id, requireActivity());
+                                UniversalActions.requestDeleteVm(vmConfig.name, vmConfig.id, requireActivity());
                             } catch (IllegalStateException | IndexOutOfBoundsException e) {
                                 DialogUtils.oopsDialog(requireActivity(), getString(R.string.an_error_occurred_while_loading_vm_configs));
                             }

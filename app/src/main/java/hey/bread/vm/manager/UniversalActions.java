@@ -1,5 +1,13 @@
 package hey.bread.vm.manager;
 
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStoreOwner;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
@@ -8,10 +16,21 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.R;
+import hey.bread.vm.main.core.Event;
+import hey.bread.vm.main.core.MainConfigs;
+import hey.bread.vm.main.core.SharedViewModel;
+import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.DatabaseCenter;
+import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.database.VmTree;
+import hey.bread.vm.manager.qmp.QmpSender;
+import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
+import hey.bread.vm.utils.ProgressDialog;
 
 public class UniversalActions {
     public static int restoreAll() {
@@ -95,5 +114,131 @@ public class UniversalActions {
             }
         }
         return moved;
+    }
+    
+    static boolean isKeptSomeFiles = false;
+
+    public static void requestDeleteVm(String vmName, String vmId, Activity activity) {
+        DialogUtils.threeDialog(activity, activity.getString(R.string.remove) + " " + vmName, activity.getString(R.string.remove_vm_content), activity.getString(R.string.remove_and_do_not_keep_files), activity.getString(R.string.remove_but_keep_files), activity.getString(R.string.cancel), true, R.drawable.delete_24px, true,
+                () -> {
+                    ProgressDialog progressDialog = new ProgressDialog(activity);
+                    progressDialog.setText(activity.getString(R.string.just_a_moment));
+                    progressDialog.show();
+
+                    new Thread(() -> {
+                        isKeptSomeFiles = false;
+                        boolean result = deleteVm(activity, vmId, false);
+                        activity.runOnUiThread(() -> new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                            progressDialog.reset();
+
+                            SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
+                            sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+
+                            if (!result) {
+                                DialogUtils.oopsDialog(activity, activity.getString(R.string.an_error_occurred_while_deleting_the_vm));
+                            } else if (isKeptSomeFiles) {
+                                DialogUtils.oneDialog(activity, activity.getString(R.string.done), activity.getString(R.string.the_vm_files_were_retained_because_they_are_still_being_used_elsewhere), R.drawable.check_24px);
+                            }
+                        }, 500));
+                    }).start();
+                },
+                () -> {
+                    ProgressDialog progressDialog = new ProgressDialog(activity);
+                    progressDialog.setText(activity.getString(R.string.just_a_moment));
+                    progressDialog.show();
+
+                    new Thread(() -> {
+                        boolean result = deleteVm(activity, vmId, true);
+                        activity.runOnUiThread(() -> new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                            progressDialog.reset();
+
+                            SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
+                            sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
+
+                            if (!result)
+                                DialogUtils.oopsDialog(activity, activity.getString(R.string.an_error_occurred_while_deleting_the_vm));
+                        }, 500));
+                    }).start();
+                },
+                null,
+                null);
+    }
+
+    public static boolean deleteVm(Context context, String vmId, boolean isKeepFiles) {
+        // Resolve the position at execution time. Resolving it when the
+        // confirmation dialog opens (the old int overload) left a window in
+        // which addToVMList's insert-at-index-0 (import/clone/creation
+        // finishing while the dialog is up) shifts every index, so the
+        // captured position would remove and delete a different VM's entry
+        // and folder.
+        if (vmId == null || vmId.isEmpty()) return false;
+        int position = DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
+        if (position < 0) return false;
+        return deleteVm(context, position, vmId, isKeepFiles);
+    }
+
+    private static boolean deleteVm(Context context, int position, String knownVmId, boolean isKeepFiles) {
+        String id = knownVmId;
+
+        ArrayList<DataMainRoms> list = DatabaseCenter.get();
+        if (list == null) return false;
+
+        ArrayList<DataMainRoms> listBranch = VmTree.getList(MainConfigs.currentBranch);
+        if (listBranch == null) return false;
+
+        if (id != null && !id.isEmpty()) {
+            DatabaseManager.delete(list, id);
+            DatabaseManager.delete(listBranch, id);
+        } else {
+            id = listBranch.get(position).id;
+            DatabaseManager.delete(list, id);
+            listBranch.remove(position);
+        }
+
+        if (id == null || id.isEmpty()) return false;
+
+        String oldVmId = Config.vmID;
+        Config.vmID = id;
+
+        QmpSender.shutdown();
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException ignored) {
+
+        }
+
+        String rawData = new Gson().toJson(list);
+        String rawDataBranch = new Gson().toJson(listBranch);
+
+        boolean isCompleted;
+        if (isKeepFiles) {
+            isCompleted = VmFileManager.hide(id);
+            if (isCompleted && DatabaseCenter.isInUseByOther(id, rawData)) {
+                rawData = VmFileManager.replaceToHide(id, rawData);
+                rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
+            }
+        } else {
+            if (DatabaseCenter.isInUseByOther(id, rawData)) {
+                isKeptSomeFiles = true;
+                isCompleted = VmFileManager.hide(id);
+                if (isCompleted) {
+                    rawData = VmFileManager.replaceToHide(id, rawData);
+                    rawDataBranch = VmFileManager.replaceToHide(id, rawDataBranch);
+                }
+            } else {
+                isCompleted = VmFileManager.delete(context, id);
+            }
+        }
+
+        if (isCompleted)
+            isCompleted = FileUtils.writeString(AppConfig.romsdatajson, rawData);
+
+        if (isCompleted)
+            isCompleted = FileUtils.writeString(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
+
+        Config.vmID = oldVmId;
+
+        return isCompleted;
     }
 }
