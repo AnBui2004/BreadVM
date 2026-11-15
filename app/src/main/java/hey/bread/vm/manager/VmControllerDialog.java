@@ -32,6 +32,7 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
+import hey.bread.vm.manager.qmp.ChangeDeviceDialog;
 import hey.bread.vm.manager.qmp.QemuConsoleDialog;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.settings.VNCSettingsActivity;

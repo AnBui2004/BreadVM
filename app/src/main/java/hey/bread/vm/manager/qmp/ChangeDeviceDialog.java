@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.qmp;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -21,7 +21,6 @@ import androidx.fragment.app.DialogFragment;
 
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogChangeADeviceBinding;
-import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
