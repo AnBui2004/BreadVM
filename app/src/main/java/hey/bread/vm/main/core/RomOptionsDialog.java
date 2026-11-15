@@ -31,7 +31,7 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.FirmwareManager;
-import hey.bread.vm.manager.TreeBrowserDialog;
+import hey.bread.vm.manager.database.TreeBrowserDialog;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;

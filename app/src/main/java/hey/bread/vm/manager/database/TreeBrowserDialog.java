@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.database;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -29,10 +29,6 @@ import hey.bread.vm.databinding.DialogFilePickerBinding;
 import hey.bread.vm.databinding.ListFileBinding;
 import hey.bread.vm.file.FilePickerSettings;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.DatabaseManager;
-import hey.bread.vm.manager.database.VmListManager;
-import hey.bread.vm.manager.database.VmTree;
 
 public class TreeBrowserDialog extends DialogFragment {
     DialogFilePickerBinding binding;
