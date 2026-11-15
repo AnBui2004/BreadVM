@@ -27,7 +27,7 @@ public class FreezeManager {
         String response = QmpClient.sendCommand("{\"execute\": \"query-migrate\"}");
 
         result[0] = response != null && response.contains("\"status\": \"completed\"");
-        result[1] = response != null && response.contains("\"status\": \"failed\"");
+        result[1] = response != null && (!response.contains("\"status\": ") || response.contains("\"status\": \"failed\""));
         if (response != null) Log.e(TAG, "Status: " + response);
         return result;
     }
