@@ -28,11 +28,18 @@ public class DeviceUtils {
 
     public static String TAG = "DeviceUtils";
 
-    public static double totalMemoryCapacity(Context context) {
+    public static long totalMemoryCapacity(Context context) {
         ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
         ActivityManager activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
         activityManager.getMemoryInfo(memoryInfo);
         return memoryInfo.totalMem;
+    }
+
+    public static long getAvailableMemoryCapacity(Context context) {
+        ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+        ActivityManager activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        activityManager.getMemoryInfo(memoryInfo);
+        return memoryInfo.availMem;
     }
 
     public static boolean isStorageLow(Context context, boolean isCheckVeryLow) {

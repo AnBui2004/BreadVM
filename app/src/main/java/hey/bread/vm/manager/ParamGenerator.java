@@ -6,7 +6,6 @@ import android.util.Log;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.qemu.utils.RamInfo;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.creator.configs.ListManager;
@@ -149,7 +148,7 @@ public class ParamGenerator {
             if (vmConfigs.memory > 0) {
                 memoryParams += vmConfigs.memory;
             } else {
-                memoryParams += (int) (RamInfo.breadMemory(activity) / 100 * 80);
+                memoryParams += String.valueOf(DeviceUtils.getAvailableMemoryCapacity(activity) / 100 * 80);
             }
         }
 

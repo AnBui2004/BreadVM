@@ -20,7 +20,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.qemu.utils.RamInfo;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.Fragment.CreateImageDialogFragment;
 import hey.bread.vm.R;
@@ -33,6 +32,7 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
+import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
@@ -53,8 +53,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
     boolean isSave = true;
 
-    int availableMemory = Integer.MAX_VALUE;
-    int warningMemory = Integer.MAX_VALUE;
+    long availableMemory = Integer.MAX_VALUE;
+    long warningMemory = Integer.MAX_VALUE;
 
     public void setConfigs(DataMainRoms configs) {
         this.configs = configs;
@@ -81,7 +81,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             return EditorUtils.getDummyDialog(requireActivity());
         }
 
-        availableMemory = RamInfo.breadMemory(requireActivity());
+        availableMemory = DeviceUtils.getAvailableMemoryCapacity(requireActivity());
         warningMemory = availableMemory / 100 * 20;
 
         binding = CreatorStorageDialogBinding.inflate(getLayoutInflater());
