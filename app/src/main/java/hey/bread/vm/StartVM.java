@@ -16,7 +16,7 @@ import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.SafetyManager;
-import hey.bread.vm.manager.UsbOtgDirectManager;
+import hey.bread.vm.manager.device.UsbOtgDirectManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
 import hey.bread.vm.settings.ItemSettingsSelector;

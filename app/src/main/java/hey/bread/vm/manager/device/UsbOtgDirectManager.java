@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.device;
 
 import android.app.Activity;
 import android.content.Context;
@@ -21,6 +21,8 @@ import java.util.UUID;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
+import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.memory.UsbOtgMemoryData;
 import hey.bread.vm.usb.UsbHelper;
