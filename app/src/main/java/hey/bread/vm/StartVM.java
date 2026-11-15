@@ -10,7 +10,7 @@ import hey.bread.qemu.utils.RamInfo;
 import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.BatteryEmulatorManager;
+import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
 import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.ParamManager;
