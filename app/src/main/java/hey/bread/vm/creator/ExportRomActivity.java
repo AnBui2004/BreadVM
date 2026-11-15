@@ -20,7 +20,7 @@ import androidx.core.content.FileProvider;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.ParamGenerator;
+import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
 import hey.bread.vm.file.FilePickerDialog;

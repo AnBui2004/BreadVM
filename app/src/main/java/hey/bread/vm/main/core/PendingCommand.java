@@ -9,7 +9,7 @@ import android.widget.Toast;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.ParamGenerator;
+import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.IdManager;

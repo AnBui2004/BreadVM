@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.param;
 
 import android.app.Activity;
 import android.content.Context;
@@ -11,6 +11,12 @@ import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.FirmwareManager;
+import hey.bread.vm.manager.FreezeManager;
+import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.QemuManager;
+import hey.bread.vm.manager.SafetyManager;
+import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
 import hey.bread.vm.file.FormatManager;

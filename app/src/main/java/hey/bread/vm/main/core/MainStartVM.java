@@ -15,7 +15,7 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.ParamGenerator;
+import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.vms.DataMainRoms;
