@@ -64,6 +64,7 @@ Advanced options are [here](ADVANCED.md).
 - [android-vnc-viewer](https://github.com/antlersoft/android-vnc-viewer)
 - [Glide](https://github.com/bumptech/glide)
 - [Gson](https://github.com/google/gson)
+- [Limbo Emulator (QEMU) for Android](https://github.com/limboemu/limbo/tree/master)
 - [Mesa for Android Container](https://github.com/lfdevs/mesa-for-android-container)
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji)
 - [OkHttp](https://github.com/square/okhttp)
