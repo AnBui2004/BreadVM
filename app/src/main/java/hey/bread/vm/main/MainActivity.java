@@ -60,7 +60,7 @@ import hey.bread.vm.main.vms.VmsSearchAdapter;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.settings.Minitools;
 import hey.bread.vm.R;
-import hey.bread.vm.WebViewActivity;
+import hey.bread.vm.viewer.WebViewActivity;
 import hey.bread.vm.databinding.ActivityMainBinding;
 import hey.bread.vm.databinding.ActivityMainContentBinding;
 import hey.bread.vm.databinding.UpdateBottomDialogLayoutBinding;

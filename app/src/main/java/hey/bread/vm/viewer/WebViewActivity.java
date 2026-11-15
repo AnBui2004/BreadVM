@@ -1,4 +1,4 @@
-package hey.bread.vm;
+package hey.bread.vm.viewer;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -14,6 +14,7 @@ import android.webkit.WebViewClient;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import hey.bread.vm.AppConfig;
 import hey.bread.vm.databinding.ActivityWebViewBinding;
 import hey.bread.vm.utils.UIUtils;
 
