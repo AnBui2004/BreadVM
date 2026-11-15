@@ -44,45 +44,30 @@ public class PendingCommand {
                 command = "";
             } else {
                 if (command.startsWith("qemu-img")) {
-                    if (!VMManager.isthiscommandsafeimg(command, activity)) {
-                        command = "";
+                    Terminal2 terminal2 = new Terminal2(activity);
+                    terminal2.setShowProgressDialog(true);
+                    terminal2.execute(command, new Terminal2.Terminal2Callback() {
+                        @Override
+                        public void onRunning(String command, String newLine) {
+                            // Nothing to do.
+                        }
 
-                        DialogUtils.oneDialog(activity,
-                                activity.getString(R.string.problem_has_been_detected),
-                                activity.getString(R.string.size_too_large_try_qcow2_format),
-                                activity.getString(R.string.ok),
-                                true,
-                                R.drawable.warning_48px,
-                                true,
-                                null,
-                                null
-                        );
-                    } else {
-                        Terminal2 terminal2 = new Terminal2(activity);
-                        terminal2.setShowProgressDialog(true);
-                        terminal2.execute(command, new Terminal2.Terminal2Callback() {
-                            @Override
-                            public void onRunning(String command, String newLine) {
-                                // Nothing to do.
-                            }
+                        @Override
+                        public void onFinished(String command, String log, int status) {
+                            new Handler(Looper.getMainLooper()).post(() -> {
+                                if (status == terminal2.SUCCESS) {
+                                    Toast.makeText(activity, activity.getResources().getString(R.string.done), Toast.LENGTH_LONG).show();
+                                } else {
+                                    Toast.makeText(activity, activity.getResources().getString(R.string.an_error_occurred_while_creating_the_virtual_drive), Toast.LENGTH_LONG).show();
+                                }
+                            });
+                        }
 
-                            @Override
-                            public void onFinished(String command, String log, int status) {
-                                new Handler(Looper.getMainLooper()).post(() -> {
-                                    if (status == terminal2.SUCCESS) {
-                                        Toast.makeText(activity, activity.getResources().getString(R.string.done), Toast.LENGTH_LONG).show();
-                                    } else {
-                                        Toast.makeText(activity, activity.getResources().getString(R.string.an_error_occurred_while_creating_the_virtual_drive), Toast.LENGTH_LONG).show();
-                                    }
-                                });
-                            }
-
-                            @Override
-                            public void onError(String command, Exception exception) {
-                                new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(activity, activity.getResources().getString(R.string.an_error_occurred_while_creating_the_virtual_drive), Toast.LENGTH_LONG).show());
-                            }
-                        });
-                    }
+                        @Override
+                        public void onError(String command, Exception exception) {
+                            new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(activity, activity.getResources().getString(R.string.an_error_occurred_while_creating_the_virtual_drive), Toast.LENGTH_LONG).show());
+                        }
+                    });
 
                     command = "";
                 } else if (command.startsWith("qemu-system")) {

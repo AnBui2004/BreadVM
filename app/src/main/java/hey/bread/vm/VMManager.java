@@ -214,42 +214,6 @@ public class VMManager {
         return isQemuStopedWithError;
     }
 
-    public static boolean isthiscommandsafeimg(@NonNull String _command, Context _context) {
-        // This is unnecessary because the Android filesystem only counts the space used within the .img file.
-//        if (!_command.contains("qcow2")) {
-//            String _getsize = _command.trim().substring(_command.lastIndexOf(" ") + 1);
-//            if (_getsize.toLowerCase().endsWith("t") || _getsize.toLowerCase().endsWith("p") || _getsize.toLowerCase().endsWith("e")) {
-//                latestUnsafeCommandReason = _context.getString(R.string.size_too_large_try_qcow2_format);
-//                return false;
-//            }
-//            if (_getsize.toLowerCase().endsWith("g")) {
-//                if (_getsize.length() <= 2) {
-//                    return true;
-//                } else {
-//                    latestUnsafeCommandReason = _context.getString(R.string.size_too_large_try_qcow2_format);
-//                    return false;
-//                }
-//            }
-//            if (_getsize.toLowerCase().endsWith("m")) {
-//                if (_getsize.length() <= 4) {
-//                    return true;
-//                } else {
-//                    latestUnsafeCommandReason = _context.getString(R.string.size_too_large_try_qcow2_format);
-//                    return false;
-//                }
-//            }
-//            if (_getsize.toLowerCase().endsWith("k")) {
-//                if (_getsize.length() <= 8) {
-//                    return true;
-//                } else {
-//                    latestUnsafeCommandReason = _context.getString(R.string.size_too_large_try_qcow2_format);
-//                    return false;
-//                }
-//            }
-//        }
-        return true;
-    }
-
     public static boolean isHaveADisk(String env) {
         return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
     }
