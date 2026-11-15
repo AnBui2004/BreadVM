@@ -1,4 +1,4 @@
-package hey.bread.vm;
+package hey.bread.vm.file;
 
 import static android.content.Intent.ACTION_OPEN_DOCUMENT;
 
@@ -26,6 +26,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import hey.bread.vm.AppConfig;
+import hey.bread.vm.R;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UIUtils;
 
