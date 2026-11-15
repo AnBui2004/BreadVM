@@ -65,6 +65,7 @@ import hey.bread.vm.databinding.SendKeyDialogBinding;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.qmp.QmpHumanInterfaceSender;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VNCKeyManager;
 import hey.bread.vm.manager.VmAudioManager;
@@ -1083,7 +1084,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                                 0);
                         ((TouchpadInputHandler) VncCanvasActivity.inputHandler).middleClick(e);
                     } catch (Exception e) {
-                        VMManager.sendMiddleMouseKey();
+                        QmpHumanInterfaceSender.sendMiddleMouseKey();
                     }
                 } else if (pointerCount == 2 && !isScaling) {
                     try {
@@ -1091,7 +1092,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                                 0);
                         ((TouchpadInputHandler) VncCanvasActivity.inputHandler).rightClick(e);
                     } catch (Exception e) {
-                        VMManager.sendRightMouseKey();
+                        QmpHumanInterfaceSender.sendRightMouseKey();
                     }
                 }
                 break;
@@ -1300,7 +1301,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).rightClick(e);
             } catch (Exception e) {
-                VMManager.sendRightMouseKey();
+                QmpHumanInterfaceSender.sendRightMouseKey();
             }
         });
 
@@ -1310,8 +1311,8 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).middleClick(e);
             } catch (Exception e) {
-                VMManager.sendMiddleMouseKey();
-                VMManager.sendMiddleMouseKey();
+                QmpHumanInterfaceSender.sendMiddleMouseKey();
+                QmpHumanInterfaceSender.sendMiddleMouseKey();
             }
         });
 
@@ -1321,7 +1322,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).leftClick(e);
             } catch (Exception e) {
-                VMManager.sendLeftMouseKey();
+                QmpHumanInterfaceSender.sendLeftMouseKey();
             }
         });
 
@@ -1571,7 +1572,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                     Boolean useKeyEvent = (Boolean) _data.get(_position).get("useKeyEvent");
                     Boolean sendWithQMP = (Boolean) _data.get(_position).get("useQMP");
                     if (sendWithQMP != null && sendWithQMP) {
-                        VMManager.pressAKey(Objects.requireNonNull(_data.get(_position).get("keycode")).toString());
+                        QmpHumanInterfaceSender.pressAKey(Objects.requireNonNull(_data.get(_position).get("keycode")).toString());
                     } else if (useKeyEvent != null && useKeyEvent) {
                         dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, Integer.parseInt(Objects.requireNonNull(_data.get(_position).get("keycode")).toString())));
                         dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, Integer.parseInt(Objects.requireNonNull(_data.get(_position).get("keycode")).toString())));

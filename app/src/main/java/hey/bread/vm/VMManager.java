@@ -9,7 +9,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.file.FormatManager;
@@ -23,7 +22,6 @@ import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 import hey.bread.terminal.Terminal2;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -248,67 +246,6 @@ public class VMManager {
         new Thread(() -> QmpClient.sendCommand("{ \"execute\": \"system_powerdown\" }")).start();
     }
 
-    public static void sendLeftMouseKey() {
-        pressAKey("left");
-    }
-
-    public static void sendRightMouseKey() {
-        pressAKey("right");
-    }
-
-    public static void sendMiddleMouseKey() {
-        pressAKey("middle");
-    }
-
-    public static void sendSuperKey() {
-        keyDown("KEY_LEFTMETA");
-    }
-
-    public static void sendHoldSuperKey() {
-        keyDown("KEY_LEFTMETA");
-    }
-
-    public static void sendReleaseSuperKey() {
-        keyUp("KEY_LEFTMETA");
-    }
-
-    public static void pressAKey(String key) {
-        new Thread(() -> {
-            try {
-                keyDown(key);
-                sleep(50);
-                keyUp(key);
-            } catch (InterruptedException e) {
-                Log.d(TAG, "pressAKey: " + e.getMessage());
-            }
-        }).start();
-    }
-
-    public static void keyDown(String key) {
-        QmpClient.sendCommand(sendKeyCommand(key, true));
-    }
-
-    public static void keyUp(String key) {
-        QmpClient.sendCommand(sendKeyCommand(key, false));
-    }
-
-    public static String sendKeyCommand(String key, Boolean isDown) {
-        return "{" +
-                "  \"execute\": \"input-send-event\"," +
-                "  \"arguments\": {" +
-                "    \"events\": [" +
-                "      {" +
-                "        \"type\": \"btn\"," +
-                "        \"data\": {" +
-                "          \"button\": \"" + key + "\"," +
-                "          \"down\": " + (isDown ? "true" : "false") +
-                "        }" +
-                "      }" +
-                "    ]" +
-                "  }" +
-                "}";
-    }
-
     public static void setVNCPasswordWithDelay(String _password) {
         new Thread(() -> {
             try {
@@ -338,14 +275,5 @@ public class VMManager {
 
         Log.d("VMManager", "isQMPCommandSuccess: " + _result);
         return _result.contains("\"return\": {}");
-    }
-
-    public static String sendQMPCommand(String command) {
-        return QmpClient.sendCommand("{\n" +
-                "    \"execute\": \"human-monitor-command\",\n" +
-                "    \"arguments\": {\n" +
-                "        \"command-line\": \"" + command + "\"\n" +
-                "    }\n" +
-                "}");
     }
 }
