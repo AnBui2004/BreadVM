@@ -45,7 +45,7 @@ import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmListManager;
-import hey.bread.vm.manager.VmPicker;
+import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.DialogUtils;

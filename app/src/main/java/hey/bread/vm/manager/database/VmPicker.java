@@ -1,9 +1,8 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.database;
 
 import android.app.Activity;
 
 import hey.bread.vm.R;
-import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
