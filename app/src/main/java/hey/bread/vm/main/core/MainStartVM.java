@@ -9,7 +9,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
-import android.widget.Toast;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -228,8 +227,6 @@ public class MainStartVM {
 
         if (RunManager.exist(vmID)) {
             dismissDialog();
-
-            Toast.makeText(context, context.getString(R.string.this_vm_is_already_running), Toast.LENGTH_LONG).show();
             DisplaySystem.launch(context);
             if (
                     !MainSettingsManager.getVmUi(context).equals("VNC") &&
