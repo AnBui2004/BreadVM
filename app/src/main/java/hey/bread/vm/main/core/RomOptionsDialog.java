@@ -92,7 +92,7 @@ public class RomOptionsDialog {
             } else if (vmConfig.isFolder) {
                 thumbnail.setImageResource(R.drawable.default_folder_thumbnail);
             } else {
-                VMManager.setIconWithName(thumbnail, vmConfig.name);
+                thumbnail.setImageResource(VmTree.getDefaultThumbnail(vmConfig.name));
             }
 
             v.findViewById(R.id.btn_start).setOnClickListener(v4 -> {

@@ -49,6 +49,7 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
 import hey.bread.vm.VMManager;
@@ -176,7 +177,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 if (!thumbnailPath.isEmpty())
                     return;
 
-                VMManager.setIconWithName(binding.ivIcon, Objects.requireNonNull(binding.title.getText()).toString());
+                binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
             }
 
             @Override
@@ -202,7 +203,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             tempThumbnailFile = null;
                             thumbnailPath = "";
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                            VMManager.setIconWithName(binding.ivIcon, Objects.requireNonNull(binding.title.getText()).toString());
+                            binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
 
                             if (FileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
                         }, null);
@@ -814,7 +815,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         .into(binding.ivIcon);
             } else {
                 binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                VMManager.setIconWithName(binding.ivIcon, Objects.requireNonNull(binding.title.getText()).toString());
+                binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
             }
         } else {
             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);

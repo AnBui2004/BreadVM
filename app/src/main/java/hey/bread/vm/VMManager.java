@@ -413,21 +413,6 @@ public class VMManager {
         return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
     }
 
-    public static void setIconWithName(ImageView imageview, String name) {
-        String itemName = name.toLowerCase();
-        if (itemName.contains("linux") || itemName.contains("ubuntu") || itemName.contains("debian") || itemName.contains("arch") || itemName.contains("kali")) {
-            imageview.setImageResource(R.drawable.thumbnail_linux);
-        } else if (itemName.contains("windows")) {
-            imageview.setImageResource(R.drawable.thumbnail_windows);
-        } else if (itemName.contains("macos") || itemName.contains("mac os")) {
-            imageview.setImageResource(R.drawable.thumbnail_macos);
-        } else if (itemName.contains("android")) {
-            imageview.setImageResource(R.drawable.thumbnail_android);
-        } else {
-            imageview.setImageResource(R.drawable.default_vm_thumbnail);
-        }
-    }
-
     public static void showPowerDialogOptions(Activity activity) {
         DialogUtils.threeDialog(activity, activity.getString(R.string.power), activity.getString(R.string.shutdown_or_reset_content), activity.getString(R.string.shutdown), activity.getString(R.string.reset), activity.getString(R.string.power), true, R.drawable.power_settings_new_24px, true,
                 QmpSender::quickShutdown, QmpSender::quickReset, VMManager::pressPowerButton, null);

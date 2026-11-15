@@ -151,7 +151,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         } else if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            VMManager.setIconWithName(myHolder.ivIcon, current.name);
+            myHolder.ivIcon.setImageResource(VmTree.getDefaultThumbnail(current.name));
         }
 
         myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.fiber_manual_record_24px);

@@ -3,6 +3,7 @@ package hey.bread.vm.manager.database;
 import static hey.bread.vm.manager.database.DatabaseManager.NO_POSITION;
 
 import android.content.Context;
+import android.widget.ImageView;
 
 import com.google.gson.Gson;
 
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Objects;
 
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.SettingsData;
@@ -325,5 +327,20 @@ public class VmTree {
     public static boolean createBackup(String branch) {
         FileUtils.createDirectory(AppConfig.vmTreeBackup);
         return FileUtils.copyFile(getBranchPath(branch), AppConfig.vmTreeBackup);
+    }
+
+    public static int getDefaultThumbnail(String name) {
+        String itemName = name.toLowerCase();
+        if (itemName.contains("linux") || itemName.contains("ubuntu") || itemName.contains("debian") || itemName.contains("arch") || itemName.contains("kali")) {
+            return R.drawable.thumbnail_linux;
+        } else if (itemName.contains("windows")) {
+            return R.drawable.thumbnail_windows;
+        } else if (itemName.contains("macos") || itemName.contains("mac os")) {
+            return R.drawable.thumbnail_macos;
+        } else if (itemName.contains("android")) {
+            return R.drawable.thumbnail_android;
+        } else {
+            return R.drawable.default_vm_thumbnail;
+        }
     }
 }

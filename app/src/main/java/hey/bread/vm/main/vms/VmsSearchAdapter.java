@@ -25,6 +25,7 @@ import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmListManager;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UIUtils;
 
@@ -119,7 +120,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         } else if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            VMManager.setIconWithName(myHolder.ivIcon, current.name);
+            myHolder.ivIcon.setImageResource(VmTree.getDefaultThumbnail(current.name));
         }
 
         myHolder.textAvail.setVisibility(View.GONE);

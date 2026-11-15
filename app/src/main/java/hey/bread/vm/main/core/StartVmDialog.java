@@ -17,6 +17,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import hey.bread.qemu.Config;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
+import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
@@ -77,7 +78,7 @@ public class StartVmDialog {
                         .diskCacheStrategy(DiskCacheStrategy.NONE)
                         .into(ivThumbnail);
             } else {
-                VMManager.setIconWithName(ivThumbnail, vmName);
+                ivThumbnail.setImageResource(VmTree.getDefaultThumbnail(vmName));
             }
         }
 
