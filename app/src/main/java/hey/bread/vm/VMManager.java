@@ -45,44 +45,6 @@ public class VMManager {
         return result.toString() + days;
     }
 
-    public static String quickScanDiskFileInFolder(@NonNull String _foderpath) {
-        if (!_foderpath.isEmpty()) {
-            int _startRepeat = 0;
-            ArrayList<String> _filelist = new ArrayList<>();
-            FileUtils.getAListOfAllFilesAndFoldersInADirectory(_foderpath, _filelist);
-            if (!_filelist.isEmpty()) {
-                for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
-                    if (_startRepeat < _filelist.size()) {
-                        if (FormatManager.isHardDriveFileFormat(_filelist.get(_startRepeat))) {
-                            return _filelist.get(_startRepeat);
-                        }
-                    }
-                    _startRepeat++;
-                }
-            }
-        }
-        return "";
-    }
-
-    public static String quickScanISOFileInFolder(@NonNull String _foderpath) {
-        if (!_foderpath.isEmpty()) {
-            int _startRepeat = 0;
-            ArrayList<String> _filelist = new ArrayList<>();
-            FileUtils.getAListOfAllFilesAndFoldersInADirectory(_foderpath, _filelist);
-            if (!_filelist.isEmpty()) {
-                for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
-                    if (_startRepeat < _filelist.size()) {
-                        if (FormatManager.isOpticalFileFormat(_filelist.get(_startRepeat))) {
-                            return _filelist.get(_startRepeat);
-                        }
-                    }
-                    _startRepeat++;
-                }
-            }
-        }
-        return "";
-    }
-
     public static void setArch(@NonNull String _arch, Activity _activity) {
         switch (_arch) {
             // Rom store use "i386"

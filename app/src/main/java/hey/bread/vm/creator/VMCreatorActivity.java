@@ -45,6 +45,7 @@ import hey.bread.vm.creator.editor.FirmwareConfigsDialog;
 import hey.bread.vm.creator.editor.StorageConfigsDialog;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
+import hey.bread.vm.file.FileFinder;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.database.DatabaseCenter;
@@ -1006,7 +1007,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         binding.ivIcon.setEnabled(true);
         try {
             if (!VmFileManager.isConfigFileExists(vmID)) {
-                String _getDiskFile = VMManager.quickScanDiskFileInFolder(VmFileManager.getPath(vmID));
+                String _getDiskFile = FileFinder.quickFindDisk(VmFileManager.getPath(vmID));
                 if (!_getDiskFile.isEmpty()) {
                     //Error code: CR_CVBI2
                     if (getIntent().hasExtra("addromnow") && !addromnowdone) {
