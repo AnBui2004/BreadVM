@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.qmp;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -18,6 +18,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import hey.bread.vm.databinding.DialogQemuConsoleBinding;
+import hey.bread.vm.manager.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.util.concurrent.ExecutorService;
