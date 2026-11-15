@@ -16,7 +16,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,7 +26,7 @@ import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.VmActions;
+import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -200,7 +199,7 @@ public class DatabaseCenter {
             }
         }
 
-        VmActions.moveAllBrokenToRecycleBin();
+        UniversalActions.moveAllBrokenToRecycleBin();
 
         return JSONUtils.isValidVmList(FileUtils.read(VmTree.getBranchPath())) ? VmTree.getList(finalBranch).size() : -1;
     }

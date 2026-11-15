@@ -30,7 +30,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivityMinitoolsBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.manager.VmActions;
+import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.CommandUtils;
@@ -225,7 +225,7 @@ public class Minitools extends AppCompatActivity {
         progressDialog.setText(getString(R.string.just_a_sec));
         progressDialog.show();
         new Thread(() -> {
-            int result = VmActions.restoreAll();
+            int result = UniversalActions.restoreAll();
             runOnUiThread(() -> {
                 progressDialog.dismiss();
                 DialogUtils.oneDialog(Minitools.this, getString(R.string.done), getString(R.string.restored) + " " + result + ".", R.drawable.settings_backup_restore_24px);
