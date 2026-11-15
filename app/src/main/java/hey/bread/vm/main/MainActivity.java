@@ -57,6 +57,7 @@ import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.main.vms.VmsSearchAdapter;
+import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.settings.Minitools;
 import hey.bread.vm.R;
 import hey.bread.vm.WebViewActivity;
@@ -487,7 +488,7 @@ public class MainActivity extends AppCompatActivity {
         // Menu items
         int id = item.getItemId();
         if (id == R.id.shutdown) {
-            VMManager.requestKillAllQemuProcess(this, null);
+            ProcessManager.requestKillAllQemu(this, null);
         }
 
         return super.onOptionsItemSelected(item);

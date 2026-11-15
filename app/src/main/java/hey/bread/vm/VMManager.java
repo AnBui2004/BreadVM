@@ -221,27 +221,6 @@ public class VMManager {
                 QmpSender::quickShutdown, QmpSender::quickReset, VMManager::pressPowerButton, null);
     }
 
-    public static void requestKillAllQemuProcess(Activity activity, Runnable runnable) {
-        DialogUtils.twoDialog(activity, activity.getString(R.string.do_you_want_to_kill_all_qemu_processes), activity.getString(R.string.all_running_vms_will_be_forcibly_shut_down), activity.getString(R.string.kill_all), activity.getString(R.string.cancel), true, R.drawable.power_settings_new_24px, true,
-                () -> {
-            ProgressDialog progressDialog = new ProgressDialog(activity);
-            progressDialog.setText(activity.getString(R.string.shutting_down));
-            progressDialog.show();
-            new Thread(() -> {
-                killallqemuprocesses(activity);
-                activity.runOnUiThread(() -> {
-                    progressDialog.reset();
-                    MainService.stopService();
-                    if (runnable != null) runnable.run();
-                });
-            }).start();
-                }, null, null);
-    }
-
-    public static void killallqemuprocesses(Context context) {
-        new Terminal2(context).executeOnThisThread("pkill -15 -f qemu-system-; sleep 1; pkill -9 -f qemu-system-");
-    }
-
     public static void pressPowerButton() {
         new Thread(() -> QmpClient.sendCommand("{ \"execute\": \"system_powerdown\" }")).start();
     }

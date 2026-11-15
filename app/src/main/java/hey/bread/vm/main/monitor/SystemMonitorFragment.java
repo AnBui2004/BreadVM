@@ -30,6 +30,7 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeSystemMonitorBinding;
+import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
@@ -98,7 +99,7 @@ public class SystemMonitorFragment extends Fragment {
     }
 
     private void initialize() {
-        binding.btStopqemu.setOnClickListener(v -> VMManager.requestKillAllQemuProcess(requireActivity(), () -> {
+        binding.btStopqemu.setOnClickListener(v -> ProcessManager.requestKillAllQemu(requireActivity(), () -> {
 
             executorUpdate = Executors.newSingleThreadScheduledExecutor();
             executorUpdate.schedule(() -> {

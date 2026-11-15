@@ -31,6 +31,7 @@ import hey.bread.vm.databinding.ActivitySetupWizard2Binding;
 import hey.bread.vm.databinding.SetupQemuDoneBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -219,7 +220,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
         binding.btnSystemUpdate.setOnClickListener(v -> {
             uiController(STEP_EXTRACTING_SYSTEM_FILES);
             new Thread(() -> {
-                VMManager.killallqemuprocesses(this);
+                ProcessManager.killAllQemu(this);
                 MainService.stopService();
                 if (ACTION == ACTION_CORE_SYSTEM_UPDATE) {
                     FileUtils.delete(getFilesDir().getAbsolutePath() + "/data");

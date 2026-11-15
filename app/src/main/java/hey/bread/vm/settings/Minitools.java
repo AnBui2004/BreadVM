@@ -30,6 +30,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivityMinitoolsBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
+import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
@@ -240,7 +241,7 @@ public class Minitools extends AppCompatActivity {
         progressDialog.show();
 
         new Thread(() -> {
-            VMManager.killallqemuprocesses(this);
+            ProcessManager.killAllQemu(this);
             MainService.stopService();
             FileUtils.delete(new File(AppConfig.vmFolder));
             FileUtils.delete(new File(AppConfig.recyclebin));
@@ -267,7 +268,7 @@ public class Minitools extends AppCompatActivity {
         progressDialog.show();
 
         new Thread(() -> {
-            VMManager.killallqemuprocesses(this);
+            ProcessManager.killAllQemu(this);
             MainService.stopService();
             FileUtils.delete(new File(AppConfig.maindirpath));
             File vDir = new File(AppConfig.maindirpath);
@@ -293,7 +294,7 @@ public class Minitools extends AppCompatActivity {
         new Thread(() -> {
             MainActivity.isActivate = false;
             AppConfig.needreinstallsystem = true;
-            VMManager.killallqemuprocesses(this);
+            ProcessManager.killAllQemu(this);
             MainService.stopService();
             FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/data"));
             FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/distro"));

@@ -18,6 +18,7 @@ import androidx.core.app.NotificationCompat;
 
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.main.core.MainStartVM;
+import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.SettingsData;
@@ -75,7 +76,7 @@ public class MainService extends Service {
             if (service != null) {
                 service.stopForeground(true);
                 service.stopSelf();
-                VMManager.killallqemuprocesses(activityContext);
+                ProcessManager.killAllQemu(activityContext);
             }
         }).start();
     }
@@ -84,7 +85,7 @@ public class MainService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && Objects.equals(intent.getAction(), STOP_ACTION)) {
             new Thread(() -> {
-                VMManager.killallqemuprocesses(this);
+                ProcessManager.killAllQemu(this);
                 RunManager.clear();
                 UsbKeeper.release();
                 new Handler(Looper.getMainLooper()).post(() -> {
