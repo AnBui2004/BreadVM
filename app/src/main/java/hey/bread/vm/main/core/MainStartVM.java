@@ -104,7 +104,7 @@ public class MainStartVM {
                 try {
                     VmFileManager.removeTemp(activity, vmConfig.id);
                 } catch (SecurityException e) {
-                    VMManager.isQemuStopedWithError = true;
+                    LogAnalyzer.isStopedWithError = true;
 
                     if (
                             activity != null &&
@@ -318,7 +318,7 @@ public class MainStartVM {
             Exception finalException = exception;
             new Handler(Looper.getMainLooper()).post(() -> {
                 if (finalIsExceeded == null) {
-                    VMManager.isQemuStopedWithError = true;
+                    LogAnalyzer.isStopedWithError = true;
 
                     if (context instanceof Activity activity) {
                         if (!activity.isFinishing() && !activity.isDestroyed())
@@ -348,8 +348,6 @@ public class MainStartVM {
                     return;
                 }
 
-                VMManager.lastQemuCommand = env;
-
                 if (breakNow) {
                     dismissDialog();
                     if (callback != null) callback.onError(ERROR_BREAK, "");
@@ -369,7 +367,7 @@ public class MainStartVM {
             String thumbnailFile,
             MainStartVMCallback callback
     ) {
-        VMManager.isQemuStopedWithError = false;
+        LogAnalyzer.isStopedWithError = false;
 
         String cleanUpCommand = " && echo '" + TAG_FINISHED_WITHOUT_ERROR + "'\nrm -r " + Config.getCacheVMPath(vmID);
 
@@ -420,12 +418,12 @@ public class MainStartVM {
         tickForLaunch = new Runnable() {
             @Override
             public void run() {
-                if (breakNow || VMManager.isQemuStopedWithError || FileUtils.exists(Config.getLocalQMPSocketPath())) {
+                if (breakNow || LogAnalyzer.isStopedWithError || FileUtils.exists(Config.getLocalQMPSocketPath())) {
                     handlerForLaunch.removeCallbacks(this);
 
                     Activity activity = context instanceof Activity ? (Activity) context : null;
 
-                    if (!breakNow && !VMManager.isQemuStopedWithError) {
+                    if (!breakNow && !LogAnalyzer.isStopedWithError) {
                         new Thread(() -> {
                             if (!forceDisableMigrate && FreezeManager.exist(vmID)) {
                                 if (activity != null) {
@@ -565,7 +563,7 @@ public class MainStartVM {
 
     public static void startTryAgain(Context context) {
         startNow(context, lastVMName, lastEnv, lastVMID, lastThumbnailFile, dialog);
-        VMManager.isTryAgain = false;
+        LogAnalyzer.isTryAgain = false;
     }
 
     public static void startPending(Context context, MainStartVMCallback callback) {

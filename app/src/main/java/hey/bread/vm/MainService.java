@@ -17,6 +17,7 @@ import android.util.Log;
 import androidx.core.app.NotificationCompat;
 
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
+import hey.bread.vm.main.core.LogAnalyzer;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.VmServiceManager;
@@ -139,7 +140,7 @@ public class MainService extends Service {
                     new Handler(Looper.getMainLooper()).post(() -> {
                         MainStartVM.dismissDialog();
 
-                        if (!VMManager.isExecutedCommandError(command, log, context)) {
+                        if (!LogAnalyzer.isError(command, log, context)) {
                             if (!SettingsData.alwaysShowLog(context) && status == terminal2.SUCCESS) return;
 
                             String finalLog = log.contains(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) ? log.substring(0, log.lastIndexOf(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) - 1) : log;
@@ -167,7 +168,7 @@ public class MainService extends Service {
                 }
 
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    VMManager.isQemuStopedWithError = true;
+                    LogAnalyzer.isStopedWithError = true;
                     MainStartVM.dismissDialog();
 
                     if (Objects.requireNonNull(exception.getMessage()).contains("android.content.Context.getFilesDir()")) {

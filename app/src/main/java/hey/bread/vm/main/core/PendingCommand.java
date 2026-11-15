@@ -81,7 +81,6 @@ public class PendingCommand {
                         FileUtils.createDirectory(AppConfig.vmFolder + Config.vmID);
                         activity.runOnUiThread(() -> {
                             MainStartVM.startNow(activity, "Quick run", env, Config.vmID, null, null);
-                            VMManager.lastQemuCommand = command;
                             command = "";
                         });
                     }).start();

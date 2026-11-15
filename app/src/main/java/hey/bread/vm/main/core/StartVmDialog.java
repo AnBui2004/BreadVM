@@ -110,7 +110,7 @@ public class StartVmDialog {
 
                         QmpSender.shutdown();
 
-                        if (!isVmRuning || VMManager.isQemuStopedWithError || triedCount >= MAX_TRY) {
+                        if (!isVmRuning || LogAnalyzer.isStopedWithError || triedCount >= MAX_TRY) {
                             if (triedCount < MAX_TRY) FileUtils.delete(Config.getLocalQMPSocketPath(vmId));
 
                             new Handler(Looper.getMainLooper()).post(() -> {
