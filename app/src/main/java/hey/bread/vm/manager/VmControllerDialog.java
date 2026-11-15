@@ -193,7 +193,7 @@ public class VmControllerDialog extends DialogFragment {
 
 
                 binding.lnPause.setOnClickListener(v -> {
-                    VMManager.showPauseDialog(requireActivity(), Config.vmID);
+                    FreezeManager.requestPause(requireActivity(), Config.vmID);
                     dismiss();
                 });
 

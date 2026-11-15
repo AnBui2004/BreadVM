@@ -35,8 +35,8 @@ import hey.bread.vm.utils.ProgressDialog;
 
 public class DatabaseCenter {
     public static boolean check() {
-        return DatabaseManager.read(AppConfig.romsdatajson) == null
-                || DatabaseManager.read(VmTree.getBranchPath(MainConfigs.currentBranch)) == null;
+        return DatabaseManager.read(AppConfig.romsdatajson) != null
+                && DatabaseManager.read(VmTree.getBranchPath(MainConfigs.currentBranch)) != null;
     }
 
     public static ArrayList<DataMainRoms> get() {
@@ -147,12 +147,12 @@ public class DatabaseCenter {
 
             VmTree.createBackup(VmTree.MAIN_BRANCH);
             FileUtils.delete(VmTree.getBranchPath());
-            FileUtils.copyFile(AppConfig.romsdatajson, VmTree.getBranchPath());
+            FileUtils.copyFile(AppConfig.romsdatajson, AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json");
             ArrayList<DataMainRoms> list = VmTree.getList();
             return list != null ? list.size() : -1;
         }
 
-        File[] listBranchFiles = new File(VmTree.getBranchPath()).listFiles();
+        File[] listBranchFiles = new File(AppConfig.vmTree).listFiles();
 
         if (listBranchFiles == null || listBranchFiles.length == 0)
             return fix(VmTree.MAIN_BRANCH);

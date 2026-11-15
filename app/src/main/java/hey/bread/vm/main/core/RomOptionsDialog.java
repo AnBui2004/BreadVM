@@ -31,6 +31,7 @@ import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.FirmwareManager;
+import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.TreeBrowserDialog;
 import hey.bread.vm.manager.VmActions;
@@ -250,7 +251,7 @@ public class RomOptionsDialog {
                 }).start();
             });
 
-            if (vmConfig.isUseDefaultBios && FirmwareManager.isAVarFileExist(VmFileManager.getPath(vmConfig.id)) && !VMManager.isNeedLoadMigrate(vmConfig.id)) {
+            if (vmConfig.isUseDefaultBios && FirmwareManager.isAVarFileExist(VmFileManager.getPath(vmConfig.id)) && !FreezeManager.exist(vmConfig.id)) {
                 v.findViewById(R.id.ln_reset_uefi_bios).setOnClickListener(v7 -> {
                     DialogUtils.twoDialog(
                             activity,

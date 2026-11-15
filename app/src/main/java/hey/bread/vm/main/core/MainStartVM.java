@@ -21,6 +21,7 @@ import hey.bread.vm.VMManager;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.SafetyManager;
@@ -426,14 +427,14 @@ public class MainStartVM {
 
                     if (!breakNow && !VMManager.isQemuStopedWithError) {
                         new Thread(() -> {
-                            if (!forceDisableMigrate && VMManager.isNeedLoadMigrate()) {
+                            if (!forceDisableMigrate && FreezeManager.exist(vmID)) {
                                 if (activity != null) {
                                     activity.runOnUiThread(() -> dialog.setStatus(R.string.resuming));
                                 }
-                                String loadMigrateResponse = VMManager.loadMigrate();
+                                String loadMigrateResponse = FreezeManager.load(vmID);
                                 Log.d(TAG, "loadMigrateResponse: " + loadMigrateResponse);
 
-                                Boolean[] result = VMManager.getMigrateStatus();
+                                Boolean[] result = FreezeManager.status();
 
                                 // Treat an unreachable/errored QMP response as
                                 // failure after a grace period so this loop can
@@ -452,11 +453,11 @@ public class MainStartVM {
 
                                     }
 
-                                    result = VMManager.getMigrateStatus();
+                                    result = FreezeManager.status();
                                 }
 
                                 if (result[0]) {
-                                    VMManager.deleteMigrate();
+                                    FreezeManager.delete(vmID);
                                 } else {
                                     QmpSender.quickShutdown();
                                     assert activity != null;
@@ -478,7 +479,7 @@ public class MainStartVM {
                                                     startNow(context, vmName, env.replace("-incoming defer", ""), vmID, thumbnailFile, dialog);
                                                 },
                                                 () -> {
-                                                    VMManager.deleteMigrate();
+                                                    FreezeManager.delete(vmID);
                                                     startNow(context, vmName, env.replace("-incoming defer", ""), vmID, thumbnailFile, dialog);
                                                 },
                                                 null,

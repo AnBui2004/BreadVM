@@ -5,33 +5,17 @@ import static java.lang.Thread.sleep;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Log;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStoreOwner;
-
-import com.google.gson.Gson;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.main.core.Event;
-import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.MainStartVM;
-import hey.bread.vm.main.core.SharedViewModel;
-import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.qmp.QmpSender;
-import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.VmActions;
-import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.settings.X11DisplaySettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -312,113 +296,6 @@ public class VMManager {
 
     public static void killallqemuprocesses(Context context) {
         new Terminal2(context).executeOnThisThread("pkill -15 -f qemu-system-; sleep 1; pkill -9 -f qemu-system-");
-    }
-
-    public static String startMigrate() {
-        return sendQMPCommand("migrate \\\"exec:cat > " + VmFileManager.getSnapshotBin(Config.vmID) + "\\\"");
-    }
-
-    public static Boolean[] getMigrateStatus() {
-        Boolean[] result = new Boolean[2];
-        String response = QmpClient.sendCommand("{\"execute\": \"query-migrate\"}");
-
-        result[0] = response != null && response.contains("\"status\": \"completed\"");
-        result[1] = response != null && response.contains("\"status\": \"failed\"");
-        return result;
-    }
-
-    public static String loadMigrate() {
-        return sendQMPCommand("migrate_incoming \\\"exec:cat " + VmFileManager.getSnapshotBin(Config.vmID) + "\\\"");
-    }
-
-    public static boolean isNeedLoadMigrate(String vmId) {
-        return FileUtils.exists(VmFileManager.getSnapshotBin(vmId));
-    }
-
-    public static boolean isNeedLoadMigrate() {
-        return FileUtils.exists(VmFileManager.getSnapshotBin(Config.vmID));
-    }
-
-    public static boolean deleteMigrate() {
-        FileUtils.delete(VmFileManager.getPath(Config.vmID, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME));
-        FileUtils.delete(VmFileManager.getPath(Config.vmID, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME));
-        return FileUtils.delete(new File(VmFileManager.getSnapshotBin(Config.vmID)));
-    }
-
-    public static boolean hideMigrateFile() {
-        return FileUtils.move(AppConfig.vmFolder + Config.vmID + "/snapshot.bin", AppConfig.vmFolder + Config.vmID + "/snapshot.bin.bak");
-    }
-
-    public static boolean restoreMigrateFile() {
-        return FileUtils.move(AppConfig.vmFolder + Config.vmID + "/snapshot.bin.bak", AppConfig.vmFolder + Config.vmID + "/snapshot.bin");
-    }
-
-    public static void showPauseDialog(Activity _activity, String vmId) {
-        DialogUtils.twoDialog(
-                _activity,
-                _activity.getString(R.string.pause),
-                _activity.getString(R.string.pause_vm_note),
-                _activity.getString(R.string.pause),
-                _activity.getString(R.string.cancel),
-                true,
-                R.drawable.pause_24px,
-                true,
-                () -> {
-                    ProgressDialog progressDialog = new ProgressDialog(_activity);
-                    progressDialog.setText(_activity.getString(R.string.pausing_vm_note));
-                    progressDialog.setFixTextColor(true);
-                    progressDialog.show();
-                    new Thread(() -> {
-                        VmActions.takeScreenshot(_activity, false);
-                        QmpSender.pause();
-
-                        String migrateResult = startMigrate();
-
-                        if (migrateResult == null || !migrateResult.contains("terminal does not allow synchronous migration, continuing detached")) {
-                            QmpSender.resume();
-                            _activity.runOnUiThread(() -> {
-                                DialogUtils.oopsDialog(_activity, _activity.getString(R.string.vm_state_save_failed_note));
-                                progressDialog.reset();
-                            });
-                            Log.e(TAG, "Pause VM failed.");
-                            return;
-                        }
-
-                        Boolean[] result = getMigrateStatus();
-
-                        // Treat an unreachable/errored QMP response as failure
-                        // after a grace period so this loop can never spin
-                        // forever and leave the VM paused with a stuck dialog.
-                        long migratePollingDeadline = System.currentTimeMillis() + 120_000;
-
-                        while (!result[0] && !result[1]) {
-                            if (System.currentTimeMillis() > migratePollingDeadline) {
-                                result[1] = true;
-                                break;
-                            }
-                            try {
-                                sleep(1000);
-                            } catch (Exception ignored) {
-
-                            }
-                            result = getMigrateStatus();
-                        }
-
-                        if (result[1]) {
-                            QmpSender.resume();
-                            _activity.runOnUiThread(() -> DialogUtils.oopsDialog(_activity, _activity.getString(R.string.vm_state_save_failed_note)));
-                        } else {
-                            FileUtils.copyFile(VmFileManager.getCompiledBatteryAcpi(_activity, vmId), VmFileManager.getPath(vmId));
-                            FileUtils.copyFile(VmFileManager.getCompiledWifiCardAcpi(_activity, vmId), VmFileManager.getPath(vmId));
-
-                            QmpSender.quickShutdown();
-                        }
-
-                        _activity.runOnUiThread(progressDialog::reset);
-                    }).start();
-                },
-                null,
-                null);
     }
 
     public static void pressPowerButton() {

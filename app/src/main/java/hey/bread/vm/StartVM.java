@@ -10,6 +10,7 @@ import hey.bread.qemu.utils.RamInfo;
 import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
 import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.file.FormatManager;
@@ -42,8 +43,8 @@ public class StartVM {
 
         vmConfigs = vmData;
 
-        if (VMManager.isNeedLoadMigrate() && FileUtils.exists(VmFileManager.getSnapshotSh(Config.vmID))) {
-            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(Config.vmID));
+        if (FreezeManager.exist(vmConfigs.id) && FileUtils.exists(VmFileManager.getSnapshotSh(vmConfigs.id))) {
+            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(vmConfigs.id));
             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                 snapshotParams = snapshotParams.replace("\n", "");
                 if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
@@ -379,7 +380,7 @@ public class StartVM {
 
         params.add(getDisplayParams(activity, extras));
 
-        if (VMManager.isNeedLoadMigrate()) {
+        if (FreezeManager.exist(vmConfigs.id)) {
             params.add("-incoming");
             params.add("defer");
         }
