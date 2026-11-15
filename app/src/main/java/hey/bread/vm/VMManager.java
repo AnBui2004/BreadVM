@@ -15,8 +15,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonParser;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -37,7 +35,6 @@ import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.settings.X11DisplaySettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 import hey.bread.terminal.Terminal2;
@@ -49,7 +46,6 @@ import java.util.Random;
 public class VMManager {
 
     public static final String TAG = "VMManager";
-    public static int restoredVMs = 0;
     public static boolean isKeptSomeFiles = false;
     public static boolean isQemuStopedWithError = false;
     public static boolean isTryAgain = false;
@@ -197,25 +193,6 @@ public class VMManager {
         return cleared;
     }
 
-    public static int moveAllBrokenVMRecycleBin() {
-        if (!FileUtils.exists(AppConfig.vmFolder)) return 0;
-        int moved = 0;
-        FileUtils.createDirectory(AppConfig.recyclebin);
-        String vmList = FileUtils.read(AppConfig.romsdatajson);
-        if (vmList != null && !vmList.isEmpty()) {
-            File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
-            if (vmFolders == null) return 0;
-            for (File f : vmFolders) {
-                // If it is not in VM list, is not a hidden VM and the VM's config data is valid.
-                if (!vmList.contains(f.getName()) && !(VmFileManager.isHidden(f.getName()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
-                    FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
-                    moved++;
-                }
-            }
-        }
-        return moved;
-    }
-
     public static String idGenerator() {
         String _result = startRamdomVMID();
 
@@ -243,34 +220,6 @@ public class VMManager {
         long days = millis / 1000 / 60 / 60 / 24;
 
         return result.toString() + days;
-    }
-
-    public static void startFixRomsDataJson() {
-        int _startRepeat = 0;
-        String tempRomData;
-        JsonArray arr = new JsonArray();
-        restoredVMs = 0;
-        ArrayList<String> _filelist = new ArrayList<>();
-        FileUtils.getAListOfAllFilesAndFoldersInADirectory(AppConfig.vmFolder, _filelist);
-        if (!_filelist.isEmpty()) {
-            for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
-                if (_startRepeat < _filelist.size()) {
-                    if (FileUtils.exists(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()))) {
-                        tempRomData = FileUtils.read(VmFileManager.getConfigFile(new File(_filelist.get(_startRepeat)).getName()));
-                        if (JSONUtils.isValidFromString(tempRomData)) {
-                            arr.add(JsonParser.parseString(tempRomData));
-                            restoredVMs++;
-                        }
-                    }
-
-                    _startRepeat++;
-                    if (_startRepeat == _filelist.size()) {
-                        FileUtils.writeString(AppConfig.romsdatajson, restoredVMs > 0 ? arr.toString() : "[]");
-                    }
-                }
-            }
-
-        }
     }
 
     public static String quickScanDiskFileInFolder(@NonNull String _foderpath) {
@@ -422,58 +371,6 @@ public class VMManager {
         }
 
         return isQemuStopedWithError;
-    }
-
-    @Deprecated
-    public static boolean isRomsDataJsonValid(Boolean _needfix, Activity _context) {
-        if (FileUtils.exists(AppConfig.romsdatajson)) {
-            if (!JSONUtils.isValidVmList()) {
-                if (_needfix) {
-                    DialogUtils.twoDialog(_context, _context.getString(R.string.problem_has_been_detected), _context.getString(R.string.need_fix_json_before_create), _context.getString(R.string.continuetext), _context.getString(R.string.cancel), true, R.drawable.build_24px, true,
-                            () -> {
-                                FileUtils.copyFile(AppConfig.maindirpath + "roms-data.json", AppConfig.maindirpath, "roms-data.old.json");
-                                if (!JSONUtils.isValidVmList()) {
-                                    FileUtils.writeString(AppConfig.romsdatajson, "[]");
-                                    startFixRomsDataJson();
-                                }
-
-                                FileUtils.move(AppConfig.vmTree, AppConfig.vmTree + ".old");
-                                FileUtils.copyFile(AppConfig.maindirpath + "roms-data.json", AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json");
-
-                                fixRomsDataJsonResult(_context);
-
-                                MainConfigs.currentBranch = VmTree.MAIN_BRANCH;
-
-                                DataMainRoms dataMainRoms = new DataMainRoms();
-                                dataMainRoms.id = MainConfigs.currentBranch;
-
-                                SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) _context).get(SharedViewModel.class);
-                                sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));
-                            },
-                            null, null);
-                }
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            FileUtils.writeString(AppConfig.romsdatajson, "[]");
-            return true;
-        }
-    }
-
-    public static void fixRomsDataJsonResult(Activity _context) {
-        DialogUtils.oneDialog(
-                _context,
-                _context.getString(R.string.done),
-                restoredVMs == 0 ? _context.getString(R.string.roms_data_json_fixed_unsuccessfully) : _context.getString(R.string.roms_data_json_fixed_successfully),
-                R.drawable.error_96px
-        );
-
-        SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) _context).get(SharedViewModel.class);
-        sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
-
-        moveAllBrokenVMRecycleBin();
     }
 
     public static boolean isthiscommandsafeimg(@NonNull String _command, Context _context) {

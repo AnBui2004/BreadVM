@@ -185,6 +185,7 @@ public class BreadVmApplication extends Application {
         AppConfig.romsdatajson = AppConfig.maindirpath + AppConfig.romsdatajson;
         AppConfig.vmTree = AppConfig.maindirpath + AppConfig.vmTree;
         AppConfig.vmTreeThumbnail = AppConfig.maindirpath + AppConfig.vmTreeThumbnail;
+        AppConfig.vmTreeBackup = AppConfig.maindirpath + AppConfig.vmTreeBackup;
         AppConfig.vmFolder = AppConfig.maindirpath + AppConfig.vmFolder;
         AppConfig.recyclebin = AppConfig.maindirpath + AppConfig.recyclebin;
         AppConfig.lastCrashLogPath = AppConfig.internalDataDirPath + AppConfig.lastCrashLogPath;

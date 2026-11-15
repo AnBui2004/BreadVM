@@ -706,7 +706,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void createNewVM() {
-        if (!DatabaseCenter.checkDataList(this, MainConfigs.currentBranch, true)) return;
+        if (!DatabaseCenter.check(this, true)) return;
 
         if (modify ? !DatabaseCenter.edit(current) : !DatabaseCenter.add(current)) {
             DialogUtils.oneDialog(

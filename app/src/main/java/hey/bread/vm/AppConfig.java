@@ -42,6 +42,7 @@ public class AppConfig {
     public static String romsdatajson = "roms-data.json";
     public static String vmTree = "tree/";
     public static String vmTreeThumbnail = "tree/.thumbnail/";
+    public static String vmTreeBackup = "tree/.bak/";
     public static String vmFolder = "roms/";
     public static String lastCrashLogPath = "logs/lastcrash.txt";
 

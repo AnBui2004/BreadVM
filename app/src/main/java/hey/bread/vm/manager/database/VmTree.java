@@ -321,4 +321,9 @@ public class VmTree {
             }
         }
     }
+
+    public static boolean createBackup(String branch) {
+        FileUtils.createDirectory(AppConfig.vmTreeBackup);
+        return FileUtils.copyFile(getBranchPath(branch), AppConfig.vmTreeBackup);
+    }
 }

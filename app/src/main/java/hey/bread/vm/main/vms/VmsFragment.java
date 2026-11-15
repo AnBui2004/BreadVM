@@ -142,11 +142,11 @@ public class VmsFragment extends Fragment {
             ProgressDialog progressDialog = new ProgressDialog(requireActivity());
             progressDialog.show();
             executor.execute(() -> {
-                DatabaseCenter.fix(MainConfigs.currentBranch);
+                int result = DatabaseCenter.fix(MainConfigs.currentBranch);
                 if (!isAdded()) return;
                 requireActivity().runOnUiThread(() -> {
                     progressDialog.reset();
-                    VMManager.fixRomsDataJsonResult(requireActivity());
+                    DatabaseCenter.showFixedResult(requireActivity(), result);
                 });
             });
         });
