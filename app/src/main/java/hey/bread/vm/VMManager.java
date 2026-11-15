@@ -250,24 +250,6 @@ public class VMManager {
         return true;
     }
 
-    public static boolean isVMRunning(Context context, String vmID) {
-        String result = new Terminal2(context).executeOnThisThread("ps -e");
-        if (result.contains(" -qmp unix:" + Config.getLocalQMPSocketPath(vmID))) {
-            Log.d("VMManager.isThisVMRunning", "Yes.\n\n" + result);
-            return true;
-        } else {
-            Log.d("VMManager.isThisVMRunning", "No.\n\n" + result);
-            return false;
-        }
-    }
-
-    public static boolean isVMRunning(String vmID) {
-        File qmpSocket = new File(Config.getLocalQMPSocketPath(vmID));
-        boolean exists = qmpSocket.exists();
-        Log.d("VMManager.isThisVMRunning", exists ? "Yes" : "No");
-        return exists;
-    }
-
     public static boolean isHaveADisk(String env) {
         return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
     }

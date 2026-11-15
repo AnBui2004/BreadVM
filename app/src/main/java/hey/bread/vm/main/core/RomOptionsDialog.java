@@ -26,7 +26,6 @@ import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.creator.ExportRomActivity;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
@@ -39,6 +38,7 @@ import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmTree;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
@@ -47,7 +47,7 @@ import java.io.File;
 
 public class RomOptionsDialog {
     public static void show(Activity activity, DataMainRoms vmConfig) {
-        if (!vmConfig.isFolder && VMManager.isVMRunning(activity, vmConfig.id)) {
+        if (!vmConfig.isFolder && RunManager.exist(vmConfig.id)) {
             Config.vmID = vmConfig.id;
 
             VmControllerDialog vmControllerDialog = new VmControllerDialog();

@@ -20,6 +20,7 @@ import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.CpuHelper;
@@ -36,7 +37,7 @@ public class StartVM {
     private static DataMainRoms vmConfigs;
 
     public static String env(Activity activity, DataMainRoms vmData) {
-        if (VMManager.isVMRunning(activity, vmData.id)) return "";
+        if (RunManager.exist(vmData.id)) return "";
 
         ListManager.refreshMark();
         String suffix = VMManager.idGenerator();

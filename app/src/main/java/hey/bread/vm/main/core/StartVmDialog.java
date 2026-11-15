@@ -18,6 +18,7 @@ import hey.bread.qemu.Config;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.manager.database.VmTree;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
@@ -94,7 +95,7 @@ public class StartVmDialog {
                 final int MAX_TRY = 10;
                 int triedCount = 0;
 
-                boolean isVmRuning = VMManager.isVMRunning(activity, vmId);
+                boolean isVmRuning = RunManager.exist(vmId);
 
                 if (!isVmRuning) {
                     new Handler(Looper.getMainLooper()).post(() -> {
@@ -105,7 +106,7 @@ public class StartVmDialog {
                     while (true) {
                         Config.vmID = vmId;
 
-                        isVmRuning = VMManager.isVMRunning(activity, vmId);
+                        isVmRuning = RunManager.exist(vmId);
 
                         QmpSender.shutdown();
 

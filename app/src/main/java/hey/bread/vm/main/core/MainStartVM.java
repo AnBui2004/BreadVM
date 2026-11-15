@@ -100,7 +100,7 @@ public class MainStartVM {
         }
 
         new Thread(() -> {
-            if (!VMManager.isVMRunning(activity, vmConfig.id)) {
+            if (!RunManager.exist(vmConfig.id)) {
                 try {
                     VmFileManager.removeTemp(activity, vmConfig.id);
                 } catch (SecurityException e) {
@@ -197,7 +197,7 @@ public class MainStartVM {
             lastVMID = vmID;
             lastThumbnailFile = thumbnailFile;
 
-            if (MainSettingsManager.getVmUi(context).equals("X11") && !VMManager.isVMRunning(context, vmID)) {
+            if (MainSettingsManager.getVmUi(context).equals("X11") && !RunManager.exist(vmID)) {
                 if (MainSettingsManager.getRunQemuWithXterm(context)) {
                     String logFilePath = VmFileManager.getLog(context, vmID);
                     runCommandFormat = String.format(runCommandFormat, "mkdir -p \"" + new File(logFilePath).getParent() + "\"; xterm -e bash -c \"%s 2>&1 | tee " + logFilePath + "\"; cat " + logFilePath + "; rm " + logFilePath);
@@ -226,7 +226,7 @@ public class MainStartVM {
 
         Config.vmID = vmID;
 
-        if (VMManager.isVMRunning(context, vmID)) {
+        if (RunManager.exist(vmID)) {
             dismissDialog();
 
             Toast.makeText(context, context.getString(R.string.this_vm_is_already_running), Toast.LENGTH_LONG).show();

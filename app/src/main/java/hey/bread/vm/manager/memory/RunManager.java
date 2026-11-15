@@ -9,6 +9,10 @@ public class RunManager {
     static ConcurrentMap<String, String> vmCommand = new ConcurrentHashMap<>();
     static ConcurrentMap<String, Set<UsbOtgMemoryData>> vmOtg = new ConcurrentHashMap<>();
 
+    public static boolean exist(String vmId) {
+        return vmCommand.get(vmId) != null;
+    }
+
     public static void addCommand(String vmId, String command) {
         vmCommand.put(vmId, command);
     }
