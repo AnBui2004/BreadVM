@@ -30,7 +30,7 @@ import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.DatabaseManager;
-import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.database.VmTree;

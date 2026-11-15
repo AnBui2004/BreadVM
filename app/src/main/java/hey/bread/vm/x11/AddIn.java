@@ -40,7 +40,7 @@ import hey.bread.vm.databinding.DesktopControlsBinding;
 import hey.bread.vm.databinding.GameControlsBinding;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.MainStartVM;
-import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;

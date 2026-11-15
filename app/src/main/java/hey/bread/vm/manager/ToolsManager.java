@@ -12,6 +12,7 @@ import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;

@@ -22,7 +22,7 @@ import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.ParamManager;
-import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmAudioManager;

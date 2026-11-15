@@ -1,4 +1,4 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.qmp;
 
 import android.content.Context;
 import android.os.Handler;
@@ -16,6 +16,7 @@ import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
+import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.io.StringReader;

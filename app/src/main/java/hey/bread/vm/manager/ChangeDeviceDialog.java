@@ -21,6 +21,7 @@ import androidx.fragment.app.DialogFragment;
 
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogChangeADeviceBinding;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 

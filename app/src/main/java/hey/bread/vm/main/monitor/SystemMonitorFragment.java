@@ -30,7 +30,7 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeSystemMonitorBinding;
-import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.terminal.Terminal2;

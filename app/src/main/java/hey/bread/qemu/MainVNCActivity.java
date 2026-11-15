@@ -65,7 +65,7 @@ import hey.bread.vm.databinding.SendKeyDialogBinding;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.manager.ParamManager;
-import hey.bread.vm.manager.QmpSender;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VNCKeyManager;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmFileManager;
