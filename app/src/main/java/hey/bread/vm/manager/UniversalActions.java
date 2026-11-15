@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import hey.bread.qemu.Config;
+import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.main.core.Event;
@@ -33,6 +35,25 @@ import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
 public class UniversalActions {
+    public static void setArch(@NonNull String _arch, Activity _activity) {
+        switch (_arch) {
+            // Rom store use "i386"
+            case MainSettingsManager.I386_ARCH, "i386":
+                MainSettingsManager.setArchI386(_activity);
+                break;
+            case MainSettingsManager.ARM64_ARCH:
+                MainSettingsManager.setArchArm64(_activity);
+                break;
+            // Rom store use "PowerPC"
+            case MainSettingsManager.PPC_ARCH, "PowerPC":
+                MainSettingsManager.setArchPpc(_activity);
+                break;
+            default:
+                MainSettingsManager.setArchX86_64(_activity);
+                break;
+        }
+    }
+
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
 

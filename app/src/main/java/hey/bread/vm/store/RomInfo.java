@@ -25,12 +25,12 @@ import com.bumptech.glide.request.transition.Transition;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.ImagePrvActivity;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.file.FormatManager;
+import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
@@ -142,7 +142,7 @@ public class RomInfo extends AppCompatActivity {
                         intent.putExtra("romextra", getIntent().getStringExtra("extra"));
                     }
 
-                    VMManager.setArch(getIntent().hasExtra("arch") && getIntent().getStringExtra("arch") != null ? Objects.requireNonNull(getIntent().getStringExtra("arch")) : "", this);
+                    UniversalActions.setArch(getIntent().hasExtra("arch") && getIntent().getStringExtra("arch") != null ? Objects.requireNonNull(getIntent().getStringExtra("arch")) : "", this);
 
                     startActivity(intent);
                 } else {

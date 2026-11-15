@@ -44,23 +44,4 @@ public class VMManager {
 
         return result.toString() + days;
     }
-
-    public static void setArch(@NonNull String _arch, Activity _activity) {
-        switch (_arch) {
-            // Rom store use "i386"
-            case MainSettingsManager.I386_ARCH, "i386":
-                MainSettingsManager.setArchI386(_activity);
-                break;
-            case MainSettingsManager.ARM64_ARCH:
-                MainSettingsManager.setArchArm64(_activity);
-                break;
-            // Rom store use "PowerPC"
-            case MainSettingsManager.PPC_ARCH, "PowerPC":
-                MainSettingsManager.setArchPpc(_activity);
-                break;
-            default:
-                MainSettingsManager.setArchX86_64(_activity);
-                break;
-        }
-    }
 }

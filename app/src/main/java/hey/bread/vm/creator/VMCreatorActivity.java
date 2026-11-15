@@ -48,6 +48,7 @@ import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FileFinder;
 import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
+import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.ParamManager;
 import hey.bread.vm.manager.database.VmTree;
@@ -559,7 +560,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             utils = new CreatorUtils(this, vmID);
 
             if (current.arch != null) {
-                VMManager.setArch(current.arch, this);
+                UniversalActions.setArch(current.arch, this);
                 binding.collapsingToolbarLayout.setSubtitle(MainSettingsManager.getArch(this));
             }
 
@@ -1035,7 +1036,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             binding.title.setText(_filename.replace(".cvbi", ""));
                         }
                         current.hd0 = _getDiskFile;
-                        VMManager.setArch("", this);
+                        UniversalActions.setArch("", this);
                     }
 
                     DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI2), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
