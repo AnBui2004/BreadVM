@@ -1,16 +1,12 @@
 package hey.bread.vm;
 
-import static java.lang.Thread.sleep;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.MainStartVM;
@@ -211,36 +207,5 @@ public class VMManager {
 
     public static boolean isHaveADisk(String env) {
         return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
-    }
-
-    public static void setVNCPasswordWithDelay(String _password) {
-        new Thread(() -> {
-            try {
-                sleep(1000);
-                setVNCPassword(_password);
-            } catch (InterruptedException e) {
-                Log.d(TAG, "setVNCPasswordWithDelay: " + e.getMessage());
-            }
-        }).start();
-    }
-
-    public static void setVNCPassword(String _password) {
-        String _result = QmpClient.sendCommand(changeVNCPasswordQMPCommand(_password));
-        if (isQMPCommandSuccess(_result)) {
-            Log.d(TAG, "setVNCPassword: Success");
-        } else {
-            Log.d(TAG, "setVNCPassword: Failed");
-        }
-    }
-
-    public static String changeVNCPasswordQMPCommand(String _password) {
-        return "{ \"execute\": \"change-vnc-password\", \"arguments\": { \"password\": \"" + _password + "\" } }";
-    }
-
-    public static boolean isQMPCommandSuccess(String _result) {
-        if (_result == null) return false;
-
-        Log.d("VMManager", "isQMPCommandSuccess: " + _result);
-        return _result.contains("\"return\": {}");
     }
 }
