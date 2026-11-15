@@ -1,7 +1,6 @@
 package hey.bread.sevenzip;
 
 import android.content.Context;
-import android.util.Log;
 
 import java.util.Arrays;
 import java.util.Scanner;
@@ -9,7 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import hey.bread.terminal.Terminal2;
-import hey.bread.vm.VMManager;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.utils.FileUtils;
 
 public class SevenZip extends Terminal2 {
@@ -25,7 +24,7 @@ public class SevenZip extends Terminal2 {
     }
 
     public void compress(String outputPath, String[] paths, SevenZipCallback callback) {
-        String cacheId = VMManager.startRamdomVMID();
+        String cacheId = IdManager.generate();
         String pathstr = "";
         for (String path : paths) {
             pathstr += path + "\n";

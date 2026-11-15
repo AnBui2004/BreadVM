@@ -51,10 +51,10 @@ import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.databinding.ActivityVmCreatorBinding;
 import hey.bread.vm.databinding.DialogProgressStyleBinding;
@@ -101,7 +101,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     private boolean isProcessingFile = false;
     public static DataMainRoms current = new DataMainRoms();
     private String thumbnailPath = "";
-    private String vmID = VMManager.idGenerator();
+    private String vmID = IdManager.generateVmId();
 
     private CreatorUtils utils;
 
@@ -651,7 +651,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (stopCheckId) return;
 
         while (vmID.isEmpty() || (!modify && VmFileManager.isInUse(vmID))) {
-            vmID = VMManager.idGenerator();
+            vmID = IdManager.generateVmId();
             Log.d(TAG, "Changed to ID:" + vmID);
         }
     }

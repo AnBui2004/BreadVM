@@ -23,7 +23,6 @@ import com.google.android.material.transition.MaterialFadeThrough;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeVmsBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.Event;

@@ -4,7 +4,6 @@ import android.content.Context;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;

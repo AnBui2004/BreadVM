@@ -3,7 +3,6 @@ package hey.bread.vm.manager.database;
 import static hey.bread.vm.manager.database.DatabaseManager.NO_POSITION;
 
 import android.content.Context;
-import android.widget.ImageView;
 
 import com.google.gson.Gson;
 
@@ -15,7 +14,6 @@ import java.util.Objects;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
@@ -72,7 +70,7 @@ public class VmTree {
     public static boolean createBranch(String branch, String branchName) {
         DataMainRoms branchConfig = new DataMainRoms();
         branchConfig.name = branchName;
-        branchConfig.id = VMManager.idGenerator() + VMManager.idGenerator();
+        branchConfig.id = IdManager.generateVmId() + IdManager.generateVmId();
         branchConfig.isFolder = true;
         long now = System.currentTimeMillis();
         branchConfig.created = now;

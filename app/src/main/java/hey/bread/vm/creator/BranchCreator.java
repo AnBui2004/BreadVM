@@ -23,11 +23,11 @@ import java.io.File;
 import java.util.Objects;
 
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.DialogNewBranchBinding;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -142,7 +142,7 @@ public class BranchCreator extends DialogFragment {
         if (!isEdit) {
             config = new DataMainRoms();
 
-            do config.id = VMManager.idGenerator() + VMManager.idGenerator();
+            do config.id = IdManager.generateVmId() + IdManager.generateVmId();
             while (FileUtils.exists(VmTree.getBranchPath(config.id)));
 
             binding.btnCreate.setEnabled(true);

@@ -8,7 +8,7 @@ import android.util.Log;
 
 import com.termux.app.TermuxService;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -110,7 +110,7 @@ public class SetupFeatureCore {
     }
 
     public static boolean extractSystemFiles(Context context, String fromAsset, String extractTo, boolean isNoArch, boolean tryNoSameOwner) {
-        String randomFileName = VMManager.startRamdomVMID();
+        String randomFileName = IdManager.generate();
         String filesDir = context.getFilesDir().getAbsolutePath();
         String abi = isNoArch ? "noarch" : Build.SUPPORTED_ABIS[0];
         String assetPath = fromAsset + "/" + abi + ".tar";

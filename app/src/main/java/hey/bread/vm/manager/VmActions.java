@@ -4,28 +4,19 @@ import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonParser;
-
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
-import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.VmTree;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
-import hey.bread.vm.utils.JSONUtils;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
 
 public class VmActions {
     public static void showPowerOptions(Activity activity) {
@@ -75,9 +66,9 @@ public class VmActions {
 
         if (files == null) return false;
 
-        String newId = VMManager.idGenerator();
+        String newId = IdManager.generateVmId();
         while (FileUtils.exists(VmFileManager.quickGetPath(newId))) {
-            newId = VMManager.idGenerator();
+            newId = IdManager.generateVmId();
         }
 
         String newVMFolder = VmFileManager.getPath(newId);

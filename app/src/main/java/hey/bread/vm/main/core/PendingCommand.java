@@ -10,9 +10,9 @@ import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.StartVM;
-import hey.bread.vm.VMManager;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
+import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.terminal.Terminal2;
@@ -73,7 +73,7 @@ public class PendingCommand {
                 } else if (command.startsWith("qemu-system")) {
                     Log.i(TAG, "Run VM...");
 
-                    Config.vmID = "quick_run_" + VMManager.idGenerator();
+                    Config.vmID = "quick_run_" + IdManager.generateVmId();
                     new Thread(() -> {
                         VmFileManager.removeTemp(activity, Config.vmID);
 
