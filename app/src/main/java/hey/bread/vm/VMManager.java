@@ -101,8 +101,4 @@ public class VMManager {
                 break;
         }
     }
-
-    public static boolean isHaveADisk(String env) {
-        return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
-    }
 }

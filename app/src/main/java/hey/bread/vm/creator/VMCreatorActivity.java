@@ -685,7 +685,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 //                _contentDialog = getResources().getString(R.string.qemu_params_is_empty);
 //            }
 
-            if (isAllDriveEmpty() && !VMManager.isHaveADisk(current.extra)) {
+            if (isAllDriveEmpty() && !ParamManager.hasADrive(current.extra)) {
 //                if (!_contentDialog.isEmpty()) {
 //                    _contentDialog += "\n\n";
 //                }

@@ -4,6 +4,7 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.main.vms.DataMainRoms;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ParamManager {
@@ -70,5 +71,9 @@ public class ParamManager {
             result = result.replaceFirst(" -device adlib", " -device adlib" + audioDevParam);
         }
         return result;
+    }
+
+    public static boolean hasADrive(String param) {
+        return Pattern.compile("(^|\\s)(?:-drive|-hda|-hdb|-cdrom|-fda|-fdb)\\s+[/\\p{L}\\p{N}_.-]").matcher(param).find();
     }
 }
