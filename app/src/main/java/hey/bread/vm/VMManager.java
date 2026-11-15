@@ -44,7 +44,6 @@ import hey.bread.terminal.Terminal2;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 public class VMManager {
@@ -178,52 +177,6 @@ public class VMManager {
         Config.vmID = oldVmId;
 
         return isCompleted;
-    }
-
-    public static int restoreAll() {
-        if (!JSONUtils.isValidVmList()) return 0;
-
-        String tempDatabaseRaw = FileUtils.read(AppConfig.romsdatajson);
-        if (!JSONUtils.isValidVmList(tempDatabaseRaw)) return 0;
-        JsonArray arr = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
-
-        tempDatabaseRaw = FileUtils.read(VmTree.getBranchPath());
-        JsonArray arrMainBranch;
-        if (JSONUtils.isValidVmList(tempDatabaseRaw)) {
-            arrMainBranch = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
-        } else {
-            arrMainBranch = new JsonArray();
-        }
-
-        File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
-        if (vmFolders == null) return 0;
-        List<String> restoredVms = new ArrayList<>();
-        for (File f : vmFolders) {
-            if (VmFileManager.isHidden(f.getName()) && FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                String vmConfig = FileUtils.read(VmFileManager.getConfigFile(f.getName()));
-                if (JSONUtils.isValidFromString(vmConfig)) {
-                    if (VmFileManager.isHidden(f.getName()))
-                        VmFileManager.visible(f.getName());
-                    arr.add(JsonParser.parseString(vmConfig));
-                    arrMainBranch.add(JsonParser.parseString(vmConfig));
-                    restoredVms.add(f.getName().replaceAll("_", ""));
-                }
-            }
-        }
-
-        String finalvmList = new Gson().toJson(arr);
-        String mainBranchList = new Gson().toJson(arrMainBranch);
-
-        for (int i = 0; i < restoredVms.size(); i++) {
-            if (finalvmList.contains(VmFileManager.getPathHide(restoredVms.get(i)))) {
-                finalvmList = VmFileManager.replaceToShow(restoredVms.get(i), finalvmList);
-                mainBranchList = VmFileManager.replaceToShow(restoredVms.get(i), mainBranchList);
-            }
-        }
-
-        FileUtils.writeString(AppConfig.romsdatajson, finalvmList);
-        FileUtils.writeString(VmTree.getBranchPath(), mainBranchList);
-        return restoredVms.size();
     }
 
     public static int cleanUp() {
