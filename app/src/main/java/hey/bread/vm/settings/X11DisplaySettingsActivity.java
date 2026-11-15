@@ -51,7 +51,6 @@ public class X11DisplaySettingsActivity extends AppCompatActivity {
 
         binding.lnPreferences.setOnClickListener(v -> {
             if (DisplaySystem.isUseBuiltInX11()) {
-                ((BreadVmApplication) getApplication()).initX11();
                 startActivity(new Intent(this, LoriePreferences.class) {{ setAction(Intent.ACTION_MAIN); }});
             } else {
                 if (PackageUtils.isInstalled("com.termux.x11", this)) {

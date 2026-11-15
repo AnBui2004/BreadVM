@@ -314,6 +314,7 @@ public class X11Activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         app = (BreadVmApplication) getApplication();
+        app.initX11();
 
         String parsedTag = relaunchAsTaggedIfNeeded(getIntent(), true);
         if (parsedTag == null) {
