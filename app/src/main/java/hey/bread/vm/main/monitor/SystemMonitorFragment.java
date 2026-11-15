@@ -31,6 +31,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.VMManager;
 import hey.bread.vm.databinding.FragmentHomeSystemMonitorBinding;
 import hey.bread.vm.manager.ProcessManager;
+import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
@@ -134,7 +135,7 @@ public class SystemMonitorFragment extends Fragment {
                             Config.vmID = Config.currentVNCServervmID;
                             QmpSender.quickReset();
                         },
-                        VMManager::pressPowerButton,
+                        VmActions::pressPowerButton,
                         null);
             }
         });

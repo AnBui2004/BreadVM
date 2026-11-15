@@ -62,9 +62,9 @@ import hey.bread.vm.databinding.DesktopControlsBinding;
 import hey.bread.vm.databinding.GameControlsBinding;
 import hey.bread.vm.databinding.SendKeyDialogBinding;
 
-import hey.bread.vm.VMManager;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.manager.ParamManager;
+import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.qmp.QmpHumanInterfaceSender;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VNCKeyManager;
@@ -1122,7 +1122,7 @@ public class MainVNCActivity extends VncCanvasActivity {
             blurLayout();
 
             DialogUtils.threeDialog(this, getString(R.string.power), getString(R.string.shutdown_or_reset_content_vnc), getString(R.string.shutdown), getString(R.string.reset), getString(R.string.power), true, R.drawable.power_settings_new_24px, true,
-                    this::shutdownthisvm, QmpSender::quickReset, VMManager::pressPowerButton, this::unBlurLayout);
+                    this::shutdownthisvm, QmpSender::quickReset, VmActions::pressPowerButton, this::unBlurLayout);
         });
 
         bindingControls.shutdownBtn.setOnLongClickListener(view -> {

@@ -216,15 +216,6 @@ public class VMManager {
         return env.contains("-drive ") || env.contains("-hda ") || env.contains("-hdb ") || env.contains("-cdrom ") || env.contains("-fda ") || env.contains("-fdb ");
     }
 
-    public static void showPowerDialogOptions(Activity activity) {
-        DialogUtils.threeDialog(activity, activity.getString(R.string.power), activity.getString(R.string.shutdown_or_reset_content), activity.getString(R.string.shutdown), activity.getString(R.string.reset), activity.getString(R.string.power), true, R.drawable.power_settings_new_24px, true,
-                QmpSender::quickShutdown, QmpSender::quickReset, VMManager::pressPowerButton, null);
-    }
-
-    public static void pressPowerButton() {
-        new Thread(() -> QmpClient.sendCommand("{ \"execute\": \"system_powerdown\" }")).start();
-    }
-
     public static void setVNCPasswordWithDelay(String _password) {
         new Thread(() -> {
             try {

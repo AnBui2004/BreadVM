@@ -173,7 +173,7 @@ public class VmControllerDialog extends DialogFragment {
                     binding.lnPower.setVisibility(View.GONE);
                 } else {
                     binding.lnPower.setOnClickListener(v -> {
-                        if (isAdded()) VMManager.showPowerDialogOptions(requireActivity());
+                        if (isAdded()) VmActions.showPowerOptions(requireActivity());
                         dismiss();
                     });
                 }
