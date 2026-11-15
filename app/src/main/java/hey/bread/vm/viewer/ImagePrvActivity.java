@@ -1,4 +1,4 @@
-package hey.bread.vm;
+package hey.bread.vm.viewer;
 
 import android.os.Bundle;
 
@@ -6,6 +6,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.color.MaterialColors;
+
+import hey.bread.vm.R;
 import hey.bread.vm.databinding.IvPrvBinding;
 import hey.bread.vm.utils.UIUtils;
 

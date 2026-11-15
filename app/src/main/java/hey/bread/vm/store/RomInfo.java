@@ -23,7 +23,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.vm.ImagePrvActivity;
+import hey.bread.vm.viewer.ImagePrvActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;

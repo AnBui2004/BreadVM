@@ -206,7 +206,7 @@
             android:exported="true"
             android:label="@string/about_app" />
         <activity
-            android:name=".ImagePrvActivity"
+            android:name=".viewer.ImagePrvActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
             android:exported="true" />
         <activity
