@@ -1,7 +1,9 @@
-package hey.bread.vm.manager;
+package hey.bread.vm.manager.device.virtual;
 
 import android.content.Context;
 
+import hey.bread.vm.manager.QemuManager;
+import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.terminal.Terminal2;
