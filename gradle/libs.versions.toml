@@ -23,7 +23,6 @@ viewpager = "1.1.0"
 preference = "1.2.1"
 playServicesOssLicensesPlugin = "0.13.0"
 playServicesOssLicenses = "17.3.0"
-agp = "9.5.1"
 
 [libraries]
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
@@ -55,5 +54,3 @@ material = { group = "com.google.android.material", name = "material", version.r
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit2" }
 play-services-oss-licenses-plugin = { group = "com.google.android.gms", name = "oss-licenses-plugin", version.ref = "playServicesOssLicensesPlugin" }
 play-services-oss-licenses = { group = "com.google.android.gms", name = "play-services-oss-licenses", version.ref = "playServicesOssLicenses" }
-[plugins]
-android-library = { id = "com.android.library", version.ref = "agp" }
