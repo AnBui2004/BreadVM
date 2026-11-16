@@ -2,12 +2,12 @@ package hey.bread.vm.manager.device.virtual;
 
 import android.content.Context;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.terminal.Terminal2;
 
 import java.io.File;

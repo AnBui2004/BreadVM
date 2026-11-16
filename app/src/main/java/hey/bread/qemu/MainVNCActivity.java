@@ -54,6 +54,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
@@ -74,7 +75,6 @@ import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.memory.RunManager;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ListUtils;

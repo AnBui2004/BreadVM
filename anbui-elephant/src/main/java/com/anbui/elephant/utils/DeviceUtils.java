@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.utils;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -18,7 +18,7 @@ import android.util.Log;
 import android.view.Display;
 import android.view.InputDevice;
 
-import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.hardware.CpuUtils;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -80,7 +80,7 @@ public class DeviceUtils {
 
     public static boolean is64bit() {
         try {
-            return new CpuHelper().is64Bit();
+            return new CpuUtils().is64Bit();
         } catch (UnsatisfiedLinkError | NoClassDefFoundError e) {
             return Build.SUPPORTED_ABIS[0].contains("64") &&
                     Build.SUPPORTED_64_BIT_ABIS != null &&
@@ -117,12 +117,19 @@ public class DeviceUtils {
 
     public static int getMaxRefreshRate(Activity activity) {
         Display display = activity.getWindowManager().getDefaultDisplay();
-        Display.Mode[] modes = display.getSupportedModes();
+        Display.Mode[] modes = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            modes = display.getSupportedModes();
+        }
+
+        if (modes == null) return 60;
 
         float maxHz = display.getRefreshRate();
         for (Display.Mode mode : modes) {
-            if (mode.getRefreshRate() > maxHz) {
-                maxHz = mode.getRefreshRate();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (mode.getRefreshRate() > maxHz) {
+                    maxHz = mode.getRefreshRate();
+                }
             }
         }
         return Math.round(maxHz);

@@ -47,10 +47,10 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.antlersoft.android.bc.BCFactory;
 import hey.bread.qemu.Config;
 import hey.bread.vm.R;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.io.IOException;

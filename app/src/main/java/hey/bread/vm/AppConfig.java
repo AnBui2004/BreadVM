@@ -2,7 +2,7 @@ package hey.bread.vm;
 
 import android.content.Context;
 
-import hey.bread.vm.utils.DeviceUtils;
+import com.anbui.elephant.utils.DeviceUtils;
 
 import java.io.File;
 

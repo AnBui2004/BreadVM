@@ -5,6 +5,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.anbui.elephant.utils.DeviceUtils;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.terminal.Terminal2;

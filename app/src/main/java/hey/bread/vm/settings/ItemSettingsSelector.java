@@ -3,8 +3,9 @@ package hey.bread.vm.settings;
 import android.app.Activity;
 import android.content.Context;
 
+import com.anbui.elephant.utils.DeviceUtils;
+
 import hey.bread.vm.R;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;

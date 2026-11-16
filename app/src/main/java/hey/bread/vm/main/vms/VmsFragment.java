@@ -19,6 +19,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.transition.MaterialFadeThrough;
 
@@ -35,7 +36,6 @@ import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmTree;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.PermissionUtils;

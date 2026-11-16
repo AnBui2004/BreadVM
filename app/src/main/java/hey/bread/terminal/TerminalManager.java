@@ -3,18 +3,13 @@ package hey.bread.terminal;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.termux.app.TermuxActivity;
-import com.termux.app.TermuxService;
-
-import java.io.File;
 
 import hey.bread.vm.R;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PermissionUtils;
 
 public class TerminalManager {

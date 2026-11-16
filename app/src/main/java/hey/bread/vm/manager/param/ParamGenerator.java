@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.qemu.Config;
@@ -27,7 +28,6 @@ import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.CpuHelper;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.TextUtils;
 
 import java.util.ArrayList;

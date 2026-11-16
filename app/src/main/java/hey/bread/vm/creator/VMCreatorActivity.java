@@ -25,6 +25,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.app.AppChecker;
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.bumptech.glide.Glide;
@@ -66,7 +67,6 @@ import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.CpuHelper;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;

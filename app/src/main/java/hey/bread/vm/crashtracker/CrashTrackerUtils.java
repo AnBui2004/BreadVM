@@ -3,8 +3,9 @@ package hey.bread.vm.crashtracker;
 import android.content.Context;
 import android.os.Build;
 
+import com.anbui.elephant.utils.DeviceUtils;
+
 import hey.bread.vm.R;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.text.DateFormat;

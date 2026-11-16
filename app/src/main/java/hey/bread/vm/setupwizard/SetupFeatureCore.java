@@ -6,11 +6,11 @@ import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.termux.app.TermuxService;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.database.IdManager;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 

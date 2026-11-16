@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.NetworkUtils;
 import com.anbui.elephant.utils.PackageUtils;
@@ -34,7 +35,6 @@ import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ExternalVNCSettingsActivity;
-import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PermissionUtils;

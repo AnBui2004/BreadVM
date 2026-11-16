@@ -23,6 +23,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 
+    buildToolsVersion = "37.0.0"
+    ndkVersion = "30.0.16248370"
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+
 }
 
 dependencies {
