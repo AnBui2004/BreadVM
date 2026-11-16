@@ -56,6 +56,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.SimulateKeyEvent;
 
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
 import hey.bread.vm.R;
@@ -78,7 +79,6 @@ import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ListUtils;
-import hey.bread.vm.utils.SimulateKeyEvent;
 import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.view.DynamicBubble;

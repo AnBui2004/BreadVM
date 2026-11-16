@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.utils;
 
 import android.app.Activity;
 import android.view.KeyEvent;
@@ -57,3 +57,4 @@ public class SimulateKeyEvent {
         releaseNow(activity, KeyEvent.KEYCODE_ALT_LEFT);
     }
 }
+
