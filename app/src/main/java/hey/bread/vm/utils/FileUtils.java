@@ -19,32 +19,18 @@ import android.util.Log;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.security.MessageDigest;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
 
 import android.app.Activity;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
-import androidx.documentfile.provider.DocumentFile;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.IOUtils;
 
 import hey.bread.vm.R;
 import hey.bread.vm.file.FilePickerDialog;
 
-import java.io.BufferedReader;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.io.InputStreamReader;
 import java.util.Objects;
 
 /**
