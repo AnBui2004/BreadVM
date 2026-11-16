@@ -11,6 +11,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.NetworkUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -35,7 +36,6 @@ import hey.bread.vm.settings.ExternalVNCSettingsActivity;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.NetworkUtils;
 import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.ServiceUtils;
