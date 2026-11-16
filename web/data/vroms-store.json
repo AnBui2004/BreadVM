@@ -695,6 +695,26 @@
     "id": "99609"
   },
   {
+    "rom_name": "Mac OS X Mavericks",
+    "rom_icon": "https://cdm.link/app/uploads/2013/10/mavericks_icon.jpg",
+    "rom_url": "https://youtu.be/IypRJQhc_kk",
+    "rom_path": "Mac OS X Mavericks.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "10.9",
+    "rom_arch": "X86_64",
+    "rom_kernel": "apple",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nOS X Mavericks (version 10.9) is the tenth major release of macOS, Apple's desktop and server operating system for Macintosh computers. OS X Mavericks was announced on June 10, 2013, at WWDC 2013, and was released on October 22, 2013, worldwide. It was also the last version to use a mostly skeuomorphic design; the next release, OS X Yosemite, featured a redesign of the user interface appearance. It was distributed through the Mac App Store just like OS X Lion and Mountain Lion.",
+    "file_size": "9 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "macosxmaverickscvbi",
+    "id": "99582"
+  },
+  {
     "rom_name": "Mac OS X Lion",
     "rom_icon": "https://cdsassets.apple.com/live/I2F2FLC5/software/lion.240x240.png",
     "rom_url": "https://youtu.be/lc_OecKRFYg",
