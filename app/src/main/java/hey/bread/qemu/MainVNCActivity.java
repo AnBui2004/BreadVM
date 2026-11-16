@@ -57,6 +57,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.SimulateKeyEvent;
+import com.anbui.elephant.view.BubbleController;
 
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
 import hey.bread.vm.R;
@@ -81,7 +82,6 @@ import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ListUtils;
 import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.UIUtils;
-import hey.bread.view.DynamicBubble;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -278,8 +278,8 @@ public class MainVNCActivity extends VncCanvasActivity {
 
         if (!isConnected) tryReconnect(false);
 
-        DynamicBubble dynamicBubble = new DynamicBubble(binding.lnBubbleContainer, binding.btnBubble);
-        dynamicBubble.onClicked(() -> {
+        BubbleController bubbleController = new BubbleController(binding.lnBubbleContainer, binding.btnBubble);
+        bubbleController.onClicked(() -> {
             bindingControls.mainControl.setVisibility(bindingControls.mainControl.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
             binding.btnBubble.setIcon(AppCompatResources.getDrawable(this, bindingControls.mainControl.getVisibility() == View.GONE ? R.drawable.radio_button_unchecked_24px : R.drawable.hide_source_24px));
         });

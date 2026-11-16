@@ -1,9 +1,9 @@
-package hey.bread.view;
+package com.anbui.elephant.view;
 
 import android.view.MotionEvent;
 import android.view.View;
 
-public class DynamicBubble {
+public class BubbleController {
     View container;
     View bubble;
     private float dX, dY, startX, startY;
@@ -11,7 +11,7 @@ public class DynamicBubble {
     final int CLICK_ACTION_THRESHOLD = 10;
     Runnable onClicked;
 
-    public DynamicBubble(View container, View bubble) {
+    public BubbleController(View container, View bubble) {
         this.container = container;
         this.bubble = bubble;
 

@@ -30,6 +30,8 @@ import android.view.View;
 
 import androidx.fragment.app.FragmentTransaction;
 
+import com.anbui.elephant.view.BubbleController;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
@@ -49,7 +51,6 @@ import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.view.DynamicBubble;
 import hey.bread.vm.x11.input.InputStub;
 
 import java.util.ArrayList;
@@ -447,8 +448,8 @@ public class AddIn {
     }
 
     public void initializeBubble() {
-        DynamicBubble dynamicBubble = new DynamicBubble(binding.lnBubbleContainer, binding.btnBubble);
-        dynamicBubble.onClicked(() -> {
+        BubbleController bubbleController = new BubbleController(binding.lnBubbleContainer, binding.btnBubble);
+        bubbleController.onClicked(() -> {
             bindingControls.mainControl.setVisibility(View.VISIBLE);
             binding.lnBubbleContainer.setVisibility(View.GONE);
         });
