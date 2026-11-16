@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.IOUtils;
+import com.anbui.elephant.utils.TextUtils;
 
 import dalvik.system.ZipPathValidator;
 import hey.bread.qemu.MainSettingsManager;
@@ -283,7 +284,7 @@ public class ZipUtils {
                                         progressBar,
                                         (mb == 0 ?
                                                 context.getString(R.string.importing) :
-                                                context.getString(R.string.completed) + " " + NumberUtils.getFormatSizeFromMB(mb))
+                                                context.getString(R.string.completed) + " " + TextUtils.getFormatSizeMB(mb))
                                                 + "\n" + context.getString(R.string.please_stay_here),
                                         0
                                 );
