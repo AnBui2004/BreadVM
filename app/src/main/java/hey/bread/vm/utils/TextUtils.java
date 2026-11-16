@@ -103,7 +103,7 @@ public class TextUtils {
     public static int getLinkFavicon(String url) {
         String host = Uri.parse(url).getHost();
         return switch (host) {
-            case "anbui.ovh", "go.anbui.ovh" -> R.drawable.nguyen_bao_an_bui;
+            case "anbui.ovh", "go.anbui.ovh" -> com.anbui.elephant.R.drawable.nguyen_bao_an_bui;
             case "archive.org" -> R.drawable.account_balance_24px;
             case "pixeldrain.com" -> R.drawable.circle_circle_24px;
             case "drive.google.com" -> R.drawable.drive_export_24px;

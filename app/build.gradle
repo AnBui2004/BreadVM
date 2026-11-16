@@ -144,6 +144,7 @@ dependencies {
     implementation libs.androidx.documentfile
     compileOnly project(':shell-loader:stub')
     implementation project(":terminal-view")
+    implementation project(":anbui-elephant")
     
     // Retrofit
     implementation libs.retrofit

@@ -35,7 +35,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
-import com.anbui.elephant.vm.VmEditor;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -528,7 +527,7 @@ public class MainActivity extends AppCompatActivity {
                         PendingCommand.vmConfig != null &&
                         PendingCommand.paramsNotebookConfig != null
         ) {
-            if (VmEditor.handle()) {
+            if (PendingCommand.addVm()) {
                 Toast.makeText(this, getString(PendingCommand.forceCreate ? R.string.vm_has_been_created : R.string.vm_has_been_edited), Toast.LENGTH_LONG).show();
             } else {
                 DialogUtils.oopsDialog(this, getString(PendingCommand.forceCreate ? R.string.an_error_occurred_and_vm_was_not_created : R.string.an_error_occurred_and_vm_was_not_modified));

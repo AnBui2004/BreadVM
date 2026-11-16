@@ -1,17 +1,9 @@
-/*
- * Copyright (C) 2026 Nguyen Bao An Bui
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- */
-
 
 package com.anbui.elephant.retrofit2utils;
 
 import androidx.annotation.NonNull;
+
+import com.anbui.elephant.utils.IOUtils;
 
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -19,7 +11,6 @@ import java.io.OutputStream;
 import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeUnit;
 
-import hey.bread.vm.utils.IOUtils;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;

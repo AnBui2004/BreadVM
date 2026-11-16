@@ -6,9 +6,15 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
+import hey.bread.vm.main.vms.DataMainRoms;
+import hey.bread.vm.manager.database.DatabaseCenter;
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
@@ -16,6 +22,7 @@ import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.terminal.Terminal2;
+import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.TextUtils;
 
 public class PendingCommand {
@@ -95,4 +102,37 @@ public class PendingCommand {
     public static boolean forceCreate;
 
     public static String rom;
+
+    public static boolean addVm() {
+        if (
+                PendingCommand.vmId == null ||
+                        PendingCommand.vmConfig == null ||
+                        PendingCommand.paramsNotebookConfig == null
+        ) return false;
+
+        return addVm(PendingCommand.vmId, PendingCommand.vmConfig, PendingCommand.paramsNotebookConfig, PendingCommand.forceCreate);
+    }
+
+    public static boolean addVm(String vmId, String vmConfig, String paramsNotebookConfig, boolean forceCreate) {
+        if (!FileUtils.exists(AppConfig.romsdatajson))
+            if (!FileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
+
+        if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;
+
+        String vmIdReady = vmId.isEmpty() ? IdManager.generateVmId() : vmId;
+        DataMainRoms data = new Gson().fromJson(vmConfig, new TypeToken<DataMainRoms>() {
+        }.getType());
+        data.id = vmIdReady;
+        if (!forceCreate && DatabaseCenter.isItemExist(vmIdReady)) {
+            if (!DatabaseCenter.edit(data)) return false;
+        } else {
+            if (!FileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = IdManager.generateVmId();
+            if (!VmListManager.isValidId(vmIdReady)) return false;
+            if (!DatabaseCenter.add(data)) return false;
+
+            PendingCommand.forceCreate = true;
+        }
+
+        return FileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmIdReady), paramsNotebookConfig);
+    }
 }
