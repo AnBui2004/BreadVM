@@ -6,11 +6,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.utils.DeviceUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 
@@ -111,12 +112,12 @@ public class Terminal2 {
         String filesDir = Objects.requireNonNull(context.getFilesDir().getAbsolutePath());
         String tmpDir = new File(filesDir, "usr/tmp").getAbsolutePath();
 
-        if (!FileUtils.exists(filesDir + "/distro" + shell)) {
+        if (!IOFileUtils.exists(filesDir + "/distro" + shell)) {
             setDefaultShell();
         }
 
-        if (!FileUtils.exists(filesDir + "/distro" + home)) {
-            FileUtils.createDirectory(filesDir + "/distro" + home);
+        if (!IOFileUtils.exists(filesDir + "/distro" + home)) {
+            IOFileUtils.makeDirectory(filesDir + "/distro" + home);
         }
 
         processBuilder.environment().put("PROOT_LOADER", getNativeDir("libproot-loader.so"));

@@ -5,9 +5,10 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
 import java.util.LinkedHashMap;
@@ -44,7 +45,7 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
 
         File file = new File(AppConfig.lastCrashLogPath);
 
-        FileUtils.writeString(file.getAbsolutePath(), builder.toString());
+        IOFileUtils.writeString(file.getAbsolutePath(), builder.toString());
         MainSettingsManager.setShowLastCrashLog(context.getApplicationContext(), true);
 
         defaultHandler.uncaughtException(t, e);

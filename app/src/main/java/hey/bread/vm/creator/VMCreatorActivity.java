@@ -24,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -190,7 +191,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         binding.title.addTextChangedListener(afterTextChangedListener);
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (thumbnailPath.isEmpty() || !FileUtils.exists(thumbnailPath)) {
+            if (thumbnailPath.isEmpty() || !IOFileUtils.exists(thumbnailPath)) {
                 thumbnailPicker.launch("image/*");
             } else {
                 DialogUtils.twoDialog(this,
@@ -207,7 +208,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
 
-                            if (FileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
+                            if (IOFileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
                         }, null);
             }
         });
@@ -465,7 +466,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     }
 
                     String finalFilePath = filePath;
-                    runOnUiThread(() -> importRom(uri, finalFilePath, FileUtils.getFileNameFromUri(this, uri)));
+                    runOnUiThread(() -> importRom(uri, finalFilePath, IOFileUtils.getName(this, uri)));
                 });
             });
 
@@ -721,8 +722,8 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         // Clean up the old rom-data.json after import and save.
-        if (FileUtils.exists(VmFileManager.getOldConfigFile(current.id)))
-            FileUtils.move(VmFileManager.getOldConfigFile(current.id), VmFileManager.quickGetPath(current.id, VmFileManager.CONFIG_FILE_NAME));
+        if (IOFileUtils.exists(VmFileManager.getOldConfigFile(current.id)))
+            IOFileUtils.move(VmFileManager.getOldConfigFile(current.id), VmFileManager.quickGetPath(current.id, VmFileManager.CONFIG_FILE_NAME));
 
         created = true;
 
@@ -775,7 +776,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             try {
                 isProcessingFile = true;
 
-                if (FileUtils.exists(VmFileManager.getThumbnail(vmID)))
+                if (IOFileUtils.exists(VmFileManager.getThumbnail(vmID)))
                     VmFileManager.markPendingDelete(VmFileManager.getThumbnail(vmID));
 
                 tempThumbnailFile = utils.getTempPath(VmFileManager.THUMBNAIL_FILE_NAME);
@@ -855,7 +856,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
             executor.execute(() -> {
                 try {
-                    String _filename = FileUtils.getFileNameFromUri(this, _content_describer);
+                    String _filename = IOFileUtils.getName(this, _content_describer);
                     if (_filename == null || _filename.isEmpty()) {
                         _filename = String.valueOf(System.currentTimeMillis());
                     }
@@ -866,7 +867,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if ((isFinishing() || isDestroyed())) {
                             if (!vmID.isEmpty())
-                                FileUtils.delete(new File(VmFileManager.getPath(vmID, final_filename)));
+                                IOFileUtils.delete(new File(VmFileManager.getPath(vmID, final_filename)));
                             return;
                         }
                         if (_addtodrive) {
@@ -938,7 +939,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         boolean isUseUri;
 
-        if (filePath.isEmpty() || !FileUtils.exists(filePath)) {
+        if (filePath.isEmpty() || !IOFileUtils.exists(filePath)) {
             if (fileUri != null && !fileUri.toString().isEmpty()) {
                 isUseUri = true;
             } else {
@@ -1056,7 +1057,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 }
 
                 try {
-                    DataMainRoms newConfigs = new Gson().fromJson(FileUtils.read(VmFileManager.getConfigFile(vmID)), DataMainRoms.class);
+                    DataMainRoms newConfigs = new Gson().fromJson(IOFileUtils.read(VmFileManager.getConfigFile(vmID)), DataMainRoms.class);
 
                     if (newConfigs == null) {
                         DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI4), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
@@ -1071,7 +1072,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     return;
                 }
 
-                JSONObject jObj = new JSONObject(Objects.requireNonNull(FileUtils.read(VmFileManager.getConfigFile(vmID))));
+                JSONObject jObj = new JSONObject(Objects.requireNonNull(IOFileUtils.read(VmFileManager.getConfigFile(vmID))));
 
                 // It is not used due to security concerns, and there have been virtually no situations requiring it.
 //                if (jObj.has("vmID")) {
@@ -1085,7 +1086,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
                 //It can be deleted because there are few users of the old version.
                 if (!_filename.replace(".cvbi", "").isEmpty())
-                    FileUtils.move(AppConfig.vmFolder + _filename.replace(".cvbi", ""), VmFileManager.getPath(vmID));
+                    IOFileUtils.move(AppConfig.vmFolder + _filename.replace(".cvbi", ""), VmFileManager.getPath(vmID));
 
                 if (!jObj.has("versioncode")) {
                     DialogUtils.oneDialog(this, getResources().getString(R.string.problem_has_been_detected), getResources().getString(R.string.this_rom_may_not_be_compatible), R.drawable.warning_24px);
@@ -1112,17 +1113,17 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         if (VmFileManager.isCreateCommandConfigFileExists(vmID)) {
-            String rawParamNotebookConfig = FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID));
+            String rawParamNotebookConfig = IOFileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID));
             if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
-                FileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmID), VmFileManager.textMarkToPath(this, vmID, rawParamNotebookConfig));
+                IOFileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmID), VmFileManager.textMarkToPath(this, vmID, rawParamNotebookConfig));
                 checkCreateCommandConfig();
             }
         }
 
         if (VmFileManager.isSnapshotShExists(vmID)) {
-            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(vmID));
+            String snapshotParams = IOFileUtils.read(VmFileManager.getSnapshotSh(vmID));
             if (snapshotParams == null || snapshotParams.isEmpty()) return;
-            FileUtils.writeString(VmFileManager.getSnapshotSh(vmID), VmFileManager.textMarkToPath(this, vmID, snapshotParams));
+            IOFileUtils.writeString(VmFileManager.getSnapshotSh(vmID), VmFileManager.textMarkToPath(this, vmID, snapshotParams));
         }
     }
 
@@ -1146,7 +1147,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void checkCreateCommandConfig() {
-        if (PackageUtils.getVersionCode("com.anbui.cqcm.app", this) < 735 || !FileUtils.exists(VmFileManager.getCreateCommandConfigFile(vmID))) {
+        if (PackageUtils.getVersionCode("com.anbui.cqcm.app", this) < 735 || !IOFileUtils.exists(VmFileManager.getCreateCommandConfigFile(vmID))) {
             binding.opencqcm.setVisibility(View.GONE);
         } else {
             binding.opencqcm.setOnClickListener(v -> {
@@ -1154,7 +1155,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     Intent intentcqcm = new Intent();
                     intentcqcm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     intentcqcm.setComponent(new ComponentName("com.anbui.cqcm.app", "com.anbui.cqcm.app.DownloadActivity"));
-                    intentcqcm.putExtra("content", FileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID)));
+                    intentcqcm.putExtra("content", IOFileUtils.read(VmFileManager.getCreateCommandConfigFile(vmID)));
                     intentcqcm.putExtra("vectrasVMId", vmID);
                     startActivity(intentcqcm);
                     finish();

@@ -12,6 +12,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import dalvik.system.ZipPathValidator;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
@@ -26,7 +28,6 @@ import java.io.OutputStream;
 import java.util.Enumeration;
 import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
-import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -90,7 +91,7 @@ public class ZipUtils {
             while ((entry = zin.getNextEntry()) != null) {
                 if (isBreak) {
                     zin.close();
-                    FileUtils.delete(destDir);
+                    IOFileUtils.delete(destDir);
                     break;
                 }
 
@@ -112,7 +113,7 @@ public class ZipUtils {
                     while ((len = zin.read(buffer)) > 0) {
                         if (isBreak) {
                             zin.close();
-                            FileUtils.delete(destDir);
+                            IOFileUtils.delete(destDir);
                             break;
                         }
 
@@ -138,7 +139,7 @@ public class ZipUtils {
                     fos.close();
 
                     if (isBreak) {
-                        FileUtils.delete(destDir);
+                        IOFileUtils.delete(destDir);
                         break;
                     } else {
                         zin.closeEntry();
@@ -150,7 +151,7 @@ public class ZipUtils {
         } catch (Exception e) {
             Log.e(TAG, "extract: ", e);
             lastErrorContent = e.toString();
-            FileUtils.delete(destDir);
+            IOFileUtils.delete(destDir);
             return false;
         } finally {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -228,7 +229,7 @@ public class ZipUtils {
             while ((entry = zin.getNextEntry()) != null) {
                 if (isBreak) {
                     zin.close();
-                    FileUtils.delete(destDir);
+                    IOFileUtils.delete(destDir);
                     break;
                 }
 
@@ -250,7 +251,7 @@ public class ZipUtils {
                     while ((len = zin.read(buffer)) > 0) {
                         if (isBreak) {
                             zin.close();
-                            FileUtils.delete(destDir);
+                            IOFileUtils.delete(destDir);
                             break;
                         }
 
@@ -291,7 +292,7 @@ public class ZipUtils {
                     fos.close();
 
                     if (isBreak) {
-                        FileUtils.delete(destDir);
+                        IOFileUtils.delete(destDir);
                         break;
                     } else {
                         zin.closeEntry();
@@ -304,7 +305,7 @@ public class ZipUtils {
         } catch (Exception e) {
             Log.e(TAG, "extract: ", e);
             lastErrorContent = e.toString();
-            FileUtils.delete(destDir);
+            IOFileUtils.delete(destDir);
             return false;
         } finally {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -448,9 +449,9 @@ public class ZipUtils {
         if (isBreak) {
             if (destFile != null) {
                 if (destFile instanceof Uri uri) {
-                    FileUtils.delete(context, uri);
+                    IOFileUtils.delete(context, uri);
                 } else {
-                    FileUtils.delete(destFile.toString());
+                    IOFileUtils.delete(destFile.toString());
                 }
             }
         }

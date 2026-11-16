@@ -10,6 +10,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
@@ -306,7 +308,7 @@ public class MainStartVM {
             Exception exception = null;
 
             try {
-                isExceeded = env.contains(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") && FileUtils.getSize(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") * Math.pow(10, -6) > 516;
+                isExceeded = env.contains(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") && IOFileUtils.getSize(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") * Math.pow(10, -6) > 516;
             } catch (SecurityException e) {
                 exception = e;
             }
@@ -415,7 +417,7 @@ public class MainStartVM {
         tickForLaunch = new Runnable() {
             @Override
             public void run() {
-                if (breakNow || LogAnalyzer.isStopedWithError || FileUtils.exists(Config.getLocalQMPSocketPath())) {
+                if (breakNow || LogAnalyzer.isStopedWithError || IOFileUtils.exists(Config.getLocalQMPSocketPath())) {
                     handlerForLaunch.removeCallbacks(this);
 
                     Activity activity = context instanceof Activity ? (Activity) context : null;
@@ -520,7 +522,7 @@ public class MainStartVM {
                                 });
                             }
 
-                            FileUtils.writeString(VmFileManager.getSnapshotSh(vmID), env);
+                            IOFileUtils.writeString(VmFileManager.getSnapshotSh(vmID), env);
 
                             Log.i(TAG, "Virtual machine running.");
 

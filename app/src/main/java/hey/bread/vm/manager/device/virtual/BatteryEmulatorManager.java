@@ -2,11 +2,12 @@ package hey.bread.vm.manager.device.virtual;
 
 import android.content.Context;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DeviceUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.terminal.Terminal2;
 
 import java.io.File;
@@ -50,9 +51,9 @@ public class BatteryEmulatorManager {
                     .replace(LAST_FULL_CHARGE_CAPACITY_MARK, String.valueOf(lastFullChargeCapacity))
                     .replace(CHARGING_STATUS_MARK, batteryPropertyCapacity < 100 ? CHARGING_STATUS_CHARGING : CHARGING_STATUS_PLUGGED_IN_BUT_NOT_CHARGING);
 
-            FileUtils.writeString(vmTemp.getAbsolutePath(), "battery.asl", batteryAsl);
+            IOFileUtils.writeString(vmTemp.getAbsolutePath(), "battery.asl", batteryAsl);
 
-            if (FileUtils.exists(VmFileManager.getTempPath(context, vmId, "battery.asl"))) {
+            if (IOFileUtils.exists(VmFileManager.getTempPath(context, vmId, "battery.asl"))) {
                 String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl battery.asl && echo Compiled");
                 //Log.d(TAG, respond);
                 return respond.contains("Compiled");

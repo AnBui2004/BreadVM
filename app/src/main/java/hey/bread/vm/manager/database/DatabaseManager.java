@@ -1,5 +1,6 @@
 package hey.bread.vm.manager.database;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -7,21 +8,20 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.utils.FileUtils;
 
 public class DatabaseManager {
     public static final int NO_POSITION = -1;
 
     public static boolean initializeFile(String path) {
-        return FileUtils.writeString(path, "[]");
+        return IOFileUtils.writeString(path, "[]");
     }
 
     public static String checkAndInitializeFile(String path) {
         String raw;
-        if (!FileUtils.exists(path)) {
+        if (!IOFileUtils.exists(path)) {
             return initializeFile(path) ? "[]" : null;
         } else {
-            raw = FileUtils.read(path);
+            raw = IOFileUtils.read(path);
             if (raw == null || raw.isEmpty()) {
                 return initializeFile(path) ? "[]" : null;
             } else {
@@ -141,10 +141,10 @@ public class DatabaseManager {
         String raw;
 
         if (isInitializeIfNeeded) {
-            if (!FileUtils.exists(path)) {
+            if (!IOFileUtils.exists(path)) {
                 return initializeFile(path) ? new ArrayList<>() : null;
             } else {
-                raw = FileUtils.read(path);
+                raw = IOFileUtils.read(path);
                 if (raw == null || raw.isEmpty()) {
                     return initializeFile(path) ? new ArrayList<>() : null;
                 } else {
@@ -157,7 +157,7 @@ public class DatabaseManager {
     }
 
     public static ArrayList<DataMainRoms> read(String path) {
-        return readRaw(FileUtils.read(path));
+        return readRaw(IOFileUtils.read(path));
     }
 
     public static ArrayList<DataMainRoms> readRaw(String raw) {
@@ -172,7 +172,7 @@ public class DatabaseManager {
     }
 
     public static DataMainRoms readItem(String path) {
-        return readItemRaw(FileUtils.read(path));
+        return readItemRaw(IOFileUtils.read(path));
     }
 
     public static DataMainRoms readItemRaw(String raw) {
@@ -187,6 +187,6 @@ public class DatabaseManager {
     }
 
     public static boolean write(String path, ArrayList<DataMainRoms> list) {
-        return FileUtils.writeString(path, new Gson().toJson(list));
+        return IOFileUtils.writeString(path, new Gson().toJson(list));
     }
 }

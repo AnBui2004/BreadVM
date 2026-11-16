@@ -15,6 +15,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import hey.bread.vm.R;
@@ -25,7 +26,6 @@ import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmTree;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.io.File;
@@ -100,7 +100,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         }
 
-        if (!current.thumbnail.isEmpty() && FileUtils.exists(current.thumbnail)){
+        if (!current.thumbnail.isEmpty() && IOFileUtils.exists(current.thumbnail)){
             File file = new File(current.thumbnail);
             Glide.with(myHolder.ivIcon)
                     .load(file)

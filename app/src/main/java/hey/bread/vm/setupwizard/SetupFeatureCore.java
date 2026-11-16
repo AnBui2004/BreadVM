@@ -6,6 +6,7 @@ import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.termux.app.TermuxService;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.database.IdManager;
@@ -33,16 +34,16 @@ public class SetupFeatureCore {
     }
 
     public static boolean isInstalledTermuxX11Assets(Context context) {
-        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/usr/share/pkgconfig/xkeyboard-config.pc");
+        return IOFileUtils.exists(context.getFilesDir().getAbsolutePath() + "/usr/share/pkgconfig/xkeyboard-config.pc");
     }
 
     public static boolean isInstalledDistro(Context context) {
-        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/bin/busybox");
+        return IOFileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/bin/busybox");
     }
 
     public static boolean isInstalledQemu(Context context) {
-        return FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/local/bin/qemu-system-x86_64") ||
-                FileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/bin/qemu-system-x86_64");
+        return IOFileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/local/bin/qemu-system-x86_64") ||
+                IOFileUtils.exists(context.getFilesDir().getAbsolutePath() + "/distro/usr/bin/qemu-system-x86_64");
     }
 
     public static boolean startExtractSystemFiles(Context context) {
@@ -53,9 +54,9 @@ public class SetupFeatureCore {
         } else {
             filesDir = context.getFilesDir().getAbsolutePath();
 
-            FileUtils.delete(filesDir + "/data");
-            FileUtils.delete(filesDir + "/distro");
-            FileUtils.delete(filesDir + "/usr");
+            IOFileUtils.delete(filesDir + "/data");
+            IOFileUtils.delete(filesDir + "/distro");
+            IOFileUtils.delete(filesDir + "/usr");
         }
 
         lastErrorLog = "";
@@ -161,7 +162,7 @@ public class SetupFeatureCore {
                 lastErrorLog = lastErrorLog.isEmpty() ? e.toString() : lastErrorLog + "\n" + e;
                 Log.e(TAG, "extractSystemFiles: ", e);
             } finally {
-                FileUtils.delete(extractedFilePath);
+                IOFileUtils.delete(extractedFilePath);
 
                 if (process != null) {
                     process.destroy();
@@ -173,8 +174,8 @@ public class SetupFeatureCore {
 
     public static boolean mkSymlinks(String libPath) {
         Log.d(TAG, "mkSymlinks: Creating...");
-        return FileUtils.symlink(libPath + "libtalloc.so.2.4.2", libPath + "libtalloc.so.2") &&
-                FileUtils.symlink(libPath + "libtalloc.so.2", libPath + "libtalloc.so");
+        return IOFileUtils.symlink(libPath + "libtalloc.so.2.4.2", libPath + "libtalloc.so.2") &&
+                IOFileUtils.symlink(libPath + "libtalloc.so.2", libPath + "libtalloc.so");
     }
 
     public static void fixPermissions(String distroPath) {
@@ -262,7 +263,7 @@ public class SetupFeatureCore {
                 return false;
             }
 
-            if (!FileUtils.createDirectory(loaderFile.getParent())) {
+            if (!IOFileUtils.makeDirectory(loaderFile.getParent())) {
                 lastErrorLog = "Creating directory for loader.apk failed.";
                 return false;
             }

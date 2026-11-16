@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
@@ -26,7 +28,6 @@ import hey.bread.vm.settings.ItemSettingsSelector;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.DeviceUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.TextUtils;
 
 import java.util.ArrayList;
@@ -45,8 +46,8 @@ public class ParamGenerator {
 
         vmConfigs = vmData;
 
-        if (FreezeManager.exist(vmConfigs.id) && FileUtils.exists(VmFileManager.getSnapshotSh(vmConfigs.id))) {
-            String snapshotParams = FileUtils.read(VmFileManager.getSnapshotSh(vmConfigs.id));
+        if (FreezeManager.exist(vmConfigs.id) && IOFileUtils.exists(VmFileManager.getSnapshotSh(vmConfigs.id))) {
+            String snapshotParams = IOFileUtils.read(VmFileManager.getSnapshotSh(vmConfigs.id));
             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                 snapshotParams = snapshotParams.replace("\n", "");
                 if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
@@ -60,8 +61,8 @@ public class ParamGenerator {
                         snapshotParams += " -incoming defer";
                     Log.d("ParamGenerator.env", TextUtils.redactSecrets(snapshotParams));
 
-                    FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
-                    FileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
 
                     return snapshotParams;
                 }
@@ -342,8 +343,8 @@ public class ParamGenerator {
                     bios = "-L ";
                     bios += "pc-bios";
                 } else if (MainSettingsManager.getArch(activity).equals("ARM64")) {
-                    if (!FileUtils.exists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
-                        FileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
+                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
+                        IOFileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.basefiledir + "QEMU_EFI.img,format=raw,readonly=on,if=pflash";
@@ -353,8 +354,8 @@ public class ParamGenerator {
                     String codeFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-code.fd";
                     String varsFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-vars.fd";
 
-                    if (!FileUtils.exists(VmFileManager.getPath(vmConfigs.id, varsFile)))
-                        FileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.id));
+                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, varsFile)))
+                        IOFileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.basefiledir + codeFile + ",format=raw,readonly=on,if=pflash";

@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 
 import com.anbui.elephant.content.ContentManager;
 import com.anbui.elephant.interaction.Interaction;
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -89,7 +90,7 @@ public class RomInfo extends AppCompatActivity {
                 filePath = "";
             }
 
-            String selectedFileName = FileUtils.getFileNameFromUri(this, uri);
+            String selectedFileName = IOFileUtils.getName(this, uri);
 
             if (isFinishing() || isDestroyed()) return;
 

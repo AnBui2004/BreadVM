@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 
@@ -30,7 +31,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
@@ -79,8 +79,8 @@ public class BranchCreator extends DialogFragment {
                     isEdit = true;
                     return;
                 } else if (config.thumbnail.isEmpty()) {
-                    FileUtils.delete(VmTree.getTempThumbnailPath(config.id));
-                    FileUtils.delete(VmTree.getThumbnailPath(config.id));
+                    IOFileUtils.delete(VmTree.getTempThumbnailPath(config.id));
+                    IOFileUtils.delete(VmTree.getThumbnailPath(config.id));
                 }
 
             RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
@@ -118,7 +118,7 @@ public class BranchCreator extends DialogFragment {
             updateThumbnailViewer(config.thumbnail);
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (config.thumbnail.isEmpty() || !FileUtils.exists(config.thumbnail)) {
+            if (config.thumbnail.isEmpty() || !IOFileUtils.exists(config.thumbnail)) {
                 thumbnailPicker.launch("image/*");
             } else {
                 DialogUtils.twoDialog(requireActivity(),
@@ -143,7 +143,7 @@ public class BranchCreator extends DialogFragment {
             config = new DataMainRoms();
 
             do config.id = IdManager.generateVmId() + IdManager.generateVmId();
-            while (FileUtils.exists(VmTree.getBranchPath(config.id)));
+            while (IOFileUtils.exists(VmTree.getBranchPath(config.id)));
 
             binding.btnCreate.setEnabled(true);
         }
@@ -216,7 +216,7 @@ public class BranchCreator extends DialogFragment {
     void save() {
         config.name = binding.edNewName.getText().toString().trim();
         if (config.thumbnail.isEmpty())
-            FileUtils.delete(VmTree.getThumbnailPath(config.id));
+            IOFileUtils.delete(VmTree.getThumbnailPath(config.id));
     }
 }
 

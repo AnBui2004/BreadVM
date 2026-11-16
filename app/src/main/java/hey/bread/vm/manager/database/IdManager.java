@@ -2,10 +2,11 @@ package hey.bread.vm.manager.database;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import java.util.Random;
 
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.TextUtils;
 
 public class IdManager {
@@ -13,7 +14,7 @@ public class IdManager {
         String result;
 
         do result = generate();
-        while (FileUtils.exists(AppConfig.vmFolder + result));
+        while (IOFileUtils.exists(AppConfig.vmFolder + result));
 
         return result;
     }

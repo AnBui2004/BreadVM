@@ -2,6 +2,8 @@ package hey.bread.sevenzip;
 
 import android.content.Context;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import java.util.Arrays;
 import java.util.Scanner;
 import java.util.regex.Matcher;
@@ -9,7 +11,6 @@ import java.util.regex.Pattern;
 
 import hey.bread.terminal.Terminal2;
 import hey.bread.vm.manager.database.IdManager;
-import hey.bread.vm.utils.FileUtils;
 
 public class SevenZip extends Terminal2 {
     public interface SevenZipCallback {
@@ -31,7 +32,7 @@ public class SevenZip extends Terminal2 {
         }
 
         String cacheDir = context.getCacheDir().getAbsolutePath() + "/7zz" + cacheId;
-        FileUtils.writeString(cacheDir, "paths.txt", pathstr);
+        IOFileUtils.writeString(cacheDir, "paths.txt", pathstr);
 
         String[] command = {
                 getNativeDir("lib7zz.so"),
@@ -91,7 +92,7 @@ public class SevenZip extends Terminal2 {
 
             @Override
             public void onFinished(String command, String log, int status) {
-                if (id != null) FileUtils.delete(context.getCacheDir().getAbsolutePath() + "/7zz" + id);
+                if (id != null) IOFileUtils.delete(context.getCacheDir().getAbsolutePath() + "/7zz" + id);
                 if (callback != null) callback.onFinished(log, status);
             }
 

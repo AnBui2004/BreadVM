@@ -2,9 +2,10 @@ package hey.bread.vm.manager;
 
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.vm.BreadVmApplication;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.sound.StreamAudio;
 
 public class VmAudioManager {
@@ -23,7 +24,7 @@ public class VmAudioManager {
         streamAudio.play();
 
         new Thread(() -> {
-            while (streamAudio.isPlaying() && FileUtils.exists(Config.getLocalQMPSocketPath(vmID))) {
+            while (streamAudio.isPlaying() && IOFileUtils.exists(Config.getLocalQMPSocketPath(vmID))) {
                 try { Thread.sleep(2000); } catch (InterruptedException ignored) { return; }
             }
 

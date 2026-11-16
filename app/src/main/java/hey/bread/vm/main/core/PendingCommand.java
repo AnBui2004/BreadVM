@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -85,7 +86,7 @@ public class PendingCommand {
                         VmFileManager.removeTemp(activity, Config.vmID);
 
                         String env = ParamGenerator.env(activity, command, "", true);
-                        FileUtils.createDirectory(AppConfig.vmFolder + Config.vmID);
+                        IOFileUtils.makeDirectory(AppConfig.vmFolder + Config.vmID);
                         activity.runOnUiThread(() -> {
                             MainStartVM.startNow(activity, "Quick run", env, Config.vmID, null, null);
                             command = "";
@@ -114,8 +115,8 @@ public class PendingCommand {
     }
 
     public static boolean addVm(String vmId, String vmConfig, String paramsNotebookConfig, boolean forceCreate) {
-        if (!FileUtils.exists(AppConfig.romsdatajson))
-            if (!FileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
+        if (!IOFileUtils.exists(AppConfig.romsdatajson))
+            if (!IOFileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
 
         if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;
 
@@ -126,13 +127,13 @@ public class PendingCommand {
         if (!forceCreate && DatabaseCenter.isItemExist(vmIdReady)) {
             if (!DatabaseCenter.edit(data)) return false;
         } else {
-            if (!FileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = IdManager.generateVmId();
+            if (!IOFileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = IdManager.generateVmId();
             if (!VmListManager.isValidId(vmIdReady)) return false;
             if (!DatabaseCenter.add(data)) return false;
 
             PendingCommand.forceCreate = true;
         }
 
-        return FileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmIdReady), paramsNotebookConfig);
+        return IOFileUtils.writeString(VmFileManager.getCreateCommandConfigFile(vmIdReady), paramsNotebookConfig);
     }
 }

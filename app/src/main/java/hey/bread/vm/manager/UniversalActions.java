@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
@@ -30,7 +31,6 @@ import hey.bread.vm.manager.database.DatabaseManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
@@ -57,11 +57,11 @@ public class UniversalActions {
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
 
-        String tempDatabaseRaw = FileUtils.read(AppConfig.romsdatajson);
+        String tempDatabaseRaw = IOFileUtils.read(AppConfig.romsdatajson);
         if (tempDatabaseRaw == null || !JSONUtils.isValidVmList(tempDatabaseRaw)) return 0;
         JsonArray arr = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
 
-        tempDatabaseRaw = FileUtils.read(VmTree.getBranchPath());
+        tempDatabaseRaw = IOFileUtils.read(VmTree.getBranchPath());
         JsonArray arrMainBranch;
         if (tempDatabaseRaw != null && JSONUtils.isValidVmList(tempDatabaseRaw)) {
             arrMainBranch = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
@@ -73,8 +73,8 @@ public class UniversalActions {
         if (vmFolders == null) return 0;
         List<String> restoredVms = new ArrayList<>();
         for (File f : vmFolders) {
-            if (VmFileManager.isHidden(f.getName()) && FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                String vmConfig = FileUtils.read(VmFileManager.getConfigFile(f.getName()));
+            if (VmFileManager.isHidden(f.getName()) && IOFileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
+                String vmConfig = IOFileUtils.read(VmFileManager.getConfigFile(f.getName()));
                 if (vmConfig != null && JSONUtils.isValidFromString(vmConfig)) {
                     if (VmFileManager.isHidden(f.getName()))
                         VmFileManager.visible(f.getName());
@@ -95,8 +95,8 @@ public class UniversalActions {
             }
         }
 
-        FileUtils.writeString(AppConfig.romsdatajson, finalvmList);
-        FileUtils.writeString(VmTree.getBranchPath(), mainBranchList);
+        IOFileUtils.writeString(AppConfig.romsdatajson, finalvmList);
+        IOFileUtils.writeString(VmTree.getBranchPath(), mainBranchList);
         return restoredVms.size();
     }
 
@@ -107,10 +107,10 @@ public class UniversalActions {
         for (File f : vmFolders) {
             if (!VmFileManager.isInUse(f.getName())) {
                 if (VmFileManager.isHidden(f.getName())) {
-                    FileUtils.delete(new File(f.getAbsolutePath()));
+                    IOFileUtils.delete(new File(f.getAbsolutePath()));
                     cleared++;
-                } else if (!FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                    FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
+                } else if (!IOFileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
+                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recyclebin);
                     cleared++;
                 }
             }
@@ -119,17 +119,17 @@ public class UniversalActions {
     }
 
     public static int moveAllBrokenToRecycleBin() {
-        if (!FileUtils.exists(AppConfig.vmFolder)) return 0;
+        if (!IOFileUtils.exists(AppConfig.vmFolder)) return 0;
         int moved = 0;
-        FileUtils.createDirectory(AppConfig.recyclebin);
-        String vmList = FileUtils.read(AppConfig.romsdatajson);
+        IOFileUtils.makeDirectory(AppConfig.recyclebin);
+        String vmList = IOFileUtils.read(AppConfig.romsdatajson);
         if (vmList != null && !vmList.isEmpty()) {
             File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
             if (vmFolders == null) return 0;
             for (File f : vmFolders) {
                 // If it is not in VM list, is not a hidden VM and the VM's config data is valid.
                 if (!vmList.contains(f.getName()) && !(VmFileManager.isHidden(f.getName()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
-                    FileUtils.moveToFolder(f.getAbsolutePath(), AppConfig.recyclebin);
+                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recyclebin);
                     moved++;
                 }
             }
@@ -253,10 +253,10 @@ public class UniversalActions {
         }
 
         if (isCompleted)
-            isCompleted = FileUtils.writeString(AppConfig.romsdatajson, rawData);
+            isCompleted = IOFileUtils.writeString(AppConfig.romsdatajson, rawData);
 
         if (isCompleted)
-            isCompleted = FileUtils.writeString(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
+            isCompleted = IOFileUtils.writeString(VmTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
 
         Config.vmID = oldVmId;
 

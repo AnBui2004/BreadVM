@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -514,7 +515,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (PendingCommand.command != null && !PendingCommand.command.isEmpty()) {
             PendingCommand.runNow(this);
-        } else if (PendingCommand.rom != null && FileUtils.exists(PendingCommand.rom)) {
+        } else if (PendingCommand.rom != null && IOFileUtils.exists(PendingCommand.rom)) {
             Intent intent = new Intent();
             intent.setClass(this, VMCreatorActivity.class);
             intent.putExtra("addromnow", "");
@@ -624,7 +625,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             } else if (id == R.id.navigation_qemu_doc) {
                 Intent intent = new Intent();
-                if (FileUtils.exists(getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html")) {
+                if (IOFileUtils.exists(getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html")) {
                     intent.putExtra("url", "file://" + getFilesDir().getPath() + "/distro/usr/local/share/doc/qemu/index.html");
                     intent.setClass(this, WebViewActivity.class);
                 } else {

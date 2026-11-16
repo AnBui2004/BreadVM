@@ -8,6 +8,7 @@ import android.os.Looper;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
@@ -29,7 +30,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
@@ -44,7 +44,7 @@ public class DatabaseCenter {
     }
 
     public static String getRaw() {
-        return FileUtils.read(AppConfig.romsdatajson);
+        return IOFileUtils.read(AppConfig.romsdatajson);
     }
 
     public boolean write(ArrayList<DataMainRoms> list) {
@@ -57,14 +57,14 @@ public class DatabaseCenter {
         long now = System.currentTimeMillis();
         item.created = now;
         item.edited = now;
-        FileUtils.writeString(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
+        IOFileUtils.writeString(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.add(AppConfig.romsdatajson, item, true) && VmTree.add(MainConfigs.currentBranch, item);
     }
 
     public static boolean edit(DataMainRoms item) {
         if (item == null || item.id == null || item.id.isEmpty()) return false;
         item.edited = System.currentTimeMillis();
-        FileUtils.writeString(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
+        IOFileUtils.writeString(VmFileManager.getConfigFile(item.id), new Gson().toJson(item));
         return DatabaseManager.set(AppConfig.romsdatajson, item, true) && VmTree.edit(MainConfigs.currentBranch, item);
     }
 
@@ -146,8 +146,8 @@ public class DatabaseCenter {
                 return -1; // When saving the file fails.
 
             VmTree.createBackup(VmTree.MAIN_BRANCH);
-            FileUtils.delete(VmTree.getBranchPath());
-            FileUtils.copyFile(AppConfig.romsdatajson, AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json");
+            IOFileUtils.delete(VmTree.getBranchPath());
+            IOFileUtils.copyFile(AppConfig.romsdatajson, AppConfig.vmTree, VmTree.MAIN_BRANCH + ".json");
             ArrayList<DataMainRoms> list = VmTree.getList();
             return list != null ? list.size() : -1;
         }
@@ -160,13 +160,13 @@ public class DatabaseCenter {
         Set<String> availableIds = new HashSet<>();
         for (File file : listBranchFiles) {
             if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
-                if (JSONUtils.isValidVmList(FileUtils.read(file.getAbsolutePath()))) {
+                if (JSONUtils.isValidVmList(IOFileUtils.read(file.getAbsolutePath()))) {
                     ArrayList<DataMainRoms> getVmList = VmTree.getList(file.getName().replace(".json", ""));
                     if (getVmList != null && !getVmList.isEmpty())
                         for (DataMainRoms vm : getVmList)
                             availableIds.add(vm.id);
                 } else {
-                    String rawData = FileUtils.read(file.getAbsolutePath());
+                    String rawData = IOFileUtils.read(file.getAbsolutePath());
                     if (rawData != null) {
                         Matcher matcher = Pattern.compile("\"vmID\"\\s*:\\s*\"(.*?)\"").matcher(rawData);
                         while (matcher.find()) {
@@ -179,7 +179,7 @@ public class DatabaseCenter {
 
         if (availableIds.isEmpty()) return -1;
 
-        if (!FileUtils.writeString(AppConfig.vmTree, finalBranch + ".json", "[]")) return -1;
+        if (!IOFileUtils.writeString(AppConfig.vmTree, finalBranch + ".json", "[]")) return -1;
 
         for (File file : listBranchFiles) {
             if (file.isFile() && file.getName().endsWith(".json") && !file.getName().equals(finalBranch + ".json")) {
@@ -201,7 +201,7 @@ public class DatabaseCenter {
 
         UniversalActions.moveAllBrokenToRecycleBin();
 
-        return JSONUtils.isValidVmList(FileUtils.read(VmTree.getBranchPath())) ? VmTree.getList(finalBranch).size() : -1;
+        return JSONUtils.isValidVmList(IOFileUtils.read(VmTree.getBranchPath())) ? VmTree.getList(finalBranch).size() : -1;
     }
 
     public static void showFixedResult(Activity activity, int result) {
@@ -219,8 +219,8 @@ public class DatabaseCenter {
         File vmFolder = new File(AppConfig.vmFolder);
         if (vmFolder.listFiles() != null && vmFolder.listFiles().length > 0)
             for (File f : vmFolder.listFiles()) {
-                if (f != null && FileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                    String rawData = FileUtils.read(VmFileManager.getConfigFile(f.getName()));
+                if (f != null && IOFileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
+                    String rawData = IOFileUtils.read(VmFileManager.getConfigFile(f.getName()));
                     if (rawData != null && JSONUtils.isValidFromString(rawData)) {
                         arr.add(JsonParser.parseString(rawData));
                         addedCount++;
@@ -228,7 +228,7 @@ public class DatabaseCenter {
                 }
             }
 
-        if (!FileUtils.writeString(AppConfig.romsdatajson, addedCount > 0 ? arr.toString() : "[]"))
+        if (!IOFileUtils.writeString(AppConfig.romsdatajson, addedCount > 0 ? arr.toString() : "[]"))
             return -1;
 
         return addedCount;

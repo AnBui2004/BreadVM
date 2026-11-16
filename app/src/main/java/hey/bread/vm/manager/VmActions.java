@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
@@ -13,7 +15,6 @@ import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
 
 import java.io.File;
@@ -39,7 +40,7 @@ public class VmActions {
                             String.valueOf(System.currentTimeMillis())
                     );
 
-                    FileUtils.copy(context, imageFile, VmFileManager.getScreenshotPng(Config.vmID));
+                    IOFileUtils.copy(context, imageFile, VmFileManager.getScreenshotPng(Config.vmID));
                 } else {
                     ImageUtils.saveBitmapToPNGFile(
                             ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, Config.vmID))),
@@ -48,7 +49,7 @@ public class VmActions {
                     );
                 }
 
-                if (FileUtils.exists(VmFileManager.getThumbnail(Config.vmID)))
+                if (IOFileUtils.exists(VmFileManager.getThumbnail(Config.vmID)))
                     MainConfigs.refreshVmIds.add(Config.vmID);
             } catch (Exception e) {
                 isSaved = false;
@@ -67,17 +68,17 @@ public class VmActions {
         if (files == null) return false;
 
         String newId = IdManager.generateVmId();
-        while (FileUtils.exists(VmFileManager.quickGetPath(newId))) {
+        while (IOFileUtils.exists(VmFileManager.quickGetPath(newId))) {
             newId = IdManager.generateVmId();
         }
 
         String newVMFolder = VmFileManager.getPath(newId);
-        if (!FileUtils.createDirectory(newVMFolder))
+        if (!IOFileUtils.makeDirectory(newVMFolder))
             return false;
 
         boolean isCopied = true;
         for (File file : files) {
-            if (!FileUtils.copyFile(file.getAbsolutePath(), newVMFolder))
+            if (!IOFileUtils.copyFile(file.getAbsolutePath(), newVMFolder))
                 isCopied = false;
         }
 
@@ -95,7 +96,7 @@ public class VmActions {
         if (DatabaseCenter.add(vmConfig)) {
             return true;
         } else {
-            FileUtils.delete(newVMFolder);
+            IOFileUtils.delete(newVMFolder);
             return false;
         }
     }

@@ -2,6 +2,7 @@ package hey.bread.vm.utils;
 
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
@@ -26,8 +27,8 @@ public class JSONUtils {
     }
 
     public static boolean isValidFromFile(String _filepath) {
-        if (FileUtils.exists(_filepath)) {
-            return isValidFromString(FileUtils.read(_filepath));
+        if (IOFileUtils.exists(_filepath)) {
+            return isValidFromString(IOFileUtils.read(_filepath));
         } else {
             return false;
         }
@@ -47,7 +48,7 @@ public class JSONUtils {
 
     public static boolean isValidVmList() {
         try {
-            String jsonRaw = FileUtils.read(AppConfig.romsdatajson);
+            String jsonRaw = IOFileUtils.read(AppConfig.romsdatajson);
             return isValidVmList(jsonRaw);
         } catch (Exception e) {
             return false;

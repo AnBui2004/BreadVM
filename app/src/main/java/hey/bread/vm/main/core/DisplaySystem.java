@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtil;
 import com.termux.app.TermuxService;
 
@@ -22,7 +23,6 @@ import hey.bread.vm.core.ShellExecutor;
 import hey.bread.vm.core.TermuxX11;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.x11.X11Activity;
@@ -50,7 +50,7 @@ public class DisplaySystem {
 
     public static void reLaunchVNC(Activity activity) {
         if (MainSettingsManager.getVmUi(activity).equals("VNC") &&
-                FileUtils.exists(Config.getLocalQMPSocketPath()) &&
+                IOFileUtils.exists(Config.getLocalQMPSocketPath()) &&
                 !activity.isFinishing() &&
                 MainVNCActivity.started)
             activity.startActivity(new Intent(activity, MainVNCActivity.class));
@@ -217,6 +217,6 @@ public class DisplaySystem {
             DialogUtils.oopsDialog(context, context.getString(R.string.x11_loader_exception_content));
         });
 
-        FileUtils.delete(TermuxService.PREFIX_PATH + "/libexec/termux-x11/loader.apk");
+        IOFileUtils.delete(TermuxService.PREFIX_PATH + "/libexec/termux-x11/loader.apk");
     }
 }

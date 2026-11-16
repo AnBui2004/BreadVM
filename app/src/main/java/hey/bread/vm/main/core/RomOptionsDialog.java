@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -75,7 +76,7 @@ public class RomOptionsDialog {
             arch.setText(vmConfig.isFolder ? activity.getString(R.string.folder) : vmConfig.arch);
 
 
-            if (!vmConfig.thumbnail.isEmpty() && FileUtils.exists(vmConfig.thumbnail)){
+            if (!vmConfig.thumbnail.isEmpty() && IOFileUtils.exists(vmConfig.thumbnail)){
                 File file = new File(vmConfig.thumbnail);
                 Glide.with(thumbnail)
                         .load(file)

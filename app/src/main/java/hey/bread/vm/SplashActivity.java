@@ -10,6 +10,8 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.crashtracker.CrashTrackerData;
@@ -108,8 +110,8 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void cleanUp() {
-        FileUtils.delete(AppConfig.vmFolder + "QuickRun");
-        FileUtils.delete(Config.getCacheDir());
+        IOFileUtils.delete(AppConfig.vmFolder + "QuickRun");
+        IOFileUtils.delete(Config.getCacheDir());
         VmFileManager.quickCleanUp(this);
         VmTree.quickCleanUp();
     }
@@ -190,7 +192,7 @@ public class SplashActivity extends AppCompatActivity {
 
                             builder.append(traceText);
 
-                            if (FileUtils.writeString(file.getAbsolutePath(), builder.toString())) {
+                            if (IOFileUtils.writeString(file.getAbsolutePath(), builder.toString())) {
                                 MainSettingsManager.setShowLastCrashLog(this, true);
                                 crashTrackerData.setLastANR(anrTimestamp);
                             }

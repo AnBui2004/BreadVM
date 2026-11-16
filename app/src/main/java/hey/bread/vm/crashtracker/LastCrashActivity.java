@@ -9,6 +9,8 @@ import android.view.View;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
@@ -16,7 +18,6 @@ import hey.bread.vm.SplashActivity;
 import hey.bread.vm.databinding.ActivityLastCrashBinding;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.Terminal2;
@@ -66,7 +67,7 @@ public class LastCrashActivity extends AppCompatActivity {
     }
 
     private void read() {
-        log = FileUtils.exists(AppConfig.lastCrashLogPath) ? FileUtils.read(AppConfig.lastCrashLogPath) : "";
+        log = IOFileUtils.exists(AppConfig.lastCrashLogPath) ? IOFileUtils.read(AppConfig.lastCrashLogPath) : "";
 
         if (log == null || log.isEmpty()) {
             binding.btnReport.setVisibility(View.GONE);
@@ -82,11 +83,11 @@ public class LastCrashActivity extends AppCompatActivity {
         progressDialog.setText(getString(R.string.sending));
         progressDialog.show();
 
-        if (FileUtils.exists(AppConfig.lastCrashLogPath)) {
+        if (IOFileUtils.exists(AppConfig.lastCrashLogPath)) {
             new Thread(() -> {
                 String fileName = getResources().getInteger(R.integer.app_version_code) + "_" + System.currentTimeMillis() + ".txt";
 
-                if (!FileUtils.copyFile(AppConfig.lastCrashLogPath, AppConfig.internalDataDirPath + "usr/tmp", fileName)) {
+                if (!IOFileUtils.copyFile(AppConfig.lastCrashLogPath, AppConfig.internalDataDirPath + "usr/tmp", fileName)) {
                     runOnUiThread(() -> {
                         progressDialog.dismiss();
                         DialogUtils.oopsDialog(LastCrashActivity.this, getString(R.string.send_the_report_failed_content));

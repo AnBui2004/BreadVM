@@ -19,6 +19,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
@@ -98,7 +100,7 @@ public class VmControllerDialog extends DialogFragment {
                 return;
             }
 
-            long audioFileSize = FileUtils.getSize(VmFileManager.findAudioRaw(requireContext(), Config.vmID));
+            long audioFileSize = IOFileUtils.getSize(VmFileManager.findAudioRaw(requireContext(), Config.vmID));
 
             isGotInfo.set(true);
             new Handler(Looper.getMainLooper()).post(() -> {

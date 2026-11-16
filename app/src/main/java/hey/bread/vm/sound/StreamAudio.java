@@ -7,7 +7,7 @@ import android.media.AudioFormat;
 import android.media.AudioTrack;
 import android.util.Log;
 
-import hey.bread.vm.utils.FileUtils;
+import com.anbui.elephant.utils.IOFileUtils;
 
 import java.io.RandomAccessFile;
 
@@ -105,7 +105,7 @@ public class StreamAudio {
         new Thread(() -> {
             Log.d(TAG, "Play: " + filePath);
 
-            while (isPlay && !FileUtils.exists(filePath)) {
+            while (isPlay && !IOFileUtils.exists(filePath)) {
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e) {

@@ -14,6 +14,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -140,7 +141,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri == null) return;
 
-                String fileName = FileUtils.getFileNameFromUri(requireActivity(), uri);
+                String fileName = IOFileUtils.getName(requireActivity(), uri);
                 if (fileName != null && !fileName.isEmpty() && !FormatManager.isOpticalFileFormat(fileName)) {
                     DialogUtils.twoDialog(requireActivity(), getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_optical_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.album_24px, true,
                             () -> handleFile(uri), null, null);
@@ -155,7 +156,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri == null) return;
 
-                String fileName = FileUtils.getFileNameFromUri(requireActivity(), uri);
+                String fileName = IOFileUtils.getName(requireActivity(), uri);
                 if (fileName != null && !fileName.isEmpty() && !FormatManager.isFloppyFileFormat(fileName)) {
                     DialogUtils.twoDialog(requireActivity(), getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_floppy_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.save_24px, true,
                             () -> handleFile(uri), null, null);
@@ -285,7 +286,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                 try {
                     if (!isAdded()) return;
 
-                    String _filename = FileUtils.getFileNameFromUri(requireActivity(), _content_describer);
+                    String _filename = IOFileUtils.getName(requireActivity(), _content_describer);
                     if (_filename == null || _filename.isEmpty()) {
                         _filename = String.valueOf(System.currentTimeMillis());
                     }
@@ -299,7 +300,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     requireActivity().runOnUiThread(() -> {
                         if (requireActivity().isFinishing() || requireActivity().isDestroyed()) {
                             if (!vmId.isEmpty())
-                                FileUtils.delete(new File(VmFileManager.getPath(vmId, final_filename)));
+                                IOFileUtils.delete(new File(VmFileManager.getPath(vmId, final_filename)));
                             return;
                         }
 

@@ -26,6 +26,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.utils.FileUtils;
@@ -266,14 +268,14 @@ public class DataExplorerActivity extends AppCompatActivity {
         // Add the EditText to the dialog
         builder.setView(input);
 
-        input.setText(FileUtils.read(location));
+        input.setText(IOFileUtils.read(location));
 
         // Set a positive button and handle the button click event
         builder.setPositiveButton("SAVE", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 String text = input.getText().toString();
-                FileUtils.writeString(location, text);
+                IOFileUtils.writeString(location, text);
             }
         });
 

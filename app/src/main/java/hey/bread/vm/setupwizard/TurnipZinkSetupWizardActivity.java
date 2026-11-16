@@ -12,13 +12,13 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityTurnipZinkSetupWizardBinding;
 import hey.bread.vm.utils.DeviceUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.GpuHelper;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.UIUtils;
@@ -97,7 +97,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
             return;
         }
 
-        if (FileUtils.exists(AppConfig.internalDataDirPath + "/distro/usr/lib/dri/zink_dri.so")) {
+        if (IOFileUtils.exists(AppConfig.internalDataDirPath + "/distro/usr/lib/dri/zink_dri.so")) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> uiControllder(STEP_INSTALLED), 1000);
             return;
         }
@@ -169,7 +169,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
 
                 runOnUiThread(() -> {
-                    if (log.contains(COMPLETED_MARK) && FileUtils.exists(AppConfig.internalDataDirPath + "/distro/usr/lib/dri/zink_dri.so")) {
+                    if (log.contains(COMPLETED_MARK) && IOFileUtils.exists(AppConfig.internalDataDirPath + "/distro/usr/lib/dri/zink_dri.so")) {
                         uiControllder(STEP_INSTALLED);
                     } else {
                         logs = log;

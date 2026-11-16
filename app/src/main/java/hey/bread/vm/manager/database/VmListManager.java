@@ -1,11 +1,11 @@
 package hey.bread.vm.manager.database;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
@@ -19,7 +19,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (!FileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (!IOFileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }
@@ -32,7 +32,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (FileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (IOFileUtils.exists(Config.getLocalVNCSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }
@@ -45,7 +45,7 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (FileUtils.exists(Config.getLocalQMPSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            if (IOFileUtils.exists(Config.getLocalQMPSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
                 list.add(listVm.get(i));
             }
         }
@@ -79,7 +79,7 @@ public class VmListManager {
 
     public static boolean isValid(String filePath) {
         try {
-            ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(FileUtils.read(filePath), new TypeToken<ArrayList<HashMap<String, Object>>>() {
+            ArrayList<HashMap<String, Object>> vmList = new Gson().fromJson(IOFileUtils.read(filePath), new TypeToken<ArrayList<HashMap<String, Object>>>() {
             }.getType());
 
             return vmList != null;

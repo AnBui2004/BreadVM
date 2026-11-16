@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.MainSettingsManager;
@@ -222,9 +223,9 @@ public class SetupWizard2Activity extends AppCompatActivity {
                 ProcessManager.killAllQemu(this);
                 MainService.stopService();
                 if (ACTION == ACTION_CORE_SYSTEM_UPDATE) {
-                    FileUtils.delete(getFilesDir().getAbsolutePath() + "/data");
-                    FileUtils.delete(getFilesDir().getAbsolutePath() + "/distro");
-                    FileUtils.delete(getFilesDir().getAbsolutePath() + "/usr");
+                    IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/data");
+                    IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/distro");
+                    IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/usr");
                 }
                 runOnUiThread(this::extractSystemFiles);
             }).start();
@@ -518,8 +519,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
                                 " echo \"Just a sec...\";" +
                                 " mkdir -p ~/.vnc && echo -e \"555555\\n555555\" | vncpasswd -f > ~/.vnc/passwd && chmod 0600 ~/.vnc/passwd;";
                     } else {
-                        if (FileUtils.exists(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz"))
-                            FileUtils.delete(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz");
+                        if (IOFileUtils.exists(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz"))
+                            IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/distro/root/setup.tar.gz");
 
                         cmd +=  " echo \"Downloading Qemu...\";" +
                                 downloadBootstrapsCommand + ";" +
@@ -546,7 +547,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                 cmd += " echo \"Installation successful! xssFjnj58Id\"";
 
                 if (AppConfig.basefiledir.contains("/.qemu"))
-                    FileUtils.delete(AppConfig.basefiledir);
+                    IOFileUtils.delete(AppConfig.basefiledir);
 
                 execute(cmd);
             });
@@ -559,7 +560,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
     void handleBootStrapFile(Uri uri) {
         if (uri != null) {
             String abi = Build.SUPPORTED_ABIS[0];
-            if (FileUtils.getFileNameFromUri(this, uri).endsWith(abi + ".tar.gz")) {
+            if (IOFileUtils.getName(this, uri).endsWith(abi + ".tar.gz")) {
                 DialogUtils.twoDialog(this,
                         getString(R.string.warning),
                         getResources().getString(R.string.install_custom_bootstrap_warning_content),
@@ -572,7 +573,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                             uiController(STEP_INSTALLING_PACKAGES);
                             new Thread(() -> {
                                 try {
-                                    FileUtils.copy(this, uri, tarPath);
+                                    IOFileUtils.copy(this, uri, tarPath);
                                     runOnUiThread(() -> {
                                         isCustomSetupMode = true;
                                         startSetup();

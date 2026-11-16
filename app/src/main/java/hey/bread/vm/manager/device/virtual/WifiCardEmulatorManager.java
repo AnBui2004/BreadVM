@@ -2,10 +2,11 @@ package hey.bread.vm.manager.device.virtual;
 
 import android.content.Context;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.terminal.Terminal2;
 
 import java.io.File;
@@ -21,9 +22,9 @@ public class WifiCardEmulatorManager {
         try {
             String wifiAsl = SetupFeatureCore.readTextFromAssets(context, "asl/wifi.asl");
 
-            FileUtils.writeString(vmTemp.getAbsolutePath(), "wifi.asl", wifiAsl);
+            IOFileUtils.writeString(vmTemp.getAbsolutePath(), "wifi.asl", wifiAsl);
 
-            if (FileUtils.exists(VmFileManager.getTempPath(context, vmId, "wifi.asl"))) {
+            if (IOFileUtils.exists(VmFileManager.getTempPath(context, vmId, "wifi.asl"))) {
                 String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl wifi.asl && echo Compiled");
                 //Log.d(TAG, respond);
                 return respond.contains("Compiled");

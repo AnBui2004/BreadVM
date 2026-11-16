@@ -3,6 +3,8 @@ package hey.bread.vm.manager;
 import android.content.Context;
 import android.util.Log;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.utils.FileUtils;
@@ -34,12 +36,12 @@ public class VmFileManager {
     public static final String OPTICAL_DISC_1 = "OpticalDisc1.iso";
 
     public static boolean isHidden(String vmId) {
-        return FileUtils.exists(quickGetPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId)) && !FileUtils.exists(quickGetPath(vmId.startsWith(HIDE_VM_SUFFIX) ? vmId.substring(1) : vmId));
+        return IOFileUtils.exists(quickGetPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId)) && !IOFileUtils.exists(quickGetPath(vmId.startsWith(HIDE_VM_SUFFIX) ? vmId.substring(1) : vmId));
     }
 
     public static boolean hide(String vmId) {
-        if (vmId.startsWith(HIDE_VM_SUFFIX)) return FileUtils.exists(quickGetPath(vmId));
-        return FileUtils.rename(getPath(vmId), HIDE_VM_SUFFIX + vmId);
+        if (vmId.startsWith(HIDE_VM_SUFFIX)) return IOFileUtils.exists(quickGetPath(vmId));
+        return IOFileUtils.rename(getPath(vmId), HIDE_VM_SUFFIX + vmId);
     }
 
     public static String replaceToHide(String vmId, String content) {
@@ -55,24 +57,24 @@ public class VmFileManager {
     }
 
     public static boolean visible(String vmId) {
-        return FileUtils.rename(getPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId), vmId);
+        return IOFileUtils.rename(getPath((vmId.startsWith(HIDE_VM_SUFFIX) ? "" : HIDE_VM_SUFFIX) + vmId), vmId);
     }
 
     public static boolean mark(String filePath, String mark) {
         String fileName = new File (filePath).getName();
         String parent = new File (filePath).getParent();
-        return FileUtils.move(filePath, new File(parent, mark + fileName).getAbsolutePath());
+        return IOFileUtils.move(filePath, new File(parent, mark + fileName).getAbsolutePath());
     }
 
     public static boolean unMark(String filePath, String mark) {
         String fileName = new File (filePath).getName().substring(mark.length());
         String parent = new File (filePath).getParent();
-        return FileUtils.move(filePath, new File(parent, fileName).getAbsolutePath());
+        return IOFileUtils.move(filePath, new File(parent, fileName).getAbsolutePath());
     }
 
     public static void unMarkAll(String vmId, String mark) {
         ArrayList<String> fileList = new ArrayList<>();
-        FileUtils.getAListOfAllFilesAndFoldersInADirectory(quickGetPath(vmId), fileList);
+        IOFileUtils.getList(quickGetPath(vmId), fileList);
         for (int position = 0; position < fileList.size(); position++) {
             if (new File(fileList.get(position)).getName().startsWith(mark))
                 unMark(fileList.get(position), mark);
@@ -81,20 +83,20 @@ public class VmFileManager {
 
     public static void removeAllMarkFiles(String vmId, String mark) {
         ArrayList<String> fileList = new ArrayList<>();
-        FileUtils.getAListOfAllFilesAndFoldersInADirectory(quickGetPath(vmId), fileList);
+        IOFileUtils.getList(quickGetPath(vmId), fileList);
         for (int position = 0; position < fileList.size(); position++) {
             if (new File(fileList.get(position)).getName().startsWith(mark))
-                FileUtils.delete(fileList.get(position));
+                IOFileUtils.delete(fileList.get(position));
         }
     }
 
     public static void quickCleanUp(Context context) {
         ArrayList<String> fileList = new ArrayList<>();
-        FileUtils.getAListOfAllFilesAndFoldersInADirectory(AppConfig.vmFolder, fileList);
+        IOFileUtils.getList(AppConfig.vmFolder, fileList);
         for (int position = 0; position < fileList.size(); position++) {
-            if (FileUtils.isEmpty(fileList.get(position))
+            if (IOFileUtils.isEmpty(fileList.get(position))
                     || new File(fileList.get(position)).getName().startsWith("quick_run_"))
-                FileUtils.delete(fileList.get(position));
+                IOFileUtils.delete(fileList.get(position));
         }
 
         removeTemp(context, "");
@@ -106,9 +108,9 @@ public class VmFileManager {
 
     public static boolean isInUse(String vmId, String listRaw) {
         String path = quickGetPath(vmId);
-        if (!FileUtils.exists(path)) return false;
+        if (!IOFileUtils.exists(path)) return false;
         if (listRaw.contains(path)) return true;
-        return !FileUtils.isEmpty(path);
+        return !IOFileUtils.isEmpty(path);
     }
 
     public static String getPath(String vmId, String childFilePath) {
@@ -117,7 +119,7 @@ public class VmFileManager {
 
     public static String getPath(String vmId) {
         String path = new File(AppConfig.vmFolder, vmId).getAbsolutePath();
-        FileUtils.createDirectory(path);
+        IOFileUtils.makeDirectory(path);
         return path + "/";
     }
 
@@ -140,7 +142,7 @@ public class VmFileManager {
 
     public static boolean delete(Context context, String vmId) {
         VmFileManager.removeTemp(context, vmId);
-        return FileUtils.delete(getPath(vmId));
+        return IOFileUtils.delete(getPath(vmId));
     }
 
     public static boolean markPendingDelete(String filePath) {
@@ -184,7 +186,7 @@ public class VmFileManager {
         String cachePath = externalCacheDir != null ? externalCacheDir.getAbsolutePath() : context.getCacheDir().getAbsolutePath();
 
         String path = new File(cachePath, "temp/" + vmId).getAbsolutePath();
-        FileUtils.createDirectory(path);
+        IOFileUtils.makeDirectory(path);
         return path + "/";
     }
 
@@ -194,25 +196,25 @@ public class VmFileManager {
 
     public static String getInternalTempPath(Context context, String vmId) {
         String path = new File(context.getCacheDir().getAbsolutePath(), "temp/" + vmId).getAbsolutePath();
-        FileUtils.createDirectory(path);
+        IOFileUtils.makeDirectory(path);
         return path + "/";
     }
 
     public static boolean removeTemp(Context context, String vmId, String childFilePath) {
-        return FileUtils.delete(new File(getTempPath(context, vmId, childFilePath))) ||
-                FileUtils.delete(new File(getInternalTempPath(context, vmId, childFilePath)));
+        return IOFileUtils.delete(new File(getTempPath(context, vmId, childFilePath))) ||
+                IOFileUtils.delete(new File(getInternalTempPath(context, vmId, childFilePath)));
     }
 
     public static boolean removeTemp(Context context, String vmId) {
-        return FileUtils.delete(getTempPath(context, vmId));
+        return IOFileUtils.delete(getTempPath(context, vmId));
     }
 
     public static boolean isConfigFileExists(String vmId) {
-        return FileUtils.exists(getConfigFile(vmId));
+        return IOFileUtils.exists(getConfigFile(vmId));
     }
 
     public static String getConfigFile(String vmId) {
-        if (!FileUtils.exists(VmFileManager.getPath(vmId, CONFIG_FILE_NAME)) && FileUtils.exists(getOldConfigFile(vmId)))
+        if (!IOFileUtils.exists(VmFileManager.getPath(vmId, CONFIG_FILE_NAME)) && IOFileUtils.exists(getOldConfigFile(vmId)))
             return getOldConfigFile(vmId); // It is used for backward compatibility.
 
         return VmFileManager.getPath(vmId, CONFIG_FILE_NAME);
@@ -241,7 +243,7 @@ public class VmFileManager {
     // Find the location of the ppm file if getExternalCacheDir() is null.
     public static String findScreenshotPpm(Context context, String vmId) {
         String ppmFilePath = VmFileManager.getInternalTempPath(context, vmId, SCREENSHOT_PPM_FILE_NAME);
-        if (FileUtils.exists(ppmFilePath)) return ppmFilePath;
+        if (IOFileUtils.exists(ppmFilePath)) return ppmFilePath;
         return VmFileManager.getScreenshotPpm(context, vmId);
     }
 
@@ -250,7 +252,7 @@ public class VmFileManager {
     }
 
     public static boolean isScreenshotPngExists(String vmId) {
-        return FileUtils.exists(getScreenshotPng(vmId));
+        return IOFileUtils.exists(getScreenshotPng(vmId));
     }
 
     public static String getScreenshotPng(String vmId) {
@@ -264,7 +266,7 @@ public class VmFileManager {
     // Find the location of the audio file if getExternalCacheDir() is null.
     public static String findAudioRaw(Context context, String vmId) {
         String audioFilePath = VmFileManager.getInternalTempPath(context, vmId, AUDIO_STREAM_FILE_NAME);
-        if (FileUtils.exists(audioFilePath)) return audioFilePath;
+        if (IOFileUtils.exists(audioFilePath)) return audioFilePath;
         return VmFileManager.getAudioRaw(context, vmId);
     }
 
@@ -275,7 +277,7 @@ public class VmFileManager {
     // Find the location of the aml file if getExternalCacheDir() is null.
     public static String findCompiledBatteryAcpi(Context context, String vmId) {
         String amlFilePath = VmFileManager.getInternalTempPath(context, vmId, COMPILED_BATERRY_ACPI_FILE_NAME);
-        if (FileUtils.exists(amlFilePath)) return amlFilePath;
+        if (IOFileUtils.exists(amlFilePath)) return amlFilePath;
         return VmFileManager.getCompiledBatteryAcpi(context, vmId);
     }
 
@@ -286,7 +288,7 @@ public class VmFileManager {
     // Find the location of the aml file if getExternalCacheDir() is null.
     public static String findCompiledWifiCardAcpi(Context context, String vmId) {
         String amlFilePath = VmFileManager.getInternalTempPath(context, vmId, COMPILED_WIFI_CARD_ACPI_FILE_NAME);
-        if (FileUtils.exists(amlFilePath)) return amlFilePath;
+        if (IOFileUtils.exists(amlFilePath)) return amlFilePath;
         return VmFileManager.getCompiledWifiCardAcpi(context, vmId);
     }
 
@@ -295,7 +297,7 @@ public class VmFileManager {
     }
 
     public static boolean isSnapshotShExists(String vmId) {
-        return FileUtils.exists(getSnapshotSh(vmId));
+        return IOFileUtils.exists(getSnapshotSh(vmId));
     }
 
     public static String getSnapshotSh(String vmId) {
@@ -303,7 +305,7 @@ public class VmFileManager {
     }
 
     public static boolean isSnapshotBinExists(String vmId) {
-        return FileUtils.exists(getSnapshotBin(vmId));
+        return IOFileUtils.exists(getSnapshotBin(vmId));
     }
 
     public static String getSnapshotBin(String vmId) {
@@ -315,7 +317,7 @@ public class VmFileManager {
     }
 
     public static boolean isCreateCommandConfigFileExists(String vmId) {
-        return FileUtils.exists(getCreateCommandConfigFile(vmId));
+        return IOFileUtils.exists(getCreateCommandConfigFile(vmId));
     }
 
     public static String getCreateCommandConfigFile(String vmId) {

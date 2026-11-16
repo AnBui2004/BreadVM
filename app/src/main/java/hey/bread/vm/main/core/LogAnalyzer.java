@@ -5,6 +5,8 @@ import android.content.Intent;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
@@ -12,7 +14,6 @@ import hey.bread.vm.SplashActivity;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.settings.X11DisplaySettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 
 public class LogAnalyzer {
     public static boolean isStopedWithError = false;
@@ -33,9 +34,9 @@ public class LogAnalyzer {
             DialogUtils.twoDialog(_activity, _activity.getResources().getString(R.string.problem_has_been_detected), _activity.getResources().getString(R.string.error_PROOT_IS_MISSING_0), _activity.getString(R.string.continuetext), _activity.getString(R.string.cancel), true, R.drawable.build_24px, true,
                     () -> {
                         MainActivity.isActivate = false;
-                        FileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/data");
-                        FileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/distro");
-                        FileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/usr");
+                        IOFileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/data");
+                        IOFileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/distro");
+                        IOFileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/usr");
                         Intent intent = new Intent();
                         intent.setClass(_activity, SplashActivity.class);
                         _activity.startActivity(intent);

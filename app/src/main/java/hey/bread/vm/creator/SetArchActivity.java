@@ -12,6 +12,8 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivitySetArchBinding;
@@ -75,7 +77,7 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
                     ClipData clipData = event.getClipData();
                     if (clipData != null && clipData.getItemCount() > 0) {
                         Uri uri = clipData.getItemAt(0).getUri();
-                        String filePath = FileUtils.getFilePathFromUri(getApplicationContext(), uri);
+                        String filePath = IOFileUtils.getPath(getApplicationContext(), uri);
 
                         new Thread (() -> {
                             if (filePath == null) FileUtils.getPath(this, uri);

@@ -4,6 +4,7 @@ import static hey.bread.vm.manager.database.DatabaseManager.NO_POSITION;
 
 import android.content.Context;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 
 import java.io.File;
@@ -16,7 +17,6 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.utils.FileUtils;
 
 public class VmTree {
     public static final String TAG = "VmTree";
@@ -105,8 +105,8 @@ public class VmTree {
             }
         }
 
-        FileUtils.delete(getBranchPath(folderId));
-        FileUtils.delete(getThumbnailPath(folderId));
+        IOFileUtils.delete(getBranchPath(folderId));
+        IOFileUtils.delete(getThumbnailPath(folderId));
         return delete(branch, folderId);
     }
 
@@ -261,7 +261,7 @@ public class VmTree {
 
         list.add(newPosition, item);
 
-        return FileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+        return IOFileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
 
     public static boolean moveDown(Context context, String branch, String vmId) {
@@ -295,20 +295,20 @@ public class VmTree {
 
         list.add(newPosition, item);
 
-        return FileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
+        return IOFileUtils.writeString(AppConfig.vmTree, branch + ".json", new Gson().toJson(list));
     }
 
     public static boolean saveThumbnail(String branch) {
-        return FileUtils.move(getTempThumbnailPath(branch), getThumbnailPath(branch));
+        return IOFileUtils.move(getTempThumbnailPath(branch), getThumbnailPath(branch));
     }
 
     public static String getThumbnailPath(String branch) {
-        FileUtils.createDirectory(AppConfig.vmTreeThumbnail);
+        IOFileUtils.makeDirectory(AppConfig.vmTreeThumbnail);
         return AppConfig.vmTreeThumbnail + branch + ".png";
     }
 
     public static String getTempThumbnailPath(String branch) {
-        FileUtils.createDirectory(AppConfig.vmTreeThumbnail);
+        IOFileUtils.makeDirectory(AppConfig.vmTreeThumbnail);
         return AppConfig.vmTreeThumbnail + TEMP_SUFFIX + branch + ".png";
     }
 
@@ -323,8 +323,8 @@ public class VmTree {
     }
 
     public static boolean createBackup(String branch) {
-        FileUtils.createDirectory(AppConfig.vmTreeBackup);
-        return FileUtils.copyFile(getBranchPath(branch), AppConfig.vmTreeBackup);
+        IOFileUtils.makeDirectory(AppConfig.vmTreeBackup);
+        return IOFileUtils.copyFile(getBranchPath(branch), AppConfig.vmTreeBackup);
     }
 
     public static int getDefaultThumbnail(String name) {

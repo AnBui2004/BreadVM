@@ -2,16 +2,16 @@ package hey.bread.vm.file;
 
 import androidx.annotation.NonNull;
 
-import java.util.ArrayList;
+import com.anbui.elephant.utils.IOFileUtils;
 
-import hey.bread.vm.utils.FileUtils;
+import java.util.ArrayList;
 
 public class FileFinder {
     public static String quickFindDisk(@NonNull String _foderpath) {
         if (!_foderpath.isEmpty()) {
             int _startRepeat = 0;
             ArrayList<String> _filelist = new ArrayList<>();
-            FileUtils.getAListOfAllFilesAndFoldersInADirectory(_foderpath, _filelist);
+            IOFileUtils.getList(_foderpath, _filelist);
             if (!_filelist.isEmpty()) {
                 for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                     if (_startRepeat < _filelist.size()) {
@@ -30,7 +30,7 @@ public class FileFinder {
         if (!_foderpath.isEmpty()) {
             int _startRepeat = 0;
             ArrayList<String> _filelist = new ArrayList<>();
-            FileUtils.getAListOfAllFilesAndFoldersInADirectory(_foderpath, _filelist);
+            IOFileUtils.getList(_foderpath, _filelist);
             if (!_filelist.isEmpty()) {
                 for (int _repeat = 0; _repeat < _filelist.size(); _repeat++) {
                     if (_startRepeat < _filelist.size()) {

@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.signature.ObjectKey;
@@ -21,7 +22,6 @@ import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
 
@@ -59,7 +59,7 @@ public class StartVmDialog {
         if (thumbnailFile != null) {
             ImageView ivThumbnail = progressView.findViewById(R.id.iv_thumbnail);
 
-            if (!thumbnailFile.isEmpty() && FileUtils.exists(thumbnailFile)) {
+            if (!thumbnailFile.isEmpty() && IOFileUtils.exists(thumbnailFile)) {
                 File file = new File(thumbnailFile);
                 Glide.with(activity.getApplicationContext())
                         .load(file)
@@ -110,7 +110,7 @@ public class StartVmDialog {
                         QmpSender.shutdown();
 
                         if (!isVmRuning || LogAnalyzer.isStopedWithError || triedCount >= MAX_TRY) {
-                            if (triedCount < MAX_TRY) FileUtils.delete(Config.getLocalQMPSocketPath(vmId));
+                            if (triedCount < MAX_TRY) IOFileUtils.delete(Config.getLocalQMPSocketPath(vmId));
 
                             new Handler(Looper.getMainLooper()).post(() -> {
                                 isShuttingDown = false;

@@ -4,8 +4,10 @@ import android.content.pm.PackageInfo;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
+
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.BreadVmApplication;
-import hey.bread.vm.utils.FileUtils;
 
 import dalvik.system.PathClassLoader;
 import java.io.File;
@@ -21,7 +23,7 @@ public class TermuxX11 {
         if (xkbConfigRoot.exists()) {
             Os.setenv("XKB_CONFIG_ROOT", xkbConfigRoot.getAbsolutePath(), true);
             File tmpDir = new File(BreadVmApplication.getContext().getFilesDir().getAbsolutePath() + "/usr/tmp");
-            FileUtils.delete(tmpDir.getAbsolutePath());
+            IOFileUtils.delete(tmpDir.getAbsolutePath());
             tmpDir.mkdirs();
             Os.setenv("TMPDIR", tmpDir.toString(), true);
             try {

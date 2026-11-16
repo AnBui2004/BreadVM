@@ -13,8 +13,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.sevenzip.SevenZip;
-import hey.bread.terminal.Terminal2;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogImportBinding;
 import hey.bread.vm.manager.VmFileManager;
@@ -177,7 +178,7 @@ public class ImExporter extends DialogFragment {
                     finalPath = FileUtils.getPath(requireActivity(), fileUri);
                 } catch (Exception ignored) { }
 
-                if (finalPath != null && FileUtils.exists(finalPath)) {
+                if (finalPath != null && IOFileUtils.exists(finalPath)) {
                     fileSource = finalPath;
                     new Handler(Looper.getMainLooper()).post(this::processImport);
                     return;
@@ -443,13 +444,13 @@ public class ImExporter extends DialogFragment {
 
     public void processCancel() {
         if (mode == IMPORT_MODE) {
-            FileUtils.delete(VmFileManager.quickGetPath(vmId));
+            IOFileUtils.delete(VmFileManager.quickGetPath(vmId));
         } else {
             if (fileDestination != null) {
                 if (fileDestination instanceof Uri uri) {
-                    FileUtils.delete(activity, uri);
+                    IOFileUtils.delete(activity, uri);
                 } else {
-                    FileUtils.delete(fileDestination.toString());
+                    IOFileUtils.delete(fileDestination.toString());
                 }
             }
         }

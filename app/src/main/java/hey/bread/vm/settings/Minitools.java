@@ -20,6 +20,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
@@ -198,7 +199,7 @@ public class Minitools extends AppCompatActivity {
                         R.drawable.cleaning_services_24px,
                         true,
                         () -> {
-                            FileUtils.createDirectory(AppConfig.recyclebin);
+                            IOFileUtils.makeDirectory(AppConfig.recyclebin);
                             if (MainSettingsManager.getBuiltInFilePicker(this)) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 filePickerDialog.setHomeName(getString(R.string.app_name));
@@ -242,14 +243,14 @@ public class Minitools extends AppCompatActivity {
         new Thread(() -> {
             ProcessManager.killAllQemu(this);
             MainService.stopService();
-            FileUtils.delete(new File(AppConfig.vmFolder));
-            FileUtils.delete(new File(AppConfig.recyclebin));
-            FileUtils.delete(new File(AppConfig.vmTree));
-            FileUtils.delete(new File(AppConfig.romsdatajson));
+            IOFileUtils.delete(new File(AppConfig.vmFolder));
+            IOFileUtils.delete(new File(AppConfig.recyclebin));
+            IOFileUtils.delete(new File(AppConfig.vmTree));
+            IOFileUtils.delete(new File(AppConfig.romsdatajson));
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            FileUtils.writeString(AppConfig.romsdatajson, "[]");
-            FileUtils.writeString(VmTree.getBranchPath(), "[]");
+            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
+            IOFileUtils.writeString(VmTree.getBranchPath(), "[]");
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();
@@ -269,10 +270,10 @@ public class Minitools extends AppCompatActivity {
         new Thread(() -> {
             ProcessManager.killAllQemu(this);
             MainService.stopService();
-            FileUtils.delete(new File(AppConfig.maindirpath));
+            IOFileUtils.delete(new File(AppConfig.maindirpath));
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            FileUtils.writeString(AppConfig.romsdatajson, "[]");
+            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
 
            runOnUiThread(() -> {
                 progressDialog.dismiss();
@@ -295,9 +296,9 @@ public class Minitools extends AppCompatActivity {
             AppConfig.needreinstallsystem = true;
             ProcessManager.killAllQemu(this);
             MainService.stopService();
-            FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/data"));
-            FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/distro"));
-            FileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/usr"));
+            IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/data"));
+            IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/distro"));
+            IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/usr"));
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();

@@ -9,13 +9,14 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.NotificationUtils;
 
 import java.io.File;
@@ -23,7 +24,7 @@ import java.io.File;
 public class ToolsManager {
     public static void mount3dfxWrappers(Activity activity) {
         new Thread(() -> {
-            if (!FileUtils.exists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
+            if (!IOFileUtils.exists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
                 SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.basefiledir + "3dfx-wrappers-i686.iso");
 
             activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "3dfx-wrappers-i686.iso", ""));
@@ -32,8 +33,8 @@ public class ToolsManager {
 
     public static void mountVirtIOWin(Activity activity) {
         new Thread(() -> {
-            if (!FileUtils.exists(AppConfig.basefiledir + "virtio-win.iso")) {
-                FileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
+            if (!IOFileUtils.exists(AppConfig.basefiledir + "virtio-win.iso")) {
+                IOFileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
                 activity.runOnUiThread(() -> DialogUtils.twoDialog(
                         activity,
                         activity.getString(R.string.download_required),
@@ -76,7 +77,7 @@ public class ToolsManager {
                                 @Override
                                 public void onResult(boolean success, String path, Throwable error) {
                                     if (success) {
-                                        FileUtils.move(AppConfig.basefiledir + "virtio-win.bin", AppConfig.basefiledir + "virtio-win.iso");
+                                        IOFileUtils.move(AppConfig.basefiledir + "virtio-win.bin", AppConfig.basefiledir + "virtio-win.iso");
 
                                         if (DialogUtils.isAllowShow(activity)) {
                                             NotificationUtils.recall(activity, notificationId);
@@ -105,7 +106,7 @@ public class ToolsManager {
                                             manager.notify(notificationId, builder.build());
                                         }
                                     } else {
-                                        FileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
+                                        IOFileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
 
                                         if (DialogUtils.isAllowShow(activity)) {
                                             activity.runOnUiThread(() -> DialogUtils.oopsDialog(activity, activity.getString(R.string.download_failed_note)));

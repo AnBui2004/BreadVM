@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 
@@ -31,7 +32,6 @@ import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
 import java.util.List;
@@ -131,7 +131,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
-        if (!current.thumbnail.isEmpty() && FileUtils.exists(current.thumbnail)){
+        if (!current.thumbnail.isEmpty() && IOFileUtils.exists(current.thumbnail)){
             File file = new File(current.thumbnail);
             Glide.with(myHolder.ivIcon)
                     .load(file)

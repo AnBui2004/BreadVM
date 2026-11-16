@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.verify.AnBuiVerifier;
 import com.anbui.elephant.verify.ParamNotebookVerifier;
 
@@ -19,7 +20,6 @@ import java.util.Objects;
 
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.core.PendingCommand;
-import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.TextUtils;
@@ -64,7 +64,7 @@ public class CqcmActivity extends AppCompatActivity {
                 return;
             }
 
-            if (FileUtils.exists(Objects.requireNonNull(getIntent().getStringExtra("rom")))) {
+            if (IOFileUtils.exists(Objects.requireNonNull(getIntent().getStringExtra("rom")))) {
                 PendingCommand.rom = getIntent().getStringExtra("rom");
                 openMainActivity();
             } else {
@@ -89,8 +89,8 @@ public class CqcmActivity extends AppCompatActivity {
     }
 
     private void startAdd() {
-        if (!FileUtils.exists(AppConfig.romsdatajson)) {
-            FileUtils.writeString(AppConfig.romsdatajson, "[]");
+        if (!IOFileUtils.exists(AppConfig.romsdatajson)) {
+            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
         }
 
         if (JSONUtils.isValidFromFile(AppConfig.romsdatajson)) {

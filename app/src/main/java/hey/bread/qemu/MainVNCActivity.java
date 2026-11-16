@@ -54,6 +54,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
 
+import com.anbui.elephant.utils.IOFileUtils;
+
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityVncBinding;
@@ -987,7 +989,7 @@ public class MainVNCActivity extends VncCanvasActivity {
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Future<Boolean> future = executor.submit(() ->
-                FileUtils.exists(Config.getLocalQMPSocketPath())
+                IOFileUtils.exists(Config.getLocalQMPSocketPath())
         );
 
         new Thread(() -> {
