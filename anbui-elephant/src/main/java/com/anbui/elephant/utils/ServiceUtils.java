@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.utils;
 
 import android.app.ActivityManager;
 import android.content.Context;

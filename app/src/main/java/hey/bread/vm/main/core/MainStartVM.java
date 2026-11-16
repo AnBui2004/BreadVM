@@ -14,6 +14,7 @@ import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.NetworkUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.ServiceUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -38,7 +39,6 @@ import hey.bread.vm.settings.ExternalVNCSettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PermissionUtils;
-import hey.bread.vm.utils.ServiceUtils;
 import hey.bread.vm.utils.TextUtils;
 
 import java.io.File;
