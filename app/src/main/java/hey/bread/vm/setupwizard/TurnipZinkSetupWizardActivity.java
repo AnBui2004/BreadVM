@@ -14,12 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.hardware.GpuUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityTurnipZinkSetupWizardBinding;
-import hey.bread.vm.utils.GpuHelper;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.Terminal2;
@@ -92,7 +92,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
 
     void check() {
         uiControllder(STEP_CHECKING);
-        if (!DeviceUtils.is64bit() || !new GpuHelper().isAdreno()) {
+        if (!DeviceUtils.is64bit() || !new GpuUtils().isAdreno()) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> uiControllder(STEP_UNSUPPORTED), 1000);
             return;
         }

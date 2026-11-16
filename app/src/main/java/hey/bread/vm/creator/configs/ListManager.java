@@ -3,10 +3,10 @@ package hey.bread.vm.creator.configs;
 import android.content.Context;
 
 import com.anbui.elephant.utils.DeviceUtils;
+import com.anbui.elephant.utils.hardware.CpuUtils;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
-import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
@@ -126,8 +126,8 @@ public class ListManager {
             UniversalPickerDialog.putToList(list, "1", "1");
             UniversalPickerDialog.putToList(list, "2", "2");
         } else {
-            CpuHelper cpuHelper = new CpuHelper();
-            int cores = cpuHelper.getCpuCores();
+            CpuUtils cpuUtils = new CpuUtils();
+            int cores = cpuUtils.getCpuCores();
             int addedCore = 1;
             while (addedCore < cores + 1 && addedCore <= 8) {
                 if (addedCore == 1 || addedCore % 2 == 0)

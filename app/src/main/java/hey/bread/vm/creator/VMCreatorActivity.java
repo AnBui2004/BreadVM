@@ -28,6 +28,7 @@ import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.hardware.CpuUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -66,7 +67,6 @@ import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.ClipboardUltils;
-import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
@@ -613,9 +613,9 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         switch (currentArch) {
             case MainSettingsManager.X86_64_ARCH ->
-                    current.cores = Math.min(1, VMCreatorSelector.getCpuCorePosition(new CpuHelper().getCpuCores() - 1));
+                    current.cores = Math.min(1, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1));
             case MainSettingsManager.ARM64_ARCH -> {
-                current.cores = Math.min(2, VMCreatorSelector.getCpuCorePosition(new CpuHelper().getCpuCores() - 1));
+                current.cores = Math.min(2, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1));
                 current.nvirt = true;
             }
             case MainSettingsManager.PPC_ARCH -> current.cores = 0;

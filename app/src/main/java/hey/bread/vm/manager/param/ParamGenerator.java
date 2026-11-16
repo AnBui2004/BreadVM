@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.hardware.CpuUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -27,7 +28,6 @@ import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.utils.CpuHelper;
 import hey.bread.vm.utils.TextUtils;
 
 import java.util.ArrayList;
@@ -133,13 +133,13 @@ public class ParamGenerator {
 
 
         if (!ParamManager.hasSmp(extraParams)) {
-            CpuHelper cpuHelper = new CpuHelper();
+            CpuUtils cpuUtils = new CpuUtils();
 
             int cores = Integer.parseInt(Objects.requireNonNull(VMCreatorSelector.getCpuCore(MainSettingsManager.getArch(activity), vmConfigs.cores).get("value")).toString());
             int threads = Math.max(1, vmConfigs.threads + 1);
 
-            if (cores * threads > cpuHelper.getCpuThreads()) {
-                cpuParams += " -smp sockets=1,cores=" + cpuHelper.getCpuCores() + ",threads=1";
+            if (cores * threads > cpuUtils.getCpuThreads()) {
+                cpuParams += " -smp sockets=1,cores=" + cpuUtils.getCpuCores() + ",threads=1";
             } else {
                 cpuParams += " -smp sockets=1,cores=" + cores + ",threads=" + threads;
             }
