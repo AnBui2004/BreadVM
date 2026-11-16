@@ -2,7 +2,7 @@ package com.anbui.elephant.utils.hardware;
 
 public class GpuUtils {
     static {
-        System.loadLibrary("native_helper");
+        System.loadLibrary("elephant_native_helper");
     }
 
     public native boolean isAdreno();
