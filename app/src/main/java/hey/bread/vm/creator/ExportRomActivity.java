@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.PackageUtils;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
@@ -29,7 +30,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.utils.ZipUtils;
 
@@ -145,7 +145,7 @@ public class ExportRomActivity extends AppCompatActivity {
         String getRomPath = VmFileManager.getPath(current.id);
         HashMap<String, Object> vmConfigMap = new HashMap<>();
 
-        vmConfigMap.put("breadVersionCode", PackageUtils.getThisVersionCode(getApplicationContext()));
+        vmConfigMap.put("breadVersionCode", PackageUtils.versionCode(getApplicationContext()));
 
         vmConfigMap.put("name", current.name);
 
@@ -227,7 +227,7 @@ public class ExportRomActivity extends AppCompatActivity {
             vmConfigMap.put("desc", binding.edContent.getText().toString());
         }
 
-        vmConfigMap.put("versioncode", PackageUtils.getThisVersionCode(getApplicationContext()));
+        vmConfigMap.put("versioncode", PackageUtils.versionCode(getApplicationContext()));
 
         String tempFolder = VmFileManager.getTempPath(this, current.id + "/export");
 

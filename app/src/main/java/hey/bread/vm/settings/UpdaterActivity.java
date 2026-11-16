@@ -17,12 +17,13 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.PackageUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityUpdaterBinding;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.PackageUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -83,7 +84,7 @@ public class UpdaterActivity extends AppCompatActivity {
     private void whenUpToDate() {
         binding.lpiProgressbar.setVisibility(View.GONE);
         binding.collapsingToolbarLayout.setTitle(getText(R.string.you_are_up_to_date));
-        binding.collapsingToolbarLayout.setSubtitle(PackageUtils.getThisVersionName(getApplicationContext()));
+        binding.collapsingToolbarLayout.setSubtitle(PackageUtils.versionName(getApplicationContext()));
         binding.bnUpdate.setText(getString(R.string.close));
     }
 
@@ -99,8 +100,8 @@ public class UpdaterActivity extends AppCompatActivity {
     }
 
     private void check() {
-        int versionCode = PackageUtils.getThisVersionCode(getApplicationContext());
-        String versionName = PackageUtils.getThisVersionName(getApplicationContext());
+        long versionCode = PackageUtils.versionCode(getApplicationContext());
+        String versionName = PackageUtils.versionName(getApplicationContext());
 
         Retrofit2Utils.get(AppConfig.dataRaw + "UpdateConfig.json", ((isSuccess, body, status, error) -> {
             if (isSuccess) {
@@ -111,7 +112,7 @@ public class UpdaterActivity extends AppCompatActivity {
                     try {
                         final JSONObject obj = new JSONObject(body);
 //                        String versionNameonUpdate;
-                        int versionCodeonUpdate;
+                        long versionCodeonUpdate;
                         String whatsnew;
                         String size;
                         String url;

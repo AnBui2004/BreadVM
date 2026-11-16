@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
@@ -38,7 +39,6 @@ import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ListUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
 import java.io.File;
@@ -65,7 +65,7 @@ public class Minitools extends AppCompatActivity {
         binding.toolbar.setTitle(getString(R.string.mini_tools));
 
         binding.setupsoundfortermux.setOnClickListener(v -> {
-            if (PackageUtils.isInstalled("com.termux", getApplicationContext())) {
+            if (PackageUtils.installed(getApplicationContext(), "com.termux")) {
                 DialogUtils.twoDialog(Minitools.this, getString(R.string.setup_sound), getResources().getString(R.string.setup_sound_guide_content), getString(R.string.start_setup), getString(R.string.cancel), true, R.drawable.volume_up_24px, true,
                         () -> {
                             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);

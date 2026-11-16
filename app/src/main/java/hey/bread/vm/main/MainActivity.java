@@ -36,6 +36,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -84,7 +85,6 @@ import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.LibraryChecker;
 import hey.bread.vm.utils.NotificationUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.TerminalManager;
 import hey.bread.vm.utils.UniversalPickerDialog;
@@ -664,7 +664,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateApp() {
-        int versionCode = PackageUtils.getThisVersionCode(getApplicationContext());
+        long versionCode = PackageUtils.versionCode(getApplicationContext());
 //        String versionName = PackageUtils.getThisVersionName(getApplicationContext());
 
         Retrofit2Utils.get(AppConfig.updateJson, ((isSuccess, body, status, error) -> {

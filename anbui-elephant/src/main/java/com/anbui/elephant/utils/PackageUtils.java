@@ -6,11 +6,50 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Build;
 
-public class PackageUtil {
+public class PackageUtils {
+    public static boolean installed(Context context, String packageName) {
+        try {
+            context.getPackageManager().getPackageInfo(packageName,PackageManager.GET_ACTIVITIES);
+            return true;
+        } catch (NullPointerException | PackageManager.NameNotFoundException ignored) {
+            return false;
+        }
+    }
+
+    public static long versionCode(Context context) {
+        return versionCode(context, context.getPackageName());
+    }
+
+    public static long versionCode(Context context, String packageName) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                return packageInfo.getLongVersionCode();
+            } else {
+                return packageInfo.versionCode;
+            }
+        } catch (Exception ignored){
+            return -1;
+        }
+    }
+
+    public static String versionName(Context context) {
+        return versionName(context, context.getPackageName());
+    }
+
+    public static String versionName(Context context, String packageName) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+            return packageInfo.versionName;
+        } catch (Exception ignored){
+            return null;
+        }
+    }
+
     public static Signature[] getSignatures(Context context, String packageName) {
         try {
             return getSignatures(context.getPackageManager().getPackageInfo(packageName, Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES));
-        } catch (PackageManager.NameNotFoundException e) {
+        } catch (NullPointerException | PackageManager.NameNotFoundException e) {
             return null;
         }
     }

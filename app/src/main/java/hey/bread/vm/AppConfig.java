@@ -13,7 +13,7 @@ public class AppConfig {
 
     // App Config
     public static String appVersion;
-    public static int appVersionCode;
+    public static long appVersionCode;
     public static final int standardSetupVersion = 202609;
     public static final int coreSetupVersion = 0;
     public static String website = "https://anbui.ovh/";

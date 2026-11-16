@@ -33,6 +33,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.os.LocaleListCompat;
 import androidx.preference.PreferenceManager;
 
+import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.color.DynamicColors;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
@@ -41,13 +42,11 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.GmsChecker;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import hey.bread.vm.crashtracker.CrashHandler;
 import hey.bread.vm.x11.CmdEntryPoint;
@@ -176,8 +175,8 @@ public class BreadVmApplication extends Application {
     }
 
     private void setupAppConfig(Context _context) {
-        AppConfig.appVersion = PackageUtils.getThisVersionName(_context);
-        AppConfig.appVersionCode = PackageUtils.getThisVersionCode(_context);
+        AppConfig.appVersion = PackageUtils.versionName(_context);
+        AppConfig.appVersionCode = PackageUtils.versionCode(_context);
         AppConfig.internalDataDirPath = getFilesDir().getPath() + "/";
         AppConfig.basefiledir = AppConfig.datadirpath(_context) + AppConfig.basefiledir;
         AppConfig.maindirpath = FileUtils.getExternalFilesDirectory(_context).getPath() + "/";

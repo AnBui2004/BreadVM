@@ -6,14 +6,13 @@ import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.PackageUtils;
+
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.vm.BreadVmApplication;
-import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityX11DisplaySettingsBinding;
 import hey.bread.vm.main.core.DisplaySystem;
 import hey.bread.vm.setupwizard.TurnipZinkSetupWizardActivity;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.x11.LoriePreferences;
 
 import java.util.Objects;
@@ -53,7 +52,7 @@ public class X11DisplaySettingsActivity extends AppCompatActivity {
             if (DisplaySystem.isUseBuiltInX11()) {
                 startActivity(new Intent(this, LoriePreferences.class) {{ setAction(Intent.ACTION_MAIN); }});
             } else {
-                if (PackageUtils.isInstalled("com.termux.x11", this)) {
+                if (PackageUtils.installed(this, "com.termux.x11")) {
                     Intent intent = new Intent();
                     intent.setClassName("com.termux.x11", "com.termux.x11.LoriePreferences");
                     intent.setAction(Intent.ACTION_MAIN);

@@ -24,7 +24,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.PackageUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -70,7 +72,6 @@ import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.JSONUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 import hey.bread.vm.utils.UIUtils;
@@ -1147,11 +1148,11 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void checkCreateCommandConfig() {
-        if (PackageUtils.getVersionCode("com.anbui.cqcm.app", this) < 735 || !IOFileUtils.exists(VmFileManager.getCreateCommandConfigFile(vmID))) {
+        if (!AppChecker.isParamNoteBook(this) || PackageUtils.versionCode(this, "com.anbui.cqcm.app") < 735 || !IOFileUtils.exists(VmFileManager.getCreateCommandConfigFile(vmID))) {
             binding.opencqcm.setVisibility(View.GONE);
         } else {
             binding.opencqcm.setOnClickListener(v -> {
-                if (PackageUtils.isInstalled("com.anbui.cqcm.app", this)) {
+                if (AppChecker.isParamNoteBook(this) && PackageUtils.versionCode(this, "com.anbui.cqcm.app") >= 735) {
                     Intent intentcqcm = new Intent();
                     intentcqcm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     intentcqcm.setComponent(new ComponentName("com.anbui.cqcm.app", "com.anbui.cqcm.app.DownloadActivity"));

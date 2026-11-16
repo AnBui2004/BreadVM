@@ -12,6 +12,7 @@ import android.util.Log;
 
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.NetworkUtils;
+import com.anbui.elephant.utils.PackageUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -36,7 +37,6 @@ import hey.bread.vm.settings.ExternalVNCSettingsActivity;
 import hey.bread.vm.utils.DeviceUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.ServiceUtils;
 import hey.bread.vm.utils.TextUtils;
@@ -187,7 +187,7 @@ public class MainStartVM {
             pendingVMID = "";
         } else {
             if (MainSettingsManager.getVmUi(context).equals("X11") && !DisplaySystem.isUseBuiltInX11()) {
-                if (!PackageUtils.isInstalled("com.termux.x11", context)) {
+                if (!PackageUtils.installed(context, "com.termux.x11")) {
                     DialogUtils.needInstallTermuxX11(context);
                     return;
                 }

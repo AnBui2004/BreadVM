@@ -18,6 +18,8 @@ import android.util.Log;
 import android.view.Display;
 import android.view.InputDevice;
 
+import com.anbui.elephant.utils.PackageUtils;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -168,6 +170,6 @@ public class DeviceUtils {
     }
 
     public static boolean isColorOS(Context context) {
-        return PackageUtils.isInstalled("com.nearme.themespace", context);
+        return PackageUtils.installed(context, "com.nearme.themespace");
     }
 }

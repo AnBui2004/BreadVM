@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.content.ContentManager;
 import com.anbui.elephant.interaction.Interaction;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -36,7 +37,6 @@ import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.IntentUtils;
-import hey.bread.vm.utils.PackageUtils;
 
 import java.io.File;
 import java.util.Objects;
@@ -331,7 +331,7 @@ public class RomInfo extends AppCompatActivity {
 
         binding.btnLike.setOnClickListener(v -> sendLikeUpdate());
 
-        if (isAnBuiContent && PackageUtils.isInstalled("com.anbui.app", this)) {
+        if (isAnBuiContent && AppChecker.isAnBui(this)) {
             binding.viewinanbuiapp.setVisibility(View.VISIBLE);
             binding.viewinanbuiapp.setOnClickListener(v -> {
                 Intent intent;

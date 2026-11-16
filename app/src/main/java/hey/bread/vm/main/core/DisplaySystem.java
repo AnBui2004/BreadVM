@@ -11,7 +11,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.anbui.elephant.utils.IOFileUtils;
-import com.anbui.elephant.utils.PackageUtil;
+import com.anbui.elephant.utils.PackageUtils;
 import com.termux.app.TermuxService;
 
 import hey.bread.qemu.Config;
@@ -23,7 +23,6 @@ import hey.bread.vm.core.ShellExecutor;
 import hey.bread.vm.core.TermuxX11;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.PackageUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.x11.X11Activity;
 import hey.bread.terminal.Terminal2;
@@ -64,7 +63,7 @@ public class DisplaySystem {
                 ((BreadVmApplication) activity.getApplication()).initX11();
             }
         } else {
-            if (!PackageUtils.isInstalled("com.termux.x11", context)) {
+            if (!PackageUtils.installed(context, "com.termux.x11")) {
                 DialogUtils.needInstallTermuxX11(context);
                 return;
             }
@@ -131,7 +130,7 @@ public class DisplaySystem {
                 );
             } else {
                 if (!isUseBuiltInX11()) {
-                    if (!PackageUtils.isInstalled("com.termux.x11", context)) {
+                    if (!PackageUtils.installed(context, "com.termux.x11")) {
                         DialogUtils.needInstallTermuxX11(context);
                         return;
                     }
@@ -174,8 +173,8 @@ public class DisplaySystem {
                 SetupFeatureCore.extractX11LoaderApk(context);
 
                 try {
-                    Signature[] appSignatures = PackageUtil.getSignatures(context, context.getPackageName());
-                    Signature[] loaderSignatures = PackageUtil.getArchiveSignatures(context, TermuxService.PREFIX_PATH + "/libexec/termux-x11/loader.apk");
+                    Signature[] appSignatures = PackageUtils.getSignatures(context, context.getPackageName());
+                    Signature[] loaderSignatures = PackageUtils.getArchiveSignatures(context, TermuxService.PREFIX_PATH + "/libexec/termux-x11/loader.apk");
 
                     if (
                             appSignatures != null &&
@@ -202,7 +201,7 @@ public class DisplaySystem {
                         """);
             }).start();
         } else {
-            if (PackageUtils.isInstalled("com.termux.x11", context)) {
+            if (PackageUtils.installed(context, "com.termux.x11")) {
                 try {
                     TermuxX11.main(new String[]{":0"});
                 } catch (Exception e) {

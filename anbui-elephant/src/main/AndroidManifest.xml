@@ -10,12 +10,13 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <queries>
         <package android:name="com.anbui.app" />
-        <package android:name="com.anbuigo.app" />
         <package android:name="com.anbui.cqcm.app" />
-        <package android:name="com.anbui.one" />
 
         <intent>
             <action android:name="android.intent.action.VIEW" />

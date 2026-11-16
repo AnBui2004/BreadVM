@@ -3,7 +3,7 @@ package com.anbui.elephant.app;
 import android.content.Context;
 import android.content.pm.Signature;
 
-import com.anbui.elephant.utils.PackageUtil;
+import com.anbui.elephant.utils.PackageUtils;
 import com.anbui.elephant.utils.SignatureUtil;
 
 public class AppChecker {
@@ -12,7 +12,7 @@ public class AppChecker {
     public static final String PARAM_NOTEBOOK_SIGNATURE_PLAY_STORE = "803101169A3BA7C0488F654BFFD008B83A45DF270E7CB06E590F985A40E446F4";
 
     public static boolean isParamNoteBook(Context context) {
-        Signature[] signatures = PackageUtil.getSignatures(context, PARAM_NOTEBOOK_PACKAGE_NAME);
+        Signature[] signatures = PackageUtils.getSignatures(context, PARAM_NOTEBOOK_PACKAGE_NAME);
 
         if (signatures == null) return false;
 
@@ -25,7 +25,7 @@ public class AppChecker {
     public static final String AN_BUI_SIGNATURE_PLAY_STORE = "00BCA6C21CBCDC3F02E93ABC71E9ED67BD57518262FCC184EB5834F83742F8C3";
 
     public static boolean isAnBui(Context context) {
-        Signature[] signatures = PackageUtil.getSignatures(context, AN_BUI_PACKAGE_NAME);
+        Signature[] signatures = PackageUtils.getSignatures(context, AN_BUI_PACKAGE_NAME);
 
         if (signatures == null) return false;
 
