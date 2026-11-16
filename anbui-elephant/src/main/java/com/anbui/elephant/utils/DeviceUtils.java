@@ -14,10 +14,10 @@ import android.os.Environment;
 import android.os.StatFs;
 import android.os.storage.StorageManager;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.Display;
 import android.view.InputDevice;
 
+import com.anbui.elephant.log.LogPrinter;
 import com.anbui.elephant.utils.hardware.CpuUtils;
 
 import java.io.BufferedReader;
@@ -58,7 +58,7 @@ public class DeviceUtils {
 
                 return availableMB < (isCheckVeryLow ? 256 : 2048);
             } catch (Exception e) {
-                Log.e(TAG, "Error getting storage stats", e);
+                LogPrinter.print(TAG, "Error getting storage stats", e);
             }
         } else {
             StorageManager storageManager = (StorageManager) context.getSystemService(Context.STORAGE_SERVICE);
@@ -71,7 +71,7 @@ public class DeviceUtils {
 
                 return availableMB < (isCheckVeryLow ? 256 : 2048);
             } catch (IOException e) {
-                Log.e(TAG, "Error getting storage stats", e);
+                LogPrinter.print(TAG, "Error getting storage stats", e);
             }
         }
 
@@ -111,7 +111,6 @@ public class DeviceUtils {
     public static boolean isHighDpi(Context context) {
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         int currentDpi = metrics.densityDpi;
-        Log.i(TAG, "isHighDpi: " + currentDpi);
         return currentDpi >= 600;
     }
 
