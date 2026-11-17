@@ -3,11 +3,11 @@ package hey.bread.vm.manager.database;
 import androidx.annotation.NonNull;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.TextUtils;
 
 import java.util.Random;
 
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.utils.TextUtils;
 
 public class IdManager {
     public static String generateVmId() {

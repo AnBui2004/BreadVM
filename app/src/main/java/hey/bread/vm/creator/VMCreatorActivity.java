@@ -28,6 +28,7 @@ import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.TextUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.hardware.CpuUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
@@ -75,8 +76,6 @@ import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ProgressDialog;
-import hey.bread.vm.utils.TextUtils;
-import hey.bread.vm.utils.UIUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
