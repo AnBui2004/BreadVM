@@ -57,6 +57,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.SimulateKeyEvent;
+import com.anbui.elephant.utils.ui.PointerUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
 import com.anbui.elephant.view.BubbleController;
@@ -563,7 +564,7 @@ public class MainVNCActivity extends VncCanvasActivity {
             //UIUtils.toastShort(MainVNCActivity.this, "Trackpad Calibrating");
             invalidateOptionsMenu();
 
-            UIUtils.setMouseVisible(binding.main);
+            PointerUtils.visible(binding.main);
 
             if (firstConnection) bindingControls.mainControl.setVisibility(View.VISIBLE);
             binding.lnBubbleContainer.setVisibility(View.GONE);
@@ -618,7 +619,7 @@ public class MainVNCActivity extends VncCanvasActivity {
             showPanningState();
 
             onMouse();
-            UIUtils.setMouseInvisible(binding.main);
+            PointerUtils.invisible(binding.main);
 
             if (firstConnection) bindingControls.mainControl.setVisibility(View.GONE);
             binding.lnBubbleContainer.setVisibility(View.VISIBLE);

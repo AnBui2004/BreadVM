@@ -269,18 +269,4 @@ public class UIUtils {
             view.setBackgroundResource(isBrighter ? R.drawable.object_shape_middle_high : R.drawable.object_shape_middle);
         }
     }
-
-    public static void setMouseVisible(View view) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return;
-
-        view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), PointerIcon.TYPE_ARROW));
-    }
-
-    public static void setMouseInvisible(View view) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return;
-
-        Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-        PointerIcon invisiblePointerIcon = PointerIcon.create(bitmap, 0, 0);
-        view.setPointerIcon(invisiblePointerIcon);
-    }
 }
