@@ -21,6 +21,7 @@ import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.content.ContentManager;
 import com.anbui.elephant.interaction.Interaction;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.ImageUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -35,7 +36,6 @@ import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.IntentUtils;
 
 import java.io.File;

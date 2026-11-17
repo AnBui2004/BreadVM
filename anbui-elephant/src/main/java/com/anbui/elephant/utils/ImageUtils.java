@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.utils;
 
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -8,7 +8,8 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.util.Log;
+
+import com.anbui.elephant.log.LogPrinter;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -29,7 +30,7 @@ public class ImageUtils {
 
         Bitmap bitmap = BitmapFactory.decodeStream(context.getContentResolver().openInputStream(sourceUri));
         if (bitmap == null) {
-            Log.e(TAG, "Failed to decode bitmap from URI: " + sourceUri);
+            LogPrinter.print(TAG, "Failed to decode bitmap from URI: " + sourceUri);
             return;
         }
 
@@ -51,7 +52,7 @@ public class ImageUtils {
 
         Bitmap bitmap = BitmapFactory.decodeStream(context.getContentResolver().openInputStream(sourceUri), null, options);
         if (bitmap == null) {
-            Log.e(TAG, "Failed to decode bitmap from URI: " + sourceUri);
+            LogPrinter.print(TAG, "Failed to decode bitmap from URI: " + sourceUri);
             return;
         }
 
@@ -89,7 +90,7 @@ public class ImageUtils {
             File folder = new File(saveTo);
             if (!folder.exists()) {
                 if (!folder.mkdirs()) {
-                    Log.e(TAG, "saveBitmapToPNGFile: Failed to create folder: " + saveTo);
+                    LogPrinter.print(TAG, "saveBitmapToPNGFile: Failed to create folder: " + saveTo);
                     return;
                 }
             }
@@ -98,7 +99,7 @@ public class ImageUtils {
             FileOutputStream out = new FileOutputStream(file);
 
             if (bitmap == null) {
-                Log.e(TAG, "saveBitmapToPNGFile: Bitmap is null.");
+                LogPrinter.print(TAG, "saveBitmapToPNGFile: Bitmap is null.");
             } else {
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             }
@@ -106,7 +107,7 @@ public class ImageUtils {
             out.flush();
             out.close();
         } catch (IOException e) {
-            Log.e(TAG, "saveBitmapToPNGFile: Failed to save bitmap to file: " + e.getMessage());
+            LogPrinter.print(TAG, "saveBitmapToPNGFile: Failed to save bitmap to file: ", e);
         }
     }
 
@@ -144,7 +145,7 @@ public class ImageUtils {
         ContentValues values = new ContentValues();
         values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName + ".png");
         values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
-        values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/BreadVM");
+        values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/" + context.getApplicationInfo().loadLabel(context.getPackageManager()));
         values.put(MediaStore.Images.Media.IS_PENDING, 1);
 
         ContentResolver resolver = context.getContentResolver();

@@ -17,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.ImageUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 
@@ -31,7 +32,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ImageUtils;
 import hey.bread.vm.utils.ProgressDialog;
 
 public class BranchCreator extends DialogFragment {
