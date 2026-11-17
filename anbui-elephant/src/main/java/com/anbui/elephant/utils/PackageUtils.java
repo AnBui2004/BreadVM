@@ -7,6 +7,10 @@ import android.content.pm.Signature;
 import android.os.Build;
 
 public class PackageUtils {
+    public static String appName(Context context) {
+        return context.getApplicationInfo().loadLabel(context.getPackageManager()).toString();
+    }
+
     public static boolean installed(Context context, String packageName) {
         try {
             context.getPackageManager().getPackageInfo(packageName,PackageManager.GET_ACTIVITIES);
