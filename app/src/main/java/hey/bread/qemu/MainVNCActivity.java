@@ -54,6 +54,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
 
+import com.anbui.elephant.sound.AudioStreamer;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.SimulateKeyEvent;
@@ -83,7 +84,6 @@ import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.ListUtils;
-import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.UIUtils;
 
 import java.util.ArrayList;
@@ -125,7 +125,7 @@ public class MainVNCActivity extends VncCanvasActivity {
     private final ArrayList<HashMap<String, Object>> listmapForSendKey = new ArrayList<>();
     private boolean isConnected = false;
 
-    private StreamAudio streamAudio;
+    private AudioStreamer audioStreamer;
 
     private ScaleGestureDetector scaleDetector;
     private boolean isScaling = false;
@@ -414,7 +414,7 @@ public class MainVNCActivity extends VncCanvasActivity {
     public void onDestroy() {
         super.onDestroy();
         this.stopTimeListener();
-        if (streamAudio != null) streamAudio.release();
+        if (audioStreamer != null) audioStreamer.release();
         //Terminal.killQemuProcess();
     }
 
@@ -897,7 +897,7 @@ public class MainVNCActivity extends VncCanvasActivity {
             }
             started = false;
 
-            if (streamAudio != null && !VmAudioManager.currentVmId.equals(Config.vmID)) streamAudio.setCross(null);
+            if (audioStreamer != null && !VmAudioManager.currentVmId.equals(Config.vmID)) audioStreamer.setCross(null);
 
             finish();
         }
@@ -926,12 +926,12 @@ public class MainVNCActivity extends VncCanvasActivity {
             this.vncCanvas.setFocusableInTouchMode(true);
 //            syncCursorViewWithBitmap();
 
-            if (streamAudio == null) {
-                streamAudio = new StreamAudio(this);
-                streamAudio.setFile(VmFileManager.findAudioRaw(this, Config.vmID));
+            if (audioStreamer == null) {
+                audioStreamer = new AudioStreamer(this);
+                audioStreamer.setFile(VmFileManager.findAudioRaw(this, Config.vmID));
 
-                if (VmAudioManager.currentVmId.equals(Config.vmID) && VmAudioManager.streamAudio.isPlaying())
-                    streamAudio.setCross(VmAudioManager.streamAudio);
+                if (VmAudioManager.currentVmId.equals(Config.vmID) && VmAudioManager.audioStreamer.isPlaying())
+                    audioStreamer.setCross(VmAudioManager.audioStreamer);
             }
 
             playSound();
@@ -961,9 +961,9 @@ public class MainVNCActivity extends VncCanvasActivity {
             if (started) isQMPPortOpening(firstConnection);
 
 
-            if (streamAudio != null) {
-                if (!VmAudioManager.currentVmId.equals(Config.vmID)) streamAudio.setCross(null);
-                if (streamAudio.isPlaying()) streamAudio.stop();
+            if (audioStreamer != null) {
+                if (!VmAudioManager.currentVmId.equals(Config.vmID)) audioStreamer.setCross(null);
+                if (audioStreamer.isPlaying()) audioStreamer.stop();
             }
 
             blurLayout();
@@ -1064,7 +1064,7 @@ public class MainVNCActivity extends VncCanvasActivity {
 
                     if (!isConnected) {
                         blurLayout();
-                        if (streamAudio != null && streamAudio.isPlaying()) streamAudio.stop();
+                        if (audioStreamer != null && audioStreamer.isPlaying()) audioStreamer.stop();
                     } else {
                         unBlurLayout();
                     }
@@ -1136,8 +1136,8 @@ public class MainVNCActivity extends VncCanvasActivity {
             DialogUtils.twoDialog(this, "Exit", "You will be left here but the virtual machine will continue to run.", "Exit", getString(R.string.cancel), true, R.drawable.exit_to_app_24px, true,
                     () -> {
                         started = false;
-                        if (streamAudio != null && !VmAudioManager.currentVmId.equals(Config.vmID))
-                            streamAudio.setCross(null);
+                        if (audioStreamer != null && !VmAudioManager.currentVmId.equals(Config.vmID))
+                            audioStreamer.setCross(null);
                         finish();
                     }, null, this::unBlurLayout);
             return false;
@@ -1166,7 +1166,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         bindingControls.btnSettings.setOnClickListener(v -> {
             VmControllerDialog vmControllerDialog = new VmControllerDialog();
             vmControllerDialog.vncCanvas = vncCanvas;
-            vmControllerDialog.streamAudio = streamAudio;
+            vmControllerDialog.audioStreamer = audioStreamer;
             vmControllerDialog.screenshotFrame = binding.sceenshotFrame;
             vmControllerDialog.show(getSupportFragmentManager(), "VmControllerDialog");
 
@@ -1665,12 +1665,12 @@ public class MainVNCActivity extends VncCanvasActivity {
     int playSoundRequests;
 
     private void playSound() {
-        if (streamAudio == null || streamAudio.isPlaying() || playSoundRequests > 0) return;
+        if (audioStreamer == null || audioStreamer.isPlaying() || playSoundRequests > 0) return;
         playSoundRequests++;
 
-        streamAudio.stop();
+        audioStreamer.stop();
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            if (!streamAudio.isPlaying()) streamAudio.play();
+            if (!audioStreamer.isPlaying()) audioStreamer.play();
             playSoundRequests--;
         }, 100);
     }

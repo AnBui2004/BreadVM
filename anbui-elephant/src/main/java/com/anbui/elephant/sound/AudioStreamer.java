@@ -1,28 +1,29 @@
-package hey.bread.vm.sound;
+package com.anbui.elephant.sound;
 
 import android.app.Activity;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
-import android.util.Log;
+import android.os.Build;
 
+import com.anbui.elephant.log.LogPrinter;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import java.io.RandomAccessFile;
 
-public class StreamAudio {
+public class AudioStreamer {
     private final String TAG = "StreamAudio";
     private Context context;
     private boolean isPlay;
     private String filePath = "";
     private int sampleRate = 48000;
     public boolean isDestroyed;
-    private StreamAudio cross;
+    private AudioStreamer  cross;
     AudioTrack audioTrack;
     private SoundEffect soundEffect;
 
-    public StreamAudio(Context context) {
+    public AudioStreamer(Context context) {
         this.context = context;
     }
 
@@ -32,22 +33,7 @@ public class StreamAudio {
 
     public void stop() {
         isPlay = false;
-        // A MODE_STREAM AudioTrack holds native buffers and an audio
-        // session; stop() alone does not free them. This class is a
-        // singleton restarted for every VM run and every mute toggle, and
-        // streamFromFile() builds a new AudioTrack each time, so without
-        // release() every cycle orphaned one native track until creation
-        // started failing and VM audio stopped working app-wide.
-        AudioTrack oldTrack = audioTrack;
-        audioTrack = null;
-        if (oldTrack != null) {
-            try {
-                oldTrack.stop();
-            } catch (IllegalStateException ignored) {
-
-            }
-            oldTrack.release();
-        }
+        if (audioTrack != null) audioTrack.stop();
     }
 
     public void play() {
@@ -62,8 +48,8 @@ public class StreamAudio {
         return filePath;
     }
 
-    public void setCross(StreamAudio streamAudio) {
-        cross = streamAudio;
+    public void setCross(AudioStreamer audioStreamer ) {
+        cross = audioStreamer ;
     }
 
     public void setMinimumSampleRate() {
@@ -95,29 +81,39 @@ public class StreamAudio {
     public void release() {
         isPlay = false;
         releaseSoundEffect();
+        if (audioTrack != null) {
+            audioTrack.stop();
+            audioTrack.release();
+        }
     }
 
     public void streamFromFile() {
         if (isPlay) return;
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            LogPrinter.print(TAG, "Not supported on this version of Android.");
+            return;
+        }
+
+        release();
         isPlay = true;
 
         new Thread(() -> {
-            Log.d(TAG, "Play: " + filePath);
+            LogPrinter.print(TAG, "Play: " + filePath);
 
             while (isPlay && !IOFileUtils.exists(filePath)) {
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e) {
                     isPlay = false;
-                    Log.d(TAG, "Failed to wait for: " + filePath);
+                    LogPrinter.print(TAG, "Failed to wait for: " + filePath);
                     return;
                 }
             }
 
             if (!isPlay) return;
 
-            Log.d(TAG, "Preparing to play: " + filePath);
+            LogPrinter.print(TAG, "Preparing to play: " + filePath);
 
             int minBuf = AudioTrack.getMinBufferSize(sampleRate,
                     AudioFormat.CHANNEL_OUT_STEREO,
@@ -125,7 +121,7 @@ public class StreamAudio {
 
             if (minBuf <= 0) {
                 isPlay = false;
-                Log.d(TAG, "Failed to get min buffer size");
+                LogPrinter.print(TAG, "Failed to get min buffer size");
                 return;
             }
 
@@ -156,7 +152,7 @@ public class StreamAudio {
                 byte[] buffer = new byte[minBuf];
                 long lastPos = raf.length();
 
-                Log.d(TAG, "Playing: " + filePath);
+                LogPrinter.print(TAG, "Playing: " + filePath);
 
                 while (isPlay && !isContextDestroyed(context)) {
                     long fileSize = raf.length();
@@ -174,7 +170,7 @@ public class StreamAudio {
                 }
             } catch (Exception e) {
                 isPlay = false;
-                Log.e(TAG, e.getMessage());
+                LogPrinter.print(TAG, e.getMessage());
             }
 
             if (cross != null && !cross.isDestroyed && !cross.isPlaying()) cross.play();
@@ -227,7 +223,7 @@ public class StreamAudio {
 
         soundEffect.setEnabled(audioSettingsData.isEqualizerEnabled());
 
-        Log.d(TAG, "Equalizer enabled: " + audioSettingsData.isEqualizerEnabled());
+        LogPrinter.print(TAG, "Equalizer enabled: " + audioSettingsData.isEqualizerEnabled());
     }
 
     public void releaseSoundEffect() {

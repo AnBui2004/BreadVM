@@ -1,4 +1,4 @@
-package hey.bread.vm.sound;
+package com.anbui.elephant.sound;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -9,7 +9,7 @@ public class AudioSettingsData {
 
     public AudioSettingsData(Context context) {
         this.context = context;
-        sharedPreferences = context.getSharedPreferences("audio_settings", Context.MODE_PRIVATE);
+        sharedPreferences = context.getSharedPreferences("elephant_audio_settings", Context.MODE_PRIVATE);
     }
 
     public void setEqualizerEnabled(boolean enabled) {

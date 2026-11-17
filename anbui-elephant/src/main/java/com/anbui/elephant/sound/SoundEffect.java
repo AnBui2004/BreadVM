@@ -1,8 +1,9 @@
-package hey.bread.vm.sound;
+package com.anbui.elephant.sound;
 
 import android.content.Context;
 import android.media.audiofx.Equalizer;
-import android.util.Log;
+
+import com.anbui.elephant.log.LogPrinter;
 
 public class SoundEffect {
     final  String TAG = "SoundEffect";
@@ -15,7 +16,7 @@ public class SoundEffect {
         this.context = context;
         this.session = session;
 
-         equalizer = new Equalizer(1000, session);
+        equalizer = new Equalizer(1000, session);
     }
 
     public AudioFrequencyData getDeviceAudioFrequencies() {
@@ -40,9 +41,9 @@ public class SoundEffect {
             data.frequencies = hzList;
             data.ids = finalIds;
 
-            Log.d(TAG, "Equalizer bands: " + bands);
-            Log.d(TAG, "Equalizer frequencies: " + hzList[0] + ", " + hzList[1] + ", " + hzList[2] + ", " + hzList[3] + ", " + hzList[4]);
-            Log.d(TAG, "Equalizer ids: " + finalIds[0] + ", " + finalIds[1] + ", " + finalIds[2] + ", " + finalIds[3] + ", " + finalIds[4]);
+            LogPrinter.print(TAG, "Equalizer bands: " + bands);
+            LogPrinter.print(TAG, "Equalizer frequencies: " + hzList[0] + ", " + hzList[1] + ", " + hzList[2] + ", " + hzList[3] + ", " + hzList[4]);
+            LogPrinter.print(TAG, "Equalizer ids: " + finalIds[0] + ", " + finalIds[1] + ", " + finalIds[2] + ", " + finalIds[3] + ", " + finalIds[4]);
 
             return data;
         }
@@ -67,9 +68,9 @@ public class SoundEffect {
         data.frequencies = finalHzList;
         data.ids = finalIds;
 
-        Log.d(TAG, "Equalizer bands: " + bands);
-        Log.d(TAG, "Equalizer frequencies: " + hzList[0] + ", " + hzList[1] + ", " + hzList[2] + ", " + hzList[3] + ", " + hzList[4]);
-        Log.d(TAG, "Equalizer ids: " + finalIds[0] + ", " + finalIds[1] + ", " + finalIds[2] + ", " + finalIds[3] + ", " + finalIds[4]);
+        LogPrinter.print(TAG, "Equalizer bands: " + bands);
+        LogPrinter.print(TAG, "Equalizer frequencies: " + hzList[0] + ", " + hzList[1] + ", " + hzList[2] + ", " + hzList[3] + ", " + hzList[4]);
+        LogPrinter.print(TAG, "Equalizer ids: " + finalIds[0] + ", " + finalIds[1] + ", " + finalIds[2] + ", " + finalIds[3] + ", " + finalIds[4]);
 
         return data;
     }
@@ -78,7 +79,7 @@ public class SoundEffect {
         short bands = equalizer.getNumberOfBands();
 
         if (bands < 2) {
-            Log.d(TAG, "Equalizer bands: " + bands);
+            LogPrinter.print(TAG, "Equalizer bands: " + bands);
             return;
         }
 
@@ -90,7 +91,7 @@ public class SoundEffect {
         if (bands > 3) equalizer.setBandLevel((short) data.ids[3], (short) dBData[3]);
         if (bands > 4) equalizer.setBandLevel((short) data.ids[4], (short) dBData[4]);
 
-        Log.d(TAG, "Equalizer dB: " + dBData[0] + ", " + dBData[1] + ", " + dBData[2] + ", " + dBData[3] + ", " + dBData[4]);
+        LogPrinter.print(TAG, "Equalizer dB: " + dBData[0] + ", " + dBData[1] + ", " + dBData[2] + ", " + dBData[3] + ", " + dBData[4]);
     }
 
     public void release() {
@@ -116,3 +117,4 @@ public class SoundEffect {
         int[] ids;
     }
 }
+

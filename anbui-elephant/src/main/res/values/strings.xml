@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="close" tools:ignore="UnusedResources">Close</string>
+    <string name="ok" tools:ignore="UnusedResources">OK</string>
+
     <string name="options" tools:ignore="UnusedResources">Options</string>
+
+    <string name="undo" tools:ignore="UnusedResources">Undo</string>
+    <string name="reset" tools:ignore="UnusedResources">Reset</string>
+
+    <string name="equalizer" tools:ignore="UnusedResources">Equalizer</string>
+    <string name="equalizer_note" tools:ignore="UnusedResources">Equalizer note (will be replaced by app).</string>
+    <string name="use_equalizer" tools:ignore="UnusedResources">Use equalizer</string>
+    <string name="upper_treble" tools:ignore="UnusedResources">Upper treble</string>
+    <string name="treble" tools:ignore="UnusedResources">Treble</string>
+    <string name="mid" tools:ignore="UnusedResources">Mid</string>
+    <string name="bass" tools:ignore="UnusedResources">Bass</string>
+    <string name="low_bass" tools:ignore="UnusedResources">Low bass</string>
+
+    <string name="your_device_is_not_supported" tools:ignore="UnusedResources">Your device is not supported.</string>
 </resources>

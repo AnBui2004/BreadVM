@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".settings.EqualizerActivity">
+    tools:context=".sound.EqualizerActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
@@ -15,13 +15,13 @@
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$Behavior">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
-            style="@style/App.CollapsingToolbarLarge"
+            style="@style/Elephant.CollapsingToolbarLarge"
             app:title="@string/equalizer">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
-                style="@style/App.CollapsingMaterialToolbar"
-                app:navigationIcon="@drawable/arrow_back_rounded_24px" />
+                style="@style/Elephant.CollapsingMaterialToolbar"
+                app:navigationIcon="@drawable/elephant_arrow_back_rounded_24px" />
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
@@ -220,7 +220,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingBottom="16dp"
-                    android:src="@drawable/info_24px" />
+                    android:src="@drawable/elephant_info_24px" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -286,9 +286,9 @@
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/graphic_eq_off_96px"/>
+            android:layout_width="192dp"
+            android:layout_height="192dp"
+            android:src="@drawable/elephant_graphic_eq_off_24px"/>
 
         <TextView
             android:layout_width="wrap_content"

@@ -52,7 +52,7 @@ public class RomOptionsDialog {
             Config.vmID = vmConfig.id;
 
             VmControllerDialog vmControllerDialog = new VmControllerDialog();
-            vmControllerDialog.streamAudio = VmAudioManager.streamAudio;
+            vmControllerDialog.audioStreamer = VmAudioManager.audioStreamer;
             vmControllerDialog.vmConfig = vmConfig;
             vmControllerDialog.show(((FragmentActivity) activity).getSupportFragmentManager(), "VmControllerDialog");
         } else {

@@ -1,24 +1,24 @@
-package hey.bread.vm.settings;
+package com.anbui.elephant.sound;
 
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.ActivityEqualizerBinding;
-import hey.bread.vm.sound.AudioSettingsData;
-import hey.bread.vm.sound.SoundEffect;
+import com.anbui.elephant.databinding.ElephantActivityEqualizerBinding;
+import com.anbui.elephant.R;
+import com.anbui.elephant.log.LogPrinter;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import java.text.DecimalFormat;
 import java.util.Objects;
 
 public class EqualizerActivity extends AppCompatActivity {
+    final String TAG = "EqualizerActivity";
 
-    ActivityEqualizerBinding binding;
+    ElephantActivityEqualizerBinding binding;
     AudioSettingsData audioSettingsData;
     float[] lastValues = new float[5];
 
@@ -46,15 +46,15 @@ public class EqualizerActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.equalizer_menu, menu);
+        getMenuInflater().inflate(R.menu.elephant_equalizer_menu, menu);
         return true;
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        binding = ActivityEqualizerBinding.inflate(getLayoutInflater());
+        WindowUtils.edgeToEdge(this);
+        binding = ElephantActivityEqualizerBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
@@ -85,6 +85,7 @@ public class EqualizerActivity extends AppCompatActivity {
             bands = soundEffect.equalizer.getNumberOfBands();
         } catch (RuntimeException e) {
             bands = 0;
+            LogPrinter.print(TAG, "initialize: ", e);
         }
 
         if (bands < 2) {

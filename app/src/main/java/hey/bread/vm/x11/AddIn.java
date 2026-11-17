@@ -30,6 +30,7 @@ import android.view.View;
 
 import androidx.fragment.app.FragmentTransaction;
 
+import com.anbui.elephant.sound.AudioStreamer;
 import com.anbui.elephant.view.BubbleController;
 
 import hey.bread.qemu.Config;
@@ -49,7 +50,6 @@ import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.sound.StreamAudio;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.x11.input.InputStub;
 
@@ -66,7 +66,7 @@ public class AddIn {
     DesktopControlsBinding bindingDesktopControls;
     GameControlsBinding bindingGameControls;
 
-    public StreamAudio streamAudio;
+    public AudioStreamer audioStreamer;
 
     public AddIn (X11Activity activity) {
         this.activity = activity;
@@ -475,7 +475,7 @@ public class AddIn {
             Config.vmID = Objects.requireNonNull(list.get(0).get("value")).toString();
 
             VmControllerDialog vmControllerDialog = new VmControllerDialog();
-            vmControllerDialog.streamAudio = streamAudio;
+            vmControllerDialog.audioStreamer = audioStreamer;
             vmControllerDialog.show(activity.getSupportFragmentManager(), "VmControllerDialog");
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -496,7 +496,7 @@ public class AddIn {
                 Config.vmID = value;
 
                 VmControllerDialog vmControllerDialog = new VmControllerDialog();
-                vmControllerDialog.streamAudio = streamAudio;
+                vmControllerDialog.audioStreamer = audioStreamer;
                 vmControllerDialog.show(activity.getSupportFragmentManager(), "VmControllerDialog");
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -509,12 +509,12 @@ public class AddIn {
     }
 
     private void setupSound() {
-        if (streamAudio == null) {
-            streamAudio = new StreamAudio(activity);
-            streamAudio.setFile(VmFileManager.findAudioRaw(activity, Config.vmID));
+        if (audioStreamer == null) {
+            audioStreamer = new AudioStreamer(activity);
+            audioStreamer.setFile(VmFileManager.findAudioRaw(activity, Config.vmID));
 
-            if (VmAudioManager.currentVmId.equals(Config.vmID) && VmAudioManager.streamAudio.isPlaying())
-                streamAudio.setCross(VmAudioManager.streamAudio);
+            if (VmAudioManager.currentVmId.equals(Config.vmID) && VmAudioManager.audioStreamer.isPlaying())
+                audioStreamer.setCross(VmAudioManager.audioStreamer);
 
             playSound();
         }
@@ -523,12 +523,12 @@ public class AddIn {
     int playSoundRequests;
 
     private void playSound() {
-        if (streamAudio == null || streamAudio.isPlaying() || playSoundRequests > 0) return;
+        if (audioStreamer == null || audioStreamer.isPlaying() || playSoundRequests > 0) return;
         playSoundRequests++;
 
-        streamAudio.stop();
+        audioStreamer.stop();
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            if (!streamAudio.isPlaying()) streamAudio.play();
+            if (!audioStreamer.isPlaying()) audioStreamer.play();
             playSoundRequests--;
         }, 100);
     }
@@ -570,17 +570,17 @@ public class AddIn {
     }
 
     public void handleOnDestroy() {
-        if (streamAudio != null) streamAudio.release();
+        if (audioStreamer != null) audioStreamer.release();
     }
 
     public void handleOnBack() {
         if (bindingControls.mainControl.getVisibility() == View.GONE && !SettingsData.x11Bubble(activity)) {
             bindingControls.mainControl.setVisibility(View.VISIBLE);
         } else {
-            if (streamAudio != null) {
+            if (audioStreamer != null) {
                 if (!VmAudioManager.currentVmId.equals(Config.vmID))
-                    streamAudio.setCross(null);
-                if (streamAudio.isPlaying()) streamAudio.stop();
+                    audioStreamer.setCross(null);
+                if (audioStreamer.isPlaying()) audioStreamer.stop();
             }
 
             activity.finish();

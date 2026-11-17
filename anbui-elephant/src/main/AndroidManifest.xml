@@ -13,6 +13,7 @@
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
 
     <uses-feature android:name="android.hardware.usb.host"
@@ -29,7 +30,13 @@
         </intent>
     </queries>
 
-<!--    <application-->
-<!--        android:theme="@style/Theme.Material3Expressive.DayNight.NoActionBar"-->
-<!--        tools:node="remove" />-->
+    <application>
+
+        <activity
+            android:name=".sound.EqualizerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
 </manifest>

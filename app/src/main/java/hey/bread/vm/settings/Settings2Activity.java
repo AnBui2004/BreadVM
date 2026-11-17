@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.sound.EqualizerActivity;
 import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.qemu.MainSettingsManager;
