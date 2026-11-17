@@ -40,8 +40,6 @@
     <uses-feature
         android:name="android.hardware.microphone"
         android:required="false" />
-    <uses-feature android:name="android.hardware.usb.host"
-        android:required="false" />
 
     <application
         android:name=".BreadVmApplication"

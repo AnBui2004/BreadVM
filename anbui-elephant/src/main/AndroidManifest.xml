@@ -14,6 +14,10 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+
+    <uses-feature android:name="android.hardware.usb.host"
+        android:required="false" />
+
     <queries>
         <package android:name="com.anbui.app" />
         <package android:name="com.anbui.cqcm.app" />

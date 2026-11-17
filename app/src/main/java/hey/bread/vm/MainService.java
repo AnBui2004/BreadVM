@@ -16,6 +16,8 @@ import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
+import com.anbui.elephant.utils.usb.UsbKeeper;
+
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.main.core.LogAnalyzer;
 import hey.bread.vm.main.core.MainStartVM;
@@ -23,7 +25,6 @@ import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.SettingsData;
-import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.terminal.Terminal2;

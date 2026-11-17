@@ -1,4 +1,4 @@
-package hey.bread.vm.usb;
+package com.anbui.elephant.utils.usb;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -13,7 +13,7 @@ import android.os.Build;
 import androidx.core.content.ContextCompat;
 
 public class UsbHelper {
-    private static final String ACTION_USB_PERMISSION = "hey.bread.vm.USB_PERMISSION";
+    String ACTION_USB_PERMISSION;
 
     public interface UsbFdCallback {
         void onGranted(UsbDevice device, UsbDeviceConnection connection, int fd);
@@ -28,6 +28,7 @@ public class UsbHelper {
     public UsbHelper(Context context) {
         this.context = context.getApplicationContext();
         this.usbManager = (UsbManager) context.getSystemService(Context.USB_SERVICE);
+        ACTION_USB_PERMISSION = context.getPackageName() + ".USB_PERMISSION";
     }
 
     private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {

@@ -1,4 +1,4 @@
-package hey.bread.vm.usb;
+package com.anbui.elephant.utils.usb;
 
 import android.hardware.usb.UsbDeviceConnection;
 

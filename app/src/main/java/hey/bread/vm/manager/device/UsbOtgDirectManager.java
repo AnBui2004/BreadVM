@@ -8,6 +8,9 @@ import android.hardware.usb.UsbManager;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.anbui.elephant.utils.usb.UsbHelper;
+import com.anbui.elephant.utils.usb.UsbKeeper;
+
 import org.json.JSONObject;
 
 import java.io.FileDescriptor;
@@ -25,8 +28,6 @@ import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.memory.UsbOtgMemoryData;
-import hey.bread.vm.usb.UsbHelper;
-import hey.bread.vm.usb.UsbKeeper;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.UniversalPickerDialog;
 
