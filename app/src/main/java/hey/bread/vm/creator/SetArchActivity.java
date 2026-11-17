@@ -133,7 +133,7 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
             startActivity(new Intent(activity, VMCreatorActivity.class));
             finish();
         } else if (id == R.id.webBtn) {
-            IntentUtils.openUrl(this, "https://www.qemu.org/");
+            IntentUtils.openUrl(this, "https://www.qemu.org/", true);
         } else if (id == R.id.buttongetcm) {
             IntentUtils.openApp(this, "com.anbui.cqcm.app");
         } else if (id == R.id.bntimport) {

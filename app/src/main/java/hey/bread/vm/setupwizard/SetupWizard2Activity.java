@@ -191,7 +191,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                 uiController(STEP_SYSTEM_UPDATE);
                 binding.btnSkipSystemUpdate.setVisibility(View.GONE);
             } else if (isLibProotError) {
-                IntentUtils.openUrl(this, AppConfig.community);
+                IntentUtils.openUrl(this, AppConfig.community, true);
             } else if (SetupFeatureCore.isInstalledSystemFiles(this)) {
                 getDataForStandardSetup();
             } else {
@@ -205,7 +205,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
         bindingFinalSteps.btnContinue.setOnClickListener(v -> {
             if (currentStep == STEP_JOIN_COMMUNITY) {
                 uiControllerFinalSteps(currentStep + 1);
-                IntentUtils.openUrl(this, AppConfig.community);
+                IntentUtils.openUrl(this, AppConfig.community, true);
             } else {
                 startActivity(new Intent(this, MainActivity.class));
                 finish();

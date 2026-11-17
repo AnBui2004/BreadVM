@@ -84,7 +84,7 @@ public class LinksDialog extends BottomSheetDialogFragment {
         binding.tvUrl1.setText(getHostName(link1));
         binding.ivUrl1.setImageResource(TextUtils.getLinkFavicon(link1));
         binding.lnUrl1.setOnClickListener(v -> {
-            IntentUtils.openUrl(requireContext(), link1);
+            IntentUtils.openUrl(requireContext(), link1, true);
             dismiss();
         });
 
@@ -92,7 +92,7 @@ public class LinksDialog extends BottomSheetDialogFragment {
         binding.tvUrl2.setText(getHostName(link2));
         binding.ivUrl2.setImageResource(TextUtils.getLinkFavicon(link2));
         binding.lnUrl2.setOnClickListener(v -> {
-            IntentUtils.openUrl(requireContext(), link2);
+            IntentUtils.openUrl(requireContext(), link2, true);
             dismiss();
         });
 
@@ -104,7 +104,7 @@ public class LinksDialog extends BottomSheetDialogFragment {
             binding.tvUrl3.setText(getHostName(link3));
             binding.ivUrl3.setImageResource(TextUtils.getLinkFavicon(link3));
             binding.lnUrl3.setOnClickListener(v -> {
-                IntentUtils.openUrl(requireContext(), link3);
+                IntentUtils.openUrl(requireContext(), link3, true);
                 dismiss();
             });
         }

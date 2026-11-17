@@ -46,11 +46,11 @@ public class AboutActivity extends AppCompatActivity {
             });
         });
 
-        binding.btnGithub.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitHub));
+        binding.btnGithub.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitHub, true));
 
-        binding.btnGitlab.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitLab));
+        binding.btnGitlab.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.gitLab, true));
 
-        binding.btnCommunity.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.community));
+        binding.btnCommunity.setOnClickListener(v -> IntentUtils.openUrl(this, AppConfig.community, true));
 
         binding.btnOpenSourceLicenses.setOnClickListener(v -> startActivity(new Intent(this, OssLicensesMenuActivity.class)));
 

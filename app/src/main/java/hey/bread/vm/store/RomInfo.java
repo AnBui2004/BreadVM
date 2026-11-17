@@ -419,7 +419,7 @@ public class RomInfo extends AppCompatActivity {
                 openAnBuiContentUrl(anbuiContentUrls);
             }
         } else {
-            IntentUtils.openUrl(this, getIntent().getStringExtra("getrom"));
+            IntentUtils.openUrl(this, getIntent().getStringExtra("getrom"), true);
         }
     }
 
@@ -431,7 +431,7 @@ public class RomInfo extends AppCompatActivity {
 
         if (urls != null && urls.length > 0 && !urls[0].isEmpty()) {
             if (urls.length == 1) {
-                IntentUtils.openUrl(this, urls[0]);
+                IntentUtils.openUrl(this, urls[0], true);
                 return;
             }
 
