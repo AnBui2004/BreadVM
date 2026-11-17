@@ -152,8 +152,8 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
 
 
             VMCreatorSelector.memory(requireActivity(), MainSettingsManager.getArch(requireContext()), true, postion, markSelected, ((position, name, value) -> {
-                binding.tietCacheSize.setText(value);
-                binding.tietCacheSize.setSelection(value.length());
+                binding.tietCacheSize.setText(value.toString());
+                binding.tietCacheSize.setSelection(value.toString().length());
             }));
         });
 

@@ -2,8 +2,9 @@ package hey.bread.vm.manager.database;
 
 import android.app.Activity;
 
+import com.anbui.elephant.picker.PickerDialog;
+
 import hey.bread.vm.R;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,11 +41,11 @@ public class VmPicker {
             }
         }
 
-        UniversalPickerDialog.show(
+        PickerDialog.show(
                 activity,
                 list,
                 position,
-                (callback::onSelected),
+                ((selectedPosition, name, value) -> callback.onSelected(selectedPosition, name, value.toString())),
                 title == null || title.isEmpty() ? activity.getString(R.string.vm_picker) : title);
     }
 }

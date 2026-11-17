@@ -446,8 +446,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
 
             VMCreatorSelector.memory(requireActivity(), MainSettingsManager.getArch(requireContext()), true, postion, markSelected, ((position, name, value) -> {
-                binding.tietL2CacheSize.setText(value);
-                binding.tietL2CacheSize.setSelection(value.length());
+                binding.tietL2CacheSize.setText(value.toString());
+                binding.tietL2CacheSize.setSelection(value.toString().length());
             }));
         });
 

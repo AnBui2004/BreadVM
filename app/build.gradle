@@ -133,7 +133,6 @@ dependencies {
     implementation libs.commons.compress
     implementation libs.androidx.activity.ktx
     implementation libs.androidx.constraintlayout
-    implementation libs.androidx.documentfile
     compileOnly project(':shell-loader:stub')
     implementation project(":terminal-view")
     implementation project(":anbui-elephant")

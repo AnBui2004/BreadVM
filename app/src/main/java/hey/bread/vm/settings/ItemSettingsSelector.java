@@ -3,17 +3,19 @@ package hey.bread.vm.settings;
 import android.app.Activity;
 import android.content.Context;
 
+import com.anbui.elephant.picker.PickerDialog;
+import com.anbui.elephant.picker.PickerDialogCallback;
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.utils.DeviceUtils;
 
 import hey.bread.vm.R;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
 public class ItemSettingsSelector {
-    public static void vncRefreshRate(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void vncRefreshRate(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, vncRefreshRate(activity), position, callback, activity.getString(R.string.refresh_rate));
     }
 
@@ -25,51 +27,51 @@ public class ItemSettingsSelector {
         return Objects.requireNonNull(vncRefreshRate().get(position).get("value")).toString();
     }
 
-    public static void language(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void language(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, language(activity), position, callback, activity.getString(R.string.language));
     }
 
-    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback, String title) {
-        UniversalPickerDialog.show(activity, list, position, callback, title);
+    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, PickerDialogCallback callback, String title) {
+        PickerDialog.show(activity, list, position, callback, title);
     }
 
     public static ArrayList<HashMap<String, Object>> vncRefreshRate(Activity activity) {
         int max = DeviceUtils.getMaxRefreshRate(activity);
-        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-        UniversalPickerDialog.putToList(list, "20", "20");
-        UniversalPickerDialog.putToList(list, "25", "25");
-        UniversalPickerDialog.putToList(list, "30", "30");
-        UniversalPickerDialog.putToList(list, "45", "45");
-        UniversalPickerDialog.putToList(list, "60", "60");
-        if (max >= 75) UniversalPickerDialog.putToList(list, "75", "75");
-        if (max >= 90) UniversalPickerDialog.putToList(list, "90", "90");
-        if (max >= 120) UniversalPickerDialog.putToList(list, "120", "120");
-        return list;
+        PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+        pickerDialogListBuilder.add("20", "20");
+        pickerDialogListBuilder.add("25", "25");
+        pickerDialogListBuilder.add("30", "30");
+        pickerDialogListBuilder.add("45", "45");
+        pickerDialogListBuilder.add("60", "60");
+        if (max >= 75) pickerDialogListBuilder.add("75", "75");
+        if (max >= 90) pickerDialogListBuilder.add("90", "90");
+        if (max >= 120) pickerDialogListBuilder.add("120", "120");
+        return pickerDialogListBuilder.getData();
     }
 
     public static ArrayList<HashMap<String, Object>> vncRefreshRate() {
-        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-        UniversalPickerDialog.putToList(list, "20", "20");
-        UniversalPickerDialog.putToList(list, "25", "25");
-        UniversalPickerDialog.putToList(list, "30", "30");
-        UniversalPickerDialog.putToList(list, "45", "45");
-        UniversalPickerDialog.putToList(list, "60", "60");
-        UniversalPickerDialog.putToList(list, "75", "75");
-        UniversalPickerDialog.putToList(list, "90", "90");
-        UniversalPickerDialog.putToList(list, "120", "120");
-        return list;
+        PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+        pickerDialogListBuilder.add("20", "20");
+        pickerDialogListBuilder.add("25", "25");
+        pickerDialogListBuilder.add("30", "30");
+        pickerDialogListBuilder.add("45", "45");
+        pickerDialogListBuilder.add("60", "60");
+        pickerDialogListBuilder.add("75", "75");
+        pickerDialogListBuilder.add("90", "90");
+        pickerDialogListBuilder.add("120", "120");
+        return pickerDialogListBuilder.getData();
     }
 
     public static ArrayList<HashMap<String, Object>> language(Context context) {
-        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-        UniversalPickerDialog.putToList(list, context.getString(R.string.system), "");
-        UniversalPickerDialog.putToList(list, "English", "en");
-        UniversalPickerDialog.putToList(list, "中文", "zh");
-        UniversalPickerDialog.putToList(list, "русский", "ru");
-        UniversalPickerDialog.putToList(list, "Tiếng Việt", "vi");
-        UniversalPickerDialog.putToList(list, "한국어", "ko");
-        UniversalPickerDialog.putToList(list, "العربية", "ar");
-        return list;
+        PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+        pickerDialogListBuilder.add(context.getString(R.string.system), "");
+        pickerDialogListBuilder.add("English", "en");
+        pickerDialogListBuilder.add("中文", "zh");
+        pickerDialogListBuilder.add("русский", "ru");
+        pickerDialogListBuilder.add("Tiếng Việt", "vi");
+        pickerDialogListBuilder.add("한국어", "ko");
+        pickerDialogListBuilder.add("العربية", "ar");
+        return pickerDialogListBuilder.getData();
     }
 
     public static int getLanguagePosition(Context context, String languageCode) {

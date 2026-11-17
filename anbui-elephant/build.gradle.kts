@@ -8,9 +8,12 @@ android {
         version = release(37)
     }
 
+    resourcePrefix = "elephant_"
+
     buildFeatures {
-        buildConfig = true
         aidl = true
+        buildConfig = true
+        viewBinding = true
     }
 
     defaultConfig {
@@ -37,7 +40,10 @@ android {
 
 dependencies {
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.documentfile)
     implementation(libs.androidx.preference)
+
+    implementation(libs.material)
 
     implementation(libs.gson)
 

@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.picker;
 
 import android.app.Activity;
 import android.view.LayoutInflater;
@@ -12,28 +12,24 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.R;
+import com.anbui.elephant.databinding.ElephantPickerDialogBinding;
+import com.anbui.elephant.databinding.ElephantPickerDialogItemBinding;
 import com.google.android.material.color.MaterialColors;
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.DialogListSelectorLayoutBinding;
-import hey.bread.vm.databinding.SimpleLayoutListViewWithCheckBinding;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
-public class UniversalPickerDialog {
-    public interface UniversalPickerDialogCallback {
-        void onSelected(int position, String name, String value);
-    }
-
-    public static void show(Activity activity, ArrayList<HashMap<String, Object>> list, int position, UniversalPickerDialogCallback callback, String title) {
+public class PickerDialog {
+    public static void show(Activity activity, ArrayList<HashMap<String, Object>> list, int position, PickerDialogCallback callback, String title) {
         show(activity, list, position, callback, title, true);
     }
 
-    public static void show(Activity activity, ArrayList<HashMap<String, Object>> list, int position, UniversalPickerDialogCallback callback, String title, boolean markSelected) {
+    public static void show(Activity activity, ArrayList<HashMap<String, Object>> list, int position, PickerDialogCallback callback, String title, boolean markSelected) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         LinearLayoutManager layoutmanager = new LinearLayoutManager(activity);
-        DialogListSelectorLayoutBinding binding = DialogListSelectorLayoutBinding.inflate(activity.getLayoutInflater());
+        ElephantPickerDialogBinding binding = ElephantPickerDialogBinding.inflate(activity.getLayoutInflater());
 
         AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setView(binding.getRoot())
@@ -69,9 +65,9 @@ public class UniversalPickerDialog {
         int currentPosition;
         boolean markSelected;
         AlertDialog dialog;
-        UniversalPickerDialogCallback callback;
+        PickerDialogCallback callback;
 
-        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, ArrayList<HashMap<String, Object>> arr, int position, UniversalPickerDialogCallback callback, boolean markSelected) {
+        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, ArrayList<HashMap<String, Object>> arr, int position, PickerDialogCallback callback, boolean markSelected) {
             this.activity = activity;
             data = arr;
             currentPosition = position;
@@ -84,8 +80,8 @@ public class UniversalPickerDialog {
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = activity.getLayoutInflater();
-            SimpleLayoutListViewWithCheckBinding simpleLayoutListViewWithCheckBinding =
-                    SimpleLayoutListViewWithCheckBinding.inflate(inflater, parent, false);
+            ElephantPickerDialogItemBinding simpleLayoutListViewWithCheckBinding =
+                    ElephantPickerDialogItemBinding.inflate(inflater, parent, false);
             return new ViewHolder(simpleLayoutListViewWithCheckBinding.getRoot());
         }
 
@@ -96,14 +92,14 @@ public class UniversalPickerDialog {
             ImageView check = view.findViewById(R.id.iv_check);
             title.setText(Objects.requireNonNull(data.get(position).get("name")).toString());
             title.setTextColor(MaterialColors.getColor(title, markSelected && position == currentPosition ? androidx.appcompat.R.attr.colorPrimary : com.google.android.material.R.attr.colorOnSurface));
-            view.setBackgroundResource(markSelected && position == currentPosition ? R.drawable.dialog_shape_single_button : R.drawable.dialog_shape_click_effect_button);
+            view.setBackgroundResource(markSelected && position == currentPosition ? R.drawable.elephant_dialog_button_shape_single : R.drawable.elephant_dialog_button_shape_click_effect);
             check.setVisibility(markSelected && position == currentPosition ? View.VISIBLE : View.INVISIBLE);
             view.findViewById(R.id.main).setOnClickListener(v -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 callback.onSelected(
                         position,
                         data.get(position).get("name") != null ? Objects.requireNonNull(data.get(position).get("name")).toString() : null,
-                        data.get(position).get("value") != null ? Objects.requireNonNull(data.get(position).get("value")).toString() : null
+                        data.get(position).get("value") != null ? Objects.requireNonNull(data.get(position).get("value")) : null
                 );
                 dialog.dismiss();
             });
@@ -119,51 +115,5 @@ public class UniversalPickerDialog {
                 super(v);
             }
         }
-    }
-
-    public static void putToList
-            (
-                    ArrayList<HashMap<String, Object>> listMap,
-                    String name,
-                    Object value
-            ) {
-        HashMap<String, Object> thisItem = new HashMap<>();
-        thisItem.put("name", name);
-        thisItem.put("value", value);
-        listMap.add(thisItem);
-    }
-
-    public static void putToList
-            (
-                    ArrayList<HashMap<String, Object>> listMap,
-                    String name,
-                    String value
-            ) {
-        HashMap<String, Object> thisItem = new HashMap<>();
-        thisItem.put("name", name);
-        thisItem.put("value", value);
-        listMap.add(thisItem);
-    }
-
-    public static void putToList
-            (
-                    ArrayList<HashMap<String, Object>> listMap,
-                    int value
-            ) {
-        HashMap<String, Object> thisItem = new HashMap<>();
-        thisItem.put("name", value);
-        thisItem.put("value", value);
-        listMap.add(thisItem);
-    }
-
-    public static void putToList
-            (
-                    ArrayList<HashMap<String, Object>> listMap,
-                    String name
-            ) {
-        HashMap<String, Object> thisItem = new HashMap<>();
-        thisItem.put("name", name);
-        thisItem.put("value", null);
-        listMap.add(thisItem);
     }
 }

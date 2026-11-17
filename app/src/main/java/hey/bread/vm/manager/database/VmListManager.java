@@ -1,12 +1,12 @@
 package hey.bread.vm.manager.database;
 
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,16 +54,15 @@ public class VmListManager {
     }
 
     public static ArrayList<HashMap<String, Object>> getAllVmForPick() {
-        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-
         List<DataMainRoms> data = DatabaseCenter.get();
 
+        PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
         for (int i = 0; i < data.size(); i++) {
             if (data.get(i) != null && data.get(i).name != null && data.get(i).id != null)
-                UniversalPickerDialog.putToList(list, data.get(i).name, data.get(i).id);
+                pickerDialogListBuilder.add(data.get(i).name, data.get(i).id);
         }
 
-        return list;
+        return pickerDialogListBuilder.getData();
     }
 
     public static boolean isValidId(String vmId) {

@@ -3,9 +3,11 @@ package hey.bread.vm.creator.utils;
 import android.app.Activity;
 import android.content.Context;
 
+import com.anbui.elephant.picker.PickerDialog;
+import com.anbui.elephant.picker.PickerDialogCallback;
+
 import hey.bread.vm.R;
 import hey.bread.vm.creator.configs.ListManager;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,7 +15,7 @@ import java.util.HashMap;
 public class VMCreatorSelector {
     private static final String TAG = "VMCreatorSelector";
 
-    public static void cpu(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void cpu(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.cpus(activity, arch), position, callback, activity.getString(R.string.processor));
     }
 
@@ -22,7 +24,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void cpuCore(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void cpuCore(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.cores(arch), position, callback, activity.getString(R.string.core));
     }
 
@@ -37,7 +39,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void cpuThread(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void cpuThread(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.threads(arch), position, callback, activity.getString(R.string.thread));
     }
 
@@ -46,11 +48,11 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void machine(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void machine(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.machines(activity, arch), position, callback, activity.getString(R.string.machine));
     }
 
-    public static void diskInterface(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void diskInterface(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.diskInterfaceTypes(activity), position, callback, activity.getString(R.string.types));
     }
 
@@ -59,11 +61,11 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void memory(Activity activity, String arch, boolean limit32bit, int position, boolean markSelected, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void memory(Activity activity, String arch, boolean limit32bit, int position, boolean markSelected, PickerDialogCallback callback) {
         showDialog(activity, ListManager.memoryCapacity(activity, arch, limit32bit), position, callback, activity.getString(R.string.memory_capacity_mb), markSelected);
     }
 
-    public static void graphicsCard(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void graphicsCard(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.graphicCards(activity), position, callback, activity.getString(R.string.cards));
     }
 
@@ -72,7 +74,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void networkCard(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void networkCard(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.networkCards(activity), position, callback, activity.getString(R.string.cards));
     }
 
@@ -81,7 +83,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void usbController(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void usbController(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.usbControllers(activity), position, callback, activity.getString(R.string.controllers));
     }
 
@@ -90,7 +92,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void mouse(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void mouse(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.mouseTypes(activity, arch), position, callback, activity.getString(R.string.types));
     }
 
@@ -99,7 +101,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void keyboard(Activity activity, String arch, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void keyboard(Activity activity, String arch, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.keyboardTypes(activity, arch), position, callback, activity.getString(R.string.types));
     }
 
@@ -108,7 +110,7 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void soundCard(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void soundCard(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.soundCards(activity), position, callback, activity.getString(R.string.cards));
     }
 
@@ -122,11 +124,11 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void bootFrom(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void bootFrom(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.bootFrom(activity), position, callback, activity.getString(R.string.boot_from));
     }
 
-    public static void accel(Activity activity, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback) {
+    public static void accel(Activity activity, int position, PickerDialogCallback callback) {
         showDialog(activity, ListManager.accelTypes(activity), position, callback, activity.getString(R.string.types));
     }
 
@@ -135,11 +137,11 @@ public class VMCreatorSelector {
         return list.get(position < 0 ? 0 : Math.min(position, list.size() - 1));
     }
 
-    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback, String title) {
-        UniversalPickerDialog.show(activity, list, position, callback, title);
+    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, PickerDialogCallback callback, String title) {
+        PickerDialog.show(activity, list, position, callback, title);
     }
 
-    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, UniversalPickerDialog.UniversalPickerDialogCallback callback, String title, boolean markSelected) {
-        UniversalPickerDialog.show(activity, list, position, callback, title, markSelected);
+    public static void showDialog(Activity activity, ArrayList<HashMap<String, Object>> list, int position, PickerDialogCallback callback, String title, boolean markSelected) {
+        PickerDialog.show(activity, list, position, callback, title, markSelected);
     }
 }

@@ -700,7 +700,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
     private void selectMirror() {
         VMCreatorSelector.showDialog(this, mirrorList, MainSettingsManager.getSelectedMirror(this), ((position, name, value) -> {
-            selectedMirrorCommand = value;
+            selectedMirrorCommand = value.toString();
             selectedMirrorLocation = name;
             MainSettingsManager.setSelectedMirror(SetupWizard2Activity.this, position);
         }), getString(R.string.mirrors));

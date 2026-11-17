@@ -35,6 +35,7 @@ import androidx.preference.PreferenceManager;
 
 import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.color.DynamicColors;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import hey.bread.qemu.Config;
@@ -126,6 +127,8 @@ public class BreadVmApplication extends Application {
             public void onActivityDestroyed(@NonNull Activity activity) {
             }
         });
+
+        FirebaseApp.initializeApp(this);
 
         if (BuildConfig.DEBUG || !SettingsData.sendDiagnosticData(this)) {
             FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false);

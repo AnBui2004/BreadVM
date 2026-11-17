@@ -34,6 +34,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.picker.PickerDialog;
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -88,9 +90,7 @@ import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.LibraryChecker;
 import hey.bread.vm.utils.NotificationUtils;
-import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.TerminalManager;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -592,12 +592,12 @@ public class MainActivity extends AppCompatActivity {
             //Check to see which item was being clicked and perform appropriate action
             int id = menuItem.getItemId();
             if (id == R.id.navigation_item_sort) {
-                ArrayList<HashMap<String, Object>> list = new ArrayList<>();
-                UniversalPickerDialog.putToList(list, getString(R.string.defaulttext));
-                UniversalPickerDialog.putToList(list, getString(R.string.name));
-                UniversalPickerDialog.putToList(list, getString(R.string.latest));
+                PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+                pickerDialogListBuilder.add(getString(R.string.defaulttext));
+                pickerDialogListBuilder.add(getString(R.string.name));
+                pickerDialogListBuilder.add(getString(R.string.latest));
 
-                UniversalPickerDialog.show(this, list, SettingsData.sort(this), ((position, name, value) -> {
+                PickerDialog.show(this, pickerDialogListBuilder.getData(), SettingsData.sort(this), ((position, name, value) -> {
                     SettingsData.sort(this, position);
                     sharedViewModel.requestRefreshVmList.setValue(new Event<>(true));
                 }), getString(R.string.sort_by));

@@ -166,8 +166,8 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
 
 
             VMCreatorSelector.memory(requireActivity(), MainSettingsManager.getArch(requireContext()), false, postion, markSelected, ((position, name, value) -> {
-                binding.tietMemory.setText(value);
-                binding.tietMemory.setSelection(value.length());
+                binding.tietMemory.setText(value.toString());
+                binding.tietMemory.setSelection(value.toString().length());
             }));
         });
 

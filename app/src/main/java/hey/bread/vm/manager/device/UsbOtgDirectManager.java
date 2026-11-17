@@ -8,6 +8,8 @@ import android.hardware.usb.UsbManager;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.anbui.elephant.picker.PickerDialog;
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.utils.usb.UsbHelper;
 import com.anbui.elephant.utils.usb.UsbKeeper;
 
@@ -29,7 +31,6 @@ import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.memory.UsbOtgMemoryData;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.UniversalPickerDialog;
 
 public class UsbOtgDirectManager {
     static final String TAG = "UsbOtgDirectManager";
@@ -128,13 +129,13 @@ public class UsbOtgDirectManager {
             return;
         }
 
-        ArrayList<HashMap<String, Object>> list = new ArrayList<>();
+        PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
 
         for (int i = 0; i < connectionList.size(); i++) {
-            UniversalPickerDialog.putToList(list, connectionList.get(i).deviceName, "");
+            pickerDialogListBuilder.add(connectionList.get(i).deviceName, "");
         }
 
-        UniversalPickerDialog.show(activity, list, -1, (position, name, value) -> {
+        PickerDialog.show(activity, pickerDialogListBuilder.getData(), -1, (position, name, value) -> {
             callBack.onPicked(connectionList.get(position));
         }, activity.getString(R.string.devices));
     }

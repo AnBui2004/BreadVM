@@ -28,4 +28,8 @@
             <data android:scheme="https" />
         </intent>
     </queries>
+
+<!--    <application-->
+<!--        android:theme="@style/Theme.Material3Expressive.DayNight.NoActionBar"-->
+<!--        tools:node="remove" />-->
 </manifest>

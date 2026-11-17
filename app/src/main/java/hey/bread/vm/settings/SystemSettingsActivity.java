@@ -69,9 +69,9 @@ public class SystemSettingsActivity extends AppCompatActivity {
 
     void showLanguageSelector() {
         ItemSettingsSelector.language(this, ItemSettingsSelector.getLanguagePosition(this, MainSettingsManager.getLang(this)), (position, name, value) -> {
-            if (!value.isEmpty()) {
+            if (!value.toString().isEmpty()) {
                 AppCompatDelegate.setApplicationLocales(
-                        LocaleListCompat.forLanguageTags(value)
+                        LocaleListCompat.forLanguageTags(value.toString())
                 );
             } else {
                 AppCompatDelegate.setApplicationLocales(
@@ -79,7 +79,7 @@ public class SystemSettingsActivity extends AppCompatActivity {
                 );
             }
 
-            MainSettingsManager.setLang(this, value);
+            MainSettingsManager.setLang(this, value.toString());
         });
     }
 }
