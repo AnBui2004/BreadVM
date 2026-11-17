@@ -5,6 +5,8 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.databinding.ActivitySettings2Binding;
 import hey.bread.vm.utils.UIUtils;
@@ -18,7 +20,7 @@ public class Settings2Activity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivitySettings2Binding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);

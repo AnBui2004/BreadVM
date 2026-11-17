@@ -7,6 +7,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityNotificationSettingsBinding;
@@ -23,7 +25,7 @@ public class NotificationSettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityNotificationSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);

@@ -256,10 +256,6 @@ public class UIUtils {
         alertDialog.show();
     }
 
-    public static void edgeToEdge(ComponentActivity _activity) {
-        EdgeToEdge.enable(_activity);
-    }
-
     public static boolean isUsingThemeNightMode() {
         int nightMode = AppCompatDelegate.getDefaultNightMode();
         return nightMode == AppCompatDelegate.MODE_NIGHT_YES;

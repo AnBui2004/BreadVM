@@ -1,4 +1,4 @@
-package com.anbui.elephant.utils;
+package com.anbui.elephant.utils.ui;
 
 import android.view.View;
 import android.view.ViewGroup;

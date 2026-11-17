@@ -4,6 +4,8 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.databinding.ActivityUpdateSettingsBinding;
 
@@ -18,7 +20,7 @@ public class UpdateSettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityUpdateSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);

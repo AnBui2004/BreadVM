@@ -45,7 +45,6 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceScreen;
-import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SeekBarPreference;
 
 import android.provider.Settings;
@@ -64,7 +63,8 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.BuildConfig;
@@ -130,7 +130,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         ((BreadVmApplication) getApplication()).initX11();
         prefs = ((BreadVmApplication) getApplication()).getPrefs(this);
         super.onCreate(savedInstanceState);

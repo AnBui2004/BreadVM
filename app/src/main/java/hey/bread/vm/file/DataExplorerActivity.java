@@ -27,7 +27,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.anbui.elephant.utils.IOFileUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
@@ -97,7 +98,7 @@ public class DataExplorerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         activity = this;
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         setContentView(R.layout.activity_data_explorer);
         WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 

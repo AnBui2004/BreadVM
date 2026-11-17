@@ -13,6 +13,7 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
@@ -33,7 +34,7 @@ public class SetArchActivity extends AppCompatActivity implements View.OnClickLi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivitySetArchBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 //        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));

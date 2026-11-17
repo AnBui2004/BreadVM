@@ -28,8 +28,9 @@ import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.hardware.CpuUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -151,7 +152,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityVmCreatorBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 

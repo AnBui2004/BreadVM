@@ -13,7 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
 import com.anbui.elephant.utils.IOFileUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.anbui.elephant.verify.AnBuiVerifier;
 import com.anbui.elephant.verify.ParamNotebookVerifier;
 
@@ -33,7 +34,7 @@ public class CqcmActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (!PermissionUtils.storagepermission(this, false)) {
-            UIUtils.edgeToEdge(this);
+            WindowUtils.edgeToEdge(this);
             setContentView(R.layout.activity_cqcm);
             WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 

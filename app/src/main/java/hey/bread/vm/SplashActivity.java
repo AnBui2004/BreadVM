@@ -11,7 +11,8 @@ import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -41,7 +42,7 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         setContentView(R.layout.activity_splash);
         WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 

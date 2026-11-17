@@ -14,7 +14,8 @@ import android.webkit.WebViewClient;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.databinding.ActivityWebViewBinding;
@@ -29,7 +30,7 @@ public class WebViewActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityWebViewBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         WindowInsetsUtils.setOnApplyListener(binding.main);

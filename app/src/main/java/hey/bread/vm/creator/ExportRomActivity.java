@@ -19,7 +19,8 @@ import androidx.core.content.FileProvider;
 
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
@@ -54,7 +55,7 @@ public class ExportRomActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityExportRomBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));

@@ -5,7 +5,8 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.ColorUtils;
-import com.anbui.elephant.utils.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowInsetsUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.bumptech.glide.Glide;
 import com.google.android.material.color.MaterialColors;
 
@@ -20,7 +21,7 @@ public class ImagePrvActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = IvPrvBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));

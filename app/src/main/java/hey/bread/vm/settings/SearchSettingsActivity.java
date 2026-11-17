@@ -4,6 +4,8 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.databinding.ActivitySearchSettingsBinding;
 import hey.bread.vm.utils.UIUtils;
@@ -17,7 +19,7 @@ public class SearchSettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivitySearchSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);

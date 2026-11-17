@@ -10,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.databinding.ActivitySystemSettingsBinding;
 import hey.bread.vm.utils.UIUtils;
@@ -23,7 +25,7 @@ public class SystemSettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivitySystemSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);

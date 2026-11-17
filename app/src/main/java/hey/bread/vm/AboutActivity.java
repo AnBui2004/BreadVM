@@ -3,6 +3,7 @@ package hey.bread.vm;
 import android.content.Intent;
 import android.os.Bundle;
 
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
 import hey.bread.vm.databinding.ActivityAboutBinding;
 import hey.bread.vm.utils.CommandUtils;
@@ -29,7 +30,7 @@ public class AboutActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UIUtils.edgeToEdge(this);
+        WindowUtils.edgeToEdge(this);
         binding = ActivityAboutBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         Toolbar toolbar = findViewById(R.id.toolbar);
