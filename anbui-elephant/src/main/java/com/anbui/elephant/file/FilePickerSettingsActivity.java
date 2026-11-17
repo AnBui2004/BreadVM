@@ -1,27 +1,24 @@
-package hey.bread.vm.settings;
+package com.anbui.elephant.file;
 
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import hey.bread.qemu.MainSettingsManager;
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.ActivityFilePickerSettingsBinding;
-import hey.bread.vm.file.FilePickerSettings;
+import com.anbui.elephant.databinding.ElephantActivityFilePickerSettingsBinding;
+import com.anbui.elephant.utils.ui.WindowUtils;
 
 import java.util.Objects;
 
 public class FilePickerSettingsActivity extends AppCompatActivity {
 
-    ActivityFilePickerSettingsBinding binding;
-    FilePickerSettings settings;
+    ElephantActivityFilePickerSettingsBinding binding;
+    FilePickerSettingsData settings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        binding = ActivityFilePickerSettingsBinding.inflate(getLayoutInflater());
+        WindowUtils.edgeToEdge(this);
+        binding = ElephantActivityFilePickerSettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
@@ -30,10 +27,10 @@ public class FilePickerSettingsActivity extends AppCompatActivity {
     }
 
     private void initialize() {
-        settings = new FilePickerSettings(this);
+        settings = new FilePickerSettingsData(this);
 
         binding.swEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            MainSettingsManager.setBuiltInFilePicker(this, isChecked);
+            settings.enable(isChecked);
             uiController(isChecked);
         });
         binding.lnEnabled.setOnClickListener(v -> binding.swEnabled.toggle());
@@ -50,7 +47,7 @@ public class FilePickerSettingsActivity extends AppCompatActivity {
         binding.swResume.setChecked(settings.resume());
         binding.swDivider.setChecked(settings.divider());
         binding.swShowHiddenFiles.setChecked(settings.showHiddenFiles());
-        binding.swEnabled.setChecked(MainSettingsManager.getBuiltInFilePicker(this));
+        binding.swEnabled.setChecked(settings.enable());
 
         uiController(binding.swEnabled.isChecked());
     }

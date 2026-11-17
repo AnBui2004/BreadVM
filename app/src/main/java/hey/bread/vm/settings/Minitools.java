@@ -20,6 +20,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -29,7 +31,6 @@ import hey.bread.vm.MainService;
 import hey.bread.vm.R;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivityMinitoolsBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.UniversalActions;
@@ -200,7 +201,7 @@ public class Minitools extends AppCompatActivity {
                         true,
                         () -> {
                             IOFileUtils.makeDirectory(AppConfig.recyclebin);
-                            if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                            if (new FilePickerSettingsData(this).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 filePickerDialog.setHomeName(getString(R.string.app_name));
                                 filePickerDialog.setLockHome(true);

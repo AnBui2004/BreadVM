@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
+import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.hardware.CpuUtils;
@@ -22,7 +23,6 @@ import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
-import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
 import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
 import hey.bread.vm.manager.memory.RunManager;

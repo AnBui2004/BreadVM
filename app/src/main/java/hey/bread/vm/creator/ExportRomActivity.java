@@ -17,6 +17,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
@@ -27,12 +29,10 @@ import hey.bread.vm.R;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.utils.ZipUtils;
 
 import java.io.File;
@@ -69,7 +69,7 @@ public class ExportRomActivity extends AppCompatActivity {
             binding.edAuthor.setEnabled(true);
             binding.edContent.setEnabled(true);
 
-            if (MainSettingsManager.getBuiltInFilePicker(this)) {
+            if (new FilePickerSettingsData(this).enable()) {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                 filePickerDialog.pick(this, FilePickerDialog.TYPE_FOLDER, (path -> new Thread(() -> {
                     String exportFolder = path + "/";
@@ -315,7 +315,7 @@ public class ExportRomActivity extends AppCompatActivity {
                         true,
                         () -> {
                             if (isShowInFolder) {
-                                if (MainSettingsManager.getBuiltInFilePicker(ExportRomActivity.this)) {
+                                if (new FilePickerSettingsData(ExportRomActivity.this).enable()) {
                                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                                     filePickerDialog.setLockHome(true);
                                     filePickerDialog.browse(ExportRomActivity.this, finalFile.getParent());

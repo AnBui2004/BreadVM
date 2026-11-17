@@ -1,4 +1,4 @@
-package hey.bread.vm.file;
+package com.anbui.elephant.file;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -14,35 +14,35 @@ import android.view.inputmethod.InputMethodManager;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
+import com.anbui.elephant.R;
+import com.anbui.elephant.databinding.ElephantDialogNewFolderBinding;
+
 import java.util.Objects;
 
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.DialogNewFolderBinding;
-
-public class NewFolderDialog extends DialogFragment {
+public class MakeDirectoryDialog extends DialogFragment {
     final String INVALID_CHARS_REGEX = ".*[\\\\/:*?\"<>|\\x00-\\x1F].*";
 
-    DialogNewFolderBinding binding;
-    NewFolderDialogCallback callback;
+    ElephantDialogNewFolderBinding binding;
+    MakeDirectoryDialogCallback callback;
     String oldName;
 
-    public NewFolderDialog(NewFolderDialogCallback callback) {
+    public MakeDirectoryDialog(MakeDirectoryDialogCallback callback) {
         this.callback = callback;
     }
 
-    public NewFolderDialog(String oldName, NewFolderDialogCallback callback) {
+    public MakeDirectoryDialog(String oldName, MakeDirectoryDialogCallback callback) {
         this.callback = callback;
         this.oldName = oldName;
     }
 
-    public interface NewFolderDialogCallback {
+    public interface MakeDirectoryDialogCallback {
         void onCreate(String folderName);
     }
 
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        binding = DialogNewFolderBinding.inflate(getLayoutInflater());
+        binding = ElephantDialogNewFolderBinding.inflate(getLayoutInflater());
 
         AlertDialog dialog = new AlertDialog.Builder(requireActivity()).create();
         dialog.setView(binding.getRoot());

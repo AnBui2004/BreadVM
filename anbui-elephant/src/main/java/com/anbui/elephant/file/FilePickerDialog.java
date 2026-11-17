@@ -1,4 +1,4 @@
-package hey.bread.vm.file;
+package com.anbui.elephant.file;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -26,24 +26,23 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.DialogFilePickerBinding;
-import hey.bread.vm.databinding.ListFileBinding;
-import hey.bread.vm.utils.ClipboardUltils;
-import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.IntentUtils;
+import com.anbui.elephant.R;
+import com.anbui.elephant.databinding.ElephantDialogFilePickerBinding;
+import com.anbui.elephant.databinding.ElephantDialogFilePickerItemBinding;
+import com.anbui.elephant.utils.ClipboardUtils;
+import com.anbui.elephant.utils.IOFileUtils;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class FilePickerDialog extends DialogFragment {
-    
-    DialogFilePickerBinding binding;
+
+    ElephantDialogFilePickerBinding binding;
     LinearLayoutManager layoutmanager;
     RecyclerviewAdapter adapter;
     FilePickerDialogCallback callback;
-    FilePickerSettings settings;
+    FilePickerSettingsData settings;
 
     String currentPath = "";
     String homeName;
@@ -58,13 +57,13 @@ public class FilePickerDialog extends DialogFragment {
     boolean fixTextColor;
 
     int textColor;
-    
+
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        binding = DialogFilePickerBinding.inflate(getLayoutInflater());
+        binding = ElephantDialogFilePickerBinding.inflate(getLayoutInflater());
 
-        settings = new FilePickerSettings(requireActivity());
+        settings = new FilePickerSettingsData(requireActivity());
 
         isShowHiddenFile = settings.showHiddenFiles();
         isShowHiddenDiviers = settings.divider();
@@ -104,8 +103,11 @@ public class FilePickerDialog extends DialogFragment {
         if (pickType == BROWSE_MODE) {
             binding.btnOpenInOtherApp.setOnClickListener(v -> {
                 if (!isAdded()) return;
-                FileUtils.openFolder(requireContext(), currentPath);
-                dismiss();
+                if (IOFileUtils.openFolder(requireContext(), currentPath)) {
+                    dismiss();
+                } else {
+                    Toast.makeText(requireContext(), R.string.there_is_no_app_to_perform_this_action, Toast.LENGTH_SHORT).show();
+                }
             });
         } else {
             binding.btnOpenInOtherApp.setVisibility(View.GONE);
@@ -113,7 +115,7 @@ public class FilePickerDialog extends DialogFragment {
 
         binding.tvFullPath.setOnClickListener(v -> {
             if (!isAdded()) return;
-            ClipboardUltils.copyToClipboard(requireContext(), currentPath, false);
+            ClipboardUtils.add(requireContext(), currentPath);
             Toast.makeText(requireContext(), R.string.the_folder_path_has_been_copied_to_the_clipboard, Toast.LENGTH_SHORT).show();
         });
 
@@ -135,7 +137,7 @@ public class FilePickerDialog extends DialogFragment {
         }
 
         binding.btnClose.setOnClickListener(v -> dismiss());
-        
+
         return dialog;
     }
 
@@ -203,12 +205,12 @@ public class FilePickerDialog extends DialogFragment {
 
     boolean isLoading;
 
-    private ArrayList<FilePickerData> loadFileList(String path) {
+    private ArrayList<FilePickerItemData> loadFileList(String path) {
         currentPath = path;
 
         new Handler(Looper.getMainLooper()).post(() -> updateUpButton(path));
 
-        ArrayList<FilePickerData> list = new ArrayList<>();
+        ArrayList<FilePickerItemData> list = new ArrayList<>();
 
         File dir = new File(path);
         if (!dir.exists() || dir.isFile()) return list;
@@ -220,7 +222,7 @@ public class FilePickerDialog extends DialogFragment {
         for (File file : listFiles) {
             if (!isShowHiddenFile && file.getName().startsWith(".")) continue;
 
-            FilePickerData item = new FilePickerData();
+            FilePickerItemData item = new FilePickerItemData();
 
             if (pickType == TYPE_FOLDER) {
                 if (!file.isDirectory()) continue;
@@ -305,28 +307,28 @@ public class FilePickerDialog extends DialogFragment {
 
     private int getIcon(int type) {
         return switch (type) {
-            case TYPE_FOLDER -> R.drawable.folder_24px;
-            case AUDIO_FILE -> R.drawable.music_note_24px;
-            case VIDEO_FILE -> R.drawable.movie_24px;
-            case IMAGE_FILE -> R.drawable.image_24px;
-            case DOCUMENT_FILE -> R.drawable.description_24px;
-            case APPLICATION_FILE -> R.drawable.android_24px;
-            case DISK_FILE -> R.drawable.hard_drive_24px;
-            case ISO_FILE -> R.drawable.album_24px;
-            case ROM_FILE -> R.drawable.bread_vm_24px;
-            case SHELL_FILE -> R.drawable.terminal_24px;
-            case DB_FILE -> R.drawable.database_24px;
-            case LOG_FILE -> R.drawable.monitor_heart_24px;
-            case WINDOWS_FILE -> R.drawable.wysiwyg_24px;
-            case CONFIG_FILE -> R.drawable.tune_24px;
-            case ZIP_FILE -> R.drawable.folder_zip_24px;
-            case DEV_FILE -> R.drawable.code_24px;
-            case SYSTEM_FILE -> R.drawable.settings_24px;
-            case PACKAGE_FILE -> R.drawable.package_24px;
-            case FONT_FILE -> R.drawable.titlecase_24px;
-            case KEY_FILE -> R.drawable.key_24px;
-            case IOS_FILE -> R.drawable.ios_24px;
-            default -> R.drawable.draft_24px;
+            case TYPE_FOLDER -> R.drawable.elephant_folder_24px;
+            case AUDIO_FILE -> R.drawable.elephant_music_note_24px;
+            case VIDEO_FILE -> R.drawable.elephant_movie_24px;
+            case IMAGE_FILE -> R.drawable.elephant_image_24px;
+            case DOCUMENT_FILE -> R.drawable.elephant_description_24px;
+            case APPLICATION_FILE -> R.drawable.elephant_android_24px;
+            case DISK_FILE -> R.drawable.elephant_hard_drive_24px;
+            case ISO_FILE -> R.drawable.elephant_album_24px;
+            case ROM_FILE -> R.drawable.elephant_bread_vm_24px;
+            case SHELL_FILE -> R.drawable.elephant_terminal_24px;
+            case DB_FILE -> R.drawable.elephant_database_24px;
+            case LOG_FILE -> R.drawable.elephant_monitor_heart_24px;
+            case WINDOWS_FILE -> R.drawable.elephant_wysiwyg_24px;
+            case CONFIG_FILE -> R.drawable.elephant_tune_24px;
+            case ZIP_FILE -> R.drawable.elephant_folder_zip_24px;
+            case DEV_FILE -> R.drawable.elephant_code_24px;
+            case SYSTEM_FILE -> R.drawable.elephant_settings_24px;
+            case PACKAGE_FILE -> R.drawable.elephant_package_24px;
+            case FONT_FILE -> R.drawable.elephant_titlecase_24px;
+            case KEY_FILE -> R.drawable.elephant_key_24px;
+            case IOS_FILE -> R.drawable.elephant_ios_24px;
+            default -> R.drawable.elephant_draft_24px;
         };
     }
 
@@ -345,7 +347,7 @@ public class FilePickerDialog extends DialogFragment {
             return false;
         }
     }
-    
+
     public interface FilePickerDialogCallback {
         void onPicked(String path);
     }
@@ -353,11 +355,11 @@ public class FilePickerDialog extends DialogFragment {
     private class RecyclerviewAdapter extends RecyclerView.Adapter<RecyclerviewAdapter.ViewHolder> {
 
         Activity activity;
-        ArrayList<FilePickerData> data;
+        ArrayList<FilePickerItemData> data;
         AlertDialog dialog;
         FilePickerDialogCallback callback;
 
-        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, ArrayList<FilePickerData> arr, FilePickerDialogCallback callback) {
+        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, ArrayList<FilePickerItemData> arr, FilePickerDialogCallback callback) {
             this.activity = activity;
             data = arr;
             dialog = alertDialog;
@@ -368,7 +370,7 @@ public class FilePickerDialog extends DialogFragment {
         @Override
         public RecyclerviewAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = activity.getLayoutInflater();
-            ListFileBinding binding1 = ListFileBinding.inflate(inflater, parent, false);
+            ElephantDialogFilePickerItemBinding binding1 = ElephantDialogFilePickerItemBinding.inflate(inflater, parent, false);
             return new RecyclerviewAdapter.ViewHolder(binding1.getRoot());
         }
 
@@ -428,7 +430,7 @@ public class FilePickerDialog extends DialogFragment {
             }, 200);
 
             new Thread(() -> {
-                ArrayList<FilePickerData> data1 = loadFileList(path);
+                ArrayList<FilePickerItemData> data1 = loadFileList(path);
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (!isAdded()) return;
 
@@ -463,7 +465,7 @@ public class FilePickerDialog extends DialogFragment {
 
         if (!file.exists()) {
             if (!isAdded()) return;
-            IntentUtils.showErrorDialog(requireActivity());
+            Toast.makeText(requireContext(), R.string.there_is_no_app_to_perform_this_action, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -501,7 +503,8 @@ public class FilePickerDialog extends DialogFragment {
         if (intent.resolveActivity(requireActivity().getPackageManager()) != null) {
             requireContext().startActivity(chooserIntent);
         } else {
-            IntentUtils.showErrorDialog(requireActivity());
+            Toast.makeText(requireContext(), R.string.there_is_no_app_to_perform_this_action, Toast.LENGTH_SHORT).show();
         }
     }
 }
+

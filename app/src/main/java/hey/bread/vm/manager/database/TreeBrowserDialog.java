@@ -19,6 +19,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.file.FilePickerSettingsData;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -27,7 +29,6 @@ import java.util.List;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogFilePickerBinding;
 import hey.bread.vm.databinding.ListFileBinding;
-import hey.bread.vm.file.FilePickerSettings;
 import hey.bread.vm.main.vms.DataMainRoms;
 
 public class TreeBrowserDialog extends DialogFragment {
@@ -35,7 +36,7 @@ public class TreeBrowserDialog extends DialogFragment {
     LinearLayoutManager layoutmanager;
     RecyclerviewAdapter adapter;
     TreeBrowserDialogCallback callback;
-    FilePickerSettings settings;
+    FilePickerSettingsData settings;
 
     String currentBranch;
     String homeBranch;
@@ -58,7 +59,7 @@ public class TreeBrowserDialog extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         binding = DialogFilePickerBinding.inflate(getLayoutInflater());
 
-        settings = new FilePickerSettings(requireActivity());
+        settings = new FilePickerSettingsData(requireActivity());
 
         isShowHiddenFile = settings.showHiddenFiles();
         isShowHiddenDiviers = settings.divider();

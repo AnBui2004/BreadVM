@@ -14,6 +14,9 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
+import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -30,9 +33,7 @@ import hey.bread.vm.creator.utils.CreatorUtils;
 import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorStorageDialogBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -508,19 +509,19 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
         try {
             if (PENDING_SELECT_FILE_MODE == SELECT_CDROM_0_FILE_MODE || PENDING_SELECT_FILE_MODE == SELECT_CDROM_1_FILE_MODE) {
-                if (MainSettingsManager.getBuiltInFilePicker(requireActivity())) {
+                if (new FilePickerSettingsData(requireActivity()).enable()) {
                     builtInFilePicker(PICK_OPTICAL_FILE_MODE);
                 } else {
                     isoPicker.launch("*/*");
                 }
             } else if (PENDING_SELECT_FILE_MODE == SELECT_FLOPPY_A_FILE_MODE || PENDING_SELECT_FILE_MODE == SELECT_FLOPPY_B_FILE_MODE) {
-                if (MainSettingsManager.getBuiltInFilePicker(requireActivity())) {
+                if (new FilePickerSettingsData(requireActivity()).enable()) {
                     builtInFilePicker(PICK_FLOPPY_FILE_MODE);
                 } else {
                     floppyPicker.launch("*/*");
                 }
             } else {
-                if (MainSettingsManager.getBuiltInFilePicker(requireActivity())) {
+                if (new FilePickerSettingsData(requireActivity()).enable()) {
                     builtInFilePicker(PICK_DRIVE_FILE_MODE);
                 } else {
                     diskPicker.launch("*/*");
@@ -756,7 +757,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
         PENDING_SELECT_FILE_MODE = mode;
 
-        if (MainSettingsManager.getBuiltInFilePicker(requireActivity())) {
+        if (new FilePickerSettingsData(requireActivity()).enable()) {
             FilePickerDialog filePickerDialog = new FilePickerDialog();
             filePickerDialog.setDoNotSelectInSystemFolder(true);
             filePickerDialog.pick(requireActivity(), FilePickerDialog.TYPE_FOLDER, (path -> startCreateOpticalDisk(Uri.fromFile(new File(path)))));

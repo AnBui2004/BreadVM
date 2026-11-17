@@ -16,6 +16,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
@@ -27,7 +29,6 @@ import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.creator.ExportRomActivity;
 import hey.bread.vm.R;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.FirmwareManager;
@@ -285,7 +286,7 @@ public class RomOptionsDialog {
             }
 
             v.findViewById(R.id.ln_show_in_folder).setOnClickListener(v6 -> {
-                if (MainSettingsManager.getBuiltInFilePicker(activity)) {
+                if (new FilePickerSettingsData(activity).enable()) {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                     filePickerDialog.setHomeName(vmConfig.name);
                     filePickerDialog.setLockHome(true);

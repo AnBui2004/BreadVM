@@ -24,7 +24,7 @@
             android:gravity="center_vertical"
             android:layout_marginTop="2dp"
             android:padding="8dp"
-            android:background="@drawable/object_shape_single_high">
+            android:background="@drawable/elephant_item_shape_single_high">
             <EditText
                 android:id="@+id/ed_new_name"
                 android:layout_width="0dp"

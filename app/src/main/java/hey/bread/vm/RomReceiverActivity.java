@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
 
@@ -22,8 +23,6 @@ import java.net.URLDecoder;
 import java.util.Objects;
 
 import hey.bread.vm.creator.VMCreatorActivity;
-import hey.bread.vm.file.FormatManager;
-import hey.bread.vm.utils.UIUtils;
 import hey.bread.vm.utils.PermissionUtils;
 
 public class RomReceiverActivity extends AppCompatActivity {

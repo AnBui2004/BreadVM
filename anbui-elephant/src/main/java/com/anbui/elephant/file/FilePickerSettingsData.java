@@ -1,16 +1,24 @@
-package hey.bread.vm.file;
+package com.anbui.elephant.file;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Environment;
 
-public class FilePickerSettings {
+public class FilePickerSettingsData {
     Context context;
     SharedPreferences sharedPreferences;
 
-    public FilePickerSettings(Context context) {
+    public FilePickerSettingsData(Context context) {
         this.context = context;
-        sharedPreferences = context.getSharedPreferences("built_in_file_picker_settings", Context.MODE_PRIVATE);
+        sharedPreferences = context.getSharedPreferences("elephant_file_picker_settings", Context.MODE_PRIVATE);
+    }
+
+    public void enable(boolean enabled) {
+        sharedPreferences.edit().putBoolean("enable", enabled).apply();
+    }
+
+    public boolean enable() {
+        return sharedPreferences.getBoolean("enable", true);
     }
 
     public void lastPath(String path) {

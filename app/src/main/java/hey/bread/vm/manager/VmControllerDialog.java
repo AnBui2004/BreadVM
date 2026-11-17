@@ -19,6 +19,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.sound.AudioStreamer;
 import com.anbui.elephant.utils.IOFileUtils;
 
@@ -29,7 +31,6 @@ import hey.bread.qemu.VNCConfig;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogChangeRemovableDevicesBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.DisplaySystem;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.database.VmListManager;
@@ -248,7 +249,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isHavingOpticalDisc()) {
                         binding.lnCdrom.setOnClickListener(v -> {
-                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                            if (new FilePickerSettingsData(requireContext()).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
                                 filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile(Uri.fromFile(new File(path)))));
@@ -271,7 +272,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isHavingSecondaryOpticalDisc()) {
                         binding.lnSecondaryCdrom.setOnClickListener(v -> {
-                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                            if (new FilePickerSettingsData(requireContext()).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
                                 filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_OPTICAL_FILE_MODE, (path -> handleIsoFile2(Uri.fromFile(new File(path)))));
@@ -322,7 +323,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (infoBlock.contains(QmpSender.DEFAULT_FLOPPY_DISK_0_ID)) {
                         binding.lnFda.setOnClickListener(v -> {
-                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                            if (new FilePickerSettingsData(requireContext()).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
                                 filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_FLOPPY_FILE_MODE, (path -> handleFloppyAFile(Uri.fromFile(new File(path)))));
@@ -345,7 +346,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (infoBlock.contains(QmpSender.DEFAULT_FLOPPY_DISK_1_ID)) {
                         binding.lnFdb.setOnClickListener(v -> {
-                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                            if (new FilePickerSettingsData(requireContext()).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
                                 filePickerDialog.pick(requireActivity(), filePickerDialog.FIT_PICK_FLOPPY_FILE_MODE, (path -> handleFloppyBFile(Uri.fromFile(new File(path)))));
@@ -368,7 +369,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (infoBlock.contains(QmpSender.DEFAULT_MEMORY_CARD_ID)) {
                         binding.lnSd.setOnClickListener(v -> {
-                            if (MainSettingsManager.getBuiltInFilePicker(requireContext())) {
+                            if (new FilePickerSettingsData(requireContext()).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 if (requireActivity() instanceof MainVNCActivity) filePickerDialog.setFixTextColor(true);
                                 filePickerDialog.pick(requireActivity(), filePickerDialog.DISK_FILE, (path -> handleMemoryCardFile(Uri.fromFile(new File(path)))));

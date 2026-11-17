@@ -25,6 +25,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.app.AppChecker;
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
+import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ImageUtils;
@@ -55,7 +58,6 @@ import hey.bread.vm.creator.editor.StorageConfigsDialog;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.file.FileFinder;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
@@ -68,7 +70,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.databinding.ActivityVmCreatorBinding;
 import hey.bread.vm.databinding.DialogProgressStyleBinding;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
@@ -116,7 +117,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.add_file) {
             try {
-                if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                if (new FilePickerSettingsData(this).enable()) {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                     filePickerDialog.pick(this, FilePickerDialog.TYPE_FILE, (this::handleAddFile));
                 } else {
@@ -127,7 +128,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             }
             return true;
         } else if (id == R.id.show_in_folder) {
-            if (MainSettingsManager.getBuiltInFilePicker(this)) {
+            if (new FilePickerSettingsData(this).enable()) {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                 filePickerDialog.setHomeName(current.name);
                 filePickerDialog.setLockHome(true);
@@ -359,7 +360,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             } else if (getIntent().hasExtra("importcvbinow")) {
                 setDefault();
                 try {
-                    if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                    if (new FilePickerSettingsData(this).enable()) {
                         FilePickerDialog filePickerDialog = new FilePickerDialog();
                         filePickerDialog.pick(this, FilePickerDialog.ROM_FILE, (path -> importRom(null, path, new File(path).getName())));
                     } else {

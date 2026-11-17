@@ -19,6 +19,9 @@ import androidx.core.content.ContextCompat;
 
 import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.content.ContentManager;
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
+import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.interaction.Interaction;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ImageUtils;
@@ -30,9 +33,7 @@ import hey.bread.vm.viewer.ImagePrvActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.file.FormatManager;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -172,7 +173,7 @@ public class RomInfo extends AppCompatActivity {
         if (getIntent().hasExtra("isRomInfo") && getIntent().getBooleanExtra("isRomInfo", false)) {
             binding.btnPick.setOnClickListener(v -> {
                 try {
-                    if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                    if (new FilePickerSettingsData(this).enable()) {
                         FilePickerDialog filePickerDialog = new FilePickerDialog();
                         filePickerDialog.pick(this, filePickerDialog.ROM_FILE, (path -> handlePickedRom(Uri.fromFile(new File(path)))));
                     } else {

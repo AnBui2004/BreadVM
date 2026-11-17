@@ -15,12 +15,12 @@
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$Behavior">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
-            style="@style/App.CollapsingToolbarLarge"
+            style="@style/Elephant.CollapsingToolbarLarge"
             app:title="@string/file_picker">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
-                style="@style/App.CollapsingMaterialToolbar" />
+                style="@style/Elephant.CollapsingMaterialToolbar" />
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
@@ -44,7 +44,7 @@
                 android:id="@+id/ln_resume"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/object_shape_top_high"
+                android:background="@drawable/elephant_item_shape_top_high"
                 android:padding="16dp"
                 android:layout_marginBottom="2dp" >
 
@@ -86,7 +86,7 @@
                 android:id="@+id/ln_divider"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/object_shape_middle_high"
+                android:background="@drawable/elephant_item_shape_middle_high"
                 android:padding="16dp"
                 android:layout_marginBottom="2dp" >
 
@@ -128,7 +128,7 @@
                 android:id="@+id/ln_show_hidden_files"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/object_shape_bottom_high"
+                android:background="@drawable/elephant_item_shape_bottom_high"
                 android:padding="16dp"
                 android:layout_marginBottom="2dp" >
 

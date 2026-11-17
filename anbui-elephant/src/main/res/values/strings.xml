@@ -1,21 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="close" tools:ignore="UnusedResources">Close</string>
-    <string name="ok" tools:ignore="UnusedResources">OK</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ResourcePrefix,ValidResourceName">
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
 
-    <string name="options" tools:ignore="UnusedResources">Options</string>
+    <string name="options">Options</string>
 
-    <string name="undo" tools:ignore="UnusedResources">Undo</string>
-    <string name="reset" tools:ignore="UnusedResources">Reset</string>
+    <string name="undo">Undo</string>
+    <string name="reset">Reset</string>
 
-    <string name="equalizer" tools:ignore="UnusedResources">Equalizer</string>
-    <string name="equalizer_note" tools:ignore="UnusedResources">Equalizer note (will be replaced by app).</string>
-    <string name="use_equalizer" tools:ignore="UnusedResources">Use equalizer</string>
-    <string name="upper_treble" tools:ignore="UnusedResources">Upper treble</string>
-    <string name="treble" tools:ignore="UnusedResources">Treble</string>
-    <string name="mid" tools:ignore="UnusedResources">Mid</string>
-    <string name="bass" tools:ignore="UnusedResources">Bass</string>
-    <string name="low_bass" tools:ignore="UnusedResources">Low bass</string>
+    <string name="equalizer">Equalizer</string>
+    <string name="equalizer_note">Equalizer note (will be replaced by app).</string>
+    <string name="use_equalizer">Use equalizer</string>
+    <string name="upper_treble">Upper treble</string>
+    <string name="treble">Treble</string>
+    <string name="mid">Mid</string>
+    <string name="bass">Bass</string>
+    <string name="low_bass">Low bass</string>
 
-    <string name="your_device_is_not_supported" tools:ignore="UnusedResources">Your device is not supported.</string>
+    <string name="your_device_is_not_supported">Your device is not supported.</string>
+
+    <string name="the_folder_path_has_been_copied_to_the_clipboard">The folder path has been copied to the clipboard</string>
+    <string name="you_are_not_allowed_to_use_this_folder">You are not allowed to use this folder</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="open_with">Open with</string>
+    <string name="nothing_here">Nothing here</string>
+    <string name="choose_this_folder">Choose this folder</string>
+    <string name="oops">Oops</string>
+    <string name="directory_does_not_exist">Directory does not exist</string>
+    <string name="this_folder_cannot_be_opened">This folder cannot be opened</string>
+    <string name="there_is_no_app_to_perform_this_action">There is no app to perform this action</string>
+
+    <string name="file_picker">File picker</string>
+    <string name="file_picker_settings_note">Built-in file picker and browser.</string>
+    <string name="use_file_picker">Use file picker</string>
+    <string name="resume">Resume</string>
+    <string name="file_picker_resume_note">Continue in the last folder where you selected the file in the previous session.</string>
+    <string name="show_hidden_files">Show hidden files</string>
+    <string name="show_hidden_files_note">This applies to files and folders whose names begin with \".\".</string>
+    <string name="divider">Divider</string>
+    <string name="file_picker_divier_note">Add dividers between items.</string>
+
+    <string name="new_folder">New folder</string>
+    <string name="new_name">New name</string>
+    <string name="this_name_contains_an_invalid_character">This name contains an invalid character.</string>
+    <string name="cancel">Cancel</string>
+    <string name="create">Create</string>
+    <string name="rename">Rename</string>
 </resources>

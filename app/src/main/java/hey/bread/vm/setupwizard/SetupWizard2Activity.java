@@ -18,6 +18,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -32,7 +34,6 @@ import hey.bread.vm.R;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivitySetupWizard2Binding;
 import hey.bread.vm.databinding.SetupQemuDoneBinding;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.utils.DialogUtils;
@@ -42,7 +43,6 @@ import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ListUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.utils.TarUtils;
-import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.Terminal2;
 import hey.bread.terminal.TerminalManager;
 
@@ -167,7 +167,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
         });
 
         binding.customSetupOption.setOnClickListener(v -> {
-            if (MainSettingsManager.getBuiltInFilePicker(this)) {
+            if (new FilePickerSettingsData(this).enable()) {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                 filePickerDialog.setDoNotSelectInSystemFolder(true);
                 filePickerDialog.pick(this, FilePickerDialog.ZIP_FILE, (path -> handleBootStrapFile(Uri.fromFile(new File(path)))));

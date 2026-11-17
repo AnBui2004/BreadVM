@@ -1,6 +1,6 @@
-package hey.bread.vm.file;
+package com.anbui.elephant.file;
 
-public class FilePickerData {
+public class FilePickerItemData {
     String name = "";
     String path = "";
     int type = -1;

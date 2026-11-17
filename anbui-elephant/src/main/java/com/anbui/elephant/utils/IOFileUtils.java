@@ -1,17 +1,22 @@
 package com.anbui.elephant.utils;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
+import androidx.core.content.FileProvider;
 import androidx.documentfile.provider.DocumentFile;
 
+import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.log.LogPrinter;
 
 import java.io.File;
@@ -479,5 +484,51 @@ public class IOFileUtils {
         } catch (Exception _e) {
             return 0;
         }
+    }
+
+    // Open
+
+    public static boolean openFolder(Context context, String folderPath) {
+        File folder = new File(folderPath);
+
+        if (!folder.exists() || !folder.isDirectory() || folderPath.equals(Environment.getExternalStorageDirectory().toString())) {
+            LogPrinter.print(TAG, "openFolder: Folder not found!");
+            return false;
+        }
+
+        Uri uri;
+
+        try {
+            uri = FileProvider.getUriForFile(
+                    context,
+                    context.getPackageName() + ".provider",
+                    folder
+            );
+        } catch (IllegalArgumentException e) {
+            LogPrinter.print(TAG, "openFolder: Folder not found!", e);
+            return false;
+        }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(uri, "resource/folder");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        try {
+            context.startActivity(intent);
+        } catch (Exception e) {
+            if (context instanceof Activity activity) {
+                FilePickerDialog filePickerDialog = new FilePickerDialog();
+                filePickerDialog.setLockHome(true);
+                filePickerDialog.browse(activity, folderPath);
+            } else {
+               return false;
+            }
+
+            LogPrinter.print(TAG, "openFolder: ", e);
+        }
+
+        return true;
     }
 }

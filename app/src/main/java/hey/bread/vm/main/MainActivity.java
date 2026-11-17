@@ -34,6 +34,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.file.FilePickerDialog;
+import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.picker.PickerDialog;
 import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
@@ -56,7 +58,6 @@ import hey.bread.vm.AboutActivity;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
-import hey.bread.vm.file.FilePickerDialog;
 import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
@@ -614,7 +615,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.navigation_item_settings) {
                 startActivity(new Intent(this, Settings2Activity.class));
             } else if (id == R.id.navigation_data_explorer) {
-                if (MainSettingsManager.getBuiltInFilePicker(this)) {
+                if (new FilePickerSettingsData(this).enable()) {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                     filePickerDialog.setHomeName(getString(R.string.app_name));
                     filePickerDialog.setLockHome(true);
