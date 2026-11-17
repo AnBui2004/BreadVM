@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
+import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
@@ -1121,7 +1122,7 @@ public class MainActivity extends AppCompatActivity {
             bindingContent.efabCreate.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
             bindingContent.bottomNavigation.animate().translationY(0).setDuration(duration).setInterpolator(interp).start();
 
-            UIUtils.setLightStatusBar(UIUtils.isColorLight(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurface)), this);
+            UIUtils.setLightStatusBar(ColorUtils.isLight(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurface)), this);
         }
     }
 }

@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.ColorUtils;
 import com.bumptech.glide.Glide;
 import com.google.android.material.color.MaterialColors;
 
@@ -29,7 +30,7 @@ public class ImagePrvActivity extends AppCompatActivity {
         binding.btnChangeBackground.setOnClickListener(v -> {
             int newBackgroundColor = MaterialColors.getColor(binding.main, isInvertedBackground ? com.google.android.material.R.attr.colorSurface : com.google.android.material.R.attr.colorOnSurface);
             binding.main.setBackgroundColor(newBackgroundColor);
-            UIUtils.setLightStatusBar(UIUtils.isColorLight(newBackgroundColor), ImagePrvActivity.this);
+            UIUtils.setLightStatusBar(ColorUtils.isLight(newBackgroundColor), ImagePrvActivity.this);
             isInvertedBackground = !isInvertedBackground;
         });
     }

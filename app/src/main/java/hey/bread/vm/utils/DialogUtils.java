@@ -19,6 +19,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.anbui.elephant.utils.ColorUtils;
 import com.google.android.material.color.MaterialColors;
 import hey.bread.vm.R;
 
@@ -63,7 +64,7 @@ public class DialogUtils {
         }
 
         if (UIUtils.isUsingThemeNightMode()
-                || !UIUtils.isColorLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer)))
+                || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer)))
             positiveButton.setTextColor(Color.WHITE);
 
         title.setText(_title);
@@ -123,7 +124,7 @@ public class DialogUtils {
         }
 
         if (UIUtils.isUsingThemeNightMode()
-                || !UIUtils.isColorLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
+                || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
             positiveButton.setTextColor(Color.WHITE);
             negativeButton.setTextColor(Color.WHITE);
         }
@@ -205,7 +206,7 @@ public class DialogUtils {
         }
 
         if (UIUtils.isUsingThemeNightMode()
-                || !UIUtils.isColorLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
+                || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
             positiveButton.setTextColor(Color.WHITE);
             negativeButton.setTextColor(Color.WHITE);
             neutralButton.setTextColor(Color.WHITE);
