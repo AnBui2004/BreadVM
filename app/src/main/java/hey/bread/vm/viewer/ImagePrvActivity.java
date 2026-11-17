@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.ColorUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.bumptech.glide.Glide;
 import com.google.android.material.color.MaterialColors;
 
@@ -22,7 +23,7 @@ public class ImagePrvActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         binding = IvPrvBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
         if (getIntent().hasExtra("uri")) {
             Glide.with(this).load(getIntent().getStringExtra("uri")).placeholder(R.drawable.progress_activity_24px).error(R.drawable.broken_image_24px).into(binding.ivPrv);
         }

@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.anbui.elephant.utils.hardware.GpuUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -58,7 +59,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         binding = ActivityTurnipZinkSetupWizardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(binding.main);
+        WindowInsetsUtils.setOnApplyListener(binding.main);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
@@ -33,7 +34,7 @@ public class LastCrashActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         binding = ActivityLastCrashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 
         read();
 

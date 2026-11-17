@@ -19,6 +19,7 @@ import androidx.core.content.FileProvider;
 
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.google.gson.Gson;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
@@ -56,7 +57,7 @@ public class ExportRomActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         binding = ActivityExportRomBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
         binding.appbar.post(() -> binding.appbar.setExpanded(false, false));
         setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(v -> finish());

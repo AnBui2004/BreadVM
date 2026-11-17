@@ -64,6 +64,8 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.anbui.elephant.utils.WindowInsetsUtils;
+
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.BuildConfig;
 import hey.bread.vm.R;
@@ -245,7 +247,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         @Override
         public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
             super.onViewCreated(view, savedInstanceState);
-            UIUtils.setOnApplyWindowInsetsListener(view.getRootView());
+            WindowInsetsUtils.setOnApplyListener(view.getRootView());
         }
 
         @Override

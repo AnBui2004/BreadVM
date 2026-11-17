@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.MainSettingsManager;
@@ -92,7 +93,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
         binding = ActivitySetupWizard2Binding.inflate(getLayoutInflater());
         bindingFinalSteps = binding.layoutFinalSteps;
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

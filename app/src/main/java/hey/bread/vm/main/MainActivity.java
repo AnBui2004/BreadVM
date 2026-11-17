@@ -38,6 +38,7 @@ import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -152,12 +153,12 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         isActivate = true;
 
-        UIUtils.setOnApplyWindowInsetsListenerHorizontal(bindingContent.main);
-        UIUtils.setOnApplyWindowInsetsListenerBottomOnly(bindingContent.containerView);
-        UIUtils.setOnApplyWindowInsetsListenerNavigationView(binding.navView);
-        UIUtils.setOnApplyWindowInsetsListenerBottom(binding.rvSearch);
-        UIUtils.setOnApplyWindowInsetsListenerBottom(binding.lnSearchSuggestionsContent);
-        UIUtils.setOnApplyWindowInsetsListenerBottom(binding.lnSearchempty);
+        WindowInsetsUtils.setOnApplyListenerHorizontal(bindingContent.main);
+        WindowInsetsUtils.setOnApplyListenerBottomOnly(bindingContent.containerView);
+        WindowInsetsUtils.setOnApplyListenerNavigationView(binding.navView);
+        WindowInsetsUtils.setOnApplyListenerBottom(binding.rvSearch);
+        WindowInsetsUtils.setOnApplyListenerBottom(binding.lnSearchSuggestionsContent);
+        WindowInsetsUtils.setOnApplyListenerBottom(binding.lnSearchempty);
 
         initialize(bundle);
     }

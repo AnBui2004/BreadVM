@@ -13,6 +13,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.anbui.elephant.utils.WindowInsetsUtils;
+
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -30,7 +32,7 @@ public class RomReceiverActivity extends AppCompatActivity {
         if (PermissionUtils.storagepermission(this, false)) {
             UIUtils.edgeToEdge(this);
             setContentView(R.layout.activity_cqcm);
-            UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+            WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
             Button buttonallow;
             buttonallow = findViewById(R.id.buttonallow);
             buttonallow.setOnClickListener(v -> {

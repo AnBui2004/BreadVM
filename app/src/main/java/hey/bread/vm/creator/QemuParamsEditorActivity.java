@@ -7,6 +7,8 @@ import android.view.inputmethod.InputMethodManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.utils.WindowInsetsUtils;
+
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityQemuParamsEditorBinding;
 import hey.bread.vm.utils.UIUtils;
@@ -22,7 +24,7 @@ public class QemuParamsEditorActivity extends AppCompatActivity {
         UIUtils.edgeToEdge(this);
         binding = ActivityQemuParamsEditorBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
         binding.appbar.post(() -> binding.appbar.setExpanded(false, false));
         setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(v -> finish());

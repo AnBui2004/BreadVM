@@ -11,6 +11,7 @@ import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -42,7 +43,7 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(bundle);
         UIUtils.edgeToEdge(this);
         setContentView(R.layout.activity_splash);
-        UIUtils.setOnApplyWindowInsetsListener(findViewById(R.id.main));
+        WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 
         new Thread(() -> {
             setupFolders();

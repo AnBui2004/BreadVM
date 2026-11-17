@@ -28,6 +28,7 @@ import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.anbui.elephant.utils.hardware.CpuUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
@@ -163,7 +164,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
 
-        UIUtils.setOnApplyWindowInsetsListener(binding.main);
+        WindowInsetsUtils.setOnApplyListener(binding.main);
 
         binding.collapsingToolbarLayout.setSubtitle(MainSettingsManager.getArch(this));
 

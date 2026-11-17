@@ -57,6 +57,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.SimulateKeyEvent;
+import com.anbui.elephant.utils.WindowInsetsUtils;
 import com.anbui.elephant.view.BubbleController;
 
 import hey.bread.vm.Fragment.ControlersOptionsFragment;
@@ -167,8 +168,8 @@ public class MainVNCActivity extends VncCanvasActivity {
 
         if (MainSettingsManager.getEdgeToEdgeVnc(this)) {
             UIUtils.edgeToEdge(this);
-            UIUtils.setOnApplyWindowInsetsListener(binding.vncControlLayout);
-            UIUtils.setOnApplyWindowInsetsListenerNoIme(bindingControls.mainControl);
+            WindowInsetsUtils.setOnApplyListener(binding.vncControlLayout);
+            WindowInsetsUtils.setOnApplyListenerNoIme(bindingControls.mainControl);
         }
 
         initializeControlFragment();
