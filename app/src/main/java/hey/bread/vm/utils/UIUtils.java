@@ -280,16 +280,6 @@ public class UIUtils {
                 .setAppearanceLightStatusBars(isEnable);
     }
 
-    public static void fullScreen(Activity activity) {
-        WindowInsetsControllerCompat windowInsetsController =
-                WindowCompat.getInsetsController(activity.getWindow(), activity.getWindow().getDecorView());
-
-        windowInsetsController.hide(WindowInsetsCompat.Type.systemBars());
-        windowInsetsController.setSystemBarsBehavior(
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        );
-    }
-
     public static void setBackgroundItemInList(View view, int position, int listsize, boolean isBrighter) {
         if (listsize == 1) {
             view.setBackgroundResource(isBrighter ? R.drawable.object_shape_single_high : R.drawable.object_shape_single);
