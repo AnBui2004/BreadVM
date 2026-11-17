@@ -20,6 +20,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.anbui.elephant.utils.ColorUtils;
+import com.anbui.elephant.utils.ui.ThemeUtils;
 import com.google.android.material.color.MaterialColors;
 import hey.bread.vm.R;
 
@@ -63,7 +64,7 @@ public class DialogUtils {
             icon.setVisibility(View.GONE);
         }
 
-        if (UIUtils.isUsingThemeNightMode()
+        if (ThemeUtils.isNightTheme()
                 || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer)))
             positiveButton.setTextColor(Color.WHITE);
 
@@ -123,7 +124,7 @@ public class DialogUtils {
             icon.setVisibility(View.GONE);
         }
 
-        if (UIUtils.isUsingThemeNightMode()
+        if (ThemeUtils.isNightTheme()
                 || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
             positiveButton.setTextColor(Color.WHITE);
             negativeButton.setTextColor(Color.WHITE);
@@ -205,7 +206,7 @@ public class DialogUtils {
             content.setText(_message);
         }
 
-        if (UIUtils.isUsingThemeNightMode()
+        if (ThemeUtils.isNightTheme()
                 || !ColorUtils.isLight(MaterialColors.getColor(positiveButton, com.google.android.material.R.attr.colorPrimaryContainer))) {
             positiveButton.setTextColor(Color.WHITE);
             negativeButton.setTextColor(Color.WHITE);

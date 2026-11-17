@@ -38,6 +38,7 @@ import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
+import com.anbui.elephant.utils.ui.ThemeUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.google.android.material.behavior.HideViewOnScrollBehavior;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -1110,7 +1111,7 @@ public class MainActivity extends AppCompatActivity {
             bindingContent.efabCreate.animate().translationX(bindingContent.efabCreate.getWidth() * 1.5f).setDuration(duration).setInterpolator(interp).start();
             bindingContent.bottomNavigation.animate().translationY(bindingContent.bottomNavigation.getHeight()).setDuration(duration).setInterpolator(interp).start();
 
-            UIUtils.setLightStatusBar(false, this);
+            ThemeUtils.setLightStatusBar(this, false);
         } else {
             bindingContent.btnCloseCreateOptions.animate().translationX(bindingContent.btnCloseCreateOptions.getWidth() * 1.5f).setDuration(duration).setInterpolator(interp).start();
             bindingContent.btnNewFolder.animate().translationX(bindingContent.btnNewFolder.getWidth() * 1.5f).setDuration(duration + 10).setInterpolator(interp).start();
@@ -1123,7 +1124,7 @@ public class MainActivity extends AppCompatActivity {
             bindingContent.efabCreate.animate().translationX(0).setDuration(duration).setInterpolator(interp).start();
             bindingContent.bottomNavigation.animate().translationY(0).setDuration(duration).setInterpolator(interp).start();
 
-            UIUtils.setLightStatusBar(ColorUtils.isLight(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurface)), this);
+            ThemeUtils.setLightStatusBar(this, ColorUtils.isLight(MaterialColors.getColor(binding.drawerLayout, com.google.android.material.R.attr.colorSurface)));
         }
     }
 }

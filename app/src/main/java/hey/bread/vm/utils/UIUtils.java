@@ -2,15 +2,8 @@ package hey.bread.vm.utils;
 
 import android.app.Activity;
 
-import androidx.activity.ComponentActivity;
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -33,13 +26,12 @@ import android.view.Display;
 import android.view.Gravity;
 import android.view.PointerIcon;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.anbui.elephant.utils.ui.ThemeUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -256,28 +248,14 @@ public class UIUtils {
         alertDialog.show();
     }
 
-    public static boolean isUsingThemeNightMode() {
-        int nightMode = AppCompatDelegate.getDefaultNightMode();
-        return nightMode == AppCompatDelegate.MODE_NIGHT_YES;
-    }
-
     public static void setDarkOrLight(int mode) {
         if (mode == MainSettingsManager.THEME_LIGHT) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            ThemeUtils.setNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         } else if (mode == MainSettingsManager.THEME_DARK) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            ThemeUtils.setNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+            ThemeUtils.setNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         }
-    }
-
-    public static void setLightStatusBar(boolean isEnable, Activity _activity) {
-        Window window = _activity.getWindow();
-        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-
-        WindowCompat.getInsetsController(window, window.getDecorView())
-                .setAppearanceLightStatusBars(isEnable);
     }
 
     public static void setBackgroundItemInList(View view, int position, int listsize, boolean isBrighter) {
