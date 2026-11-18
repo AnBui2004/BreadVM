@@ -33,7 +33,6 @@ import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.ZipUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -336,13 +335,13 @@ public class ExportRomActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onError() {
+            public void onError(Exception exception) {
                 cleanUp();
                 IOFileUtils.delete(ExportRomActivity.this, uri);
 
                 DialogUtils.twoDialog(ExportRomActivity.this,
                         getString(R.string.oops),
-                        getString(R.string.something_went_wrong) + ":\n\n" + ZipUtils.lastErrorContent,
+                        getString(R.string.something_went_wrong) + ":\n\n" + exception.getMessage(),
                         getString(R.string.ok),
                         getString(R.string.exit),
                         true,

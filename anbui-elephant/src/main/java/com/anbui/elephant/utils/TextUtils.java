@@ -71,11 +71,19 @@ public class TextUtils {
         }
         return addAdb;
     }
-    public static String getFormatSizeMB(long mb) {
+
+    public static String getFormatSize(long byteValue) {
+        if (byteValue < 1024) return byteValue + " B";
+
+        long kb = byteValue / 1024;
+        if (kb < 1024)
+            return kb + " KB";
+
+        long mb = byteValue / 1048576;
         if (mb < 1024) {
             return mb + " MB";
         } else {
-            double gb = mb / 1024.0;
+            double gb = mb / 1024f;
             return String.format(Locale.US, "%.2f GB", gb);
         }
     }

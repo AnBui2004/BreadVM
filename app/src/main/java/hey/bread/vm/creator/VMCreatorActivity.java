@@ -992,10 +992,10 @@ public class VMCreatorActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onError() {
+            public void onError(Exception exception) {
                 runOnUiThread(() -> DialogUtils.oneDialog(VMCreatorActivity.this,
                         getString(R.string.oops),
-                        getString(R.string.could_not_process_cvbi_file_content),
+                        getString(R.string.could_not_process_cvbi_file_content) + "\n\n" + exception.getMessage(),
                         getString(R.string.ok),
                         true,
                         R.drawable.warning_48px,

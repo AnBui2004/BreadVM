@@ -14,6 +14,8 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.TextUtils;
+import com.anbui.elephant.zipper.Zipper;
 
 import hey.bread.sevenzip.SevenZip;
 import hey.bread.vm.R;
@@ -21,7 +23,6 @@ import hey.bread.vm.databinding.DialogImportBinding;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.ZipUtils;
 
 public class ImExporter extends DialogFragment {
     final int IMPORT_MODE = 0;
@@ -38,6 +39,7 @@ public class ImExporter extends DialogFragment {
     String directoryDir;
     ImporterCallback callback;
 
+    Zipper curentZipper;
     SevenZip currentSevenZip;
 
     public interface ImporterCallback {
@@ -45,7 +47,7 @@ public class ImExporter extends DialogFragment {
 
         void onCanceled();
 
-        void onError();
+        void onError(Exception exception);
     }
 
     public ImExporter() {
@@ -114,20 +116,20 @@ public class ImExporter extends DialogFragment {
         if (!isAdded()) return;
 
         if (!VmListManager.isValidId(vmId)) {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("Invalid id"));
             return;
         }
 
         if (fileSource == null) {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("Invalid zip file"));
             return;
         } else if (fileSource instanceof String filePath) {
             if (filePath.isEmpty()) {
-                if (callback != null) callback.onError();
+                if (callback != null) callback.onError(new Exception("Invalid zip file"));
                 return;
             }
         } else if (!(fileSource instanceof Uri)) {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("Invalid zip file"));
             return;
         }
 
@@ -154,7 +156,7 @@ public class ImExporter extends DialogFragment {
                             if (status == sevenZip.SUCCESS && (log.contains(VmFileManager.CONFIG_FILE_NAME) || log.contains(VmFileManager.OLD_CONFIG_FILE_NAME))) {
                                 processImportSevenZip(filePath);
                             } else {
-                                if (callback != null) callback.onError();
+                                if (callback != null) callback.onError(new Exception(log));
                                 dismissDialog();
                             }
                         });
@@ -164,7 +166,7 @@ public class ImExporter extends DialogFragment {
                     @Override
                     public void onError(Exception exception) {
                         new Handler(Looper.getMainLooper()).post(() -> {
-                            if (callback != null) callback.onError();
+                            if (callback != null) callback.onError(exception);
                             dismissDialog();
                         });
                     }
@@ -184,27 +186,56 @@ public class ImExporter extends DialogFragment {
                     return;
                 }
 
-                boolean result = ZipUtils.extract(
-                        getActivity(),
-                        fileUri,
-                        directoryDir != null ? directoryDir : VmFileManager.getPath(vmId),
-                        binding.tvTitle,
-                        binding.progressBar
-                );
+                curentZipper = new Zipper(activity, new Zipper.ZipperCallback() {
+                    @Override
+                    public void onChecking() {}
 
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    if (!isAdded()) return;
+                    @Override
+                    public void onProgress(long total, long processed, int progress) {
+                        if (!isAdded()) return;
+                        activity.runOnUiThread(() -> {
+                            String statusContent;
+                            if (progress == 0 || progress > 100) {
+                                statusContent = activity.getString(R.string.importing);
+                                binding.progressBar.setIndeterminate(true);
+                            } else {
+                                statusContent = activity.getString(R.string.completed) + " " + (progress < 0 ? TextUtils.getFormatSize(processed) : progress) + "%";
 
-                    if (isCancel) {
-                        processCancel();
-                    } else if (result) {
+                                binding.progressBar.setIndeterminate(false);
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                    binding.progressBar.setProgress(progress, true);
+                                } else {
+                                    binding.progressBar.setProgress(progress);
+                                }
+                            }
+                            statusContent += "\n" + activity.getString(R.string.please_stay_here);
+
+                            binding.tvTitle.setText(statusContent);
+                        });
+                    }
+
+                    @Override
+                    public void onCompleted() {
+                        if (!isAdded()) return;
                         if (callback != null) callback.onCompleted();
                         dismissDialog();
-                    } else {
-                        if (callback != null) callback.onError();
+                    }
+
+                    @Override
+                    public void onCancelled() {
+                        if (!isAdded()) return;
+                        processCancel();
+                    }
+
+                    @Override
+                    public void onFailed(Exception exception) {
+                        if (!isAdded()) return;
+                        if (callback != null) callback.onError(exception);
                         dismissDialog();
                     }
                 });
+
+                curentZipper.extract(fileUri, directoryDir != null ? directoryDir : VmFileManager.getPath(vmId));
             }
         }).start();
     }
@@ -249,7 +280,7 @@ public class ImExporter extends DialogFragment {
                         processCancel();
                         return;
                     }
-                    if (callback != null) callback.onError();
+                    if (callback != null) callback.onError(exception);
                     dismissDialog();
                 });
             }
@@ -270,20 +301,20 @@ public class ImExporter extends DialogFragment {
         if (!isAdded()) return;
 
         if (!VmListManager.isValidId(vmId)) {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("Invalid id"));
             return;
         }
 
         if (fileSource == null || fileDestination == null) {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("Invalid file path"));
             return;
         } else if (fileSource instanceof String[] files) {
             if (files.length == 0) {
-                if (callback != null) callback.onError();
+                if (callback != null) callback.onError(new Exception("No source file"));
                 return;
             }
         } else {
-            if (callback != null) callback.onError();
+            if (callback != null) callback.onError(new Exception("No source file"));
             return;
         }
 
@@ -292,27 +323,56 @@ public class ImExporter extends DialogFragment {
         if (fileSource instanceof String[] files) {
             new Thread(() -> {
                 if (fileDestination instanceof Uri uri) {
-                    boolean result = ZipUtils.compress(
-                            getActivity(),
-                            files,
-                            uri,
-                            binding.tvTitle,
-                            binding.progressBar
-                    );
+                    curentZipper = new Zipper(activity, new Zipper.ZipperCallback() {
+                        @Override
+                        public void onChecking() {}
 
-                    new Handler(Looper.getMainLooper()).post(() -> {
-                        if (!isAdded()) return;
+                        @Override
+                        public void onProgress(long total, long processed, int progress) {
+                            if (!isAdded()) return;
+                            activity.runOnUiThread(() -> {
+                                String statusContent;
+                                if (progress == 0 || progress > 100) {
+                                    statusContent = activity.getString(R.string.exporting);
+                                    binding.progressBar.setIndeterminate(true);
+                                } else {
+                                    statusContent = activity.getString(R.string.completed) + " " + progress + "%";
 
-                        if (isCancel) {
-                            processCancel();
-                        } else if (result) {
+                                    binding.progressBar.setIndeterminate(false);
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                        binding.progressBar.setProgress(progress, true);
+                                    } else {
+                                        binding.progressBar.setProgress(progress);
+                                    }
+                                }
+                                statusContent += "\n" + activity.getString(R.string.please_stay_here);
+
+                                binding.tvTitle.setText(statusContent);
+                            });
+                        }
+
+                        @Override
+                        public void onCompleted() {
+                            if (!isAdded()) return;
                             if (callback != null) callback.onCompleted();
                             dismissDialog();
-                        } else {
-                            if (callback != null) callback.onError();
+                        }
+
+                        @Override
+                        public void onCancelled() {
+                            if (!isAdded()) return;
+                            processCancel();
+                        }
+
+                        @Override
+                        public void onFailed(Exception exception) {
+                            if (!isAdded()) return;
+                            if (callback != null) callback.onError(new Exception(exception));
                             dismissDialog();
                         }
                     });
+
+                    curentZipper.compress(files, uri);
                 } else if (fileDestination instanceof String filePath) {
                     if (filePath.endsWith(".cvbi7")) {
                         SevenZip sevenZip = new SevenZip(requireActivity());
@@ -353,7 +413,7 @@ public class ImExporter extends DialogFragment {
                                         processCancel();
                                         return;
                                     }
-                                    if (callback != null) callback.onError();
+                                    if (callback != null) callback.onError(new Exception(exception));
                                     dismissDialog();
                                 });
                             }
@@ -361,27 +421,56 @@ public class ImExporter extends DialogFragment {
 
                         currentSevenZip = sevenZip;
                     } else {
-                        boolean result = ZipUtils.compress(
-                                getActivity(),
-                                files,
-                                filePath,
-                                binding.tvTitle,
-                                binding.progressBar
-                        );
+                        curentZipper = new Zipper(activity, new Zipper.ZipperCallback() {
+                            @Override
+                            public void onChecking() {}
 
-                        new Handler(Looper.getMainLooper()).post(() -> {
-                            if (!isAdded()) return;
+                            @Override
+                            public void onProgress(long total, long processed, int progress) {
+                                if (!isAdded()) return;
+                                activity.runOnUiThread(() -> {
+                                    String statusContent;
+                                    if (progress == 0 || progress > 100) {
+                                        statusContent = activity.getString(R.string.exporting);
+                                        binding.progressBar.setIndeterminate(true);
+                                    } else {
+                                        statusContent = activity.getString(R.string.completed) + " " + progress + "%";
 
-                            if (isCancel) {
-                                processCancel();
-                            } else if (result) {
+                                        binding.progressBar.setIndeterminate(false);
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                            binding.progressBar.setProgress(progress, true);
+                                        } else {
+                                            binding.progressBar.setProgress(progress);
+                                        }
+                                    }
+                                    statusContent += "\n" + activity.getString(R.string.please_stay_here);
+
+                                    binding.tvTitle.setText(statusContent);
+                                });
+                            }
+
+                            @Override
+                            public void onCompleted() {
+                                if (!isAdded()) return;
                                 if (callback != null) callback.onCompleted();
                                 dismissDialog();
-                            } else {
-                                if (callback != null) callback.onError();
+                            }
+
+                            @Override
+                            public void onCancelled() {
+                                if (!isAdded()) return;
+                                processCancel();
+                            }
+
+                            @Override
+                            public void onFailed(Exception exception) {
+                                if (!isAdded()) return;
+                                if (callback != null) callback.onError(new Exception(exception));
                                 dismissDialog();
                             }
                         });
+
+                        curentZipper.compress(files, filePath);
                     }
                 }
             }).start();
@@ -392,7 +481,7 @@ public class ImExporter extends DialogFragment {
         if (!isAdded()) return;
 
         if (!VmListManager.isValidId(vmId)) {
-            if (thisCallback != null) thisCallback.onError();
+            if (thisCallback != null) thisCallback.onError(new Exception("Invalid id"));
             return;
         }
 
@@ -410,7 +499,7 @@ public class ImExporter extends DialogFragment {
                         if (status == sevenZip.SUCCESS) {
                             thisCallback.onCompleted();
                         } else {
-                            thisCallback.onError();
+                            thisCallback.onError(new Exception(log));
                         }
                     }
                 }
@@ -422,7 +511,7 @@ public class ImExporter extends DialogFragment {
                             processCancel();
                             return;
                         }
-                        if (thisCallback != null) callback.onError();
+                        if (thisCallback != null) callback.onError(exception);
                         dismissDialog();
                     });
                 }
@@ -435,7 +524,7 @@ public class ImExporter extends DialogFragment {
     public void cancel() {
         isCancel = true;
         if (currentSevenZip != null) currentSevenZip.destroyProgress();
-        ZipUtils.isBreak = true;
+        if (curentZipper != null) curentZipper.breakNow();
         binding.icon.setImageResource(R.drawable.cleaning_services_24px);
         binding.tvTitle.setText(R.string.cleaning_up);
         binding.progressBar.setIndeterminate(true);

@@ -1,25 +1,17 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.zipper;
 
 import static android.os.Build.VERSION.SDK_INT;
 
-import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
-import android.util.Log;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.log.LogPrinter;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.IOUtils;
-import com.anbui.elephant.utils.TextUtils;
-
-import dalvik.system.ZipPathValidator;
-import hey.bread.qemu.MainSettingsManager;
-import hey.bread.vm.R;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -35,36 +27,77 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-public class ZipUtils {
+import dalvik.system.ZipPathValidator;
 
-    public static final String TAG = "ZipUtils";
-    public static int lastProgress = 0;
-    public static double lastZipFileSize = 0;
-    public static String lastErrorContent = "";
-    public static boolean isBreak;
+public class Zipper {
+    final String TAG = "Zipper";
+    Context context;
 
-    public static void reset() {
-        lastProgress = 0;
-        lastZipFileSize = 0;
+    ZipperCallback callback;
+
+    public interface ZipperCallback {
+        void onChecking();
+        void onProgress(long total, long processed, int progress);
+        void onCompleted();
+        void onCancelled();
+        void onFailed(Exception exception);
     }
 
-    public static boolean extract(
-            Context context,
+    public Zipper(Context context, ZipperCallback callback) {
+        this.context = context;
+        this.callback = callback;
+    }
+
+    boolean isBreak;
+    
+    public void breakNow() {
+        isBreak = true;
+    }
+
+    boolean isCheckBeforeExtract;
+
+    public void setCheckBeforeExtract(boolean isEnabled) {
+        isCheckBeforeExtract = isEnabled;
+    }
+
+    boolean isCalculateSizeBeforeExtract;
+
+    public void setCalculateSizeBeforeExtract(boolean isEnabled) {
+        isCalculateSizeBeforeExtract = isEnabled;
+    }
+
+    boolean isCyclicRedundancyCheck;
+
+    public void setCyclicRedundancyCheck(boolean isEnabled) {
+        isCyclicRedundancyCheck = isEnabled;
+    }
+
+    public void extract(
             String fileZip,
-            String destDir,
-            TextView statusTextView,
-            ProgressBar progressBar
+            String destDir
     ) {
         isBreak = false;
 
-        if (MainSettingsManager.getCheckBeforeExtract(context)) {
-            updateStatus(statusTextView, progressBar, context.getString(R.string.checking), 0);
-            if (isZipFileCorrupted(fileZip)) return false;
+        if (isCheckBeforeExtract) {
+            if (callback != null) callback.onChecking();
+            if (isZipFileCorrupted(fileZip)) {
+                callback.onFailed(new Exception("File corrupted: " + fileZip));
+                return;
+            }
+
+            if (isBreak) {
+                callback.onCancelled();
+                return;
+            }
         }
 
         try {
             File outdir = new File(destDir);
-            if (!outdir.exists()) outdir.mkdirs();
+            if (!outdir.exists())
+                if (!outdir.mkdirs()) {
+                    callback.onFailed(new Exception("Failed to create parent directory: " + outdir));
+                    return;
+                }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ZipPathValidator.setCallback(new ZipPathValidator.Callback() {
@@ -98,15 +131,20 @@ public class ZipUtils {
                     break;
                 }
 
-                if (isAllowExtract(entry, destDir)) {
+                if (ZipperUtils.isSafeToExtract(entry, destDir)) {
                     File newFile = new File(outdir, entry.getName());
 
                     if (entry.isDirectory()) {
-                        newFile.mkdirs();
+                        if (!newFile.mkdirs())
+                            throw new Exception("Failed to create directory: " + newFile.getAbsolutePath());
                         continue;
                     }
 
-                    newFile.getParentFile().mkdirs();
+                    if (newFile.getParentFile() == null)
+                        throw new Exception("Failed to get parent directory");
+
+                    if (!newFile.getParentFile().mkdirs())
+                        throw new Exception("Failed to create parent directory: " + newFile.getParent());
 
                     FileOutputStream fos = new FileOutputStream(newFile);
                     int len;
@@ -124,20 +162,10 @@ public class ZipUtils {
                         fileExtracted += len;
                         extractedSize += len;
 
-                        long progress = (totalSize > 0) ? (extractedSize * 100 / totalSize) : 0;
+                        int progress = Math.toIntExact((totalSize > 0) ? (extractedSize * 100 / totalSize) : 0);
 
-                        if (progress > lastProgress) {
-                            lastProgress = progress;
-                            updateStatus(
-                                    statusTextView,
-                                    progressBar,
-                                    (progress == 0 || progress > 100 ?
-                                            context.getString(R.string.importing) :
-                                            context.getString(R.string.completed) + " " + progress + "%")
-                                            + "\n" + context.getString(R.string.please_stay_here),
-                                    (int) progress
-                            );
-                        }
+                        if (progress > lastProgress)
+                            if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
                     }
                     fos.close();
 
@@ -150,12 +178,22 @@ public class ZipUtils {
                 }
             }
             zin.close();
-            return true;
+
+            if (isBreak) {
+                callback.onCancelled();
+            } else {
+                callback.onCompleted();
+            }
         } catch (Exception e) {
-            Log.e(TAG, "extract: ", e);
-            lastErrorContent = e.toString();
+            LogPrinter.print(TAG, "extract: ", e);
             IOFileUtils.delete(destDir);
-            return false;
+            if (callback != null) {
+                if (isBreak) {
+                    callback.onCancelled();
+                } else {
+                    callback.onFailed(e);
+                }
+            }
         } finally {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ZipPathValidator.clearCallback();
@@ -163,18 +201,17 @@ public class ZipUtils {
         }
     }
 
-    public static boolean extract(
-            Context context,
+    public void extract(
             Uri fileZip,
-            String destDir,
-            TextView statusTextView,
-            ProgressBar progressBar
+            String destDir
     ) {
         isBreak = false;
 
         try {
             File outdir = new File(destDir);
-            if (!outdir.exists()) outdir.mkdirs();
+            if (!outdir.exists())
+                if (!outdir.mkdirs())
+                    throw new Exception("Failed to create directory: " + outdir.getAbsolutePath());
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ZipPathValidator.setCallback(new ZipPathValidator.Callback() {
@@ -190,7 +227,7 @@ public class ZipUtils {
 
             boolean sizeCalculation;
 
-            if (MainSettingsManager.getSmartSizeCalculation(context)) {
+            if (isCheckBeforeExtract) {
                 // >7GB
                 sizeCalculation = SDK_INT < 31 && DeviceUtils.totalMemoryCapacity(context) > 7L * 1024 * 1024 * 1024;
             } else {
@@ -204,13 +241,19 @@ public class ZipUtils {
                 ZipInputStream sizeCounter = new ZipInputStream(new BufferedInputStream(inputStream));
                 ZipEntry e;
                 while ((e = sizeCounter.getNextEntry()) != null) {
-                    if (isAllowExtract(e, destDir)) {
+                    if (isBreak) break;
+                    if (ZipperUtils.isSafeToExtract(e, destDir)) {
                         if (!e.isDirectory() && e.getSize() > 0)
                             totalSize += e.getSize();
                     }
                 }
                 //sizeCounter also closes the inputstream
                 sizeCounter.close();
+
+                if (isBreak) {
+                    callback.onCancelled();
+                    return;
+                }
             } else {
                 totalSize = -1;
             }
@@ -236,15 +279,20 @@ public class ZipUtils {
                     break;
                 }
 
-                if (isAllowExtract(entry, destDir)) {
+                if (ZipperUtils.isSafeToExtract(entry, destDir)) {
                     File newFile = new File(outdir, entry.getName());
 
                     if (entry.isDirectory()) {
-                        newFile.mkdirs();
+                        if (!newFile.mkdirs())
+                            throw new Exception("Failed to create directory: " + newFile.getAbsolutePath());
                         continue;
                     }
 
-                    newFile.getParentFile().mkdirs();
+                    if (newFile.getParentFile() == null)
+                        throw new Exception("Failed to get parent directory");
+
+                    if (!newFile.getParentFile().mkdirs())
+                        throw new Exception("Failed to create parent directory: " + newFile.getParent());
 
                     FileOutputStream fos = new FileOutputStream(newFile);
                     int len;
@@ -262,33 +310,16 @@ public class ZipUtils {
                         fileExtracted += len;
                         extractedSize += len;
                         if (totalSize > 0) {
-                            long progress = extractedSize * 100 / totalSize;
+                            int progress = Math.toIntExact(extractedSize * 100 / totalSize);
 
                             if (progress > lastProgress) {
                                 lastProgress = progress;
-                                updateStatus(
-                                        statusTextView,
-                                        progressBar,
-                                        (progress == 0 || progress > 100 ?
-                                                context.getString(R.string.importing) :
-                                                context.getString(R.string.completed) + " " + progress + "%")
-                                                + "\n" + context.getString(R.string.please_stay_here),
-                                        (int) progress
-                                );
+                                if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
                             }
                         } else {
                             if (extractedSize > lastProgress + (1024 * 1024) || lastProgress < 1) {
                                 lastProgress = extractedSize;
-                                long mb = extractedSize / (1024 * 1024);
-                                updateStatus(
-                                        statusTextView,
-                                        progressBar,
-                                        (mb == 0 ?
-                                                context.getString(R.string.importing) :
-                                                context.getString(R.string.completed) + " " + TextUtils.getFormatSizeMB(mb))
-                                                + "\n" + context.getString(R.string.please_stay_here),
-                                        0
-                                );
+                                if (callback != null) callback.onProgress(totalSize, extractedSize, -1);
                             }
                         }
                     }
@@ -304,12 +335,22 @@ public class ZipUtils {
             }
             //zin also closes the inputstream2
             zin.close();
-            return true;
+
+            if (isBreak) {
+                callback.onCancelled();
+            } else {
+                callback.onCompleted();
+            }
         } catch (Exception e) {
-            Log.e(TAG, "extract: ", e);
-            lastErrorContent = e.toString();
+            LogPrinter.print(TAG, "extract: ", e);
             IOFileUtils.delete(destDir);
-            return false;
+            if (callback != null) {
+                if (isBreak) {
+                    callback.onCancelled();
+                } else {
+                    callback.onFailed(e);
+                }
+            }
         } finally {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ZipPathValidator.clearCallback();
@@ -317,7 +358,7 @@ public class ZipUtils {
         }
     }
 
-    public static boolean isZipFileCorrupted(String path) {
+    public boolean isZipFileCorrupted(String path) {
         try (ZipFile zip = new ZipFile(path)) {
 
             Enumeration<? extends ZipEntry> entries = zip.entries();
@@ -328,7 +369,10 @@ public class ZipUtils {
 
                 try (InputStream is = zip.getInputStream(entry)) {
                     while (is.read(buffer) != -1) {
-
+                        if (isBreak) {
+                            callback.onCancelled();
+                            throw new Exception("Cancelled");
+                        }
                     }
                 }
             }
@@ -339,55 +383,64 @@ public class ZipUtils {
         }
     }
 
-    public static boolean compress(
-            Context context,
+    public void compress(
             String[] filePaths,
-            String outputZip,
-            TextView statusTextView,
-            ProgressBar progressBar
+            String outputZip
     ) {
         try {
             try (FileOutputStream fos = new FileOutputStream(outputZip);
                  ZipOutputStream zos = new ZipOutputStream(fos)) {
 
-                compressCore(context, filePaths, zos, outputZip, statusTextView, progressBar);
+                compressCore(filePaths, zos, outputZip);
             }
-            return true;
+            if (isBreak) {
+                callback.onCancelled();
+            } else {
+                callback.onCompleted();
+            }
         } catch (Exception e) {
-            Log.e(TAG, "compress: ", e);
-            lastErrorContent = e.toString();
-            return false;
+            LogPrinter.print(TAG, "compress: ", e);
+            if (callback != null) {
+                if (isBreak) {
+                    callback.onCancelled();
+                } else {
+                    callback.onFailed(e);
+                }
+            }
         }
     }
 
-    public static boolean compress(
-            Context context,
+    public void compress(
             String[] filePaths,
-            Uri outputZip,
-            TextView statusTextView,
-            ProgressBar progressBar
+            Uri outputZip
     ) {
         try {
             try (OutputStream os = context.getContentResolver().openOutputStream(outputZip);
                  ZipOutputStream zos = new ZipOutputStream(os)) {
 
-                compressCore(context, filePaths, zos, outputZip, statusTextView, progressBar);
+                compressCore(filePaths, zos, outputZip);
             }
-            return true;
+            if (isBreak) {
+                callback.onCancelled();
+            } else {
+                callback.onCompleted();
+            }
         } catch (Exception e) {
-            Log.e(TAG, "compress: ", e);
-            lastErrorContent = e.toString();
-            return false;
+            LogPrinter.print(TAG, "compress: ", e);
+            if (callback != null) {
+                if (isBreak) {
+                    callback.onCancelled();
+                } else {
+                    callback.onFailed(e);
+                }
+            }
         }
     }
 
-    public static void compressCore(
-            Context context,
+    public void compressCore(
             String[] filePaths,
             ZipOutputStream zos,
-            Object destFile,
-            TextView statusTextView,
-            ProgressBar progressBar) throws Exception {
+            Object destFile) throws Exception {
 
         isBreak = false;
 
@@ -405,7 +458,7 @@ public class ZipUtils {
 
             File file = new File(filePath);
             long size = file.length();
-            long crc = calculateCrc(context, file);
+            long crc = calculateCrc(file);
 
             try (FileInputStream fis = new FileInputStream(file)) {
                 ZipEntry entry = new ZipEntry(file.getName());
@@ -413,7 +466,7 @@ public class ZipUtils {
                 entry.setMethod(ZipEntry.DEFLATED);
                 entry.setSize(size);
 
-                if (MainSettingsManager.getCyclicRedundancyCheck(context))
+                if (isCyclicRedundancyCheck)
                     entry.setCrc(crc);
 
                 zos.putNextEntry(entry);
@@ -432,15 +485,7 @@ public class ZipUtils {
 
                     if (progress > lastProgress) {
                         lastProgress = progress;
-                        updateStatus(
-                                statusTextView,
-                                progressBar,
-                                (totalBytes > 0 && (progress == 0 || progress > 100) ?
-                                        context.getString(R.string.exporting) :
-                                        context.getString(R.string.completed) + " " + progress + "%")
-                                        + "\n" + context.getString(R.string.please_stay_here),
-                                progress
-                        );
+                        if (callback != null) callback.onProgress(totalBytes, bytesWritten, progress);
                     }
                 }
 
@@ -460,51 +505,19 @@ public class ZipUtils {
         }
     }
 
-    private static void updateStatus(TextView statusTextView, ProgressBar progressbar, String msg, int progress) {
-        if (!(statusTextView == null || statusTextView.getContext() == null)) {
-            ((Activity) statusTextView.getContext()).runOnUiThread(() -> statusTextView.setText(msg));
-        }
-
-        if (!(progressbar == null || progressbar.getContext() == null)) {
-            ((Activity) progressbar.getContext()).runOnUiThread(() -> {
-                progressbar.setIndeterminate(progress == 0 || progress > 100);
-
-                if (progressbar.getMax() != 100) progressbar.setMax(100);
-
-                if (SDK_INT >= Build.VERSION_CODES.N) {
-                    progressbar.setProgress(progress, true);
-                } else {
-                    progressbar.setProgress(progress);
-                }
-            });
-        }
-    }
-
-    public static long calculateCrc(Context context, File file) throws IOException {
+    long calculateCrc(File file) throws IOException {
         CRC32 crc = new CRC32();
         try (FileInputStream fis = new FileInputStream(file)) {
             byte[] buffer = IOUtils.getBuffer(file.length());
             int len;
             while ((len = fis.read(buffer)) > 0) {
+                if (isBreak) {
+                    callback.onCancelled();
+                    throw new IOException("Cancelled");
+                }
                 crc.update(buffer, 0, len);
             }
         }
         return crc.getValue();
-    }
-
-    public static boolean isAllowExtract(ZipEntry entry, String targetDir) throws IOException {
-        String entryName = entry.getName();
-
-        File destDir = new File(targetDir);
-        File outFile = new File(destDir, entryName);
-
-        String destPath = destDir.getCanonicalPath();
-        String outPath  = outFile.getCanonicalPath();
-
-        if (!outPath.startsWith(destPath + File.separator)) {
-            Log.w(TAG, "ZipSlip detected: " + entryName);
-            return false;
-        }
-        return true;
     }
 }
