@@ -23,6 +23,7 @@ import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.archive.TarUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
 import com.google.gson.Gson;
@@ -42,7 +43,6 @@ import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ListUtils;
 import hey.bread.vm.utils.PermissionUtils;
-import hey.bread.vm.utils.TarUtils;
 import hey.bread.terminal.Terminal2;
 import hey.bread.terminal.TerminalManager;
 
@@ -451,11 +451,12 @@ public class SetupWizard2Activity extends AppCompatActivity {
                 runOnUiThread(() -> appendTextAndScroll(" | " + getString(R.string.checking)));
 
                 try {
-                    if (!TarUtils.isAllowExtract(tarPath)) {
+                    if (!TarUtils.isSafeToExtract(this, tarPath)) {
                         runOnUiThread(() -> uiController(STEP_ERROR, getString(R.string.this_bootstrap_file_is_invalid)));
                         return;
                     }
                 } catch (Exception e) {
+                    TarUtils.cleanUp(this);
                     runOnUiThread(() -> uiController(STEP_ERROR, e.toString()));
                     return;
                 }

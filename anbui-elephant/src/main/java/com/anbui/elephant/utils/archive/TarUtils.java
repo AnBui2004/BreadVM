@@ -1,14 +1,15 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.utils.archive;
 
-import android.util.Log;
+import android.content.Context;
 
-import hey.bread.vm.BreadVmApplication;
+import com.anbui.elephant.log.LogPrinter;
+import com.anbui.elephant.utils.IOFileUtils;
 
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
-import org.apache.commons.compress.utils.IOUtils;
+import org.apache.commons.io.IOUtils;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -35,14 +36,17 @@ public class TarUtils {
     public static void decompress(String in, File out) throws IOException {
         try (TarArchiveInputStream fin = new TarArchiveInputStream(new FileInputStream(in))){
             TarArchiveEntry entry;
-            while ((entry = fin.getNextTarEntry()) != null) {
+            while ((entry = fin.getNextEntry()) != null) {
                 if (entry.isDirectory()) {
                     continue;
                 }
                 File curfile = new File(out, entry.getName());
                 File parent = curfile.getParentFile();
+                if (parent == null)
+                    throw new IOException("Failed to get parent directory.");
                 if (!parent.exists()) {
-                    parent.mkdirs();
+                    if (!parent.mkdirs())
+                        throw new IOException("Failed to create parent directory: " + parent.getAbsolutePath());
                 }
                 IOUtils.copy(fin, new FileOutputStream(curfile));
             }
@@ -79,13 +83,21 @@ public class TarUtils {
         }
     }
 
-    public static boolean isAllowExtract(String tarFile) throws Exception {
+    public static boolean cleanUp(Context context) {
+        File cacheDir = context.getCacheDir();
+        File tarTestDir = new File(cacheDir, "tartest");
+        return IOFileUtils.delete(tarTestDir);
+    }
 
-        File cacheDir = BreadVmApplication.getContext().getCacheDir();
+    public static boolean isSafeToExtract(Context context, String tarFile) throws Exception {
+
+        File cacheDir = context.getCacheDir();
         File tarTestDir = new File(cacheDir, "tartest");
 
+        IOFileUtils.delete(tarTestDir);
+
         if (!tarTestDir.exists() && !tarTestDir.mkdirs()) {
-            Log.e(TAG, "isAllowExtract: Failed to create tartest directory!");
+            LogPrinter.print(TAG, "isSafeToExtract: Failed to create tartest directory!");
             return false;
         }
 
@@ -114,17 +126,20 @@ public class TarUtils {
                 String name = entry.getName();
 
                 if (entry.isSymbolicLink() || entry.isLink()) {
-                    Log.w(TAG, "Symlink in TAR: " + name);
+                    IOFileUtils.delete(tarTestDir);
+                    LogPrinter.print(TAG, "Symlink in TAR: " + name);
                     return false;
                 }
 
                 if (!isSafePath(name, canonicalDestDir.getAbsolutePath())) {
+                    IOFileUtils.delete(tarTestDir);
                     return false;
                 }
 
                 long size = entry.getSize();
                 if (size < 0 || size > MAX_FILE_SIZE) {
-                    Log.w(TAG, "Invalid entry size: " + name);
+                    IOFileUtils.delete(tarTestDir);
+                    LogPrinter.print(TAG, "Invalid entry size: " + name);
                     return false;
                 }
 
@@ -132,19 +147,21 @@ public class TarUtils {
                 fileCount++;
 
                 if (totalSize > MAX_TOTAL_SIZE || fileCount > MAX_FILE_COUNT) {
-                    Log.w(TAG, "Tar bomb detected!");
+                    IOFileUtils.delete(tarTestDir);
+                    LogPrinter.print(TAG, "Tar bomb detected!");
                     return false;
                 }
             }
         }
 
+        IOFileUtils.delete(tarTestDir);
         return true;
     }
 
 
     public static boolean isSafePath(String name, String targetDir) throws IOException {
         if (name.startsWith("/") || name.startsWith("\\")) {
-            Log.w(TAG, "Absolute path blocked: " + name);
+            LogPrinter.print(TAG, "Absolute path blocked: " + name);
             return false;
         }
 
@@ -155,7 +172,7 @@ public class TarUtils {
         String outPath  = outFile.getCanonicalPath();
 
         if (!outPath.startsWith(destPath + File.separator) && !name.equals("./")) {
-            Log.w(TAG, "TarSlip detected: " + name);
+            LogPrinter.print(TAG, "TarSlip detected: " + name);
             return false;
         }
         return true;

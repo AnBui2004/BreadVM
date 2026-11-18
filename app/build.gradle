@@ -130,7 +130,6 @@ dependencies {
     implementation libs.firebase.messaging
     implementation libs.guava
     implementation libs.gson
-    implementation libs.commons.compress
     implementation libs.androidx.activity.ktx
     implementation libs.androidx.constraintlayout
     compileOnly project(':shell-loader:stub')

@@ -48,4 +48,6 @@ dependencies {
     implementation(libs.gson)
 
     implementation(libs.retrofit)
+
+    implementation(libs.commons.compress)
 }
