@@ -29,6 +29,7 @@ import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.file.FormatManager;
 import com.anbui.elephant.utils.DeviceUtils;
+import com.anbui.elephant.utils.FileFinder;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ImageUtils;
 import com.anbui.elephant.utils.PackageUtils;
@@ -57,7 +58,6 @@ import hey.bread.vm.creator.editor.FirmwareConfigsDialog;
 import hey.bread.vm.creator.editor.StorageConfigsDialog;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
-import hey.bread.vm.file.FileFinder;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
@@ -1012,8 +1012,8 @@ public class VMCreatorActivity extends AppCompatActivity {
         binding.ivIcon.setEnabled(true);
         try {
             if (!VmFileManager.isConfigFileExists(vmID)) {
-                String _getDiskFile = FileFinder.quickFindDisk(VmFileManager.getPath(vmID));
-                if (!_getDiskFile.isEmpty()) {
+                String _getDiskFile = FileFinder.quickDiskFile(VmFileManager.getPath(vmID));
+                if (_getDiskFile != null) {
                     //Error code: CR_CVBI2
                     if (getIntent().hasExtra("addromnow") && !addromnowdone) {
                         addromnowdone = true;
