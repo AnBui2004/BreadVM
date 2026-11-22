@@ -8,6 +8,7 @@ import android.os.Looper;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -31,7 +32,6 @@ import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.JSONUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 public class DatabaseCenter {
     public static boolean check() {

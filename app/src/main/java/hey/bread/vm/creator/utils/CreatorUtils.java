@@ -4,11 +4,11 @@ import android.app.Activity;
 import android.net.Uri;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 import java.io.File;
 import java.io.IOException;

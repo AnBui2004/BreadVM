@@ -9,6 +9,7 @@ import android.view.View;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
@@ -20,8 +21,6 @@ import hey.bread.vm.SplashActivity;
 import hey.bread.vm.databinding.ActivityLastCrashBinding;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ProgressDialog;
-import hey.bread.vm.utils.UIUtils;
 import hey.bread.terminal.Terminal2;
 
 public class LastCrashActivity extends AppCompatActivity {

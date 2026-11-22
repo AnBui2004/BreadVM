@@ -3,11 +3,12 @@ package hey.bread.vm.manager;
 import android.app.Activity;
 import android.content.Context;
 
+import com.anbui.elephant.dialog.ProgressDialog;
+
 import hey.bread.terminal.Terminal2;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 public class ProcessManager {
     public static boolean isQemuRunning(Context context) {

@@ -6,13 +6,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.logger.BreadStatus;
-import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.utils.TextUtils;
 
 import java.io.BufferedReader;

@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.sound.AudioStreamer;
@@ -42,7 +43,6 @@ import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.settings.VNCSettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.vm.x11.X11Activity;
 
 import java.io.File;

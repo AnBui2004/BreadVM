@@ -15,14 +15,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.terminal.Terminal2;
 
 import java.io.File;
@@ -89,26 +90,34 @@ public class CreateImageDialogFragment extends DialogFragment {
         imageSize.addTextChangedListener(afterTextChangedListener);
 
         createQcow2Btn.setOnClickListener(v -> {
-            File vDir = new File(folder);
-            if (!vDir.exists()) {
-                vDir.mkdirs();
-            }
+            if (!isAdded()) return;
 
             ProgressDialog progressDialog = new ProgressDialog(requireActivity());
             progressDialog.setText(getString(R.string.just_a_sec));
             progressDialog.show();
 
-            new Thread(() -> {
-                String result = new Terminal2(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + folder + Objects.requireNonNull(imageName.getText()) + ".qcow2\" " +
-                        Objects.requireNonNull(imageSize.getText()) + "G").trim();
+            File vDir = new File(folder);
+            if (!vDir.exists()) {
+                vDir.mkdirs();
+            }
 
-                if (isMarkPendingAdd) VmFileManager.markPendingAdd(folder + Objects.requireNonNull(imageName.getText()) + ".qcow2");
+            if (imageName.getText() == null || imageSize.getText() == null)
+                Toast.makeText(getActivity(), getText(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
+
+            String finalName = imageName.getText().toString();
+            String finalSize = imageSize.getText().toString();
+
+            new Thread(() -> {
+                String result = new Terminal2(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + folder + finalName + ".qcow2\" " +
+                        finalSize + "G").trim();
+
+                if (isMarkPendingAdd) VmFileManager.markPendingAdd(folder + finalName + ".qcow2");
                 requireActivity().runOnUiThread(() -> {
                     progressDialog.dismiss();
                     if (result.endsWith("_bits=16")) {
                         if (customRom) {
                             if(drive != null)
-                                drive.setText(folder + imageName.getText().toString() + ".qcow2");
+                                drive.setText(folder + finalName + ".qcow2");
 
                             if(driveLayout != null)
                                 driveLayout.setEndIconDrawable(R.drawable.more_vert_24px);

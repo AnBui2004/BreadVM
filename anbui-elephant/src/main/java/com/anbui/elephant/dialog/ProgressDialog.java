@@ -1,4 +1,4 @@
-package hey.bread.vm.utils;
+package com.anbui.elephant.dialog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -9,16 +9,15 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 
+import com.anbui.elephant.databinding.ElephantDialogProgressBinding;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.DialogProgressStyleBinding;
 
 public class ProgressDialog {
 
     private final Context context;
     private AlertDialog dialog;
-    private DialogProgressStyleBinding binding;
+    private ElephantDialogProgressBinding binding;
     private String text;
     private Boolean isFixTextColor;
     private Integer progress;
@@ -33,10 +32,10 @@ public class ProgressDialog {
     }
 
     public void show() {
-        if (DialogUtils.isAllowShow(context)) {
+        if (DialogUtils.isSafeShow(context)) {
             if (dialog != null && dialog.isShowing()) return;
 
-            binding = DialogProgressStyleBinding.inflate(LayoutInflater.from(context));
+            binding = ElephantDialogProgressBinding.inflate(LayoutInflater.from(context));
 
             if (text != null) binding.progressText.setText(text);
 
@@ -59,7 +58,7 @@ public class ProgressDialog {
             progressBar = binding.progressBar;
             textview = binding.progressText;
 
-            dialog = new MaterialAlertDialogBuilder(context, R.style.CenteredDialogTheme)
+            dialog = new MaterialAlertDialogBuilder(context, com.google.android.material.R.style.ThemeOverlay_Material3Expressive_MaterialAlertDialog_Centered)
                     .setView(binding.getRoot())
                     .setCancelable(false)
                     .create();

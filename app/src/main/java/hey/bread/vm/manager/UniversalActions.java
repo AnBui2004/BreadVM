@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -32,7 +33,6 @@ import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.JSONUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 public class UniversalActions {
     public static void setArch(@NonNull String _arch, Activity _activity) {

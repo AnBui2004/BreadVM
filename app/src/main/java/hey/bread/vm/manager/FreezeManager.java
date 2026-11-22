@@ -5,6 +5,7 @@ import static java.lang.Thread.sleep;
 import android.app.Activity;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import java.io.File;
@@ -14,7 +15,6 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 public class FreezeManager {
     static final String TAG = "FreezeManager";

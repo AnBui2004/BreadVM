@@ -21,10 +21,10 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.app.AppChecker;
+import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.file.FormatManager;
@@ -39,7 +39,6 @@ import com.anbui.elephant.utils.hardware.CpuUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import hey.bread.qemu.MainSettingsManager;
@@ -68,7 +67,6 @@ import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.databinding.ActivityVmCreatorBinding;
-import hey.bread.vm.databinding.DialogProgressStyleBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.ClipboardUltils;
@@ -76,7 +74,6 @@ import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.JSONUtils;
-import hey.bread.vm.utils.ProgressDialog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -96,8 +93,6 @@ public class VMCreatorActivity extends AppCompatActivity {
     private final String TAG = "VMCreatorActivity";
     private ActivityVmCreatorBinding binding;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private DialogProgressStyleBinding dialogProgressStyleBinding;
-    private AlertDialog progressDialog;
     public String previousName = "";
     public boolean addromnowdone = false;
     private boolean created = false;
@@ -155,12 +150,6 @@ public class VMCreatorActivity extends AppCompatActivity {
         WindowUtils.edgeToEdge(this);
         binding = ActivityVmCreatorBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        dialogProgressStyleBinding = DialogProgressStyleBinding.inflate(getLayoutInflater());
-        progressDialog = new MaterialAlertDialogBuilder(this)
-                .setView(dialogProgressStyleBinding.getRoot())
-                .setCancelable(false)
-                .create();
 
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
@@ -483,7 +472,8 @@ public class VMCreatorActivity extends AppCompatActivity {
             });
 
     public void handleAddFile(Object path) {
-        showProgressDialog(getString(R.string.copying_file));
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.show();
         isProcessingFile = true;
 
         if (path instanceof Uri uri) {
@@ -515,7 +505,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     Log.e(TAG, "filePicker: " + e.getMessage());
                 } finally {
                     isProcessingFile = false;
-                    runOnUiThread(() -> DialogUtils.safeDismiss(this, progressDialog));
+                    runOnUiThread(progressDialog::reset);
                 }
             });
         } else {
@@ -547,7 +537,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     }
 
                     isProcessingFile = false;
-                    DialogUtils.safeDismiss(this, progressDialog);
+                    progressDialog.reset();
                 });
             });
         }
@@ -737,14 +727,16 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         if (modify) MainConfigs.refreshVmIds.add(current.id);
 
-        showProgressDialog(getString(R.string.just_a_sec));
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.show();
+
         new Thread(() -> {
             utils.moveAllFromTemp();
             VmFileManager.unMarkAllPendingAdd(vmID);
             VmFileManager.removeAllPendingDeleteMarkFiles(vmID);
 
             runOnUiThread(() -> {
-                DialogUtils.safeDismiss(this, progressDialog);
+                progressDialog.reset();
                 if (!MainActivity.isActivate) {
                     startActivity(new Intent(this, SplashActivity.class));
                 } else {
@@ -773,7 +765,8 @@ public class VMCreatorActivity extends AppCompatActivity {
     String tempThumbnailFile;
 
     private void handleThumbnail(Uri uri) {
-        showProgressDialog(getString(R.string.just_a_sec));
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.show();
 
         executor.execute(() -> {
             try {
@@ -800,7 +793,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         null));
             } finally {
                 isProcessingFile = false;
-                runOnUiThread(() -> DialogUtils.safeDismiss(this, progressDialog));
+                runOnUiThread(progressDialog::reset);
             }
         });
     }
@@ -855,7 +848,8 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (MainSettingsManager.copyFile(this)) {
 
             if (isFinishing() || isDestroyed() || !createVMFolder(true)) return;
-            showProgressDialog(getString(R.string.copying_file));
+            ProgressDialog progressDialog = new ProgressDialog(this);
+            progressDialog.show();
 
             executor.execute(() -> {
                 try {
@@ -888,7 +882,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             null,
                             null));
                 } finally {
-                    runOnUiThread(() -> DialogUtils.safeDismiss(this, progressDialog));
+                    runOnUiThread(progressDialog::reset);
                 }
             });
         } else {
@@ -1128,12 +1122,6 @@ public class VMCreatorActivity extends AppCompatActivity {
             if (snapshotParams == null || snapshotParams.isEmpty()) return;
             IOFileUtils.writeString(VmFileManager.getSnapshotSh(vmID), VmFileManager.textMarkToPath(this, vmID, snapshotParams));
         }
-    }
-
-    private void showProgressDialog(String message) {
-        dialogProgressStyleBinding.progressText.setText(message);
-        dialogProgressStyleBinding.progressBar.setIndeterminate(true);
-        if (!isFinishing() && !isDestroyed()) progressDialog.show();
     }
 
     public String getPath(Uri uri) {

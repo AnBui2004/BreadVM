@@ -5,10 +5,11 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.anbui.elephant.dialog.ProgressDialog;
+
 import hey.bread.vm.R;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.ProgressDialog;
 import hey.bread.terminal.Terminal2;
 
 public class HostSharedFolder {
