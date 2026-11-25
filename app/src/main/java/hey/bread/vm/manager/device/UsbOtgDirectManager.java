@@ -191,7 +191,8 @@ public class UsbOtgDirectManager {
     }
 
     public static void startUnPlug(Activity activity, PickItemData pickItemData) {
-        if (unPlug(pickItemData.deviceKey)) {
+        String devices = QmpSender.send("info usb");
+        if (!devices.contains(pickItemData.deviceKey) || unPlug(pickItemData.deviceKey)) {
             RunManager.removeOtgDevice(Config.vmID, pickItemData.deviceKey);
             Toast.makeText(activity, activity.getString(R.string.has_been_disconnected, pickItemData.deviceName), Toast.LENGTH_SHORT).show();
         } else {
