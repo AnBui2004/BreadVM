@@ -392,15 +392,7 @@ public class FileUtils {
     public static boolean isValidFilePath(Activity activity, String filePath, boolean isShowDialog) {
         if (filePath == null || filePath.isEmpty()) {
             if (isShowDialog) {
-                DialogUtils.oneDialog(activity,
-                        activity.getString(R.string.problem_has_been_detected),
-                        activity.getString(R.string.invalid_file_path_content),
-                        activity.getString(R.string.ok),
-                        true,
-                        R.drawable.folder_24px,
-                        true,
-                        null,
-                        null);
+                DialogUtils.oopsDialog(activity, activity.getString(R.string.invalid_file_path_content));
             }
             return false;
         }
@@ -411,17 +403,7 @@ public class FileUtils {
         File folder = new File(folderPath);
 
         if (!folder.exists() || !folder.isDirectory() || folderPath.equals(Environment.getExternalStorageDirectory().toString())) {
-            DialogUtils.oneDialog(
-                    context,
-                    context.getString(R.string.oops),
-                    context.getString(R.string.directory_does_not_exist),
-                    context.getString(R.string.ok),
-                    true,
-                    R.drawable.error_96px,
-                    true,
-                    null,
-                    null
-            );
+            DialogUtils.oopsDialog(context, context.getString(R.string.directory_does_not_exist));
             Log.e(TAG, "openFolder: Folder not found!");
             return;
         }
@@ -435,17 +417,7 @@ public class FileUtils {
                     folder
             );
         } catch (IllegalArgumentException e) {
-            DialogUtils.oneDialog(
-                    context,
-                    context.getString(R.string.oops),
-                    context.getString(R.string.this_folder_cannot_be_opened),
-                    context.getString(R.string.ok),
-                    true,
-                    R.drawable.error_96px,
-                    true,
-                    null,
-                    null
-            );
+            DialogUtils.oopsDialog(context, context.getString(R.string.this_folder_cannot_be_opened));
             Log.e(TAG, "openFolder: Folder not found!");
             return;
         }
@@ -464,17 +436,7 @@ public class FileUtils {
                 filePickerDialog.setLockHome(true);
                 filePickerDialog.browse(activity, folderPath);
             } else {
-                DialogUtils.oneDialog(
-                        context,
-                        context.getString(R.string.oops),
-                        context.getString(R.string.there_is_no_app_to_perform_this_action),
-                        context.getString(R.string.ok),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        null,
-                        null
-                );
+                DialogUtils.oopsDialog(context, context.getString(R.string.there_is_no_app_to_perform_this_action));
             }
 
             Log.e(TAG, "openFolder: " + e.getMessage());

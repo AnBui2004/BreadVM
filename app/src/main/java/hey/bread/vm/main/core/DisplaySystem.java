@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.termux.app.TermuxService;
@@ -88,46 +89,41 @@ public class DisplaySystem {
 
             // If not installed, show a dialog to install it
             if (!isInstalled) {
-                DialogUtils.twoDialog(
-                        context,
-                        context.getString(R.string.action_needed),
-                        context.getString(R.string.the_required_package_is_not_installed_content),
-                        context.getString(R.string.install),
-                        context.getString(R.string.cancel),
-                        true,
-                        R.drawable.desktop_24px,
-                        true,
-                        () -> {
-                            String installCommand = "apk add " + necessaryPackage + " && echo \"Installed: " + necessaryPackage + "\"";
+                new AlertDialog()
+                        .setIcon(R.drawable.desktop_24px)
+                        .setTitle(R.string.action_needed)
+                        .setMessage(R.string.the_required_package_is_not_installed_content)
+                        .setOnPositiveButtonClicked(R.string.install, () -> {
+                                    String installCommand = "apk add " + necessaryPackage + " && echo \"Installed: " + necessaryPackage + "\"";
 
-                            Terminal2 terminal2 = new Terminal2(context);
-                            terminal2.setShowProgressDialog(true);
-                            terminal2.execute(installCommand, new Terminal2.Terminal2Callback() {
-                                @Override
-                                public void onRunning(String command, String newLine) {
-                                    // Nothing to do.
-                                }
+                                    Terminal2 terminal2 = new Terminal2(context);
+                                    terminal2.setShowProgressDialog(true);
+                                    terminal2.execute(installCommand, new Terminal2.Terminal2Callback() {
+                                        @Override
+                                        public void onRunning(String command, String newLine) {
+                                            // Nothing to do.
+                                        }
 
-                                @Override
-                                public void onFinished(String command, String log, int status) {
-                                    new Handler(Looper.getMainLooper()).post(() -> {
-                                        if (status == terminal2.SUCCESS) {
-                                            launchX11(context);
-                                        } else {
-                                            DialogUtils.oopsDialog(context, log);
+                                        @Override
+                                        public void onFinished(String command, String log, int status) {
+                                            new Handler(Looper.getMainLooper()).post(() -> {
+                                                if (status == terminal2.SUCCESS) {
+                                                    launchX11(context);
+                                                } else {
+                                                    DialogUtils.oopsDialog(context, log);
+                                                }
+                                            });
+                                        }
+
+                                        @Override
+                                        public void onError(String command, Exception exception) {
+                                            new Handler(Looper.getMainLooper()).post(() -> DialogUtils.oopsDialog(context, exception.getMessage()));
                                         }
                                     });
                                 }
-
-                                @Override
-                                public void onError(String command, Exception exception) {
-                                    new Handler(Looper.getMainLooper()).post(() -> DialogUtils.oopsDialog(context, exception.getMessage()));
-                                }
-                            });
-                        },
-                        null,
-                        null
-                );
+                        )
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .showDialog((Activity) context);
             } else {
                 if (!isUseBuiltInX11()) {
                     if (!PackageUtils.installed(context, "com.termux.x11")) {

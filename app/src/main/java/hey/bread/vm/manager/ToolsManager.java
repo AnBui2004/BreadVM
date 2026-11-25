@@ -8,6 +8,7 @@ import android.util.Log;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.IOFileUtils;
 
@@ -35,16 +36,12 @@ public class ToolsManager {
         new Thread(() -> {
             if (!IOFileUtils.exists(AppConfig.basefiledir + "virtio-win.iso")) {
                 IOFileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
-                activity.runOnUiThread(() -> DialogUtils.twoDialog(
-                        activity,
-                        activity.getString(R.string.download_required),
-                        activity.getString(R.string.this_tool_needs_to_be_downloaded_before_use),
-                        activity.getString(R.string.ok),
-                        activity.getString(R.string.cancel),
-                        true,
-                        R.drawable.arrow_downward_24px,
-                        true,
-                        () -> new Thread(() -> {
+
+                activity.runOnUiThread(() -> new AlertDialog()
+                        .setIcon(R.drawable.arrow_downward_24px)
+                        .setTitle(R.string.download_required)
+                        .setMessage(R.string.this_tool_needs_to_be_downloaded_before_use)
+                        .setOnPositiveButtonClicked(R.string.ok, () -> new Thread(() -> {
 
                             int notificationId = 30;
 
@@ -82,19 +79,15 @@ public class ToolsManager {
                                         if (DialogUtils.isAllowShow(activity)) {
                                             NotificationUtils.recall(activity, notificationId);
 
-                                            activity.runOnUiThread(() -> DialogUtils.twoDialog(
-                                                    activity,
-                                                    activity.getString(R.string.virtio_tools_for_windows_is_now_ready_to_use),
-                                                    activity.getString(R.string.do_you_want_to_insert_it_into_the_optical_drive_right_now),
-                                                    activity.getString(R.string.ok),
-                                                    activity.getString(R.string.cancel),
-                                                    true,
-                                                    R.drawable.check_24px,
-                                                    true,
-                                                    () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", ""),
-                                                    null,
-                                                    null)
-                                            );
+                                            new AlertDialog()
+                                                    .setIcon(R.drawable.check_24px)
+                                                    .setTitle(R.string.virtio_tools_for_windows_is_now_ready_to_use)
+                                                    .setMessage(R.string.do_you_want_to_insert_it_into_the_optical_drive_right_now)
+                                                    .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", ""))
+                                                    .setOnNegativeButtonClicked(R.string.cancel)
+                                                    .setEqualButtons(true)
+                                                    .setNegativeBehavior(true)
+                                                    .showDialog(activity);
                                         } else {
                                             Context context = BreadVmApplication.getContext();
 
@@ -123,9 +116,9 @@ public class ToolsManager {
                                     }
                                 }
                             });
-                        }).start(),
-                        null,
-                        null));
+                        }).start())
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .showDialog(activity));
             } else {
                 QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", "");
             }

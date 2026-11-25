@@ -5,6 +5,7 @@ import static java.lang.Thread.sleep;
 import android.app.Activity;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 
@@ -56,16 +57,11 @@ public class FreezeManager {
     }
 
     public static void requestPause(Activity activity, String vmId) {
-        DialogUtils.twoDialog(
-                activity,
-                activity.getString(R.string.pause),
-                activity.getString(R.string.pause_vm_note),
-                activity.getString(R.string.pause),
-                activity.getString(R.string.cancel),
-                true,
-                R.drawable.pause_24px,
-                true,
-                () -> {
+        new AlertDialog()
+                .setIcon(R.drawable.pause_24px)
+                .setTitle(R.string.pause)
+                .setMessage(R.string.pause_vm_note)
+                .setOnPositiveButtonClicked(R.string.pause, () -> {
                     ProgressDialog progressDialog = new ProgressDialog(activity);
                     progressDialog.setText(activity.getString(R.string.pausing_vm_note));
                     progressDialog.setFixTextColor(true);
@@ -118,8 +114,8 @@ public class FreezeManager {
 
                         activity.runOnUiThread(progressDialog::reset);
                     }).start();
-                },
-                null,
-                null);
+                })
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .showDialog(activity);
     }
 }

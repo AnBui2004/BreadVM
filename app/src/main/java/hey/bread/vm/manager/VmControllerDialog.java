@@ -804,15 +804,6 @@ public class VmControllerDialog extends DialogFragment {
     private void showErrorSelectedFileDialog() {
         if (!isAdded()) return;
 
-        requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                getString(R.string.oops),
-                getString(R.string.invalid_file_path_content),
-                getString(R.string.ok),
-                true,
-                R.drawable.error_96px,
-                true,
-                null,
-                null
-        ));
+        requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getString(R.string.invalid_file_path_content)));
     }
 }

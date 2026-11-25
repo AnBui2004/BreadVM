@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.signature.ObjectKey;
@@ -87,16 +88,11 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textArch.setText(activity.getString(R.string.unknow));
 
-            myHolder.cdRoms.setOnClickListener(view -> DialogUtils.twoDialog(
-                    activity,
-                    activity.getString(R.string.oops),
-                    activity.getString(R.string.delete_broken_vm_content),
-                    activity.getString(R.string.ok),
-                    activity.getString(R.string.cancel),
-                    true,
-                    R.drawable.error_96px,
-                    true,
-                    () -> {
+            myHolder.cdRoms.setOnClickListener(view -> new AlertDialog()
+                    .setIcon(R.drawable.error_96px)
+                    .setTitle(R.string.oops)
+                    .setMessage(R.string.delete_broken_vm_content)
+                    .setOnPositiveButtonClicked(R.string.ok, () -> {
                         boolean isDeleted;
 
                         // Prevent accidental deletion if id already exists.
@@ -109,10 +105,10 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                             SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
                             sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
                         }
-                    },
-                    null,
-                    null
-            ));
+                    })
+                    .setOnNegativeButtonClicked(R.string.cancel)
+                    .setError(true)
+                    .showDialog(activity));
 
             return;
         }

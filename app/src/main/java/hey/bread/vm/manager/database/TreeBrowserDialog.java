@@ -19,6 +19,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.databinding.ElephantDialogFilePickerBinding;
 import com.anbui.elephant.file.FilePickerSettingsData;
 
 import java.io.File;
@@ -27,12 +28,11 @@ import java.util.Collections;
 import java.util.List;
 
 import hey.bread.vm.R;
-import hey.bread.vm.databinding.DialogFilePickerBinding;
 import hey.bread.vm.databinding.ListFileBinding;
 import hey.bread.vm.main.vms.DataMainRoms;
 
 public class TreeBrowserDialog extends DialogFragment {
-    DialogFilePickerBinding binding;
+    ElephantDialogFilePickerBinding binding;
     LinearLayoutManager layoutmanager;
     RecyclerviewAdapter adapter;
     TreeBrowserDialogCallback callback;
@@ -57,7 +57,7 @@ public class TreeBrowserDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        binding = DialogFilePickerBinding.inflate(getLayoutInflater());
+        binding = ElephantDialogFilePickerBinding.inflate(getLayoutInflater());
 
         settings = new FilePickerSettingsData(requireActivity());
 

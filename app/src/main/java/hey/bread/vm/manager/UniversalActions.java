@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
@@ -140,8 +141,11 @@ public class UniversalActions {
     static boolean isKeptSomeFiles = false;
 
     public static void requestDeleteVm(String vmName, String vmId, Activity activity) {
-        DialogUtils.threeDialog(activity, activity.getString(R.string.remove) + " " + vmName, activity.getString(R.string.remove_vm_content), activity.getString(R.string.remove_and_do_not_keep_files), activity.getString(R.string.remove_but_keep_files), activity.getString(R.string.cancel), true, R.drawable.delete_24px, true,
-                () -> {
+        new AlertDialog()
+                .setIcon(R.drawable.delete_24px)
+                .setTitle(activity.getString(R.string.remove) + " " + vmName)
+                .setMessage(R.string.remove_vm_content)
+                .setOnPositiveButtonClicked(R.string.remove_and_do_not_keep_files, () -> {
                     ProgressDialog progressDialog = new ProgressDialog(activity);
                     progressDialog.setText(activity.getString(R.string.just_a_moment));
                     progressDialog.show();
@@ -158,12 +162,17 @@ public class UniversalActions {
                             if (!result) {
                                 DialogUtils.oopsDialog(activity, activity.getString(R.string.an_error_occurred_while_deleting_the_vm));
                             } else if (isKeptSomeFiles) {
-                                DialogUtils.oneDialog(activity, activity.getString(R.string.done), activity.getString(R.string.the_vm_files_were_retained_because_they_are_still_being_used_elsewhere), R.drawable.check_24px);
+                                new AlertDialog()
+                                        .setIcon(R.drawable.check_24px)
+                                        .setTitle(R.string.done)
+                                        .setMessage(R.string.the_vm_files_were_retained_because_they_are_still_being_used_elsewhere)
+                                        .setOnPositiveButtonClicked(R.string.ok)
+                                        .showDialog(activity);
                             }
                         }, 500));
                     }).start();
-                },
-                () -> {
+                })
+                .setOnNegativeButtonClicked(R.string.remove_but_keep_files, () -> {
                     ProgressDialog progressDialog = new ProgressDialog(activity);
                     progressDialog.setText(activity.getString(R.string.just_a_moment));
                     progressDialog.show();
@@ -180,9 +189,11 @@ public class UniversalActions {
                                 DialogUtils.oopsDialog(activity, activity.getString(R.string.an_error_occurred_while_deleting_the_vm));
                         }, 500));
                     }).start();
-                },
-                null,
-                null);
+                })
+                .setOnNeutralButtonClicked(R.string.cancel)
+                .setError(true)
+                .setNegativeBehavior(true)
+                .showDialog(activity);
     }
 
     public static boolean deleteVm(Context context, String vmId, boolean isKeepFiles) {

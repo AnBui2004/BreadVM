@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 
 import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.content.ContentManager;
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.file.FormatManager;
@@ -148,14 +149,12 @@ public class RomInfo extends AppCompatActivity {
 
                     startActivity(intent);
                 } else {
-                    DialogUtils.oneDialog(RomInfo.this,
-                            getString(R.string.problem_has_been_detected),
-                            getString(R.string.please_select) + " " + getIntent().getStringExtra("filename"),
-                            getString(R.string.ok),
-                            true, R.drawable.warning_48px,
-                            true,
-                            null,
-                            null);
+                    new AlertDialog()
+                            .setIcon(R.drawable.warning_48px)
+                            .setTitle(R.string.problem_has_been_detected)
+                            .setMessage(getString(R.string.please_select) + " " + getIntent().getStringExtra("filename"))
+                            .setOnPositiveButtonClicked(R.string.ok)
+                            .showDialog(RomInfo.this);
                 }
             });
         });
@@ -256,79 +255,55 @@ public class RomInfo extends AppCompatActivity {
             }
         });
 
-        binding.lnViews.setOnClickListener((v -> DialogUtils.oneDialog(
-                RomInfo.this,
-                getString(R.string.views),
-                interaction.getFomatedViewCount() + ".",
-                getString(R.string.ok),
-                true,
-                R.drawable.show_chart_24px,
-                true,
-                null,
-                null)));
+        binding.lnViews.setOnClickListener((v -> new AlertDialog()
+                .setIcon(R.drawable.show_chart_24px)
+                .setTitle(R.string.views)
+                .setMessage(interaction.getFomatedViewCount() + ".")
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(RomInfo.this)));
 
         String finalCurrentVerifyText = currentVerifyText;
         String finalCurrentVerifyContent = currentVerifyContent;
         int finalCurrentVerifyIcon = currentVerifyIcon;
-        binding.lnVerified.setOnClickListener((v -> DialogUtils.oneDialog(
-                RomInfo.this,
-                finalCurrentVerifyText,
-                finalCurrentVerifyContent,
-                getString(R.string.ok),
-                true,
-                finalCurrentVerifyIcon,
-                true,
-                null,
-                null)));
 
-        binding.lnCreator.setOnClickListener((v -> DialogUtils.twoDialog(
-                RomInfo.this,
-                getString(getIntent().hasExtra("isRomInfo") && getIntent().getBooleanExtra("isRomInfo", false) ? R.string.who_created_this_rom : R.string.shared_by),
-                getIntent().getStringExtra("creator") + ".",
-                getString(R.string.search_with) + " @" + getIntent().getStringExtra("creator").toLowerCase().replace(" ", ""),
-                getString(R.string.close),
-                true,
-                R.drawable.account_circle_24px,
-                true,
-                () -> {
+        binding.lnVerified.setOnClickListener((v -> new AlertDialog()
+                .setIcon(finalCurrentVerifyIcon)
+                .setTitle(finalCurrentVerifyText)
+                .setMessage(finalCurrentVerifyContent)
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(RomInfo.this)));
+
+        binding.lnCreator.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.account_circle_24px)
+                .setTitle(getIntent().hasExtra("isRomInfo") && getIntent().getBooleanExtra("isRomInfo", false) ? R.string.who_created_this_rom : R.string.shared_by)
+                .setMessage(getIntent().getStringExtra("creator") + ".")
+                .setOnPositiveButtonClicked(getString(R.string.search_with) + " @" + getIntent().getStringExtra("creator").toLowerCase().replace(" ", ""), () -> {
                     MainActivity.addTagToSearch = getIntent().getStringExtra("creator").toLowerCase().replace(" ", "");
                     finish();
-                },
-                null,
-                null)));
+                })
+                .setOnNegativeButtonClicked(getString(R.string.close))
+                .showDialog(RomInfo.this));
 
-        binding.lnArch.setOnClickListener((v -> DialogUtils.oneDialog(
-                RomInfo.this,
-                getString(R.string.architecture),
-                getArchName(Objects.requireNonNull(getIntent().getStringExtra("arch"))) + ".",
-                getString(R.string.ok),
-                true,
-                R.drawable.devices_other_24px,
-                true,
-                null,
-                null)));
+        binding.lnArch.setOnClickListener((v -> new AlertDialog()
+                .setIcon(R.drawable.devices_other_24px)
+                .setTitle(R.string.architecture)
+                .setMessage(getArchName(Objects.requireNonNull(getIntent().getStringExtra("arch"))) + ".")
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(RomInfo.this)));
 
-        binding.lnSize.setOnClickListener((v -> DialogUtils.oneDialog(
-                RomInfo.this,
-                getString(R.string.sizetext),
-                getIntent().getStringExtra("size") + ".",
-                getString(R.string.ok),
-                true,
-                R.drawable.hard_drive_24px,
-                true,
-                null,
-                null)));
+        binding.lnSize.setOnClickListener((v -> new AlertDialog()
+                .setIcon(R.drawable.hard_drive_24px)
+                .setTitle(R.string.sizetext)
+                .setMessage(getIntent().getStringExtra("size") + ".")
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(RomInfo.this)));
 
-        binding.lnFilename.setOnClickListener((v -> DialogUtils.oneDialog(
-                RomInfo.this,
-                getString(R.string.file_name),
-                getIntent().getStringExtra("filename") + ".",
-                getString(R.string.ok),
-                true,
-                R.drawable.file_copy_24px,
-                true,
-                null,
-                null)));
+        binding.lnFilename.setOnClickListener((v -> new AlertDialog()
+                .setIcon(R.drawable.file_copy_24px)
+                .setTitle(R.string.file_name)
+                .setMessage(getIntent().getStringExtra("filename") + ".")
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(RomInfo.this)));
 
         binding.btnLike.setOnClickListener(v -> sendLikeUpdate());
 

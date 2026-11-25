@@ -150,17 +150,7 @@ public class ChangeDeviceDialog extends DialogFragment {
                         File selectedFilePath = new File(Objects.requireNonNull(FileUtils.getPath(requireActivity(), uri)));
                         startChange(deviceId, selectedFilePath.getAbsolutePath());
                     } catch (Exception e) {
-                        DialogUtils.oneDialog(requireActivity(),
-                                getString(R.string.oops),
-                                getString(R.string.invalid_file_path_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.error_96px,
-                                true,
-                                null,
-                                null
-                        );
-
+                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.invalid_file_path_content));
                         dismiss();
                     }
                 }

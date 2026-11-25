@@ -1126,20 +1126,34 @@ public class MainVNCActivity extends VncCanvasActivity {
         bindingControls.shutdownBtn.setOnClickListener(v -> {
             blurLayout();
 
-            DialogUtils.threeDialog(this, getString(R.string.power), getString(R.string.shutdown_or_reset_content_vnc), getString(R.string.shutdown), getString(R.string.reset), getString(R.string.power), true, R.drawable.power_settings_new_24px, true,
-                    this::shutdownthisvm, QmpSender::quickReset, VmActions::pressPowerButton, this::unBlurLayout);
+            new com.anbui.elephant.dialog.AlertDialog()
+                    .setIcon(R.drawable.power_settings_new_24px)
+                    .setTitle(R.string.power)
+                    .setMessage(R.string.shutdown_or_reset_content_vnc)
+                    .setOnPositiveButtonClicked(R.string.shutdown, this::shutdownthisvm)
+                    .setOnNegativeButtonClicked(R.string.reset, QmpSender::quickReset)
+                    .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
+                    .setOnDismiss(this::unBlurLayout)
+                    .setEqualButtons(true)
+                    .setNegativeBehavior(true)
+                    .showDialog(this);
         });
 
         bindingControls.shutdownBtn.setOnLongClickListener(view -> {
             blurLayout();
-
-            DialogUtils.twoDialog(this, "Exit", "You will be left here but the virtual machine will continue to run.", "Exit", getString(R.string.cancel), true, R.drawable.exit_to_app_24px, true,
-                    () -> {
+            new com.anbui.elephant.dialog.AlertDialog()
+                    .setIcon(R.drawable.exit_to_app_24px)
+                    .setTitle("Exit")
+                    .setMessage("You will be left here but the virtual machine will continue to run.")
+                    .setOnPositiveButtonClicked("Exit", () -> {
                         started = false;
                         if (audioStreamer != null && !VmAudioManager.currentVmId.equals(Config.vmID))
                             audioStreamer.setCross(null);
                         finish();
-                    }, null, this::unBlurLayout);
+                    })
+                    .setOnNegativeButtonClicked(R.string.cancel)
+                    .setOnDismiss(this::unBlurLayout)
+                    .showDialog(this);
             return false;
         });
 

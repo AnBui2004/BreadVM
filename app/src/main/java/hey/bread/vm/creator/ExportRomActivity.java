@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -303,16 +304,11 @@ public class ExportRomActivity extends AppCompatActivity {
 
                 boolean isShowInFolder = file.exists() && file.getParent() != null && IOFileUtils.exists(file.getParent());
                 File finalFile = file;
-                DialogUtils.threeDialog(ExportRomActivity.this,
-                        getString(R.string.done),
-                        !isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + file.getAbsolutePath() + ".",
-                        getString(!isShowInFolder ? R.string.ok : R.string.show_in_folder),
-                        getString(R.string.share),
-                        getString(R.string.exit),
-                        true,
-                        R.drawable.check_24px,
-                        true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.check_24px)
+                        .setTitle(R.string.done)
+                        .setMessage(!isShowInFolder ? getString(R.string.rom_successfully_exported) : getString(R.string.saved_in) + ": " + file.getAbsolutePath() + ".")
+                        .setOnPositiveButtonClicked(!isShowInFolder ? R.string.ok : R.string.show_in_folder, () -> {
                             if (isShowInFolder) {
                                 if (new FilePickerSettingsData(ExportRomActivity.this).enable()) {
                                     FilePickerDialog filePickerDialog = new FilePickerDialog();
@@ -322,10 +318,11 @@ public class ExportRomActivity extends AppCompatActivity {
                                     FileUtils.openFolder(ExportRomActivity.this, finalFile.getParent());
                                 }
                             }
-                        },
-                        () -> share(uri),
-                        () -> finish(),
-                        null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.share, () -> share(uri))
+                        .setOnNeutralButtonClicked(R.string.exit, () -> finish())
+                        .setEqualButtons(true)
+                        .showDialog(ExportRomActivity.this);
             }
 
             @Override
@@ -338,18 +335,7 @@ public class ExportRomActivity extends AppCompatActivity {
             public void onError(Exception exception) {
                 cleanUp();
                 IOFileUtils.delete(ExportRomActivity.this, uri);
-
-                DialogUtils.twoDialog(ExportRomActivity.this,
-                        getString(R.string.oops),
-                        getString(R.string.something_went_wrong) + ":\n\n" + exception.getMessage(),
-                        getString(R.string.ok),
-                        getString(R.string.exit),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        null,
-                        () -> finish(),
-                        null);
+                DialogUtils.oopsDialog(ExportRomActivity.this, getString(R.string.something_went_wrong) + ":\n\n" + exception.getMessage());
             }
         });
 

@@ -2,15 +2,18 @@ package hey.bread.vm.setupwizard;
 
 import static android.os.Build.VERSION.SDK_INT;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.termux.app.TermuxService;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.database.IdManager;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 
@@ -243,15 +246,12 @@ public class SetupFeatureCore {
 
     public static void checkabi(Context context) {
         if (!DeviceUtils.is64bit())
-            DialogUtils.oneDialog(context,
-                    context.getResources().getString(R.string.warning),
-                    context.getResources().getString(R.string.cpu_not_support_64),
-                    context.getString(R.string.ok),
-                    true,
-                    R.drawable.error_96px,
-                    true,
-                    null,
-                    null);
+            new AlertDialog()
+                    .setIcon(R.drawable.error_96px)
+                    .setTitle(R.string.warning)
+                    .setMessage(R.string.cpu_not_support_64)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .showDialog((Activity) context);
     }
 
     public static boolean extractX11LoaderApk(Context context) {

@@ -95,4 +95,8 @@ public class TextUtils {
         }
         return returnVal.toLowerCase();
     }
+
+    public static boolean isHTML(String content) {
+        return content.contains("<") && content.contains("</") && content.contains(">");
+    }
 }

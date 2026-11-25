@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
@@ -187,16 +188,11 @@ public class RomOptionsDialog {
             });
 
             v.findViewById(R.id.ln_clone).setOnClickListener(v8 -> {
-                DialogUtils.twoDialog(
-                        activity,
-                        activity.getString(R.string.clone),
-                        activity.getString(R.string.would_you_like_to_create_a_copy_of_this_virtual_machine),
-                        activity.getString(R.string.clone),
-                        activity.getString(R.string.cancel),
-                        true,
-                        R.drawable.content_copy_24px,
-                        true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.content_copy_24px)
+                        .setTitle(R.string.clone)
+                        .setMessage(R.string.would_you_like_to_create_a_copy_of_this_virtual_machine)
+                        .setOnPositiveButtonClicked(R.string.clone, () -> {
                             ProgressDialog progressDialog = new ProgressDialog(activity);
                             progressDialog.setText(activity.getString(R.string.cloning));
                             progressDialog.show();
@@ -213,10 +209,11 @@ public class RomOptionsDialog {
                                     }
                                 });
                             }).start();
-                        },
-                        null,
-                        null
-                );
+                        })
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .setEqualButtons(true)
+                        .setNegativeBehavior(true)
+                        .showDialog(activity);
 
                 if (activity instanceof MainActivity mainActivity)
                     mainActivity.binding.searchview.hide();
@@ -255,16 +252,11 @@ public class RomOptionsDialog {
 
             if (vmConfig.isUseDefaultBios && FirmwareManager.isAVarFileExist(VmFileManager.getPath(vmConfig.id)) && !FreezeManager.exist(vmConfig.id)) {
                 v.findViewById(R.id.ln_reset_uefi_bios).setOnClickListener(v7 -> {
-                    DialogUtils.twoDialog(
-                            activity,
-                            activity.getString(R.string.reset_uefi_bios),
-                            activity.getString(R.string.reset_uefi_bios_note),
-                            activity.getString(R.string.reset),
-                            activity.getString(R.string.cancel),
-                            true,
-                            R.drawable.restore_page_24px,
-                            true,
-                            () -> {
+                    new AlertDialog()
+                            .setIcon(R.drawable.restore_page_24px)
+                            .setTitle(R.string.reset_uefi_bios)
+                            .setMessage(R.string.reset_uefi_bios_note)
+                            .setOnPositiveButtonClicked(R.string.reset, () -> {
                                 ProgressDialog progressDialog = new ProgressDialog(activity);
                                 progressDialog.show();
 
@@ -275,9 +267,10 @@ public class RomOptionsDialog {
                                         Toast.makeText(activity, activity.getString(R.string.done), Toast.LENGTH_LONG).show();
                                     });
                                 }).start();
-                            },
-                            null,
-                            null);
+                            })
+                            .setOnNegativeButtonClicked(R.string.cancel)
+                            .setNegativeBehavior(true)
+                            .showDialog(activity);
 
                     bottomSheetDialog.cancel();
                 });
@@ -299,22 +292,18 @@ public class RomOptionsDialog {
 
             v.findViewById(R.id.ln_remove).setOnClickListener(v1 -> {
                 if (vmConfig.isFolder) {
-                    DialogUtils.twoDialog(
-                            activity,
-                            vmConfig.name,
-                            activity.getString(R.string.do_you_want_to_delete_this_folder),
-                            activity.getString(R.string.remove),
-                            activity.getString(R.string.cancel),
-                            true,
-                            R.drawable.delete_24px,
-                            true,
-                            () -> new Thread(() -> {
+                    new AlertDialog()
+                            .setIcon(R.drawable.delete_24px)
+                            .setTitle(R.string.do_you_want_to_delete_this_folder)
+                            .setMessage(vmConfig.name)
+                            .setOnPositiveButtonClicked(R.string.remove, () -> new Thread(() -> {
                                 VmTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
                                 activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
-                            }).start(),
-                            null,
-                            null
-                    );
+                            }).start())
+                            .setOnNegativeButtonClicked(R.string.cancel)
+                            .setError(true)
+                            .setNegativeBehavior(true)
+                            .showDialog(activity);
                 } else {
                     UniversalActions.requestDeleteVm(vmConfig.name, vmConfig.id, activity);
                 }

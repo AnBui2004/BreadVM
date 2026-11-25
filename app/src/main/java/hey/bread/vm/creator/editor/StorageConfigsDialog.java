@@ -14,6 +14,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.file.FormatManager;
@@ -144,8 +145,13 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
                 String fileName = IOFileUtils.getName(requireActivity(), uri);
                 if (fileName != null && !fileName.isEmpty() && !FormatManager.isOpticalFileFormat(fileName)) {
-                    DialogUtils.twoDialog(requireActivity(), getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_optical_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.album_24px, true,
-                            () -> handleFile(uri), null, null);
+                    new AlertDialog()
+                            .setIcon(R.drawable.album_24px)
+                            .setTitle(R.string.problem_has_been_detected)
+                            .setMessage(R.string.file_format_is_not_supported_optical_drive)
+                            .setOnPositiveButtonClicked(R.string.continuetext, () -> handleFile(uri))
+                            .setOnNegativeButtonClicked(R.string.cancel)
+                            .showDialog(requireActivity());
                 } else {
                     handleFile(uri);
                 }
@@ -159,8 +165,13 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
                 String fileName = IOFileUtils.getName(requireActivity(), uri);
                 if (fileName != null && !fileName.isEmpty() && !FormatManager.isFloppyFileFormat(fileName)) {
-                    DialogUtils.twoDialog(requireActivity(), getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_floppy_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.save_24px, true,
-                            () -> handleFile(uri), null, null);
+                    new AlertDialog()
+                            .setIcon(R.drawable.save_24px)
+                            .setTitle(R.string.problem_has_been_detected)
+                            .setMessage(R.string.file_format_is_not_supported_optical_drive)
+                            .setOnPositiveButtonClicked(R.string.continuetext, () -> handleFile(uri))
+                            .setOnNegativeButtonClicked(R.string.cancel)
+                            .showDialog(requireActivity());
                 } else {
                     handleFile(uri);
                 }
@@ -183,15 +194,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                             requireActivity().runOnUiThread(() -> setDrive(PENDING_SELECT_FILE_MODE, finalPath));
                     } catch (Exception e) {
                         if (isAdded())
-                            requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                                    getString(R.string.oops),
-                                    getString(R.string.unable_to_copy_file_content),
-                                    getString(R.string.ok),
-                                    true,
-                                    R.drawable.warning_48px,
-                                    true,
-                                    null,
-                                    null));
+                            requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getString(R.string.unable_to_copy_file_content)));
                         Log.e(TAG, "isoPicker: " + e.getMessage());
                     }
                 } else {
@@ -201,15 +204,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                             requireActivity().runOnUiThread(() -> setDrive(PENDING_SELECT_FILE_MODE, finalPath));
                     } else {
                         if (isAdded())
-                            requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                                    getString(R.string.oops),
-                                    getString(R.string.unable_to_copy_file_content),
-                                    getString(R.string.ok),
-                                    true,
-                                    R.drawable.warning_48px,
-                                    true,
-                                    null,
-                                    null));
+                            requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getString(R.string.unable_to_copy_file_content)));
                     }
                 }
 
@@ -224,15 +219,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     if (!isAdded()) return;
 
                     if (!filePathData.isValid) {
-                        requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                                getString(R.string.problem_has_been_detected),
-                                getString(R.string.invalid_file_path_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.warning_48px,
-                                true,
-                                null,
-                                null)
+                        requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getString(R.string.invalid_file_path_content))
                         );
                     } else {
                         requireActivity().runOnUiThread(() -> utils.showProgressDialog(getString(R.string.just_a_moment)));
@@ -264,8 +251,13 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     if (FormatManager.isHardDriveFileFormat(filePathData.name)) {
                         startHandleHardDriveFile(uri);
                     } else {
-                        DialogUtils.twoDialog(requireActivity(), getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_hard_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.hard_drive_24px, true,
-                                () -> startHandleHardDriveFile(uri), null, null);
+                        new AlertDialog()
+                                .setIcon(R.drawable.hard_drive_24px)
+                                .setTitle(R.string.problem_has_been_detected)
+                                .setMessage(R.string.file_format_is_not_supported_hard_drive)
+                                .setOnPositiveButtonClicked(R.string.continuetext, () -> startHandleHardDriveFile(uri))
+                                .setOnNegativeButtonClicked(R.string.cancel)
+                                .showDialog(requireActivity());
                     }
                 });
             } else {
@@ -309,15 +301,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     });
                 } catch (Exception e) {
                     if (isAdded())
-                        requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                                getString(R.string.oops),
-                                getString(R.string.unable_to_copy_hard_drive_file_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.warning_48px,
-                                true,
-                                null,
-                                null));
+                        requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getString(R.string.unable_to_copy_hard_drive_file_content)));
                 } finally {
                     if (isAdded())
                         requireActivity().runOnUiThread(() -> utils.dissmissProgressDialog());
@@ -335,15 +319,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     utils.dissmissProgressDialog();
 
                     if (!FileUtils.isValidFilePath(requireActivity(), path, false)) {
-                        DialogUtils.oneDialog(requireActivity(),
-                                getString(R.string.problem_has_been_detected),
-                                getString(R.string.invalid_file_path_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.warning_48px,
-                                true,
-                                null,
-                                null);
+                        DialogUtils.oopsDialog(requireActivity(), getString(R.string.invalid_file_path_content));
                     } else {
                         setDrive(PENDING_SELECT_FILE_MODE, path);
                     }
@@ -542,16 +518,12 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         //TextInputLayout peddingTextInputLayout = getPeddingStorageInputLayout();
         TextInputEditText peddingTextInputEditText = getPeddingStorageEditText();
 
-        DialogUtils.threeDialog(requireActivity(),
-                getString(isHardDrive ? R.string.change_hard_drive : R.string.change_optical_drive),
-                getString(isHardDrive ? R.string.do_you_want_to_change_create_or_remove : R.string.do_you_want_to_change_create_or_remove_optical_drive),
-                getString(R.string.change), getString(R.string.remove),
-                getString(R.string.create),
-                true,
-                isHardDrive ? R.drawable.hard_drive_24px : R.drawable.album_24px,
-                true,
-                () -> pickStorageFile(mode),
-                () -> {
+        new AlertDialog()
+                .setIcon(isHardDrive ? R.drawable.hard_drive_24px : R.drawable.album_24px)
+                .setTitle(isHardDrive ? R.string.change_hard_drive : R.string.change_optical_drive)
+                .setMessage(isHardDrive ? R.string.do_you_want_to_change_create_or_remove : R.string.do_you_want_to_change_create_or_remove_optical_drive)
+                .setOnPositiveButtonClicked(R.string.change, () -> pickStorageFile(mode))
+                .setOnNegativeButtonClicked(R.string.remove, () -> {
                     String path = new File(Objects.requireNonNull(peddingTextInputEditText.getText()).toString()).getAbsolutePath();
                     if (path.startsWith(VmFileManager.quickGetPath(vmId))) {
                         utils.showProgressDialog(getString(R.string.just_a_moment));
@@ -562,14 +534,16 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
                     }
 
                     setDrive(mode, "");
-                },
-                () -> {
+                })
+                .setOnNeutralButtonClicked(R.string.create, () -> {
                     if (isHardDrive) {
                         callQcow2CreatorDialog(PENDING_SELECT_FILE_MODE);
                     } else {
                         createOpticalDisk(PENDING_SELECT_FILE_MODE);
                     }
-                }, null);
+                })
+                .setEqualButtons(true)
+                .showDialog(requireActivity());
     }
 
     private void callQcow2CreatorDialog(int mode) {

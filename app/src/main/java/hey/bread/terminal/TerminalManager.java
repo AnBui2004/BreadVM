@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.termux.app.TermuxActivity;
 
@@ -19,26 +20,19 @@ public class TerminalManager {
         if (SettingsData.terminalWarning(activity)) {
             activity.startActivity(new Intent(activity, TermuxActivity.class));
         } else {
-            DialogUtils.threeDialog(
-                    activity,
-                    activity.getString(R.string.warning),
-                    activity.getString(R.string.terminal_warning_content),
-                    activity.getString(R.string.accept),
-                    activity.getString(R.string.accept_and_dont_show_again),
-                    activity.getString(R.string.close),
-                    true,
-                    R.drawable.warning_48px,
-                    true,
-                    () -> {
-                        activity.startActivity(new Intent(activity, TermuxActivity.class));
-                    },
-                    () -> {
+            new AlertDialog()
+                    .setIcon(R.drawable.warning_48px)
+                    .setTitle(R.string.warning)
+                    .setMessage(R.string.terminal_warning_content)
+                    .setOnPositiveButtonClicked(R.string.accept, () -> activity.startActivity(new Intent(activity, TermuxActivity.class)))
+                    .setOnNegativeButtonClicked(R.string.accept_and_dont_show_again, () -> {
                         SettingsData.terminalWarning(activity, true);
                         activity.startActivity(new Intent(activity, TermuxActivity.class));
-                    },
-                    null,
-                    null
-            );
+                    })
+                    .setOnNeutralButtonClicked(R.string.close)
+                    .setError(true)
+                    .setEqualButtons(true)
+                    .showDialog(activity);
         }
     }
 

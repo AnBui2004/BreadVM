@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -37,17 +38,12 @@ public class PendingCommand {
             int safetyCode = SafetyManager.checkCommand(command);
 
             if (safetyCode != SafetyManager.VALID) {
-                DialogUtils.oneDialog(
-                        activity,
-                        activity.getString(R.string.problem_has_been_detected),
-                        activity.getString(R.string.harmful_command_was_detected) + " " + activity.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(activity, safetyCode),
-                        activity.getString(R.string.ok),
-                        true,
-                        R.drawable.verified_user_24px,
-                        true,
-                        null,
-                        null
-                );
+                new AlertDialog()
+                        .setIcon(R.drawable.verified_user_24px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(activity.getString(R.string.harmful_command_was_detected) + " " + activity.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(activity, safetyCode))
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .showDialog(activity);
 
                 command = "";
             } else {

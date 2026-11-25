@@ -10,22 +10,19 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.MainService;
@@ -37,6 +34,7 @@ import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -67,8 +65,11 @@ public class Minitools extends AppCompatActivity {
 
         binding.setupsoundfortermux.setOnClickListener(v -> {
             if (PackageUtils.installed(getApplicationContext(), "com.termux")) {
-                DialogUtils.twoDialog(Minitools.this, getString(R.string.setup_sound), getResources().getString(R.string.setup_sound_guide_content), getString(R.string.start_setup), getString(R.string.cancel), true, R.drawable.volume_up_24px, true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.volume_up_24px)
+                        .setTitle(R.string.setup_sound)
+                        .setMessage(R.string.setup_sound_guide_content)
+                        .setOnPositiveButtonClicked(R.string.start_setup, () -> {
                             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                             ClipData clip = ClipData.newPlainText("Setup", "curl -o setup.sh https://raw.githubusercontent.com/AnBui2004/termux/refs/heads/main/installpulseaudio.sh && chmod +rwx setup.sh && ./setup.sh && rm setup.sh");
                             clipboard.setPrimaryClip(clip);
@@ -80,15 +81,22 @@ public class Minitools extends AppCompatActivity {
                                 startActivity(intent);
                             }
                             Toast.makeText(getApplicationContext(), getResources().getString(R.string.copied), Toast.LENGTH_LONG).show();
-                        }, null, null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .showDialog(Minitools.this);
             } else {
-                DialogUtils.twoDialog(Minitools.this, getString(R.string.termux_is_not_installed), getResources().getString(R.string.you_need_to_install_termux), getString(R.string.install), getString(R.string.cancel), true, R.drawable.arrow_downward_24px, true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.arrow_downward_24px)
+                        .setTitle(R.string.termux_is_not_installed)
+                        .setMessage(R.string.you_need_to_install_termux)
+                        .setOnPositiveButtonClicked(R.string.install, () -> {
                             Intent intent = new Intent();
                             intent.setAction(ACTION_VIEW);
                             intent.setData(Uri.parse("https://github.com/termux/termux-app/releases"));
                             startActivity(intent);
-                        }, null, null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .showDialog(Minitools.this);
             }
 
         });
@@ -98,20 +106,50 @@ public class Minitools extends AppCompatActivity {
             CommandUtils.run(value + "&& exit", false, Minitools.this);
         }), getString(R.string.mirrors)));
 
-        binding.cleanup.setOnClickListener(v -> DialogUtils.twoDialog(Minitools.this, getResources().getString(R.string.clean_up), getResources().getString(R.string.clean_up_content), getResources().getString(R.string.clean_up), getResources().getString(R.string.cancel), true, R.drawable.cleaning_services_24px, true,
-                this::cleanUp, null, null));
+        binding.cleanup.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.cleaning_services_24px)
+                .setTitle(R.string.clean_up)
+                .setMessage(R.string.clean_up_content)
+                .setOnPositiveButtonClicked(R.string.clean_up, this::cleanUp)
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .showDialog(Minitools.this));
 
-        binding.restore.setOnClickListener(v -> DialogUtils.twoDialog(Minitools.this, getResources().getString(R.string.restore), getResources().getString(R.string.restore_content), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.settings_backup_restore_24px, true,
-                this::restore, null, null));
+        binding.restore.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.settings_backup_restore_24px)
+                .setTitle(R.string.restore)
+                .setMessage(R.string.restore_content)
+                .setOnPositiveButtonClicked(R.string.continuetext, this::restore)
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .showDialog(Minitools.this));
 
-        binding.deleteallvm.setOnClickListener(v -> DialogUtils.twoDialog(Minitools.this, getResources().getString(R.string.delete_all_vm), getResources().getString(R.string.delete_all_vm_content), getResources().getString(R.string.delete_all), getResources().getString(R.string.cancel), true, R.drawable.delete_24px, true,
-                this::eraserAllVM, null, null));
+        binding.deleteallvm.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.delete_24px)
+                .setTitle(R.string.delete_all_vm)
+                .setMessage(R.string.delete_all_vm_content)
+                .setOnPositiveButtonClicked(R.string.delete_all, this::eraserAllVM)
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .setNegativeBehavior(true)
+                .setError(true)
+                .showDialog(Minitools.this));
 
-        binding.deleteall.setOnClickListener(v -> DialogUtils.twoDialog(Minitools.this, getResources().getString(R.string.delete_all), getResources().getString(R.string.delete_all_content), getResources().getString(R.string.delete_all), getResources().getString(R.string.cancel), true, R.drawable.delete_forever_24px, true,
-                this::eraserData, null, null));
+        binding.deleteall.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.delete_forever_24px)
+                .setTitle(R.string.delete_all)
+                .setMessage(R.string.delete_all_content)
+                .setOnPositiveButtonClicked(R.string.delete_all, this::eraserData)
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .setNegativeBehavior(true)
+                .setError(true)
+                .showDialog(Minitools.this));
 
-        binding.reinstallsystem.setOnClickListener(v -> DialogUtils.twoDialog(Minitools.this, getResources().getString(R.string.reinstall_system), getResources().getString(R.string.reinstall_system_content), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.system_update_24px, true,
-                this::eraserSystem, null, null));
+        binding.reinstallsystem.setOnClickListener(v -> new AlertDialog()
+                .setIcon(R.drawable.system_update_24px)
+                .setTitle(R.string.reinstall_system)
+                .setMessage(R.string.reinstall_system_content)
+                .setOnPositiveButtonClicked(R.string.continuetext, this::eraserSystem)
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .setNegativeBehavior(true)
+                .showDialog(Minitools.this));
 
 //        if (FirmwareManager.isExistOne()) {
 //            binding.lnResetUefiBios.setOnClickListener(v -> {
@@ -176,30 +214,18 @@ public class Minitools extends AppCompatActivity {
     }
 
     private void cleanUp() {
-        View progressView = LayoutInflater.from(this).inflate(R.layout.dialog_progress_style, null);
-        TextView progress_text = progressView.findViewById(R.id.progress_text);
-        progress_text.setText(getString(R.string.just_a_moment));
-        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this, R.style.CenteredDialogTheme)
-                .setView(progressView)
-                .setCancelable(false)
-                .create();
-        progressDialog.show();
+        ProgressDialog progressDialog = new ProgressDialog(this);
 
         new Thread(() -> {
             int result = UniversalActions.cleanUp();
 
             runOnUiThread(() -> {
-                progressDialog.dismiss();
-                DialogUtils.twoDialog(
-                        this,
-                        getString(R.string.done),
-                        result + " " + getString(R.string.items_have_been_cleared),
-                        getString(R.string.show_recycle_bin),
-                        getString(R.string.close),
-                        true,
-                        R.drawable.cleaning_services_24px,
-                        true,
-                        () -> {
+                progressDialog.reset();
+                new AlertDialog()
+                        .setIcon(R.drawable.cleaning_services_24px)
+                        .setTitle(R.string.done)
+                        .setMessage(result + " " + getString(R.string.items_have_been_cleared))
+                        .setOnPositiveButtonClicked(R.string.show_recycle_bin, () -> {
                             IOFileUtils.makeDirectory(AppConfig.recyclebin);
                             if (new FilePickerSettingsData(this).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
@@ -213,9 +239,10 @@ public class Minitools extends AppCompatActivity {
                                     DialogUtils.oopsDialog(this, getString(R.string.something_went_wrong));
                                 }
                             }
-                        },
-                        null,
-                        null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.close)
+                        .showDialog(this);
+
                 binding.restore.setVisibility(GONE);
                 binding.cleanup.setVisibility(GONE);
             });
@@ -230,7 +257,12 @@ public class Minitools extends AppCompatActivity {
             int result = UniversalActions.restoreAll();
             runOnUiThread(() -> {
                 progressDialog.dismiss();
-                DialogUtils.oneDialog(Minitools.this, getString(R.string.done), getString(R.string.restored) + " " + result + ".", R.drawable.settings_backup_restore_24px);
+                new AlertDialog()
+                        .setIcon(R.drawable.settings_backup_restore_24px)
+                        .setTitle(R.string.done)
+                        .setMessage(getString(R.string.restored) + " " + result + ".")
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .showDialog(Minitools.this);
                 binding.restore.setVisibility(GONE);
             });
         }).start();

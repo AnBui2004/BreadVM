@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 
 import hey.bread.vm.AppConfig;
@@ -59,16 +60,11 @@ public class LibraryChecker {
 
     // Method to show the missing libraries dialog
     private void showMissingLibrariesDialog(Activity activity, String missingLibraries) {
-        DialogUtils.twoDialog(
-                activity,
-                activity.getString(R.string.missing_packages),
-                activity.getString(R.string.missing_packages_content) + "\n\n" + missingLibraries,
-                activity.getString(R.string.install),
-                activity.getString(R.string.cancel),
-                true,
-                R.drawable.warning_48px,
-                true,
-                () -> {
+        new AlertDialog()
+                .setIcon(R.drawable.warning_48px)
+                .setTitle(R.string.missing_packages)
+                .setMessage(activity.getString(R.string.missing_packages_content) + "\n\n" + missingLibraries)
+                .setOnPositiveButtonClicked(R.string.install, () -> {
                     // Create the installation command
                     String installCommand = "apk add " + missingLibraries.replace("\n", " ");
 
@@ -84,12 +80,12 @@ public class LibraryChecker {
                         public void onFinished(String command, String log, int status) {
                             new Handler(Looper.getMainLooper()).post(() -> {
                                 if (status == terminal2.SUCCESS) {
-                                    DialogUtils.oneDialog(
-                                            activity,
-                                            activity.getString(R.string.done),
-                                            activity.getString(R.string.the_necessary_packages_have_been_installed),
-                                            R.drawable.check_24px
-                                    );
+                                    new AlertDialog()
+                                            .setIcon(R.drawable.check_24px)
+                                            .setTitle(R.string.done)
+                                            .setMessage(R.string.the_necessary_packages_have_been_installed)
+                                            .setOnPositiveButtonClicked(R.string.ok)
+                                            .showDialog(activity);
                                 } else {
                                     DialogUtils.oopsDialog(context, log);
                                 }
@@ -101,10 +97,10 @@ public class LibraryChecker {
                             new Handler(Looper.getMainLooper()).post(() -> DialogUtils.oopsDialog(context, exception.getMessage()));
                         }
                     });
-                },
-                null,
-                null
-        );
+                })
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .setError(true)
+                .showDialog(activity);
     }
 
     // Method to check if the package is installed

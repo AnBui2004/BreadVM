@@ -42,6 +42,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.preference)
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.window.java)
 
     implementation(libs.material)
 

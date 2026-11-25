@@ -1,8 +1,10 @@
 package hey.bread.vm.crashtracker;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 
 import hey.bread.vm.R;
@@ -54,16 +56,14 @@ public class CrashTrackerUtils {
     }
 
     public static void showCoreFeatureErrorDialog(Context context, Exception exception) {
-        DialogUtils.twoDialog(context,
-                context.getString(R.string.oops),
-                context.getString(R.string.error_in_core_feature_content) + (exception != null ? "\n\n" + exception.getMessage() : ""),
-                context.getString(R.string.force_stop),
-                context.getString(R.string.close),
-                true,
-                R.drawable.error_96px,
-                true,
-                () -> System.exit(0),
-                null,
-                null);
+        new AlertDialog()
+                .setIcon(R.drawable.error_96px)
+                .setTitle(R.string.oops)
+                .setMessage(context.getString(R.string.error_in_core_feature_content) + (exception != null ? "\n\n" + exception.getMessage() : ""))
+                .setOnPositiveButtonClicked(R.string.force_stop, () -> System.exit(0))
+                .setOnNegativeButtonClicked(R.string.close)
+                .setEqualButtons(true)
+                .setNegativeBehavior(true)
+                .showDialog((Activity) context);
     }
 }

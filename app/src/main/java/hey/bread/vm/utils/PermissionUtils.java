@@ -13,6 +13,8 @@ import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.anbui.elephant.dialog.AlertDialog;
+
 import hey.bread.vm.R;
 
 public class PermissionUtils {
@@ -26,8 +28,12 @@ public class PermissionUtils {
             return true;
         } else {
             if (request && !activity.isFinishing() && !activity.isDestroyed()) {
-                DialogUtils.oneDialog(activity, activity.getString(R.string.allow_permissions), activity.getString(R.string.you_need_to_grant_permission_to_access_the_storage_before_use), activity.getString(R.string.allow), true, R.drawable.folder_24px, false,
-                        () -> requestStoragePermission(activity), null);
+                new AlertDialog()
+                        .setIcon(R.drawable.folder_24px)
+                        .setTitle(R.string.allow_permissions)
+                        .setMessage(R.string.you_need_to_grant_permission_to_access_the_storage_before_use)
+                        .setOnPositiveButtonClicked(R.string.allow, () -> requestStoragePermission(activity))
+                        .showDialog(activity);
             }
             return false;
         }
@@ -57,8 +63,12 @@ public class PermissionUtils {
             return true;
         } else {
             if (request && !activity.isFinishing() && !activity.isDestroyed()) {
-                DialogUtils.oneDialog(activity, activity.getString(R.string.allow_permissions), activity.getString(R.string.you_need_to_grant_permission_to_post_notifications_before_continue), activity.getString(R.string.allow), true, R.drawable.notifications_24px, false,
-                        () -> requestPostNotificationPermission(activity), null);
+                new AlertDialog()
+                        .setIcon(R.drawable.notifications_24px)
+                        .setTitle(R.string.allow_permissions)
+                        .setMessage(R.string.you_need_to_grant_permission_to_post_notifications_before_continue)
+                        .setOnPositiveButtonClicked(R.string.allow, () -> requestPostNotificationPermission(activity))
+                        .showDialog(activity);
             }
             return false;
         }

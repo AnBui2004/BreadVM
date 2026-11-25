@@ -19,6 +19,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -223,16 +224,11 @@ public class VmsFragment extends Fragment {
                     ) {
                         if (!isAdded()) return;
                         isAskedSwitch = true;
-                        DialogUtils.twoDialog(
-                                requireActivity(),
-                                getString(R.string.switch_to_bread_vm),
-                                getString(R.string.switch_to_bread_vm_content),
-                                getString(R.string.continuetext),
-                                getString(R.string.cancel),
-                                true,
-                                R.drawable.swap_vert_24px,
-                                true,
-                                () -> {
+                        new AlertDialog()
+                                .setIcon(R.drawable.swap_vert_24px)
+                                .setTitle(R.string.switch_to_bread_vm)
+                                .setMessage(R.string.switch_to_bread_vm_content)
+                                .setOnPositiveButtonClicked(R.string.continuetext, () -> {
                                     if (!isAdded()) return;
                                     ProgressDialog progressDialog = new ProgressDialog(requireActivity());
                                     progressDialog.show();
@@ -270,10 +266,9 @@ public class VmsFragment extends Fragment {
                                             sharedViewModel.requestRefreshVmList.setValue(new Event<>(false));
                                         });
                                     }).start();
-                                },
-                                null,
-                                null
-                        );
+                                })
+                                .setOnNegativeButtonClicked(R.string.cancel)
+                                .showDialog(requireActivity());
                     }
                 } else {
                     binding.rvRomlist.setVisibility(View.VISIBLE);
@@ -293,18 +288,7 @@ public class VmsFragment extends Fragment {
                 if (!isAdded()) return;
                 if (DeviceUtils.isStorageLow(requireActivity(), true)) {
                     if (!isAdded()) return;
-                    requireActivity().runOnUiThread(() -> DialogUtils.oneDialog(requireActivity(),
-                            getResources().getString(R.string.oops),
-                            getResources().getString(R.string.very_low_available_storage_space_content),
-                            getResources().getString(R.string.ok),
-                            true,
-                            R.drawable.warning_48px,
-                            true,
-                            null,
-                            () -> {
-                                if (DeviceUtils.isStorageLow(requireActivity(), true))
-                                    requireActivity().finish();
-                            }));
+                    requireActivity().runOnUiThread(() -> DialogUtils.oopsDialog(requireActivity(), getResources().getString(R.string.very_low_available_storage_space_content)));
                 }
             });
         }

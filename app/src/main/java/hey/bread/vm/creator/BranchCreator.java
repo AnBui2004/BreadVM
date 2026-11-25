@@ -121,21 +121,19 @@ public class BranchCreator extends DialogFragment {
             if (config.thumbnail.isEmpty() || !IOFileUtils.exists(config.thumbnail)) {
                 thumbnailPicker.launch("image/*");
             } else {
-                DialogUtils.twoDialog(requireActivity(),
-                        getString(R.string.change_thumbnail),
-                        getString(R.string.do_you_want_to_change_or_remove),
-                        getString(R.string.change), getString(R.string.remove),
-                        true,
-                        R.drawable.photo_24px,
-                        true,
-                        () -> thumbnailPicker.launch("image/*"),
-                        () -> {
+                new com.anbui.elephant.dialog.AlertDialog()
+                        .setIcon(R.drawable.photo_24px)
+                        .setTitle(R.string.change_thumbnail)
+                        .setMessage(R.string.do_you_want_to_change_or_remove)
+                        .setOnPositiveButtonClicked(R.string.change, () -> thumbnailPicker.launch("image/*"))
+                        .setOnNegativeButtonClicked(R.string.remove, () -> {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
                             config.thumbnail = "";
                             isPickedNewThumbnail = true;
                             isValid();
-                        }, null);
+                        })
+                        .showDialog(requireActivity());
             }
         });
 

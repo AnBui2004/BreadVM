@@ -1,10 +1,12 @@
 package hey.bread.vm.main.core;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 
 import androidx.annotation.NonNull;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.qemu.MainSettingsManager;
@@ -31,8 +33,11 @@ public class LogAnalyzer {
         }
         //Error code: PROOT_IS_MISSING_0
         if (_result.contains("proot\": error=2,")) {
-            DialogUtils.twoDialog(_activity, _activity.getResources().getString(R.string.problem_has_been_detected), _activity.getResources().getString(R.string.error_PROOT_IS_MISSING_0), _activity.getString(R.string.continuetext), _activity.getString(R.string.cancel), true, R.drawable.build_24px, true,
-                    () -> {
+            new AlertDialog()
+                    .setIcon(R.drawable.build_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(R.string.error_PROOT_IS_MISSING_0)
+                    .setOnPositiveButtonClicked(R.string.continuetext, () -> {
                         MainActivity.isActivate = false;
                         IOFileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/data");
                         IOFileUtils.delete(_activity.getFilesDir().getAbsolutePath() + "/distro");
@@ -40,25 +45,46 @@ public class LogAnalyzer {
                         Intent intent = new Intent();
                         intent.setClass(_activity, SplashActivity.class);
                         _activity.startActivity(intent);
-                    },
-                    null, null);
+                    })
+                    .setOnNegativeButtonClicked(R.string.cancel)
+                    .setError(true)
+                    .showDialog((Activity) _activity);
             isStopedWithError = true;
         } else if (_result.contains(") exists") && _result.contains("drive with bus")) {
             //Error code: DRIVE_INDEX_0_EXISTS
-            DialogUtils.oneDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.error_DRIVE_INDEX_0_EXISTS) + "\n\n" + _result, R.drawable.hard_drive_24px);
+            new AlertDialog()
+                    .setIcon(R.drawable.hard_drive_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(_activity.getString(R.string.error_DRIVE_INDEX_0_EXISTS) + "\n\n" + _result)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .showDialog((Activity) _activity);
             isStopedWithError = true;
         } else if (_result.contains("gtk initialization failed") || _result.contains("x11 not available")) {
             //Error code: X11_NOT_AVAILABLE
-            DialogUtils.twoDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.error_X11_NOT_AVAILABLE), _activity.getString(R.string.switch_to_vnc), _activity.getString(R.string.cancel), true, R.drawable.cast_24px, true,
-                    () -> {
+            new AlertDialog()
+                    .setIcon(R.drawable.cast_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(R.string.error_X11_NOT_AVAILABLE)
+                    .setOnPositiveButtonClicked(R.string.switch_to_vnc, () -> {
                         MainSettingsManager.setVmUi(_activity, "VNC");
-                        DialogUtils.oneDialog(_activity, _activity.getString(R.string.done), _activity.getString(R.string.switched_to_VNC), R.drawable.check_24px);
-                    },
-                    null, null);
+                        new AlertDialog()
+                                .setIcon(R.drawable.check_24px)
+                                .setTitle(R.string.done)
+                                .setMessage(R.string.switched_to_VNC)
+                                .setOnPositiveButtonClicked(R.string.ok)
+                                .showDialog((Activity) _activity);
+                    })
+                    .setOnNegativeButtonClicked(R.string.cancel)
+                    .showDialog((Activity) _activity);
             isStopedWithError = true;
         } else if (_result.contains("Couldn't connect to XServer")) {
             if (isTryAgain) {
-                DialogUtils.oneDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.x11_display_cannot_be_used_at_this_time_content) + "\n\n" + _result, R.drawable.cast_warning_24px);
+                new AlertDialog()
+                        .setIcon(R.drawable.cast_warning_24px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(_activity.getString(R.string.x11_display_cannot_be_used_at_this_time_content) + "\n\n" + _result)
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .showDialog((Activity) _activity);
                 _activity.stopService(new Intent(_activity, MainService.class));
                 isStopedWithError = true;
                 isTryAgain = false;
@@ -67,39 +93,55 @@ public class LogAnalyzer {
                 isTryAgain = true;
             }
         } else if (_result.contains("opengl is not available")) {
-            DialogUtils.twoDialog(_activity, _activity.getResources().getString(R.string.problem_has_been_detected), _activity.getResources().getString(R.string.qemu_opengl_is_not_available_content) + "\n\n" + _result, _activity.getString(R.string.go_to_settings), _activity.getString(R.string.close), true, R.drawable.desktop_24px, true,
-                    () -> _activity.startActivity(new Intent(_activity, X11DisplaySettingsActivity.class)),
-                    null, null);
+            new AlertDialog()
+                    .setIcon(R.drawable.desktop_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(_activity.getResources().getString(R.string.qemu_opengl_is_not_available_content) + "\n\n" + _result)
+                    .setOnPositiveButtonClicked(R.string.go_to_settings, () -> _activity.startActivity(new Intent(_activity, X11DisplaySettingsActivity.class)))
+                    .setOnNegativeButtonClicked(R.string.close)
+                    .showDialog((Activity) _activity);
             isStopedWithError = true;
         } else if (_result.contains("No such file or directory")) {
             //Error code: NO_SUCH_FILE_OR_DIRECTORY
-            DialogUtils.oneDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.error_NO_SUCH_FILE_OR_DIRECTORY) + "\n\n" + _result, R.drawable.file_copy_24px);
+            new AlertDialog()
+                    .setIcon(R.drawable.file_copy_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(_activity.getString(R.string.error_NO_SUCH_FILE_OR_DIRECTORY) + "\n\n" + _result)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .showDialog((Activity) _activity);
             _activity.stopService(new Intent(_activity, MainService.class));
             isStopedWithError = true;
         } else if (_result.contains("another process using")) {
             //Error code: ANOTHER_PROCESS_USING_IMAGE
-            DialogUtils.oneDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.error_ANOTHER_PROCESS_USING_IMAGE) + "\n\n" + _result, R.drawable.file_copy_24px);
+            new AlertDialog()
+                    .setIcon(R.drawable.file_copy_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(_activity.getString(R.string.error_ANOTHER_PROCESS_USING_IMAGE) + "\n\n" + _result)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .showDialog((Activity) _activity);
             _activity.stopService(new Intent(_activity, MainService.class));
             isStopedWithError = true;
         } else if (_result.contains("mesapt: invalid sdl display")) {
-            DialogUtils.twoDialog(_activity,
-                    _activity.getResources().getString(R.string.problem_has_been_detected),
-                    _activity.getResources().getString(R.string.you_need_to_switch_to_sdl_to_use_3dfx),
-                    _activity.getString(R.string.go_to_settings),
-                    _activity.getString(R.string.close),
-                    true,
-                    R.drawable.desktop_24px,
-                    true,
-                    () -> {
+            new AlertDialog()
+                    .setIcon(R.drawable.desktop_24px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(R.string.you_need_to_switch_to_sdl_to_use_3dfx)
+                    .setOnPositiveButtonClicked(R.string.go_to_settings, () -> {
                         Intent intent = new Intent();
                         intent.setClass(_activity, X11DisplaySettingsActivity.class);
                         _activity.startActivity(intent);
-                    },
-                    null, null);
+                    })
+                    .setOnNegativeButtonClicked(R.string.close)
+                    .showDialog((Activity) _activity);
             return false;
         } else if (!_result.contains(MainStartVM.TAG_FINISHED_WITHOUT_ERROR)) {
             //Error code: UNKNOW_ERROR
-            DialogUtils.oneDialog(_activity, _activity.getString(R.string.problem_has_been_detected), _activity.getString(R.string.vm_could_not_be_run_content) + "\n\n" + _result, R.drawable.error_96px);
+            new AlertDialog()
+                    .setIcon(R.drawable.error_96px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(_activity.getString(R.string.vm_could_not_be_run_content) + "\n\n" + _result)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .showDialog((Activity) _activity);
             _activity.stopService(new Intent(_activity, MainService.class));
             isStopedWithError = true;
         } else {

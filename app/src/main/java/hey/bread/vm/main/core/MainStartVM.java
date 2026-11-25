@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.NetworkUtils;
@@ -36,6 +37,7 @@ import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ExternalVNCSettingsActivity;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PermissionUtils;
@@ -247,12 +249,7 @@ public class MainStartVM {
         File romDir = new File(Config.getCacheDir() + "/" + vmID);
         if (!romDir.exists()) {
             if (!romDir.mkdirs()) {
-                DialogUtils.oneDialog(
-                        context,
-                        context.getString(R.string.problem_has_been_detected),
-                        context.getString(R.string.vm_cache_dir_failed_to_create_content),
-                        R.drawable.warning_48px
-                );
+                DialogUtils.oopsDialog(context, context.getString(R.string.vm_cache_dir_failed_to_create_content));
 
                 dismissDialog();
                 if (callback != null) callback.onError(ERROR_MAKE_TEMP_FOLDER, "");
@@ -263,12 +260,14 @@ public class MainStartVM {
         int safetyCode = SafetyManager.checkCommand(env);
 
         if (safetyCode != SafetyManager.VALID) {
-            DialogUtils.oneDialog(
-                    context,
-                    context.getString(R.string.problem_has_been_detected),
-                    context.getString(R.string.harmful_command_was_detected) + " " + context.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(context, safetyCode),
-                    R.drawable.verified_user_24px
-            );
+            if (context instanceof Activity activity) {
+                new AlertDialog()
+                        .setIcon(R.drawable.verified_user_24px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(context.getString(R.string.harmful_command_was_detected) + " " + context.getResources().getString(R.string.reason) + ": " + SafetyManager.getReason(context, safetyCode))
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .showDialog(activity);
+            }
 
             dismissDialog();
             if (callback != null) callback.onError(ERROR_UNSAFE_COMMAND, "");
@@ -278,8 +277,17 @@ public class MainStartVM {
         if (!DeviceUtils.is64bit()) {
             if (env.contains("tcg,thread=multi")) {
                 StartVmDialog finalDialog1 = dialog;
-                DialogUtils.twoDialog(context, context.getResources().getString(R.string.problem_has_been_detected), context.getResources().getString(R.string.can_not_use_mttcg), context.getString(R.string.ok), context.getString(R.string.cancel), true, R.drawable.warning_48px, true,
-                        () -> startNow(context, vmName, env.replace("tcg,thread=multi", "tcg,thread=single"), vmID, thumbnailFile, finalDialog1), null, null);
+
+                if (context instanceof Activity activity) {
+                    new AlertDialog()
+                            .setIcon(R.drawable.warning_48px)
+                            .setTitle(R.string.problem_has_been_detected)
+                            .setMessage(R.string.can_not_use_mttcg)
+                            .setOnPositiveButtonClicked(R.string.ok, () -> startNow(context, vmName, env.replace("tcg,thread=multi", "tcg,thread=single"), vmID, thumbnailFile, finalDialog1))
+                            .setOnNegativeButtonClicked(R.string.cancel)
+                            .setError(true)
+                            .showDialog(activity);
+                }
 
                 dismissDialog();
                 if (callback != null) callback.onError(ERROR_ACCEL, "");
@@ -289,15 +297,15 @@ public class MainStartVM {
 
         if (MainSettingsManager.getVncExternal(context) &&
                 NetworkUtils.isPortOpen("localhost", 5900 + Config.defaultVNCPort, 500)) {
-            DialogUtils.twoDialog(context, context.getString(R.string.problem_has_been_detected),
-                    context.getString(R.string.the_vnc_server_port_you_set_is_currently_in_use_by_other),
-                    context.getString(R.string.go_to_settings),
-                    context.getString(R.string.close),
-                    true, R.drawable.warning_48px, true,
-                    () -> context.startActivity(new Intent(context, ExternalVNCSettingsActivity.class)),
-                    null,
-                    null);
-
+            if (context instanceof Activity activity) {
+                new AlertDialog()
+                        .setIcon(R.drawable.warning_48px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(R.string.the_vnc_server_port_you_set_is_currently_in_use_by_other)
+                        .setOnPositiveButtonClicked(R.string.go_to_settings, () -> context.startActivity(new Intent(context, ExternalVNCSettingsActivity.class)))
+                        .setOnNegativeButtonClicked(R.string.close)
+                        .showDialog(activity);
+            }
             dismissDialog();
             if (callback != null) callback.onError(ERROR_VNC_TCP_PORT, "");
             return;
@@ -328,19 +336,15 @@ public class MainStartVM {
                 }
 
                 if (finalIsExceeded) {
-                    DialogUtils.twoDialog(
-                            context,
-                            context.getString(R.string.problem_has_been_detected),
-                            context.getString(R.string.shared_folder_is_too_large_content),
-                            context.getString(R.string.open_shared_folder),
-                            context.getString(R.string.close),
-                            true,
-                            R.drawable.warning_48px,
-                            true,
-                            () -> FileUtils.openFolder(context, FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder"),
-                            null,
-                            null
-                    );
+                    if (context instanceof Activity activity) {
+                        new AlertDialog()
+                                .setIcon(R.drawable.warning_48px)
+                                .setTitle(R.string.problem_has_been_detected)
+                                .setMessage(R.string.shared_folder_is_too_large_content)
+                                .setOnPositiveButtonClicked(R.string.open_shared_folder, () -> FileUtils.openFolder(context, FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder"))
+                                .setOnNegativeButtonClicked(R.string.close)
+                                .showDialog(activity);
+                    }
 
                     dismissDialog();
                     if (callback != null) callback.onError(ERROR_SHARED_FOLDER, "");
@@ -461,27 +465,21 @@ public class MainStartVM {
                                     activity.runOnUiThread(() -> {
                                         activity.runOnUiThread(MainStartVM::dismissDialog);
 
-                                        DialogUtils.threeDialog(
-                                                activity,
-                                                activity.getString(R.string.oops),
-                                                activity.getString(R.string.vm_resume_error_note),
-                                                activity.getString(R.string.keep_and_continue),
-                                                activity.getString(R.string.remove_and_continue),
-                                                activity.getString(R.string.close),
-                                                true,
-                                                R.drawable.error_96px,
-                                                true,
-                                                () -> {
+                                        new AlertDialog()
+                                                .setIcon(R.drawable.error_96px)
+                                                .setTitle(R.string.oops)
+                                                .setMessage(R.string.vm_resume_error_note)
+                                                .setOnPositiveButtonClicked(R.string.keep_and_continue, () -> {
                                                     forceDisableMigrate = true;
                                                     startNow(context, vmName, env.replace("-incoming defer", ""), vmID, thumbnailFile, dialog);
-                                                },
-                                                () -> {
+                                                })
+                                                .setOnNegativeButtonClicked(R.string.remove_and_continue, () -> {
                                                     FreezeManager.delete(vmID);
                                                     startNow(context, vmName, env.replace("-incoming defer", ""), vmID, thumbnailFile, dialog);
-                                                },
-                                                null,
-                                                null
-                                        );
+                                                })
+                                                .setOnNeutralButtonClicked(R.string.close)
+                                                .setError(true)
+                                                .showDialog(activity);
 
                                         if (callback != null) callback.onError(ERROR_RESUME, "");
                                     });
@@ -502,11 +500,13 @@ public class MainStartVM {
                                 if (MainSettingsManager.getVncExternal(context)) {
                                     Config.currentVNCServervmID = vmID;
                                     if (activity != null) {
-                                        activity.runOnUiThread(() -> DialogUtils.oneDialog(context,
-                                                context.getString(R.string.vnc_server),
-                                                context.getString(R.string.running_vm_with_vnc_server_content) + " " + (Integer.parseInt(MainSettingsManager.getVncExternalDisplay(context)) + 5900) + ".",
-                                                R.drawable.cast_24px
-                                        ));
+
+                                        activity.runOnUiThread(() -> new AlertDialog()
+                                                .setIcon(R.drawable.cast_24px)
+                                                .setTitle(R.string.vnc_server)
+                                                .setMessage(context.getString(R.string.running_vm_with_vnc_server_content) + " " + (Integer.parseInt(MainSettingsManager.getVncExternalDisplay(context)) + 5900) + ".")
+                                                .setOnPositiveButtonClicked(R.string.ok)
+                                                .showDialog((Activity) context));
                                     }
                                 } else {
                                     MainVNCActivity.started = true;

@@ -146,7 +146,7 @@ public class UsbOtgDirectManager {
         if (UsbOtgDirectManager.plugIn(pickItemData.connection, pickItemData.deviceName, pickItemData.deviceKey)) {
             Toast.makeText(activity, activity.getString(R.string.has_been_plugged_in, pickItemData.deviceName), Toast.LENGTH_SHORT).show();
         } else {
-            DialogUtils.oneDialog(activity, activity.getString(R.string.something_went_wrong), activity.getString(R.string.usb_otg_plug_failed_tips), R.drawable.error_96px);
+            DialogUtils.oopsDialog(activity, activity.getString(R.string.usb_otg_plug_failed_tips));
         }
     }
 

@@ -24,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.app.AppChecker;
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
@@ -186,26 +187,32 @@ public class VMCreatorActivity extends AppCompatActivity {
             if (thumbnailPath.isEmpty() || !IOFileUtils.exists(thumbnailPath)) {
                 thumbnailPicker.launch("image/*");
             } else {
-                DialogUtils.twoDialog(this,
-                        getString(R.string.change_thumbnail),
-                        getString(R.string.do_you_want_to_change_or_remove),
-                        getString(R.string.change), getString(R.string.remove),
-                        true,
-                        R.drawable.photo_24px,
-                        true,
-                        () -> thumbnailPicker.launch("image/*"),
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.photo_24px)
+                        .setTitle(R.string.change_thumbnail)
+                        .setMessage(R.string.do_you_want_to_change_or_remove)
+                        .setOnPositiveButtonClicked(R.string.change, () -> thumbnailPicker.launch("image/*"))
+                        .setOnNegativeButtonClicked(R.string.remove, () -> {
                             tempThumbnailFile = null;
                             thumbnailPath = "";
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
 
                             if (IOFileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
-                        }, null);
+                        })
+                        .showDialog(this);
             }
         });
 
-        binding.lineardisclaimer.setOnClickListener(v -> DialogUtils.oneDialog(this, getResources().getString(R.string.dont_miss_out), getResources().getString(R.string.disclaimer_when_using_rom), getResources().getString(R.string.i_agree), true, R.drawable.verified_user_24px, true, null, null));
+        binding.lineardisclaimer.setOnClickListener(v -> {
+            AlertDialog dialog = new AlertDialog()
+                    .setIcon(R.drawable.verified_user_24px)
+                    .setTitle(R.string.dont_miss_out)
+                    .setMessage(R.string.disclaimer_when_using_rom)
+                    .setOnPositiveButtonClicked(R.string.i_agree);
+            dialog.setCancelable(false);
+            dialog.showDialog(this);
+        });
 
         binding.lnBoard.setOnClickListener(v -> {
             save();
@@ -481,27 +488,15 @@ public class VMCreatorActivity extends AppCompatActivity {
                 try {
                     String filePath = utils.copyToTemp(uri);
 
-                    runOnUiThread(() -> DialogUtils.twoDialog(this,
-                            getString(R.string.file_added),
-                            filePath,
-                            getString(R.string.copy_full_path),
-                            getString(R.string.close),
-                            true,
-                            R.drawable.check_24px,
-                            true,
-                            () -> ClipboardUltils.copyToClipboard(this, filePath),
-                            null,
-                            null));
+                    runOnUiThread(() -> new AlertDialog()
+                            .setIcon(R.drawable.check_24px)
+                            .setTitle(R.string.file_added)
+                            .setMessage(filePath)
+                            .setOnPositiveButtonClicked(R.string.copy_full_path, () -> ClipboardUltils.copyToClipboard(this, filePath))
+                            .setOnNegativeButtonClicked(R.string.close)
+                            .showDialog(this));
                 } catch (Exception e) {
-                    runOnUiThread(() -> DialogUtils.oneDialog(this,
-                            getString(R.string.oops),
-                            getString(R.string.adding_file_failed_content),
-                            getString(R.string.ok),
-                            true,
-                            R.drawable.error_96px,
-                            true,
-                            null,
-                            null));
+                    runOnUiThread(() -> DialogUtils.oopsDialog(this, getString(R.string.adding_file_failed_content)));
                     Log.e(TAG, "filePicker: " + e.getMessage());
                 } finally {
                     isProcessingFile = false;
@@ -513,27 +508,15 @@ public class VMCreatorActivity extends AppCompatActivity {
                 String finalPath = utils.copyToTemp(path.toString());
                 runOnUiThread(() -> {
                     if (finalPath != null) {
-                        DialogUtils.twoDialog(this,
-                                getString(R.string.file_added),
-                                finalPath,
-                                getString(R.string.copy_full_path),
-                                getString(R.string.close),
-                                true,
-                                R.drawable.check_24px,
-                                true,
-                                () -> ClipboardUltils.copyToClipboard(this, finalPath),
-                                null,
-                                null);
+                        new AlertDialog()
+                                .setIcon(R.drawable.check_24px)
+                                .setTitle(R.string.file_added)
+                                .setMessage(finalPath)
+                                .setOnPositiveButtonClicked(R.string.copy_full_path, () -> ClipboardUltils.copyToClipboard(this, finalPath))
+                                .setOnNegativeButtonClicked(R.string.close)
+                                .showDialog(this);
                     } else {
-                        DialogUtils.oneDialog(this,
-                                getString(R.string.oops),
-                                getString(R.string.adding_file_failed_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.error_96px,
-                                true,
-                                null,
-                                null);
+                        DialogUtils.oopsDialog(this, getString(R.string.adding_file_failed_content));
                     }
 
                     isProcessingFile = false;
@@ -654,16 +637,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         File romDir = new File(VmFileManager.quickGetPath(vmID));
         if (!romDir.exists()) {
             if (!romDir.mkdirs()) {
-                if (isShowDialog) DialogUtils.oneDialog(this,
-                        getResources().getString(R.string.oops),
-                        getResources().getString(R.string.unable_to_create_the_directory_to_create_the_vm),
-                        getResources().getString(R.string.ok),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        getIntent().hasExtra("addromnow") ? this::finish : null,
-                        getIntent().hasExtra("addromnow") ? this::finish : null
-                );
+                if (isShowDialog) DialogUtils.oopsDialog(this, getResources().getString(R.string.unable_to_create_the_directory_to_create_the_vm));
                 return false;
             }
         }
@@ -674,7 +648,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         save();
 
         if (current.name.isEmpty()) {
-            DialogUtils.oneDialog(this, getString(R.string.oops), getString(R.string.need_set_name), getString(R.string.ok), true, R.drawable.error_96px, true, null, null);
+            DialogUtils.oopsDialog(this, getString(R.string.need_set_name));
         } else {
             String _contentDialog = "";
 //            if (current.extra.isEmpty()) {
@@ -696,8 +670,13 @@ public class VMCreatorActivity extends AppCompatActivity {
             if (_contentDialog.isEmpty()) {
                 createNewVM();
             } else {
-                DialogUtils.twoDialog(this, getString(R.string.problem_has_been_detected), _contentDialog, getString(R.string.continuetext), getString(R.string.cancel), true, R.drawable.warning_48px, true,
-                        this::createNewVM, null, null);
+                new AlertDialog()
+                        .setIcon(R.drawable.warning_48px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(_contentDialog)
+                        .setOnPositiveButtonClicked(R.string.continuetext, this::createNewVM)
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .showDialog(this);
             }
         }
     }
@@ -706,11 +685,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (!DatabaseCenter.check(this, true)) return;
 
         if (modify ? !DatabaseCenter.edit(current) : !DatabaseCenter.add(current)) {
-            DialogUtils.oneDialog(
-                    this,
-                    getString(R.string.oops),
-                    getString(R.string.unable_to_save_please_try_again_later),
-                    R.drawable.error_96px);
+            DialogUtils.oopsDialog(this, getString(R.string.unable_to_save_please_try_again_later));
             return;
         }
 
@@ -782,15 +757,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 thumbnailPath = VmFileManager.getThumbnail(vmID);
                 runOnUiThread(() -> updateThumbnailViewer(tempThumbnailFile));
             } catch (Exception e) {
-                runOnUiThread(() -> DialogUtils.oneDialog(this,
-                        getString(R.string.oops),
-                        getString(R.string.unable_to_process_thumbnail_content),
-                        getString(R.string.ok),
-                        true,
-                        R.drawable.warning_48px,
-                        true,
-                        null,
-                        null));
+                runOnUiThread(() -> DialogUtils.oopsDialog(this, getString(R.string.unable_to_process_thumbnail_content)));
             } finally {
                 isProcessingFile = false;
                 runOnUiThread(progressDialog::reset);
@@ -833,8 +800,13 @@ public class VMCreatorActivity extends AppCompatActivity {
                     if (FormatManager.isHardDriveFileFormat(selectedFilePath.getName())) {
                         startHandleHardDriveFile(_content_describer, _addtodrive);
                     } else {
-                        DialogUtils.twoDialog(this, getString(R.string.problem_has_been_detected), getString(R.string.file_format_is_not_supported_hard_drive), getResources().getString(R.string.continuetext), getResources().getString(R.string.cancel), true, R.drawable.hard_drive_24px, true,
-                                () -> startHandleHardDriveFile(_content_describer, _addtodrive), null, null);
+                        new AlertDialog()
+                                .setIcon(R.drawable.hard_drive_24px)
+                                .setTitle(R.string.problem_has_been_detected)
+                                .setMessage(R.string.file_format_is_not_supported_hard_drive)
+                                .setOnPositiveButtonClicked(R.string.continuetext, () -> startHandleHardDriveFile(_content_describer, _addtodrive))
+                                .setOnNegativeButtonClicked(R.string.cancel)
+                                .showDialog(this);
                     }
                 });
             } else {
@@ -872,15 +844,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         }
                     });
                 } catch (Exception e) {
-                    runOnUiThread(() -> DialogUtils.oneDialog(this,
-                            getString(R.string.oops),
-                            getString(R.string.unable_to_copy_hard_drive_file_content),
-                            getString(R.string.ok),
-                            true,
-                            R.drawable.warning_48px,
-                            true,
-                            null,
-                            null));
+                    runOnUiThread(() -> DialogUtils.oopsDialog(this, getString(R.string.unable_to_copy_hard_drive_file_content)));
                 } finally {
                     runOnUiThread(progressDialog::reset);
                 }
@@ -894,15 +858,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     progressDialog1.reset();
 
                     if (!FileUtils.isValidFilePath(this, path, false)) {
-                        DialogUtils.oneDialog(this,
-                                getString(R.string.problem_has_been_detected),
-                                getString(R.string.invalid_file_path_content),
-                                getString(R.string.ok),
-                                true,
-                                R.drawable.warning_48px,
-                                true,
-                                null,
-                                null);
+                        DialogUtils.oopsDialog(this, getString(R.string.invalid_file_path_content));
                     } else {
                         current.hd0 = path;
                     }
@@ -921,16 +877,13 @@ public class VMCreatorActivity extends AppCompatActivity {
         // for. So the extension must be checked against fileName, which
         // also covers the .cvbi.zip bundle form.
         if (!FormatManager.isRomFormat(fileName)) {
-            DialogUtils.oneDialog(this,
-                    getResources().getString(R.string.problem_has_been_detected),
-                    getResources().getString(R.string.format_not_supported_please_select_file_with_format_cvbi),
-                    getResources().getString(R.string.ok),
-                    true,
-                    R.drawable.error_96px,
-                    true,
-                    getIntent().hasExtra("addromnow") ? this::finish : null,
-                    getIntent().hasExtra("addromnow") ? this::finish : null
-            );
+            new AlertDialog()
+                    .setIcon(R.drawable.error_96px)
+                    .setTitle(R.string.problem_has_been_detected)
+                    .setMessage(R.string.format_not_supported_please_select_file_with_format_cvbi)
+                    .setOnPositiveButtonClicked(R.string.ok)
+                    .setOnDismiss(getIntent().hasExtra("addromnow") ? this::finish : null)
+                    .showDialog(this);
             return;
         }
 
@@ -940,16 +893,13 @@ public class VMCreatorActivity extends AppCompatActivity {
             if (fileUri != null && !fileUri.toString().isEmpty()) {
                 isUseUri = true;
             } else {
-                DialogUtils.oneDialog(this,
-                        getResources().getString(R.string.oops),
-                        getResources().getString(R.string.error_CR_CVBI1),
-                        getResources().getString(R.string.ok),
-                        true,
-                        R.drawable.error_96px,
-                        true,
-                        getIntent().hasExtra("addromnow") ? this::finish : null,
-                        getIntent().hasExtra("addromnow") ? this::finish : null
-                );
+                new AlertDialog()
+                        .setIcon(R.drawable.error_96px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(R.string.error_CR_CVBI1)
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .setOnDismiss(getIntent().hasExtra("addromnow") ? this::finish : null)
+                        .showDialog(this);
                 return;
             }
         } else {
@@ -957,15 +907,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         if (!createVMFolder(false)) {
-            DialogUtils.oneDialog(this,
-                    getString(R.string.oops),
-                    getString(R.string.unable_to_cvbi_file_vm_dir_content),
-                    getString(R.string.ok),
-                    true,
-                    R.drawable.warning_48px,
-                    true,
-                    null,
-                    null);
+            DialogUtils.oopsDialog(this, getString(R.string.unable_to_cvbi_file_vm_dir_content));
             return;
         }
 
@@ -987,15 +929,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 
             @Override
             public void onError(Exception exception) {
-                runOnUiThread(() -> DialogUtils.oneDialog(VMCreatorActivity.this,
-                        getString(R.string.oops),
-                        getString(R.string.could_not_process_cvbi_file_content) + "\n\n" + exception.getMessage(),
-                        getString(R.string.ok),
-                        true,
-                        R.drawable.warning_48px,
-                        true,
-                        null,
-                        null));
+                runOnUiThread(() -> DialogUtils.oopsDialog(VMCreatorActivity.this, getString(R.string.could_not_process_cvbi_file_content) + "\n\n" + exception.getMessage()));
             }
         });
     }
@@ -1037,19 +971,24 @@ public class VMCreatorActivity extends AppCompatActivity {
                         UniversalActions.setArch("", this);
                     }
 
-                    DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI2), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
+                    DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI2));
                 } else {
                     //Error code: CR_CVBI3
                     if (getIntent().hasExtra("addromnow")) {
-                        DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI3), getResources().getString(R.string.ok), true, R.drawable.error_96px, true,
-                                this::finish, this::finish);
+                        new AlertDialog()
+                                .setIcon(R.drawable.error_96px)
+                                .setTitle(R.string.oops)
+                                .setMessage(R.string.error_CR_CVBI3)
+                                .setOnPositiveButtonClicked(R.string.ok)
+                                .setOnDismiss(this::finish)
+                                .showDialog(this);
                     } else {
-                        DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI3), getResources().getString(R.string.ok), true, R.drawable.error_96px, true, null, null);
+                        DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI3));
                     }
                 }
             } else {
                 if (!JSONUtils.isValidFromFile(VmFileManager.getConfigFile(vmID))) {
-                    DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI4), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
+                    DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI4));
                     return;
                 }
 
@@ -1057,7 +996,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     DataMainRoms newConfigs = new Gson().fromJson(IOFileUtils.read(VmFileManager.getConfigFile(vmID)), DataMainRoms.class);
 
                     if (newConfigs == null) {
-                        DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI4), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
+                        DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI4));
                         return;
                     }
 
@@ -1065,7 +1004,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     loadConfig(newConfigs);
                     stopCheckId = true;
                 } catch (JsonSyntaxException e) {
-                    DialogUtils.oneDialog(this, getResources().getString(R.string.oops), getResources().getString(R.string.error_CR_CVBI4), getResources().getString(R.string.ok), true, R.drawable.warning_48px, true, null, null);
+                    DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI4));
                     return;
                 }
 
@@ -1086,7 +1025,12 @@ public class VMCreatorActivity extends AppCompatActivity {
                     IOFileUtils.move(AppConfig.vmFolder + _filename.replace(".cvbi", ""), VmFileManager.getPath(vmID));
 
                 if (!jObj.has("versioncode")) {
-                    DialogUtils.oneDialog(this, getResources().getString(R.string.problem_has_been_detected), getResources().getString(R.string.this_rom_may_not_be_compatible), R.drawable.warning_24px);
+                    new AlertDialog()
+                            .setIcon(R.drawable.warning_24px)
+                            .setTitle(R.string.problem_has_been_detected)
+                            .setMessage(R.string.this_rom_may_not_be_compatible)
+                            .setOnPositiveButtonClicked(R.string.ok)
+                            .showDialog(this);
                 } else if (!jObj.isNull("versioncode") && TextUtils.isNumberOnly(jObj.getString("versioncode"))) {
                     // Compatible with older roms to avoid issues where a graphics card is missing.
                     if (jObj.isNull("breadVersionCode") && Integer.parseInt(jObj.getString("versioncode")) < 155)
@@ -1094,15 +1038,13 @@ public class VMCreatorActivity extends AppCompatActivity {
                 }
 
                 if (jObj.has("author") && !jObj.isNull("author") && jObj.has("desc") && !jObj.isNull("desc")) {
-                    DialogUtils.oneDialog(this,
-                            getString(R.string.from) + " " + jObj.getString("author"),
-                            jObj.getString("desc"),
-                            getString(R.string.ok),
-                            true,
-                            R.drawable.info_24px,
-                            false,
-                            null,
-                            null);
+                    new AlertDialog()
+                            .setIcon(R.drawable.info_24px)
+                            .setTitle(getString(R.string.from) + " " + jObj.getString("author"))
+                            .setMessage(jObj.getString("desc"))
+                            .setOnPositiveButtonClicked(R.string.ok)
+                            .setHtml(true)
+                            .showDialog(this);
                 }
             }
         } catch (JSONException e) {

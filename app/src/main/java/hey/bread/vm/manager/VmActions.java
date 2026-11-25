@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ImageUtils;
 
@@ -21,8 +22,16 @@ import java.io.File;
 
 public class VmActions {
     public static void showPowerOptions(Activity activity) {
-        DialogUtils.threeDialog(activity, activity.getString(R.string.power), activity.getString(R.string.shutdown_or_reset_content), activity.getString(R.string.shutdown), activity.getString(R.string.reset), activity.getString(R.string.power), true, R.drawable.power_settings_new_24px, true,
-                QmpSender::quickShutdown, QmpSender::quickReset, VmActions::pressPowerButton, null);
+        new AlertDialog()
+                .setIcon(R.drawable.power_settings_new_24px)
+                .setTitle(R.string.power)
+                .setMessage(R.string.shutdown_or_reset_content)
+                .setOnPositiveButtonClicked(R.string.shutdown, QmpSender::quickShutdown)
+                .setOnNegativeButtonClicked(R.string.reset, QmpSender::quickReset)
+                .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
+                .setEqualButtons(true)
+                .setNegativeBehavior(true)
+                .showDialog(activity);
     }
 
     public static void pressPowerButton() {

@@ -3,6 +3,7 @@ package hey.bread.vm.manager;
 import android.app.Activity;
 import android.content.Context;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 
 import hey.bread.terminal.Terminal2;
@@ -16,8 +17,11 @@ public class ProcessManager {
     }
 
     public static void requestKillAllQemu(Activity activity, Runnable runnable) {
-        DialogUtils.twoDialog(activity, activity.getString(R.string.do_you_want_to_kill_all_qemu_processes), activity.getString(R.string.all_running_vms_will_be_forcibly_shut_down), activity.getString(R.string.kill_all), activity.getString(R.string.cancel), true, R.drawable.power_settings_new_24px, true,
-                () -> {
+        new AlertDialog()
+                .setIcon(R.drawable.power_settings_new_24px)
+                .setTitle(R.string.do_you_want_to_kill_all_qemu_processes)
+                .setMessage(R.string.all_running_vms_will_be_forcibly_shut_down)
+                .setOnPositiveButtonClicked(R.string.kill_all, () -> {
                     ProgressDialog progressDialog = new ProgressDialog(activity);
                     progressDialog.setText(activity.getString(R.string.shutting_down));
                     progressDialog.show();
@@ -29,7 +33,10 @@ public class ProcessManager {
                             if (runnable != null) runnable.run();
                         });
                     }).start();
-                }, null, null);
+                })
+                .setOnNegativeButtonClicked(R.string.cancel)
+                .setNegativeBehavior(true)
+                .showDialog(activity);
     }
 
     public static void killAllQemu(Context context) {

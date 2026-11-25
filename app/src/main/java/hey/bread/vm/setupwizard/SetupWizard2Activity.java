@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
@@ -37,6 +38,7 @@ import hey.bread.vm.databinding.ActivitySetupWizard2Binding;
 import hey.bread.vm.databinding.SetupQemuDoneBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
@@ -150,15 +152,14 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
         binding.standardSetupOption.setOnClickListener(v -> {
             if (downloadBootstrapsCommand.isEmpty()) {
-                DialogUtils.twoDialog(SetupWizard2Activity.this, getString(R.string.oops),
-                        getString(R.string.this_option_is_temporarily_unavailable_because_the_server_cannot_be_connected),
-                        getString(R.string.try_again),
-                        getString(R.string.ok),
-                        true, R.drawable.warning_48px,
-                        true,
-                        this::getDataForStandardSetup,
-                        null,
-                        null);
+                new AlertDialog()
+                        .setIcon(R.drawable.warning_48px)
+                        .setTitle(R.string.oops)
+                        .setMessage(R.string.this_option_is_temporarily_unavailable_because_the_server_cannot_be_connected)
+                        .setOnPositiveButtonClicked(R.string.try_again, this::getDataForStandardSetup)
+                        .setOnNegativeButtonClicked(R.string.close)
+                        .setError(true)
+                        .showDialog(SetupWizard2Activity.this);
             } else {
                 isCustomSetupMode = false;
                 startSetup();
@@ -564,15 +565,11 @@ public class SetupWizard2Activity extends AppCompatActivity {
         if (uri != null) {
             String abi = Build.SUPPORTED_ABIS[0];
             if (IOFileUtils.getName(this, uri).endsWith(abi + ".tar.gz")) {
-                DialogUtils.twoDialog(this,
-                        getString(R.string.warning),
-                        getResources().getString(R.string.install_custom_bootstrap_warning_content),
-                        getResources().getString(R.string.continuetext),
-                        getResources().getString(R.string.cancel),
-                        true,
-                        R.drawable.warning_48px,
-                        true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.warning_48px)
+                        .setTitle(R.string.warning)
+                        .setMessage(R.string.install_custom_bootstrap_warning_content)
+                        .setOnPositiveButtonClicked(R.string.continuetext, () -> {
                             uiController(STEP_INSTALLING_PACKAGES);
                             new Thread(() -> {
                                 try {
@@ -585,19 +582,17 @@ public class SetupWizard2Activity extends AppCompatActivity {
                                     runOnUiThread(() -> uiController(STEP_ERROR, getString(R.string.the_file_could_not_be_processed_content)));
                                 }
                             }).start();
-                        },
-                        null,
-                        null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .setEqualButtons(true)
+                        .showDialog(this);
             } else {
-                DialogUtils.oneDialog(this,
-                        getString(R.string.invalid_file),
-                        getString(R.string.please_select) + " bread-vm-" + abi + ".tar.gz.",
-                        getResources().getString(R.string.ok),
-                        true,
-                        R.drawable.warning_48px,
-                        true,
-                        null,
-                        null);
+                new AlertDialog()
+                        .setIcon(R.drawable.warning_48px)
+                        .setTitle(R.string.invalid_file)
+                        .setMessage(getString(R.string.please_select) + " bread-vm-" + abi + ".tar.gz.")
+                        .setOnPositiveButtonClicked(R.string.ok)
+                        .showDialog(this);
             }
         }
     }

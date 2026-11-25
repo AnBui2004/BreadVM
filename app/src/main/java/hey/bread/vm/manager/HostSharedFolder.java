@@ -1,10 +1,12 @@
 package hey.bread.vm.manager;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 
 import hey.bread.vm.R;
@@ -44,21 +46,15 @@ public class HostSharedFolder {
                 progressDialog.reset();
 
                 if (isRuning) {
-                    DialogUtils.threeDialog(
-                            context,
-                            context.getString(R.string.the_server_is_running),
-                            String.format(context.getString(R.string.host_shared_folder_format_content), MAIN_URL, EX_UPLOAD_COMMAND),
-                            context.getString(R.string.copy_link),
-                            context.getString(R.string.copy_upload_command),
-                            context.getString(R.string.close),
-                            true,
-                            R.drawable.folder_24px,
-                            true,
-                            () -> ClipboardUltils.copyToClipboard(context, MAIN_URL),
-                            () -> ClipboardUltils.copyToClipboard(context, EX_UPLOAD_COMMAND),
-                            null,
-                            null
-                    );
+                    new AlertDialog()
+                            .setIcon(R.drawable.folder_24px)
+                            .setTitle(R.string.the_server_is_running)
+                            .setMessage(String.format(context.getString(R.string.host_shared_folder_format_content), MAIN_URL, EX_UPLOAD_COMMAND))
+                            .setOnPositiveButtonClicked(R.string.copy_link, () -> ClipboardUltils.copyToClipboard(context, MAIN_URL))
+                            .setOnNegativeButtonClicked(R.string.copy_upload_command, () -> ClipboardUltils.copyToClipboard(context, EX_UPLOAD_COMMAND))
+                            .setOnNeutralButtonClicked(R.string.close)
+                            .setEqualButtons(true)
+                            .showDialog((Activity) context);
                 } else {
                     DialogUtils.oopsDialog(context, context.getString(R.string.host_shared_folder_error_content));
                 }

@@ -24,6 +24,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.google.android.material.transition.MaterialFadeThrough;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
@@ -113,29 +114,25 @@ public class SystemMonitorFragment extends Fragment {
             if (Config.currentVNCServervmID.isEmpty()) {
                 binding.btStopvmvnc.setVisibility(View.GONE);
             } else {
-                DialogUtils.threeDialog(
-                        requireActivity(),
-                        getString(R.string.shutdown),
-                        getString(R.string.shutdown_or_reset_content),
-                        getString(R.string.shutdown),
-                        getString(R.string.reset),
-                        getString(R.string.power),
-                        true,
-                        R.drawable.power_settings_new_24px,
-                        true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.power_settings_new_24px)
+                        .setTitle(R.string.shutdown)
+                        .setMessage(R.string.shutdown_or_reset_content)
+                        .setOnPositiveButtonClicked(R.string.shutdown, () -> {
                             Config.vmID = Config.currentVNCServervmID;
                             QmpSender.quickShutdown();
                             Config.currentVNCServervmID = "";
                             binding.btStopvmvnc.setVisibility(View.GONE);
                             getQemuInfo();
-                        },
-                        () -> {
+                        })
+                        .setOnNegativeButtonClicked(R.string.reset, () -> {
                             Config.vmID = Config.currentVNCServervmID;
                             QmpSender.quickReset();
-                        },
-                        VmActions::pressPowerButton,
-                        null);
+                        })
+                        .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
+                        .setEqualButtons(true)
+                        .setNegativeBehavior(true)
+                        .showDialog(requireActivity());
             }
         });
     }

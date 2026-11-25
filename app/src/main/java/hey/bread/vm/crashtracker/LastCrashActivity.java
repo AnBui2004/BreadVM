@@ -9,6 +9,7 @@ import android.view.View;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
@@ -19,6 +20,7 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.SplashActivity;
 import hey.bread.vm.databinding.ActivityLastCrashBinding;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.terminal.Terminal2;
@@ -39,19 +41,13 @@ public class LastCrashActivity extends AppCompatActivity {
         read();
 
         binding.btnReport.setOnClickListener(v -> {
-            DialogUtils.twoDialog(
-                    this,
-                    getString(R.string.report),
-                    getString(R.string.send_log_to_server_content),
-                    getString(R.string.send),
-                    getString(R.string.cancel),
-                    true,
-                    R.drawable.send_24px,
-                    true,
-                    this::send,
-                    null,
-                    null
-            );
+            new AlertDialog()
+                    .setIcon(R.drawable.send_24px)
+                    .setTitle(R.string.report)
+                    .setMessage(R.string.send_log_to_server_content)
+                    .setOnPositiveButtonClicked(R.string.send, this::send)
+                    .setOnNegativeButtonClicked(R.string.cancel)
+                    .showDialog(this);
         });
 
         binding.btnCopy.setOnClickListener(v -> ClipboardUltils.copyToClipboard(this, log));
@@ -117,12 +113,12 @@ public class LastCrashActivity extends AppCompatActivity {
                                 new Handler(Looper.getMainLooper()).post(() -> {
                                     progressDialog.dismiss();
 
-                                    DialogUtils.oneDialog(
-                                            LastCrashActivity.this,
-                                            getString(R.string.done),
-                                            getString(R.string.thank_you_for_sending_the_report),
-                                            R.drawable.check_24px
-                                    );
+                                    new AlertDialog()
+                                            .setIcon(R.drawable.check_24px)
+                                            .setTitle(R.string.done)
+                                            .setMessage(R.string.thank_you_for_sending_the_report)
+                                            .setOnPositiveButtonClicked(R.string.ok)
+                                            .showDialog(LastCrashActivity.this);
 
                                     binding.btnReport.setVisibility(View.GONE);
                                 });

@@ -8,6 +8,7 @@ import android.os.Looper;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
@@ -30,6 +31,7 @@ import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.main.vms.DataMainRoms;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.VmFileManager;
+import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.JSONUtils;
 
@@ -110,8 +112,11 @@ public class DatabaseCenter {
     public static boolean check(Context context, boolean showDialog) {
         if (!check()) {
             if (showDialog) {
-                DialogUtils.twoDialog(context, context.getString(R.string.problem_has_been_detected), context.getString(R.string.need_fix_json_before_create), context.getString(R.string.continuetext), context.getString(R.string.cancel), true, R.drawable.build_24px, true,
-                        () -> {
+                new AlertDialog()
+                        .setIcon(R.drawable.build_24px)
+                        .setTitle(R.string.problem_has_been_detected)
+                        .setMessage(R.string.need_fix_json_before_create)
+                        .setOnPositiveButtonClicked(R.string.continuetext, () -> {
                             ProgressDialog progressDialog = new ProgressDialog(context);
                             progressDialog.show();
                             new Thread(() -> {
@@ -129,8 +134,10 @@ public class DatabaseCenter {
                                     sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));
                                 });
                             }).start();
-                        },
-                        null, null);
+                        })
+                        .setOnNegativeButtonClicked(R.string.cancel)
+                        .setError(true)
+                        .showDialog((Activity) context);
             }
 
             return false;
@@ -205,12 +212,12 @@ public class DatabaseCenter {
     }
 
     public static void showFixedResult(Activity activity, int result) {
-        DialogUtils.oneDialog(
-                activity,
-                activity.getString(result == 0 ? R.string.oops : R.string.done),
-                result == 0 ? activity.getString(R.string.roms_data_json_fixed_unsuccessfully) : activity.getString(R.string.roms_data_json_fixed_successfully),
-                result == 0 ? R.drawable.error_96px : R.drawable.check_24px
-        );
+        new AlertDialog()
+                .setIcon(result == 0 ? R.drawable.error_96px : R.drawable.check_24px)
+                .setTitle(result == 0 ? R.string.oops : R.string.done)
+                .setMessage(result == 0 ? R.string.roms_data_json_fixed_unsuccessfully : R.string.roms_data_json_fixed_successfully)
+                .setOnPositiveButtonClicked(R.string.ok)
+                .showDialog(activity);
     }
 
     public static int rebuildDataBase() {

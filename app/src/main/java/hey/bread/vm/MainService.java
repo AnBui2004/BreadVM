@@ -16,6 +16,7 @@ import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.usb.UsbKeeper;
 
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
@@ -146,8 +147,13 @@ public class MainService extends Service {
 
                             String finalLog = log.contains(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) ? log.substring(0, log.lastIndexOf(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) - 1) : log;
 
-                            DialogUtils.twoDialog(context, vmName, finalLog, context.getString(R.string.copy), context.getString(R.string.close), true, R.drawable.stack_24px, true,
-                                    () -> ClipboardUltils.copyToClipboard(context, log), null, null);
+                            new AlertDialog()
+                                    .setIcon(R.drawable.stack_24px)
+                                    .setTitle(vmName)
+                                    .setMessage(finalLog)
+                                    .setOnPositiveButtonClicked(R.string.copy, () -> ClipboardUltils.copyToClipboard(context, log))
+                                    .setOnNegativeButtonClicked(R.string.close)
+                                    .showDialog(activity);
                         }
                     });
                 }
@@ -173,12 +179,18 @@ public class MainService extends Service {
                     MainStartVM.dismissDialog();
 
                     if (Objects.requireNonNull(exception.getMessage()).contains("android.content.Context.getFilesDir()")) {
-                        CrashTrackerUtils.showCoreFeatureErrorDialog(activity,exception);
+                        CrashTrackerUtils.showCoreFeatureErrorDialog(activity, exception);
                         return;
                     }
 
-                    DialogUtils.twoDialog(context, activity.getString(R.string.something_went_wrong), exception.getMessage(), context.getString(R.string.copy), context.getString(R.string.close), true, R.drawable.terminal_24px, true,
-                            () -> ClipboardUltils.copyToClipboard(context, exception.getMessage()), null, null);
+                    new AlertDialog()
+                            .setIcon(R.drawable.terminal_24px)
+                            .setTitle(R.string.something_went_wrong)
+                            .setMessage(exception.getMessage())
+                            .setOnPositiveButtonClicked(R.string.copy, () -> ClipboardUltils.copyToClipboard(context, exception.getMessage()))
+                            .setOnNegativeButtonClicked(R.string.close)
+                            .setError(true)
+                            .showDialog(activity);
                 });
 
                 RunManager.remove(vmId);

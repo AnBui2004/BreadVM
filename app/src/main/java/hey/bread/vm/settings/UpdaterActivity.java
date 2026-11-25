@@ -16,6 +16,7 @@ import android.view.View;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.PackageUtils;
 
@@ -23,6 +24,8 @@ import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityUpdaterBinding;
+import hey.bread.vm.manager.VmActions;
+import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.DialogUtils;
 
 import org.json.JSONException;
@@ -147,22 +150,17 @@ public class UpdaterActivity extends AppCompatActivity {
                                 && !MainSettingsManager.getDontShowAgainJoinBetaUpdateChannelDialog(UpdaterActivity.this)) {
                             Activity activity = UpdaterActivity.this;
 
-                            DialogUtils.threeDialog(activity,
-                                    activity.getResources().getString(R.string.you_are_using_beta_version),
-                                    activity.getResources().getString(R.string.switch_to_check_for_updates_on_the_Beta_channel_now),
-                                    activity.getResources().getString(R.string.ok),
-                                    activity.getResources().getString(R.string.cancel),
-                                    activity.getResources().getString(R.string.dont_show_again),
-                                    true,
-                                    R.drawable.science_24px,
-                                    true,
-                                    () -> {
+                            new AlertDialog()
+                                    .setIcon(R.drawable.science_24px)
+                                    .setTitle(R.string.you_are_using_beta_version)
+                                    .setMessage(R.string.switch_to_check_for_updates_on_the_Beta_channel_now)
+                                    .setOnPositiveButtonClicked(R.string.ok, () -> {
                                         MainSettingsManager.setcheckforupdatesfromthebetachannel(activity, true);
                                         checkAgain();
-                                    },
-                                    null,
-                                    () -> MainSettingsManager.setDontShowAgainJoinBetaUpdateChannelDialog(activity, true),
-                                    null);
+                                    })
+                                    .setOnNegativeButtonClicked(R.string.cancel)
+                                    .setOnNeutralButtonClicked(R.string.dont_show_again, () -> MainSettingsManager.setDontShowAgainJoinBetaUpdateChannelDialog(activity, true))
+                                    .showDialog(activity);
                         }
                     } catch (JSONException e) {
                         Log.d(TAG, "JSONException: ", e);
