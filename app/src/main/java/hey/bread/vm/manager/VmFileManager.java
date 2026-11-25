@@ -26,7 +26,8 @@ public class VmFileManager {
     public static final String COMPILED_BATERRY_ACPI_FILE_NAME = "battery.aml";
     public static final String COMPILED_WIFI_CARD_ACPI_FILE_NAME = "wifi.aml";
     public static final String LOG_FILE_NAME = "vm.log";
-    public static final String TEXT_MARK_VM_PATH = "OhnoIjustrealizeditsmidnightandIstillhavetodothis";
+    public static final String TEXT_MARK_VM_PATH = "%vm_path%";
+    public static final String TEXT_MARK_VM_PATH_OLD = "OhnoIjustrealizeditsmidnightandIstillhavetodothis";
     public static final String TEXT_MARK_EXTERNAL_DATA_PATH = "%external_data%";
     public static final String TEXT_MARK_VM_TEMP_PATH = "%vm_temp%";
     public static final String HIDE_VM_SUFFIX = "_";
@@ -326,6 +327,7 @@ public class VmFileManager {
 
     public static String textMarkToPath(Context context, String vmId, String content) {
         return content.replace(TEXT_MARK_VM_PATH, getPath(vmId))
+                .replace(TEXT_MARK_VM_PATH_OLD, getTempPath(context, vmId))
                 .replace(TEXT_MARK_VM_TEMP_PATH, getTempPath(context, vmId))
                 .replace(TEXT_MARK_EXTERNAL_DATA_PATH, AppConfig.datadirpath(context) + "/");
     }

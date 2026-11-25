@@ -261,7 +261,7 @@ public class ExportRomActivity extends AppCompatActivity {
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME)) {
                         String rawParamNotebookConfig = IOFileUtils.read(_filelist.get(_repeat));
                         if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
-                            IOFileUtils.writeString(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, rawParamNotebookConfig.replace(getRomPath, VmFileManager.TEXT_MARK_VM_PATH));
+                            IOFileUtils.writeString(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, rawParamNotebookConfig));
                             pathList.add(tempFolder + VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME);
                         }
 
