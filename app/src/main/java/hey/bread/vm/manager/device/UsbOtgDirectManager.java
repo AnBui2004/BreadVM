@@ -124,6 +124,11 @@ public class UsbOtgDirectManager {
     }
 
     public static void showPickDialog(Activity activity, ArrayList<PickItemData> connectionList, UsbOtgDirectManagerPickCallBack callBack) {
+        if (connectionList.isEmpty()) {
+            DialogUtils.oopsDialog(activity, activity.getString(R.string.no_devices_are_available));
+            return;
+        }
+
         if (connectionList.size() == 1) {
             callBack.onPicked(connectionList.get(0));
             return;
