@@ -81,7 +81,7 @@ public class Zipper {
         if (isCheckBeforeExtract) {
             if (callback != null) callback.onChecking();
             if (isZipFileCorrupted(fileZip)) {
-                callback.onFailed(new Exception("File corrupted: " + fileZip));
+                if (callback != null) callback.onFailed(new Exception("File corrupted: " + fileZip));
                 return;
             }
 
@@ -127,7 +127,6 @@ public class Zipper {
             while ((entry = zin.getNextEntry()) != null) {
                 if (isBreak) {
                     zin.close();
-                    IOFileUtils.delete(destDir);
                     break;
                 }
 
@@ -135,7 +134,7 @@ public class Zipper {
                     File newFile = new File(outdir, entry.getName());
 
                     if (entry.isDirectory()) {
-                        if (!newFile.mkdirs())
+                        if (!newFile.isDirectory() && !newFile.mkdirs())
                             throw new Exception("Failed to create directory: " + newFile.getAbsolutePath());
                         continue;
                     }
@@ -143,43 +142,44 @@ public class Zipper {
                     if (newFile.getParentFile() == null)
                         throw new Exception("Failed to get parent directory");
 
-                    if (!newFile.getParentFile().mkdirs())
+                    if (!newFile.getParentFile().isDirectory() && !newFile.getParentFile().mkdirs())
                         throw new Exception("Failed to create parent directory: " + newFile.getParent());
 
-                    FileOutputStream fos = new FileOutputStream(newFile);
-                    int len;
-                    long fileExtracted = 0;
+                    try (FileOutputStream fos = new FileOutputStream(newFile)) {
+                        int len;
+                        long fileExtracted = 0;
 
-                    long lastProgress = -1;
-                    while ((len = zin.read(buffer)) > 0) {
-                        if (isBreak) {
-                            zin.close();
-                            IOFileUtils.delete(destDir);
-                            break;
+                        long lastProgress = -1;
+                        while ((len = zin.read(buffer)) > 0) {
+                            if (isBreak) {
+                                zin.close();
+                                IOFileUtils.delete(destDir);
+                                break;
+                            }
+
+                            fos.write(buffer, 0, len);
+                            fileExtracted += len;
+                            extractedSize += len;
+
+                            int progress = (int) ((totalSize > 0) ? (extractedSize * 100 / totalSize) : 0);
+                            progress = Math.min(progress, 100);
+
+                            if (progress > lastProgress)
+                                if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
                         }
 
-                        fos.write(buffer, 0, len);
-                        fileExtracted += len;
-                        extractedSize += len;
-
-                        int progress = Math.toIntExact((totalSize > 0) ? (extractedSize * 100 / totalSize) : 0);
-
-                        if (progress > lastProgress)
-                            if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
-                    }
-                    fos.close();
-
-                    if (isBreak) {
-                        IOFileUtils.delete(destDir);
-                        break;
-                    } else {
-                        zin.closeEntry();
+                        if (isBreak) {
+                            break;
+                        } else {
+                            zin.closeEntry();
+                        }
                     }
                 }
             }
             zin.close();
 
             if (isBreak) {
+                IOFileUtils.delete(destDir);
                 callback.onCancelled();
             } else {
                 callback.onCompleted();
@@ -236,23 +236,26 @@ public class Zipper {
 
             //Can be skipped as it may not get the size and is time-consuming.
             if (sizeCalculation) {
-                InputStream inputStream = context.getContentResolver().openInputStream(fileZip);
-
-                ZipInputStream sizeCounter = new ZipInputStream(new BufferedInputStream(inputStream));
-                ZipEntry e;
-                while ((e = sizeCounter.getNextEntry()) != null) {
-                    if (isBreak) break;
-                    if (ZipperUtils.isSafeToExtract(e, destDir)) {
-                        if (!e.isDirectory() && e.getSize() > 0)
-                            totalSize += e.getSize();
+                try (InputStream inputStream = context.getContentResolver().openInputStream(fileZip)) {
+                    ZipInputStream sizeCounter = new ZipInputStream(new BufferedInputStream(inputStream));
+                    ZipEntry e;
+                    while ((e = sizeCounter.getNextEntry()) != null) {
+                        if (isBreak) break;
+                        if (ZipperUtils.isSafeToExtract(e, destDir)) {
+                            if (!e.isDirectory() && e.getSize() > 0)
+                                totalSize += e.getSize();
+                        }
                     }
-                }
-                //sizeCounter also closes the inputstream
-                sizeCounter.close();
+                    //sizeCounter also closes the inputstream
+                    sizeCounter.close();
 
-                if (isBreak) {
-                    callback.onCancelled();
-                    return;
+                    if (isBreak) {
+                        if (callback != null)
+                            callback.onCancelled();
+                        return;
+                    }
+                } catch (Exception ignored) {
+                    totalSize = -1;
                 }
             } else {
                 totalSize = -1;
@@ -260,30 +263,25 @@ public class Zipper {
 
             long extractedSize = 0;
 
-            InputStream inputStream2 = context.getContentResolver().openInputStream(fileZip);
+            try (InputStream inputStream2 = context.getContentResolver().openInputStream(fileZip);
+                 ZipInputStream zin = new ZipInputStream(new BufferedInputStream(inputStream2))) {
+                ZipEntry entry;
+                byte[] buffer;
 
-            ZipInputStream zin = new ZipInputStream(new BufferedInputStream(inputStream2));
-            ZipEntry entry;
-            byte[] buffer;
-
-            if (totalSize > 0) {
-                buffer = IOUtils.getBuffer(totalSize);
-            } else {
-                buffer = IOUtils.getBuffer();
-            }
-
-            while ((entry = zin.getNextEntry()) != null) {
-                if (isBreak) {
-                    zin.close();
-                    IOFileUtils.delete(destDir);
-                    break;
+                if (totalSize > 0) {
+                    buffer = IOUtils.getBuffer(totalSize);
+                } else {
+                    buffer = IOUtils.getBuffer();
                 }
 
-                if (ZipperUtils.isSafeToExtract(entry, destDir)) {
+                while ((entry = zin.getNextEntry()) != null) {
+                    if (!ZipperUtils.isSafeToExtract(entry, destDir))
+                        continue;
+
                     File newFile = new File(outdir, entry.getName());
 
                     if (entry.isDirectory()) {
-                        if (!newFile.mkdirs())
+                        if (!newFile.isDirectory() && !newFile.exists() && !newFile.mkdirs())
                             throw new Exception("Failed to create directory: " + newFile.getAbsolutePath());
                         continue;
                     }
@@ -291,55 +289,50 @@ public class Zipper {
                     if (newFile.getParentFile() == null)
                         throw new Exception("Failed to get parent directory");
 
-                    if (!newFile.getParentFile().mkdirs())
+                    if (!newFile.getParentFile().isDirectory() && !newFile.getParentFile().mkdirs())
                         throw new Exception("Failed to create parent directory: " + newFile.getParent());
 
-                    FileOutputStream fos = new FileOutputStream(newFile);
-                    int len;
-                    long fileExtracted = 0;
+                    try (FileOutputStream fos = new FileOutputStream(newFile)) {
+                        int len;
+                        long fileExtracted = 0;
 
-                    long lastProgress = -1;
-                    while ((len = zin.read(buffer)) > 0) {
+                        long lastProgress = -1;
+                        while ((len = zin.read(buffer)) > 0) {
+                            if (isBreak) break;
+
+                            fos.write(buffer, 0, len);
+                            fileExtracted += len;
+                            extractedSize += len;
+                            if (totalSize > 0) {
+                                int progress = (int) ((extractedSize / (double) totalSize) * 100);
+                                progress = Math.min(progress, 100);
+
+                                if (progress > lastProgress) {
+                                    lastProgress = progress;
+                                    if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
+                                }
+                            } else {
+                                if (extractedSize > lastProgress + (1024 * 1024) || lastProgress < 1) {
+                                    lastProgress = extractedSize;
+                                    if (callback != null) callback.onProgress(totalSize, extractedSize, -1);
+                                }
+                            }
+                        }
+
                         if (isBreak) {
-                            zin.close();
-                            IOFileUtils.delete(destDir);
                             break;
-                        }
-
-                        fos.write(buffer, 0, len);
-                        fileExtracted += len;
-                        extractedSize += len;
-                        if (totalSize > 0) {
-                            int progress = Math.toIntExact(extractedSize * 100 / totalSize);
-
-                            if (progress > lastProgress) {
-                                lastProgress = progress;
-                                if (callback != null) callback.onProgress(totalSize, extractedSize, progress);
-                            }
                         } else {
-                            if (extractedSize > lastProgress + (1024 * 1024) || lastProgress < 1) {
-                                lastProgress = extractedSize;
-                                if (callback != null) callback.onProgress(totalSize, extractedSize, -1);
-                            }
+                            zin.closeEntry();
                         }
-                    }
-                    fos.close();
-
-                    if (isBreak) {
-                        IOFileUtils.delete(destDir);
-                        break;
-                    } else {
-                        zin.closeEntry();
                     }
                 }
             }
-            //zin also closes the inputstream2
-            zin.close();
 
             if (isBreak) {
-                callback.onCancelled();
+                IOFileUtils.delete(destDir);
+                if (callback != null) callback.onCancelled();
             } else {
-                callback.onCompleted();
+                if (callback != null) callback.onCompleted();
             }
         } catch (Exception e) {
             LogPrinter.print(TAG, "extract: ", e);
@@ -370,7 +363,7 @@ public class Zipper {
                 try (InputStream is = zip.getInputStream(entry)) {
                     while (is.read(buffer) != -1) {
                         if (isBreak) {
-                            callback.onCancelled();
+                            if (callback != null) callback.onCancelled();
                             throw new Exception("Cancelled");
                         }
                     }
@@ -394,9 +387,9 @@ public class Zipper {
                 compressCore(filePaths, zos, outputZip);
             }
             if (isBreak) {
-                callback.onCancelled();
+                if (callback != null) callback.onCancelled();
             } else {
-                callback.onCompleted();
+                if (callback != null) callback.onCompleted();
             }
         } catch (Exception e) {
             LogPrinter.print(TAG, "compress: ", e);
@@ -421,9 +414,9 @@ public class Zipper {
                 compressCore(filePaths, zos, outputZip);
             }
             if (isBreak) {
-                callback.onCancelled();
+                if (callback != null) callback.onCancelled();
             } else {
-                callback.onCompleted();
+                if (callback != null) callback.onCompleted();
             }
         } catch (Exception e) {
             LogPrinter.print(TAG, "compress: ", e);
@@ -481,7 +474,8 @@ public class Zipper {
                     zos.write(buffer, 0, len);
                     bytesWritten += len;
 
-                    final int progress = (int) ((bytesWritten * 100L) / totalBytes);
+                    int progress = (int) ((bytesWritten * 100L) / totalBytes);
+                    progress = Math.min(progress, 100);
 
                     if (progress > lastProgress) {
                         lastProgress = progress;
@@ -512,7 +506,7 @@ public class Zipper {
             int len;
             while ((len = fis.read(buffer)) > 0) {
                 if (isBreak) {
-                    callback.onCancelled();
+                    if (callback != null) callback.onCancelled();
                     throw new IOException("Cancelled");
                 }
                 crc.update(buffer, 0, len);
