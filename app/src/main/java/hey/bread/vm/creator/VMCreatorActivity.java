@@ -453,8 +453,10 @@ public class VMCreatorActivity extends AppCompatActivity {
 
     private final ActivityResultLauncher<String> cvbiPicker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
-                if (uri == null)
+                if (uri == null) {
+                    finish();
                     return;
+                }
 
                 executor.execute(() -> {
                     String filePath;
