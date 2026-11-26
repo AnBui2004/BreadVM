@@ -32,6 +32,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -346,20 +347,22 @@ public class IOFileUtils {
         return success;
     }
 
-    public static boolean deleteFolderHard(File file) {
-        try {
-            // exec(String) splits on whitespace, so paths containing spaces
-            // would be tokenized into separate arguments and rm -rf would
-            // delete unintended sibling paths. Pass the path as one argument.
-            Process process = Runtime.getRuntime().exec(
-                    new String[]{"rm", "-rf", file.getAbsolutePath()});
-            process.waitFor();
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
+    public static boolean deleteFolderHard(File target) {
+        if (target == null) {
+            return false;
         }
-
-        return false;
+        List<String> cmd = Arrays.asList("rm", "-rf", target.getAbsolutePath());
+        ProcessBuilder builder = new ProcessBuilder(cmd);
+        try {
+            Process process = builder.start();
+            int code = process.waitFor();
+            return code == 0;
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            return false;
+        } catch (IOException ioe) {
+            return false;
+        }
     }
 
     public static boolean delete(Context context, Uri uri) {
