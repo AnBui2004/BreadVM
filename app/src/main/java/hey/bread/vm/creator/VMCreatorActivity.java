@@ -1,5 +1,7 @@
 package hey.bread.vm.creator;
 
+import hey.bread.vm.utils.UIUtils;
+
 import static android.os.Build.VERSION.SDK_INT;
 
 import android.annotation.SuppressLint;
@@ -24,6 +26,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.app.AppChecker;
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.file.FilePickerDialog;
@@ -62,11 +65,9 @@ import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.manager.UniversalActions;
 import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.param.ParamManager;
-import hey.bread.vm.manager.database.IdManager;
-import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.SplashActivity;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.databinding.ActivityVmCreatorBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.VmFileManager;
@@ -99,9 +100,9 @@ public class VMCreatorActivity extends AppCompatActivity {
     private boolean created = false;
     boolean modify;
     private boolean isProcessingFile = false;
-    public static DataMainRoms current = new DataMainRoms();
+    public static DataItem current = new DataItem();
     private String thumbnailPath = "";
-    private String vmID = IdManager.generateVmId();
+    private String vmID = DatabaseCenter.generateId();
 
     private CreatorUtils utils;
 
@@ -173,7 +174,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 if (!thumbnailPath.isEmpty())
                     return;
 
-                binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
+                binding.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
             }
 
             @Override
@@ -196,7 +197,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             tempThumbnailFile = null;
                             thumbnailPath = "";
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                            binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
+                            binding.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
 
                             if (IOFileUtils.exists(VmFileManager.getThumbnail(vmID))) utils.markDelete(VmFileManager.getThumbnail(vmID));
                         })
@@ -295,7 +296,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             dialog.show(getSupportFragmentManager(), "advanced_configs_dialog");
         });
 
-        DataMainRoms waitingData = SDK_INT >= Build.VERSION_CODES.TIRAMISU ? getIntent().getSerializableExtra("data", DataMainRoms.class) : (DataMainRoms) getIntent().getSerializableExtra("data");
+        DataItem waitingData = SDK_INT >= Build.VERSION_CODES.TIRAMISU ? getIntent().getSerializableExtra("data", DataItem.class) : (DataItem) getIntent().getSerializableExtra("data");
         if (waitingData != null) {
             modify = true;
             binding.collapsingToolbarLayout.setTitle(getString(R.string.edit));
@@ -526,7 +527,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
     }
 
-    private void loadConfig(DataMainRoms vmConfig) {
+    private void loadConfig(DataItem vmConfig) {
         if (vmConfig != null) current = vmConfig;
         if (binding != null && current != null) {
             if (!current.id.isEmpty()) {
@@ -580,7 +581,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void setDefault() {
-        current = new DataMainRoms();
+        current = new DataItem();
 
         binding.title.setText(getString(R.string.new_vm));
 
@@ -628,7 +629,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         if (stopCheckId) return;
 
         while (vmID.isEmpty() || (!modify && VmFileManager.isInUse(vmID))) {
-            vmID = IdManager.generateVmId();
+            vmID = DatabaseCenter.generateId();
             Log.d(TAG, "Changed to ID:" + vmID);
         }
     }
@@ -684,7 +685,12 @@ public class VMCreatorActivity extends AppCompatActivity {
     private void createNewVM() {
         if (!DatabaseCenter.check(this, true)) return;
 
-        if (modify ? !DatabaseCenter.edit(current) : !DatabaseCenter.add(current)) {
+        if (!IOFileUtils.writeString(VmFileManager.getConfigFile(current.getId()), new Gson().toJson(current))) {
+            DialogUtils.oopsDialog(this, getString(R.string.unable_to_save_please_try_again_later));
+            return;
+        }
+
+        if (modify ? !DataCoordinationCenter.edit(MainConfigs.currentBranch, current) : !DataCoordinationCenter.add(MainConfigs.currentBranch, current)) {
             DialogUtils.oopsDialog(this, getString(R.string.unable_to_save_please_try_again_later));
             return;
         }
@@ -781,7 +787,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         .into(binding.ivIcon);
             } else {
                 binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
-                binding.ivIcon.setImageResource(VmTree.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
+                binding.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(Objects.requireNonNull(binding.title.getText()).toString()));
             }
         } else {
             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
@@ -993,7 +999,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 }
 
                 try {
-                    DataMainRoms newConfigs = new Gson().fromJson(IOFileUtils.read(VmFileManager.getConfigFile(vmID)), DataMainRoms.class);
+                    DataItem newConfigs = new Gson().fromJson(IOFileUtils.read(VmFileManager.getConfigFile(vmID)), DataItem.class);
 
                     if (newConfigs == null) {
                         DialogUtils.oopsDialog(this, getResources().getString(R.string.error_CR_CVBI4));

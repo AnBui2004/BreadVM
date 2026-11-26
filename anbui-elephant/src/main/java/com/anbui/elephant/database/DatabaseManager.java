@@ -1,4 +1,6 @@
-package hey.bread.vm.manager.database;
+package com.anbui.elephant.database;
+
+import static androidx.recyclerview.widget.RecyclerView.NO_POSITION;
 
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
@@ -7,11 +9,9 @@ import com.google.gson.reflect.TypeToken;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 
 public class DatabaseManager {
-    public static final int NO_POSITION = -1;
-
     public static boolean initializeFile(String path) {
         return IOFileUtils.writeString(path, "[]");
     }
@@ -30,14 +30,15 @@ public class DatabaseManager {
         }
     }
 
-    public static boolean add(String path, DataMainRoms item) {
+    public static boolean add(String path, DataItem item) {
         return add(path, item, false);
     }
 
-    public static boolean add(String path, DataMainRoms item, boolean isInitializeIfNeeded) {
+    public static boolean add(String path, DataItem item, boolean isInitializeIfNeeded) {
         if (item == null) return false;
+        if (!IdManager.isValid(item.getId())) return false;
 
-        ArrayList<DataMainRoms> list = isInitializeIfNeeded ? read(path, true) : read(path);
+        ArrayList<DataItem> list = isInitializeIfNeeded ? read(path, true) : read(path);
         if (list == null) return false;
 
         list.add(0, item);
@@ -49,23 +50,26 @@ public class DatabaseManager {
     }
 
     public static boolean add(String path, String raw, boolean isInitializeIfNeeded) {
-        return add(path, new Gson().fromJson(raw, DataMainRoms.class), isInitializeIfNeeded);
+        return add(path, new Gson().fromJson(raw, DataItem.class), isInitializeIfNeeded);
     }
 
-    public static boolean set(String path, DataMainRoms item) {
+    public static boolean set(String path, DataItem item) {
         return set(path, item, false, false);
     }
 
-    public static boolean set(String path, DataMainRoms item, boolean isAutoAdd) {
+    public static boolean set(String path, DataItem item, boolean isAutoAdd) {
         return set(path, item, isAutoAdd, false);
     }
 
-    public static boolean set(String path, DataMainRoms item, boolean isAutoAdd, boolean isInitializeIfNeeded) {
-        ArrayList<DataMainRoms> list = isInitializeIfNeeded ? read(path, true) : read(path);
+    public static boolean set(String path, DataItem item, boolean isAutoAdd, boolean isInitializeIfNeeded) {
+        if (item == null) return false;
+        if (!IdManager.isValid(item.getId())) return false;
+
+        ArrayList<DataItem> list = isInitializeIfNeeded ? read(path, true) : read(path);
 
         if (list == null) return false;
 
-        int position = getPosition(list, item.id);
+        int position = getPosition(list, item.getId());
         if (position == NO_POSITION) {
             if (isAutoAdd) {
                 list.add(0, item);
@@ -77,15 +81,15 @@ public class DatabaseManager {
         return write(path, list);
     }
 
-    public static void set(ArrayList<DataMainRoms> list, DataMainRoms item) {
-        int position = getPosition(list, item.id);
+    public static void set(ArrayList<DataItem> list, DataItem item) {
+        int position = getPosition(list, item.getId());
         if (position == NO_POSITION) return;
 
         list.set(position, item);
     }
 
     public static boolean delete(String path, String id) {
-        ArrayList<DataMainRoms> list = read(path);
+        ArrayList<DataItem> list = read(path);
 
         if (list == null || list.isEmpty()) return false;
 
@@ -97,7 +101,7 @@ public class DatabaseManager {
     }
 
     public static boolean delete(String path, int position) {
-        ArrayList<DataMainRoms> list = read(path);
+        ArrayList<DataItem> list = read(path);
 
         if (list == null || list.isEmpty() || position < 0 || position > list.size() - 1) return false;
 
@@ -105,7 +109,7 @@ public class DatabaseManager {
         return write(path, list);
     }
 
-    public static void delete(ArrayList<DataMainRoms> list, String id) {
+    public static void delete(ArrayList<DataItem> list, String id) {
         int position = getPosition(list, id);
         if (position == NO_POSITION) return;
 
@@ -116,7 +120,7 @@ public class DatabaseManager {
         return getPosition(read(path), id) != NO_POSITION;
     }
 
-    public static boolean isExist(ArrayList<DataMainRoms> list, String id) {
+    public static boolean isExist(ArrayList<DataItem> list, String id) {
         return getPosition(list, id) != NO_POSITION;
     }
 
@@ -124,20 +128,20 @@ public class DatabaseManager {
         return getPosition(read(path), id);
     }
 
-    public static int getPosition(ArrayList<DataMainRoms> list, String id) {
+    public static int getPosition(ArrayList<DataItem> list, String id) {
 
         if (list == null || list.isEmpty()) return NO_POSITION;
 
         for (int i = 0; i < list.size(); i++) {
-            DataMainRoms item = list.get(i);
-            if (item != null && item.id != null && Objects.requireNonNull(item.id).equals(id))
+            DataItem item = list.get(i);
+            if (item != null && item.getId() != null && Objects.requireNonNull(item.getId()).equals(id))
                 return i;
         }
 
         return NO_POSITION;
     }
 
-    public static ArrayList<DataMainRoms> read(String path, boolean isInitializeIfNeeded) {
+    public static ArrayList<DataItem> read(String path, boolean isInitializeIfNeeded) {
         String raw;
 
         if (isInitializeIfNeeded) {
@@ -156,37 +160,37 @@ public class DatabaseManager {
         return read(path);
     }
 
-    public static ArrayList<DataMainRoms> read(String path) {
+    public static ArrayList<DataItem> read(String path) {
         return readRaw(IOFileUtils.read(path));
     }
 
-    public static ArrayList<DataMainRoms> readRaw(String raw) {
+    public static ArrayList<DataItem> readRaw(String raw) {
         if (raw == null) return null;
 
         try {
-            return new Gson().fromJson(raw, new TypeToken<ArrayList<DataMainRoms>>() {
+            return new Gson().fromJson(raw, new TypeToken<ArrayList<DataItem>>() {
             }.getType());
         } catch (Exception e) {
             return null;
         }
     }
 
-    public static DataMainRoms readItem(String path) {
+    public static DataItem readItem(String path) {
         return readItemRaw(IOFileUtils.read(path));
     }
 
-    public static DataMainRoms readItemRaw(String raw) {
+    public static DataItem readItemRaw(String raw) {
         if (raw == null) return null;
 
         try {
-            return new Gson().fromJson(raw, new TypeToken<DataMainRoms>() {
+            return new Gson().fromJson(raw, new TypeToken<DataItem>() {
             }.getType());
         } catch (Exception e) {
             return null;
         }
     }
 
-    public static boolean write(String path, ArrayList<DataMainRoms> list) {
+    public static boolean write(String path, ArrayList<DataItem> list) {
         return IOFileUtils.writeString(path, new Gson().toJson(list));
     }
 }

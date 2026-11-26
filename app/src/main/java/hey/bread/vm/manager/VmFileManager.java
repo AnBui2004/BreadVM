@@ -1,13 +1,11 @@
 package hey.bread.vm.manager;
 
 import android.content.Context;
-import android.util.Log;
 
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -104,7 +102,7 @@ public class VmFileManager {
     }
 
     public static boolean isInUse(String vmId) {
-        return isInUse(vmId, DatabaseCenter.getRaw());
+        return isInUse(vmId, DataCoordinationCenter.getRaw());
     }
 
     public static boolean isInUse(String vmId, String listRaw) {

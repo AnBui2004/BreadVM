@@ -1,4 +1,4 @@
-package hey.bread.vm.manager.database;
+package com.anbui.elephant.database;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -27,9 +27,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import hey.bread.vm.R;
-import hey.bread.vm.databinding.ListFileBinding;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.R;
+import com.anbui.elephant.database.bread.DataItem;
 
 public class TreeBrowserDialog extends DialogFragment {
     ElephantDialogFilePickerBinding binding;
@@ -89,12 +88,12 @@ public class TreeBrowserDialog extends DialogFragment {
             }
         });
 
-        adapter.load((homeBranch != null && !homeBranch.trim().isEmpty() ? VmTree.MAIN_BRANCH : homeBranch));
+        adapter.load((homeBranch != null && !homeBranch.trim().isEmpty() ? DatabaseTree.MAIN_BRANCH : homeBranch));
 
         binding.btnHome.setVisibility(View.VISIBLE);
         binding.btnHome.setOnClickListener(v -> {
             history.clear();
-            adapter.load(VmTree.MAIN_BRANCH);
+            adapter.load(DatabaseTree.MAIN_BRANCH);
         });
         binding.btnUp.setOnClickListener(v -> upLevel());
 
@@ -141,11 +140,11 @@ public class TreeBrowserDialog extends DialogFragment {
     }
 
     public void setBlockBranch(String branchId) {
-        blockBranch = branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId;
+        blockBranch = branchId == null || branchId.isEmpty() ? DatabaseTree.MAIN_BRANCH : branchId;
     }
 
     public void setBlockSecondaryBranch(String branchId) {
-        blockSecondaryBranch = branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId;
+        blockSecondaryBranch = branchId == null || branchId.isEmpty() ? DatabaseTree.MAIN_BRANCH : branchId;
     }
 
     public void setChooseButtonText(String text) {
@@ -154,12 +153,12 @@ public class TreeBrowserDialog extends DialogFragment {
 
     boolean isLoading;
 
-    private List<DataMainRoms> loadFileList(String branchId, String name) {
+    private List<DataItem> loadFileList(String branchId, String name) {
         currentBranch = branchId;
 
         new Handler(Looper.getMainLooper()).post(() -> binding.btnUp.setVisibility(history.size() > 1 ? View.VISIBLE : View.GONE));
 
-        String branchName = name == null ? (getString(branchId == null || branchId.isEmpty() || branchId.equals(VmTree.MAIN_BRANCH) ? R.string.home : R.string.unknow)) : name;
+        String branchName = name == null ? (getString(branchId == null || branchId.isEmpty() || branchId.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknown)) : name;
         if (!isBacking) {
             HistoryItem historyItem = new HistoryItem();
             historyItem.path = branchId;
@@ -178,30 +177,30 @@ public class TreeBrowserDialog extends DialogFragment {
 
         new Handler(Looper.getMainLooper()).post(() -> {
             binding.tvTitle.setText(branchName);
-            binding.btnPick.setEnabled(!blockBranch.equals(branchId == null || branchId.isEmpty() ? VmTree.MAIN_BRANCH : branchId));
+            binding.btnPick.setEnabled(!blockBranch.equals(branchId == null || branchId.isEmpty() ? DatabaseTree.MAIN_BRANCH : branchId));
         });
 
-        List<DataMainRoms> list = DatabaseManager.read(VmTree.getBranchPath(branchId));
+        List<DataItem> list = DatabaseManager.read(DatabaseTree.getBranchPath(branchId));
 
         if (list == null || list.isEmpty()) return new ArrayList<>();
 
         if (pickType == TYPE_BRANCH) {
             for (int i = 0; i < list.size(); i++) {
-                if (!list.get(i).isFolder || list.get(i).id.equals(blockSecondaryBranch)) {
-                    list.get(i).isEnabled = false;
+                if (!list.get(i).isFolder() || list.get(i).getId().equals(blockSecondaryBranch)) {
+                    list.get(i).setEnabled(false);
                 }
             }
         }
 
         Collections.sort(list, (o1, o2) -> {
-            if (o1.isFolder && !o2.isFolder) return -1;
-            if (!o1.isFolder && o2.isFolder) return 1;
+            if (o1.isFolder() && !o2.isFolder()) return -1;
+            if (!o1.isFolder() && o2.isFolder()) return 1;
 
-            if (o1.name == null || o2.name == null) {
+            if (o1.getName() == null || o2.getName() == null) {
                 return 0;
             }
 
-            return o1.name.compareToIgnoreCase(o2.name);
+            return o1.getName().compareToIgnoreCase(o2.getName());
         });
 
         return list;
@@ -218,11 +217,11 @@ public class TreeBrowserDialog extends DialogFragment {
     private class RecyclerviewAdapter extends RecyclerView.Adapter<RecyclerviewAdapter.ViewHolder> {
 
         Activity activity;
-        List<DataMainRoms> data;
+        List<DataItem> data;
         AlertDialog dialog;
         TreeBrowserDialogCallback callback;
 
-        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, List<DataMainRoms> arr, TreeBrowserDialogCallback callback) {
+        public RecyclerviewAdapter(Activity activity, AlertDialog alertDialog, List<DataItem> arr, TreeBrowserDialogCallback callback) {
             this.activity = activity;
             data = arr;
             dialog = alertDialog;
@@ -233,7 +232,7 @@ public class TreeBrowserDialog extends DialogFragment {
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = activity.getLayoutInflater();
-            ListFileBinding binding1 = ListFileBinding.inflate(inflater, parent, false);
+            ElephantDialogFilePickerBinding binding1 = ElephantDialogFilePickerBinding.inflate(inflater, parent, false);
             return new ViewHolder(binding1.getRoot());
         }
 
@@ -242,25 +241,25 @@ public class TreeBrowserDialog extends DialogFragment {
             View view = holder.itemView;
             TextView text = view.findViewById(R.id.text);
             ImageView icon = view.findViewById(R.id.icon);
-            text.setText(data.get(position).name);
-            icon.setImageResource(data.get(position).isFolder ? R.drawable.folder_24px : R.drawable.stack_24px);
+            text.setText(data.get(position).getName());
+            icon.setImageResource(data.get(position).isFolder() ? R.drawable.elephant_folder_24px : R.drawable.elephant_stack_24px);
 
             if (fixTextColor) text.setTextColor(textColor);
 
             LinearLayout main = view.findViewById(R.id.main);
 
-            if (data.get(position).isEnabled) {
+            if (data.get(position).isEnabled()) {
                 main.setEnabled(true);
                 main.setAlpha(1f);
                 main.setOnClickListener(v -> {
-                    if (data.get(position).isFolder) {
+                    if (data.get(position).isFolder()) {
                         load(data.get(position));
                     } else {
                         if (activity.isFinishing() || activity.isDestroyed()) return;
                         if (pickType == BROWSE_MODE) {
 
                         } else {
-                            if (callback != null) callback.onPicked(data.get(position).id);
+                            if (callback != null) callback.onPicked(data.get(position).getId());
                             dialog.dismiss();
                         }
                     }
@@ -284,13 +283,13 @@ public class TreeBrowserDialog extends DialogFragment {
         }
 
         public void load(String folderId) {
-            DataMainRoms config = new DataMainRoms();
-            config.name = null;
-            config.id = folderId;
+            DataItem config = new DataItem();
+            config.setName(null);
+            config.setId(folderId);
             load(config);
         }
 
-        public void load(DataMainRoms config) {
+        public void load(DataItem config) {
             isLoading = true;
 
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -298,7 +297,7 @@ public class TreeBrowserDialog extends DialogFragment {
             }, 200);
 
             new Thread(() -> {
-                List<DataMainRoms> data1 = loadFileList(config.id, config.name);
+                List<DataItem> data1 = loadFileList(config.getId(), config.getName());
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (!isAdded()) return;
 
@@ -334,9 +333,9 @@ public class TreeBrowserDialog extends DialogFragment {
         if (history.size() > 1) {
             history.remove(history.size() - 1);
 
-            DataMainRoms config = new DataMainRoms();
-            config.name = history.get(history.size() - 1).name;
-            config.id = history.get(history.size() - 1).path;
+            DataItem config = new DataItem();
+            config.setName(history.get(history.size() - 1).name);
+            config.setId(history.get(history.size() - 1).path);
             adapter.load(config);
             return true;
         } else {

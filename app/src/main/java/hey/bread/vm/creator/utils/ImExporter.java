@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
+import com.anbui.elephant.database.IdManager;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.TextUtils;
 import com.anbui.elephant.zipper.Zipper;
@@ -21,7 +22,6 @@ import hey.bread.sevenzip.SevenZip;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogImportBinding;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.utils.FileUtils;
 
 public class ImExporter extends DialogFragment {
@@ -115,7 +115,7 @@ public class ImExporter extends DialogFragment {
     public void processImport() {
         if (!isAdded()) return;
 
-        if (!VmListManager.isValidId(vmId)) {
+        if (!IdManager.isValid(vmId)) {
             if (callback != null) callback.onError(new Exception("Invalid id"));
             return;
         }
@@ -300,7 +300,7 @@ public class ImExporter extends DialogFragment {
     public void processExport() {
         if (!isAdded()) return;
 
-        if (!VmListManager.isValidId(vmId)) {
+        if (!IdManager.isValid(vmId)) {
             if (callback != null) callback.onError(new Exception("Invalid id"));
             return;
         }
@@ -480,7 +480,7 @@ public class ImExporter extends DialogFragment {
     public void check(ImporterCallback thisCallback) {
         if (!isAdded()) return;
 
-        if (!VmListManager.isValidId(vmId)) {
+        if (!IdManager.isValid(vmId)) {
             if (thisCallback != null) thisCallback.onError(new Exception("Invalid id"));
             return;
         }

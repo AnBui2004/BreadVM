@@ -224,6 +224,15 @@ public class IOFileUtils {
         return true;
     }
 
+    public static boolean copy(String source, String destination) {
+        try {
+            copy(new File(source), new File(destination));
+            return true;
+        } catch (IOException ignored) {
+            return false;
+        }
+    }
+
     public static void copy(File src, File dst) throws IOException {
         if (!src.exists()) return;
         if (src.isDirectory()) {

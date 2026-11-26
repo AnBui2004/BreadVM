@@ -1,5 +1,7 @@
 package hey.bread.vm.main.vms;
 
+import com.anbui.elephant.database.bread.DataItem;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
@@ -13,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
-import hey.bread.vm.manager.database.VmTree;
+import com.anbui.elephant.database.DatabaseTree;
 
 public class VmsDropCallback extends ItemTouchHelper.Callback {
 
@@ -62,7 +64,7 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     @Override
     public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
         targetViewHolder = target;
-        DataMainRoms item = adapter.getItem(target.getAbsoluteAdapterPosition());
+        DataItem item = adapter.getItem(target.getAbsoluteAdapterPosition());
         viewHolder.itemView.animate().scaleX(item.isFolder ? 0.9f : 1).scaleY(item.isFolder ? 0.9f : 1).setDuration(200).start();
         return true;
     }
@@ -79,12 +81,12 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
         viewHolder.itemView.animate().scaleX(1).scaleY(1).setDuration(200).start();
 
         int fromPosition = viewHolder.getAbsoluteAdapterPosition();
-        DataMainRoms itemFrom = adapter.getItem(fromPosition);
+        DataItem itemFrom = adapter.getItem(fromPosition);
 
         if (isOverflowTopEdge) {
-            if (!MainConfigs.currentBranch.equals(VmTree.MAIN_BRANCH) && MainConfigs.historyBranchLevel.size() > 1) {
+            if (!MainConfigs.currentBranch.equals(DatabaseTree.MAIN_BRANCH) && MainConfigs.historyBranchLevel.size() > 1) {
                 viewHolder.itemView.animate().alpha(0).translationY(recyclerView.getHeight() * -1).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                    if (!VmTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)) {
+                    if (!DatabaseTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)) {
                         viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                     }
                     requestRefreshVmList(itemFrom.id);
@@ -96,7 +98,7 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
             int toPosition = targetViewHolder.getAbsoluteAdapterPosition();
 
             if (fromPosition != RecyclerView.NO_POSITION && toPosition != RecyclerView.NO_POSITION) {
-                DataMainRoms itemTo = adapter.getItem(toPosition);
+                DataItem itemTo = adapter.getItem(toPosition);
                 if (itemTo.isFolder) {
                     float currentCenterX = viewHolder.itemView.getX() + (viewHolder.itemView.getWidth() / 2f);
                     float currentCenterY = viewHolder.itemView.getY() + (viewHolder.itemView.getHeight() / 2f);
@@ -108,7 +110,7 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
                     float dy = targetCenterY - currentCenterY;
 
                     viewHolder.itemView.animate().alpha(0).translationX(dx).translationY(dy).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                        if (!VmTree.move(MainConfigs.currentBranch, itemFrom, itemTo.id)) {
+                        if (!DatabaseTree.move(MainConfigs.currentBranch, itemFrom, itemTo.id)) {
                             viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                         }
 

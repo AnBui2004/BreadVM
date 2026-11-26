@@ -33,6 +33,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.os.LocaleListCompat;
 import androidx.preference.PreferenceManager;
 
+import com.anbui.elephant.ElephantConfigs;
 import com.anbui.elephant.utils.PackageUtils;
 import com.google.android.material.color.DynamicColors;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -191,6 +192,9 @@ public class BreadVmApplication extends Application {
 
         Config.cacheDir = _context.getCacheDir().getAbsolutePath();
         Config.storagedir = Environment.getExternalStorageDirectory().toString();
+
+        ElephantConfigs.setDatabaseFolder(AppConfig.maindirpath);
+        ElephantConfigs.setDatabaseFile(AppConfig.romsdatajson);
     }
 
     // X11

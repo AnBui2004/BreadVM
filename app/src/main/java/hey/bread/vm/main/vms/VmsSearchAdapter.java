@@ -1,5 +1,8 @@
 package hey.bread.vm.main.vms;
 
+import com.anbui.elephant.database.IdManager;
+import com.anbui.elephant.database.bread.DataItem;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 
@@ -24,8 +27,6 @@ import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.VmListManager;
-import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.utils.UIUtils;
 
 import java.io.File;
@@ -35,11 +36,11 @@ import java.util.List;
 public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final Activity activity;
     private final LayoutInflater inflater;
-    private List<DataMainRoms> fullList;
-    private final List<DataMainRoms> displayList;
+    private List<DataItem> fullList;
+    private final List<DataItem> displayList;
     private final boolean isBrighterItemBackground;
 
-    public VmsSearchAdapter(Activity activity, List<DataMainRoms> data, boolean isBrighterItemBackground) {
+    public VmsSearchAdapter(Activity activity, List<DataItem> data, boolean isBrighterItemBackground) {
         this.activity = activity;
         inflater = LayoutInflater.from(activity);
         fullList = data;
@@ -63,11 +64,11 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         // Get current position of item in recyclerview to bind data and assign values from list
         final MyHolder myHolder = (MyHolder) holder;
-        final DataMainRoms current = displayList.get(position);
+        final DataItem current = displayList.get(position);
 
         UIUtils.setBackgroundItemInList(myHolder.linearItem, position, displayList.size(), isBrighterItemBackground);
 
-        if (current == null || !VmListManager.isValidId(current.id)) {
+        if (current == null || !IdManager.isValid(current.id)) {
             myHolder.ivIcon.setImageResource(R.drawable.default_vm_thumbnail);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textSize.setText(activity.getString(R.string.unknow));
@@ -119,7 +120,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         } else if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            myHolder.ivIcon.setImageResource(VmTree.getDefaultThumbnail(current.name));
+            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.name));
         }
 
         myHolder.textAvail.setVisibility(View.GONE);
@@ -165,7 +166,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         }
     }
 
-    public void submitList(List<DataMainRoms> newData) {
+    public void submitList(List<DataItem> newData) {
         // fullList usually aliases the caller's list (it is assigned in the
         // constructor), so clear() would wipe the data this copy is meant to
         // keep. Replace the reference instead of mutating the source list.

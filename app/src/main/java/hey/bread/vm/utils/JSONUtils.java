@@ -8,7 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,7 +57,7 @@ public class JSONUtils {
 
     public static boolean isValidVmList(String content) {
         try {
-            ArrayList<DataMainRoms> vmList = new Gson().fromJson(content, new TypeToken<ArrayList<HashMap<String, Object>>>() {
+            ArrayList<DataItem> vmList = new Gson().fromJson(content, new TypeToken<ArrayList<HashMap<String, Object>>>() {
             }.getType());
             return isValidArray(content);
         } catch (Exception e) {

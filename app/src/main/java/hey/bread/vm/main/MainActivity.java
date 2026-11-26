@@ -34,10 +34,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.database.DatabaseTree;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
-import com.anbui.elephant.picker.PickerDialog;
-import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -62,7 +61,7 @@ import hey.bread.vm.logger.LoggerDialog;
 import hey.bread.vm.main.core.Event;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.SharedViewModel;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.main.vms.VmsSearchAdapter;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.settings.Minitools;
@@ -84,7 +83,6 @@ import hey.bread.vm.main.monitor.SystemMonitorFragment;
 import hey.bread.vm.main.romstore.RomStoreFragment;
 import hey.bread.vm.main.vms.VmsFragment;
 import hey.bread.vm.settings.Settings2Activity;
-import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.settings.UpdaterActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -97,7 +95,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
@@ -127,7 +124,7 @@ public class MainActivity extends AppCompatActivity {
     private VmsSearchAdapter adapterVms;
     private RomStoreHomeAdpater adapterRomStore;
     private SoftwareStoreHomeAdapter adapterSoftwareStore;
-    private final List<DataMainRoms> listVmsSearchData = new ArrayList<>();
+    private final List<DataItem> listVmsSearchData = new ArrayList<>();
     private final List<DataRoms> listSearchData = new ArrayList<>();
     private LinearLayoutManager layoutManager;
 
@@ -593,15 +590,7 @@ public class MainActivity extends AppCompatActivity {
             //Check to see which item was being clicked and perform appropriate action
             int id = menuItem.getItemId();
             if (id == R.id.navigation_item_sort) {
-                PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
-                pickerDialogListBuilder.add(getString(R.string.defaulttext));
-                pickerDialogListBuilder.add(getString(R.string.name));
-                pickerDialogListBuilder.add(getString(R.string.latest));
-
-                PickerDialog.show(this, pickerDialogListBuilder.getData(), SettingsData.sort(this), ((position, name, value) -> {
-                    SettingsData.sort(this, position);
-                    sharedViewModel.requestRefreshVmList.setValue(new Event<>(true));
-                }), getString(R.string.sort_by));
+                DatabaseTree.changeSortSetting(this, () -> sharedViewModel.requestRefreshVmList.setValue(new Event<>(true)));
             } else if (id == R.id.navigation_item_info) {
                 startActivity(new Intent(this, AboutActivity.class));
             } else if (id == R.id.navigation_item_help) {
@@ -754,7 +743,7 @@ public class MainActivity extends AppCompatActivity {
             String finalKeyword2 = finalKeyword;
 
             // Extract data from JSON and store into ArrayList as class objects
-            List<DataMainRoms> filteredVmsData = new ArrayList<>();
+            List<DataItem> filteredVmsData = new ArrayList<>();
             List<DataRoms> filteredData = new ArrayList<>();
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -786,7 +775,7 @@ public class MainActivity extends AppCompatActivity {
 
             } else {
                 if (currentSearchMode == SEARCH_VM) {
-                    for (DataMainRoms rom : SharedData.dataVms) {
+                    for (DataItem rom : SharedData.dataVms) {
                         if (
                                 (
                                         rom.name.toLowerCase().contains(finalKeyword) ||

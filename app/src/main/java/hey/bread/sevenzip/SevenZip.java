@@ -2,6 +2,7 @@ package hey.bread.sevenzip;
 
 import android.content.Context;
 
+import com.anbui.elephant.database.IdManager;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import java.util.Arrays;
@@ -10,7 +11,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import hey.bread.terminal.Terminal2;
-import hey.bread.vm.manager.database.IdManager;
 
 public class SevenZip extends Terminal2 {
     public interface SevenZipCallback {

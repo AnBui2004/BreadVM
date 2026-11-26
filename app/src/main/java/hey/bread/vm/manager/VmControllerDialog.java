@@ -33,7 +33,7 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogChangeRemovableDevicesBinding;
 import hey.bread.vm.main.core.DisplaySystem;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
@@ -59,7 +59,7 @@ public class VmControllerDialog extends DialogFragment {
 
     private DialogChangeRemovableDevicesBinding binding;
     private String infoBlock = "";
-    public DataMainRoms vmConfig;
+    public DataItem vmConfig;
     public AudioStreamer audioStreamer;
     public VncCanvas vncCanvas;
     public View screenshotFrame;
@@ -116,7 +116,7 @@ public class VmControllerDialog extends DialogFragment {
 
 //                    binding.lnEdit.setOnClickListener(v -> {
 //                        if (isAdded()) {
-//                            DataMainRoms vmConfig = VMManager.getVMConfig(position);
+//                            DataItem vmConfig = VMManager.getVMConfig(position);
 //                            startActivity(new Intent(requireActivity(), VMCreatorActivity.class).putExtra("POS", position).putExtra("MODIFY", true).putExtra("VMID", vmConfig.id));
 //                        }
 //                        dismiss();

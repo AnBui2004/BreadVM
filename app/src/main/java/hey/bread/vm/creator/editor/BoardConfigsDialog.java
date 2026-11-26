@@ -20,7 +20,7 @@ import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorBoardDialogBinding;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.util.ArrayList;
@@ -31,14 +31,14 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
     final String TAG = "BoardConfigsDialog";
 
     String vmId;
-    DataMainRoms configs;
+    DataItem configs;
 
     boolean isSave = true;
 
     long availableMemory = Integer.MAX_VALUE;
     long warningMemory = Integer.MAX_VALUE;
 
-    public void setConfigs(DataMainRoms configs) {
+    public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
             vmId = configs.id;
@@ -86,7 +86,7 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
     }
 
     public interface BoardConfigsDialogCallback {
-        void onDismiss(DataMainRoms configs);
+        void onDismiss(DataItem configs);
     }
 
     public void onDismiss(@NonNull DialogInterface dialogInterface) {

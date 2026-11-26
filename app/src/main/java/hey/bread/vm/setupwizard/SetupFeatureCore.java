@@ -12,7 +12,7 @@ import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.termux.app.TermuxService;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.database.IdManager;
+import com.anbui.elephant.database.IdManager;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;

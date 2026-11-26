@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
@@ -14,15 +15,14 @@ import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
+
 import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.IdManager;
-import hey.bread.vm.utils.DialogUtils;
-import hey.bread.vm.utils.FileUtils;
+import com.anbui.elephant.database.IdManager;
+
 import hey.bread.terminal.Terminal2;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.TextUtils;
@@ -77,7 +77,7 @@ public class PendingCommand {
                 } else if (command.startsWith("qemu-system")) {
                     Log.i(TAG, "Run VM...");
 
-                    Config.vmID = "quick_run_" + IdManager.generateVmId();
+                    Config.vmID = "quick_run_" + DatabaseCenter.generateId();
                     new Thread(() -> {
                         VmFileManager.removeTemp(activity, Config.vmID);
 
@@ -116,16 +116,16 @@ public class PendingCommand {
 
         if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;
 
-        String vmIdReady = vmId.isEmpty() ? IdManager.generateVmId() : vmId;
-        DataMainRoms data = new Gson().fromJson(vmConfig, new TypeToken<DataMainRoms>() {
+        String vmIdReady = vmId.isEmpty() ? DatabaseCenter.generateId() : vmId;
+        DataItem data = new Gson().fromJson(vmConfig, new TypeToken<DataItem>() {
         }.getType());
         data.id = vmIdReady;
-        if (!forceCreate && DatabaseCenter.isItemExist(vmIdReady)) {
-            if (!DatabaseCenter.edit(data)) return false;
+        if (!forceCreate && DataCoordinationCenter.isItemExist(vmIdReady)) {
+            if (!DataCoordinationCenter.edit(MainConfigs.currentBranch, data)) return false;
         } else {
-            if (!IOFileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = IdManager.generateVmId();
-            if (!VmListManager.isValidId(vmIdReady)) return false;
-            if (!DatabaseCenter.add(data)) return false;
+            if (!IOFileUtils.isEmpty(VmFileManager.quickGetPath(vmIdReady ))) vmIdReady  = DatabaseCenter.generateId();
+            if (!IdManager.isValid(vmIdReady)) return false;
+            if (!DataCoordinationCenter.add(MainConfigs.currentBranch, data)) return false;
 
             PendingCommand.forceCreate = true;
         }

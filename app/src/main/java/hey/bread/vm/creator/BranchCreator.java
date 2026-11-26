@@ -29,17 +29,17 @@ import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogNewBranchBinding;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.RomOptionsDialog;
-import hey.bread.vm.main.vms.DataMainRoms;
-import hey.bread.vm.manager.database.IdManager;
-import hey.bread.vm.manager.database.VmTree;
+import com.anbui.elephant.database.bread.DataItem;
+import com.anbui.elephant.database.IdManager;
+import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.utils.DialogUtils;
 
 public class BranchCreator extends DialogFragment {
     DialogNewBranchBinding binding;
     boolean isEdit;
-    DataMainRoms config;
+    DataItem config;
 
-    public BranchCreator(DataMainRoms config) {
+    public BranchCreator(DataItem config) {
         this.config = config;
         if (config != null) isEdit = true;
     }
@@ -62,25 +62,25 @@ public class BranchCreator extends DialogFragment {
         binding.btnCreate.setOnClickListener(v -> {
             save();
             if (isEdit) {
-                if (!VmTree.editBranch(MainConfigs.currentBranch, config)) {
+                if (!DatabaseTree.editBranch(MainConfigs.currentBranch, config)) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
                     return;
                 }
             } else {
-                if (!VmTree.createBranch(MainConfigs.currentBranch, config)) {
+                if (!DatabaseTree.createBranch(MainConfigs.currentBranch, config)) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
                     return;
                 }
             }
 
             if (isPickedNewThumbnail)
-                if (!config.thumbnail.isEmpty() && !VmTree.saveThumbnail(config.id)) {
+                if (!config.thumbnail.isEmpty() && !DatabaseTree.saveThumbnail(config.id)) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
                     isEdit = true;
                     return;
                 } else if (config.thumbnail.isEmpty()) {
-                    IOFileUtils.delete(VmTree.getTempThumbnailPath(config.id));
-                    IOFileUtils.delete(VmTree.getThumbnailPath(config.id));
+                    IOFileUtils.delete(DatabaseTree.getTempThumbnailPath(config.id));
+                    IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
                 }
 
             RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
@@ -138,11 +138,8 @@ public class BranchCreator extends DialogFragment {
         });
 
         if (!isEdit) {
-            config = new DataMainRoms();
-
-            do config.id = IdManager.generateVmId() + IdManager.generateVmId();
-            while (IOFileUtils.exists(VmTree.getBranchPath(config.id)));
-
+            config = new DataItem();
+            config.setId(DatabaseTree.getNewBranchId());
             binding.btnCreate.setEnabled(true);
         }
 
@@ -171,7 +168,7 @@ public class BranchCreator extends DialogFragment {
         progressDialog.show();
         new Thread(() -> {
             try {
-                String tempThumbnailFile = VmTree.getTempThumbnailPath(config.id);
+                String tempThumbnailFile = DatabaseTree.getTempThumbnailPath(config.id);
                 ImageUtils.convertToPngForThumbnail(requireActivity(), uri, tempThumbnailFile);
                 requireActivity().runOnUiThread(() -> {
                     updateThumbnailViewer(tempThumbnailFile);
@@ -205,7 +202,7 @@ public class BranchCreator extends DialogFragment {
                 binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             }
 
-            config.thumbnail = VmTree.getThumbnailPath(config.id);
+            config.thumbnail = DatabaseTree.getThumbnailPath(config.id);
         } else {
             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
         }
@@ -214,7 +211,7 @@ public class BranchCreator extends DialogFragment {
     void save() {
         config.name = binding.edNewName.getText().toString().trim();
         if (config.thumbnail.isEmpty())
-            IOFileUtils.delete(VmTree.getThumbnailPath(config.id));
+            IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
     }
 }
 

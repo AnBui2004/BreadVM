@@ -14,7 +14,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorInputDevicesDialogBinding;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.utils.DialogUtils;
 
@@ -24,11 +24,11 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     final String TAG = "InputDevicesConfigsDialog";
 
     String vmId;
-    DataMainRoms configs;
+    DataItem configs;
 
     boolean isSave = true;
 
-    public void setConfigs(DataMainRoms configs) {
+    public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
             vmId = configs.id;
@@ -71,7 +71,7 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     }
 
     public interface InputDevicesConfigsDialogCallback {
-        void onDismiss(DataMainRoms configs);
+        void onDismiss(DataItem configs);
     }
 
     public void onDismiss(@NonNull DialogInterface dialogInterface) {

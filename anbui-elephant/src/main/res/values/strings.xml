@@ -48,4 +48,12 @@
     <string name="this_name_contains_an_invalid_character">This name contains an invalid character.</string>
     <string name="create">Create</string>
     <string name="rename">Rename</string>
+
+    <string name="home">Home</string>
+    <string name="unknown">Unknown</string>
+
+    <string name="defaulttext">Default</string>
+    <string name="name">Name</string>
+    <string name="latest">Latest</string>
+    <string name="sort_by">Sort by</string>
 </resources>

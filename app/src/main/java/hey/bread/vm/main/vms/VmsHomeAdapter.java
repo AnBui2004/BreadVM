@@ -1,5 +1,11 @@
 package hey.bread.vm.main.vms;
 
+import hey.bread.vm.utils.UIUtils;
+
+import com.anbui.elephant.database.DataCoordinationCenter;
+import com.anbui.elephant.database.IdManager;
+import com.anbui.elephant.database.bread.DataItem;
+
 import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -29,10 +35,8 @@ import hey.bread.vm.main.core.RomOptionsDialog;
 import hey.bread.vm.main.core.SharedData;
 import hey.bread.vm.main.core.SharedViewModel;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.VmListManager;
-import hey.bread.vm.manager.database.VmTree;
-import hey.bread.vm.utils.DialogUtils;
+
+import com.anbui.elephant.database.DatabaseTree;
 
 import java.io.File;
 import java.util.List;
@@ -40,9 +44,9 @@ import java.util.List;
 public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
     private final Activity activity;
     private final LayoutInflater inflater;
-    private final List<DataMainRoms> data;
+    private final List<DataItem> data;
 
-    public DataMainRoms getItem(int position) {
+    public DataItem getItem(int position) {
         if (position < 0 || position >= data.size()) return null;
         return data.get(position);
     }
@@ -52,7 +56,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         this.itemTouchHelper = itemTouchHelper;
     }
 
-    public VmsHomeAdapter(Activity activity, List<DataMainRoms> data) {
+    public VmsHomeAdapter(Activity activity, List<DataItem> data) {
         this.activity = activity;
         inflater = LayoutInflater.from(activity);
         this.data = data;
@@ -81,9 +85,9 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         // Get current position of item in recyclerview to bind data and assign values from list
         final MyHolder myHolder = (MyHolder) holder;
-        final DataMainRoms current = data.get(position);
+        final DataItem current = data.get(position);
 
-        if (current == null || !VmListManager.isValidId(current.id)) {
+        if (current == null || !IdManager.isValid(current.id)) {
             myHolder.ivIcon.setImageResource(R.drawable.default_vm_thumbnail);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textArch.setText(activity.getString(R.string.unknow));
@@ -97,9 +101,9 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
                         // Prevent accidental deletion if id already exists.
                         if (current != null && current.id != null && !current.id.isEmpty())
-                            isDeleted = DatabaseCenter.delete(current.id);
+                            isDeleted = DataCoordinationCenter.delete(MainConfigs.currentBranch, current.id);
                         else
-                            isDeleted = DatabaseCenter.delete(position);
+                            isDeleted = DataCoordinationCenter.delete(MainConfigs.currentBranch, position);
 
                         if (isDeleted) {
                             SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
@@ -146,7 +150,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         } else if (current.isFolder) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            myHolder.ivIcon.setImageResource(VmTree.getDefaultThumbnail(current.name));
+            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.name));
         }
 
         myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.fiber_manual_record_24px);
@@ -197,8 +201,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     }
 
-    public void updateData(List<DataMainRoms> newData) {
-        List<DataMainRoms> sortedList = VmTree.sort(activity, newData);
+    public void updateData(List<DataItem> newData) {
+        List<DataItem> sortedList = DatabaseTree.sort(activity, newData);
 
         DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new VmsDiffUtil(this.data, sortedList));
         this.data.clear();

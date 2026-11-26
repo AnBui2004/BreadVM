@@ -2,7 +2,7 @@ package hey.bread.vm.manager.param;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.BreadVmApplication;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.VmFileManager;
 
 import java.util.regex.Pattern;
@@ -34,7 +34,7 @@ public class ParamManager {
                 Pattern.compile("(?<![\\w-])--?device\\s(ati-vga|bochs-display|cirrus-vga|isa-cirrus-vga|isa-vga|qxl|qxl-vga|secondary-vga|svga|VGA|(virtio-gpu[a-z-]*)|(virtio-vga[a-z-]*)|vmware-svga)[a-zA-Z0-9,_]*(?![\\w=-])").matcher(param).find();
     }
 
-    public static boolean isUsbControllerRequired(DataMainRoms vmConfigs) {
+    public static boolean isUsbControllerRequired(DataItem vmConfigs) {
         return (
                 (
                         vmConfigs.mouse > 0 && vmConfigs.mouse <= (vmConfigs.arch.equals(MainSettingsManager.ARM64_ARCH) ? 1 : 2))

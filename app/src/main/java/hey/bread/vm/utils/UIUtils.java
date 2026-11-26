@@ -267,4 +267,20 @@ public class UIUtils {
             view.setBackgroundResource(isBrighter ? R.drawable.object_shape_middle_high : R.drawable.object_shape_middle);
         }
     }
+
+    public static int getDefaultThumbnail(String name) {
+        if (name == null) return R.drawable.default_vm_thumbnail;
+        String itemName = name.toLowerCase();
+        if (itemName.contains("linux") || itemName.contains("ubuntu") || itemName.contains("debian") || itemName.contains("arch") || itemName.contains("kali")) {
+            return R.drawable.thumbnail_linux;
+        } else if (itemName.contains("windows")) {
+            return R.drawable.thumbnail_windows;
+        } else if (itemName.contains("macos") || itemName.contains("mac os")) {
+            return R.drawable.thumbnail_macos;
+        } else if (itemName.contains("android")) {
+            return R.drawable.thumbnail_android;
+        } else {
+            return R.drawable.default_vm_thumbnail;
+        }
+    }
 }

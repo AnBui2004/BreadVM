@@ -14,7 +14,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.creator.QemuParamsEditorActivity;
 import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.databinding.CreatorAdvancedDialogBinding;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.util.Objects;
@@ -23,11 +23,11 @@ public class AdvancedConfigsDialog extends BottomSheetDialogFragment {
     final String TAG = "AdvancedConfigsDialog";
 
     String vmId;
-    DataMainRoms configs;
+    DataItem configs;
 
     boolean isSave = true;
 
-    public void setConfigs(DataMainRoms configs) {
+    public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
             vmId = configs.id;
@@ -80,7 +80,7 @@ public class AdvancedConfigsDialog extends BottomSheetDialogFragment {
     }
 
     public interface AdvancedConfigsDialogCallback {
-        void onDismiss(DataMainRoms configs);
+        void onDismiss(DataItem configs);
     }
 
     public void onDismiss(@NonNull DialogInterface dialogInterface) {

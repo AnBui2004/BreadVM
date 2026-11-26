@@ -1,5 +1,7 @@
 package hey.bread.vm.main.core;
 
+import hey.bread.vm.utils.UIUtils;
+
 import static android.view.View.GONE;
 
 import android.app.Activity;
@@ -26,22 +28,21 @@ import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import hey.bread.qemu.Config;
-import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.creator.BranchCreator;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.creator.ExportRomActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.UniversalActions;
-import hey.bread.vm.manager.database.TreeBrowserDialog;
+import com.anbui.elephant.database.TreeBrowserDialog;
 import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.VmAudioManager;
 import hey.bread.vm.manager.VmControllerDialog;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.VmTree;
+import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -49,7 +50,7 @@ import hey.bread.vm.utils.FileUtils;
 import java.io.File;
 
 public class RomOptionsDialog {
-    public static void show(Activity activity, DataMainRoms vmConfig) {
+    public static void show(Activity activity, DataItem vmConfig) {
         if (!vmConfig.isFolder && RunManager.exist(vmConfig.id)) {
             Config.vmID = vmConfig.id;
 
@@ -97,7 +98,7 @@ public class RomOptionsDialog {
             } else if (vmConfig.isFolder) {
                 thumbnail.setImageResource(R.drawable.default_folder_thumbnail);
             } else {
-                thumbnail.setImageResource(VmTree.getDefaultThumbnail(vmConfig.name));
+                thumbnail.setImageResource(UIUtils.getDefaultThumbnail(vmConfig.name));
             }
 
             v.findViewById(R.id.btn_start).setOnClickListener(v4 -> {
@@ -115,7 +116,7 @@ public class RomOptionsDialog {
             }
 
             v.findViewById(R.id.ln_pin).setOnClickListener(v9 -> {
-                if (VmTree.pin(MainConfigs.currentBranch, vmConfig)) {
+                if (DatabaseTree.pin(MainConfigs.currentBranch, vmConfig)) {
                     MainConfigs.refreshVmIds.add(vmConfig.id);
 
                     requestRefreshVmList(activity, vmConfig.id);
@@ -129,9 +130,9 @@ public class RomOptionsDialog {
                 bottomSheetDialog.cancel();
             });
 
-            if (VmTree.canMoveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
+            if (DatabaseTree.canMoveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
                 v.findViewById(R.id.ln_move_up).setOnClickListener(v9 -> {
-                    if (!VmTree.moveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
+                    if (!DatabaseTree.moveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
                         DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
                         return;
                     }
@@ -147,9 +148,9 @@ public class RomOptionsDialog {
                 v.findViewById(R.id.ln_move_up).setVisibility(GONE);
             }
 
-            if (VmTree.canMoveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
+            if (DatabaseTree.canMoveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
                 v.findViewById(R.id.ln_move_down).setOnClickListener(v9 -> {
-                    if (!VmTree.moveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
+                    if (!DatabaseTree.moveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
                         DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
                         return;
                     }
@@ -198,7 +199,7 @@ public class RomOptionsDialog {
                             progressDialog.show();
 
                             new Thread(() -> {
-                                boolean isCloned = VmActions.clone(vmConfig);
+                                boolean isCloned = VmActions.clone(MainConfigs.currentBranch, vmConfig);
                                 activity.runOnUiThread(() -> {
                                     progressDialog.reset();
 
@@ -229,7 +230,7 @@ public class RomOptionsDialog {
                 if (!MainConfigs.historyBranchLevel.isEmpty())
                     treeBrowserDialog.setHomeBranch(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id);
                 treeBrowserDialog.pick(activity, TreeBrowserDialog.TYPE_BRANCH, id -> {
-                    VmTree.move(MainConfigs.currentBranch, vmConfig, id == null || id.isEmpty() ? VmTree.MAIN_BRANCH : id);
+                    DatabaseTree.move(MainConfigs.currentBranch, vmConfig, id == null || id.isEmpty() ? DatabaseTree.MAIN_BRANCH : id);
                     requestRefreshVmList(activity, vmConfig.id);
                 });
                 bottomSheetDialog.cancel();
@@ -297,7 +298,7 @@ public class RomOptionsDialog {
                             .setTitle(R.string.do_you_want_to_delete_this_folder)
                             .setMessage(vmConfig.name)
                             .setOnPositiveButtonClicked(R.string.remove, () -> new Thread(() -> {
-                                VmTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
+                                DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
                                 activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
                             }).start())
                             .setOnNegativeButtonClicked(R.string.cancel)

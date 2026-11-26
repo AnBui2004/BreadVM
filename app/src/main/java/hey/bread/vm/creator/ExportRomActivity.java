@@ -30,7 +30,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.creator.utils.ImExporter;
 import hey.bread.vm.databinding.ActivityExportRomBinding;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -47,7 +47,7 @@ public class ExportRomActivity extends AppCompatActivity {
     private SharedPreferences data;
     private boolean isExporting = false;
     private ActivityResultLauncher<String> folderPicker;
-    private DataMainRoms current;
+    private DataItem current;
 
     String outputFileName;
 
@@ -106,7 +106,7 @@ public class ExportRomActivity extends AppCompatActivity {
         binding.edAuthor.setText(data.getString("author", ""));
         binding.edContent.setText(data.getString("desc", ""));
 
-        DataMainRoms waitingData = SDK_INT >= Build.VERSION_CODES.TIRAMISU ? getIntent().getSerializableExtra("data", DataMainRoms.class) : (DataMainRoms) getIntent().getSerializableExtra("data");
+        DataItem waitingData = SDK_INT >= Build.VERSION_CODES.TIRAMISU ? getIntent().getSerializableExtra("data", DataItem.class) : (DataItem) getIntent().getSerializableExtra("data");
 
         if (waitingData == null) {
             DialogUtils.oopsDialog(this, getString(R.string.an_error_occurred_while_loading_vm_configs), true);

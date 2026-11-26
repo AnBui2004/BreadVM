@@ -32,9 +32,8 @@ import hey.bread.vm.databinding.ActivityMinitoolsBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.UniversalActions;
-import hey.bread.vm.manager.database.VmTree;
+import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
-import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -283,7 +282,7 @@ public class Minitools extends AppCompatActivity {
             File vDir = new File(AppConfig.maindirpath);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
             IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
-            IOFileUtils.writeString(VmTree.getBranchPath(), "[]");
+            IOFileUtils.writeString(DatabaseTree.getBranchPath(), "[]");
 
             runOnUiThread(() -> {
                 progressDialog.dismiss();

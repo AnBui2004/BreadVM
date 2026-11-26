@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.anbui.elephant.database.IdManager;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -25,7 +26,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.logger.BreadStatus;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.manager.UniversalActions;
@@ -33,11 +34,9 @@ import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.manager.VmAudioManager;
-import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.ExternalVNCSettingsActivity;
-import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.PermissionUtils;
@@ -88,7 +87,7 @@ public class MainStartVM {
         void onError(int errorCode, String message);
     }
 
-    public static void startNow(Activity activity, DataMainRoms vmConfig) {
+    public static void startNow(Activity activity, DataItem vmConfig) {
         breakNow = false;
 
         Config.vmID = vmConfig.id;
@@ -182,7 +181,7 @@ public class MainStartVM {
 
         if (isLaunchFromPending) {
             isLaunchFromPending = false;
-            if (!VmListManager.isValidId(pendingVMID)) {
+            if (!IdManager.isValid(pendingVMID)) {
                 if (callback != null) callback.onError(ERROR_INVALID_VM_ID, "");
                 return;
             }
@@ -222,7 +221,7 @@ public class MainStartVM {
         breakNow = false;
 
         // It is unlikely that this will happen.
-        if (!VmListManager.isValidId(vmID)) {
+        if (!IdManager.isValid(vmID)) {
             if (callback != null) callback.onError(ERROR_INVALID_VM_ID, "");
             return;
         }

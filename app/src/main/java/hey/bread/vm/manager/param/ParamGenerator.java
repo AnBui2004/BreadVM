@@ -15,13 +15,13 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.creator.configs.ListManager;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.FirmwareManager;
 import hey.bread.vm.manager.FreezeManager;
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.IdManager;
+import hey.bread.vm.manager.database.DatabaseCenter;
 import hey.bread.vm.manager.device.virtual.BatteryEmulatorManager;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
 import hey.bread.vm.manager.device.virtual.WifiCardEmulatorManager;
@@ -36,13 +36,13 @@ import java.util.Objects;
 
 public class ParamGenerator {
     public static String cache;
-    private static DataMainRoms vmConfigs;
+    private static DataItem vmConfigs;
 
-    public static String env(Activity activity, DataMainRoms vmData) {
+    public static String env(Activity activity, DataItem vmData) {
         if (RunManager.exist(vmData.id)) return "";
 
         ListManager.refreshMark();
-        String suffix = IdManager.generateVmId();
+        String suffix = DatabaseCenter.generateId();
 
         vmConfigs = vmData;
 
@@ -249,7 +249,7 @@ public class ParamGenerator {
 
     public static String env(Activity activity, String extras, String img, boolean isQuickRun) {
         if (isQuickRun) {
-            vmConfigs = new DataMainRoms();
+            vmConfigs = new DataItem();
             vmConfigs.isUseLocalTime = false;
         }
 

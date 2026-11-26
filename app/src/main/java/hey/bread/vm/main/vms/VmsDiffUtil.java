@@ -1,5 +1,8 @@
 package hey.bread.vm.main.vms;
 
+import com.anbui.elephant.database.bread.DataItem;
+import com.anbui.elephant.database.bread.DataItemUtils;
+
 import androidx.recyclerview.widget.DiffUtil;
 
 import hey.bread.vm.main.core.MainConfigs;
@@ -8,10 +11,10 @@ import hey.bread.vm.manager.database.VmListManager;
 import java.util.List;
 
 public class VmsDiffUtil extends DiffUtil.Callback {
-    private final List<DataMainRoms> oldList;
-    private final List<DataMainRoms> newList;
+    private final List<DataItem> oldList;
+    private final List<DataItem> newList;
 
-    public VmsDiffUtil(List<DataMainRoms> oldList, List<DataMainRoms> newList) {
+    public VmsDiffUtil(List<DataItem> oldList, List<DataItem> newList) {
         this.oldList = oldList;
         this.newList = newList;
     }
@@ -33,10 +36,10 @@ public class VmsDiffUtil extends DiffUtil.Callback {
 
     @Override
     public boolean areContentsTheSame(int oldItemPosition, int newItemPosition) {
-        DataMainRoms oldItem = oldList.get(oldItemPosition);
-        DataMainRoms newItem = newList.get(newItemPosition);
+        DataItem oldItem = oldList.get(oldItemPosition);
+        DataItem newItem = newList.get(newItemPosition);
         if (oldItem == null || newItem == null) return false;
-        return !MainConfigs.refreshVmIds.contains(newItem.id) && VmListManager.isSameVmConfigWithOnUi(oldItem, newItem);
+        return !MainConfigs.refreshVmIds.contains(newItem.id) && DataItemUtils.isSameOnUi(oldItem, newItem);
     }
 }
 

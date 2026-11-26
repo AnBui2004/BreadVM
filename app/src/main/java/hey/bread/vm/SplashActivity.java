@@ -10,6 +10,7 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.anbui.elephant.ElephantConfigs;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
@@ -22,11 +23,10 @@ import hey.bread.vm.crashtracker.LastCrashActivity;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.manager.VmFileManager;
-import hey.bread.vm.manager.database.VmTree;
+import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.FileUtils;
-import hey.bread.vm.utils.UIUtils;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -115,7 +115,7 @@ public class SplashActivity extends AppCompatActivity {
         IOFileUtils.delete(AppConfig.vmFolder + "QuickRun");
         IOFileUtils.delete(Config.getCacheDir());
         VmFileManager.quickCleanUp(this);
-        VmTree.quickCleanUp();
+        if (ElephantConfigs.isInitialized()) DatabaseTree.quickCleanUp();
     }
 
     private void finishSplash() {

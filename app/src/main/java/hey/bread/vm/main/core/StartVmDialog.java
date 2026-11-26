@@ -1,5 +1,7 @@
 package hey.bread.vm.main.core;
 
+import hey.bread.vm.utils.UIUtils;
+
 import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
@@ -17,7 +19,6 @@ import com.bumptech.glide.signature.ObjectKey;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import hey.bread.qemu.Config;
 import hey.bread.vm.R;
-import hey.bread.vm.manager.database.VmTree;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.manager.VmFileManager;
@@ -78,7 +79,7 @@ public class StartVmDialog {
                         .diskCacheStrategy(DiskCacheStrategy.NONE)
                         .into(ivThumbnail);
             } else {
-                ivThumbnail.setImageResource(VmTree.getDefaultThumbnail(vmName));
+                ivThumbnail.setImageResource(UIUtils.getDefaultThumbnail(vmName));
             }
         }
 

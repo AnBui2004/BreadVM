@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
 
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ImageUtils;
@@ -12,11 +13,9 @@ import hey.bread.qemu.Config;
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
 import hey.bread.vm.main.core.MainConfigs;
-import hey.bread.vm.main.vms.DataMainRoms;
+import com.anbui.elephant.database.bread.DataItem;
 import hey.bread.vm.manager.database.DatabaseCenter;
-import hey.bread.vm.manager.database.IdManager;
 import hey.bread.vm.manager.qmp.QmpSender;
-import hey.bread.vm.utils.DialogUtils;
 
 import java.io.File;
 
@@ -70,16 +69,13 @@ public class VmActions {
         return isSaved;
     }
 
-    public static boolean clone(DataMainRoms vmConfig) {
+    public static boolean clone(String branch, DataItem vmConfig) {
         String mainVMFolder = VmFileManager.getPath(vmConfig.id);
         File[] files = new File(mainVMFolder).listFiles();
 
         if (files == null) return false;
 
-        String newId = IdManager.generateVmId();
-        while (IOFileUtils.exists(VmFileManager.quickGetPath(newId))) {
-            newId = IdManager.generateVmId();
-        }
+        String newId = DatabaseCenter.generateId();
 
         String newVMFolder = VmFileManager.getPath(newId);
         if (!IOFileUtils.makeDirectory(newVMFolder))
@@ -102,7 +98,7 @@ public class VmActions {
         vmConfig.fdb = vmConfig.fdb.replace(mainVMFolder, newVMFolder);
         vmConfig.extra = vmConfig.extra.replace(mainVMFolder, newVMFolder);
 
-        if (DatabaseCenter.add(vmConfig)) {
+        if (DataCoordinationCenter.add(branch, vmConfig)) {
             return true;
         } else {
             IOFileUtils.delete(newVMFolder);
