@@ -156,7 +156,6 @@ public class ProotRunner {
         Runnable runnable = () -> {
             if (isShowProgressDialog) {
                 progressDialog = new ProgressDialog(context);
-                progressDialog.setText(context.getString(com.anbui.elephant.R.string.just_a_moment));
                 new Handler(Looper.getMainLooper()).post((progressDialog::show));
             }
 
@@ -208,7 +207,7 @@ public class ProotRunner {
             writer.close();
 
             String line;
-            long lastProgressUpdate = 0;
+            long lastUpdateDialog = 0;
             while ((line = reader.readLine()) != null) {
 //                Log.d(TAG, line);
                 output.append(line).append("\n");
@@ -218,15 +217,10 @@ public class ProotRunner {
                     output.delete(0, output.length() - MAX_LOG_SIZE);
                 }
 
-                if (progressDialog != null) {
-                    // Throttle main-thread posts: QEMU can emit thousands of
-                    // lines per second; posting each one floods the main looper.
-                    long now = System.currentTimeMillis();
-                    if (now - lastProgressUpdate >= 100) {
-                        lastProgressUpdate = now;
-                        String finalLine = line;
-                        new Handler(Looper.getMainLooper()).post(() -> progressDialog.setText(finalLine));
-                    }
+                if (progressDialog != null && System.currentTimeMillis() > lastUpdateDialog) {
+                    lastUpdateDialog = System.currentTimeMillis() + 100;
+                    String finalLine = line;
+                    new Handler(Looper.getMainLooper()).post(() -> progressDialog.setText(finalLine));
                 }
             }
 
