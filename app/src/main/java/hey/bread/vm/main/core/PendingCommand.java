@@ -23,7 +23,7 @@ import hey.bread.vm.manager.SafetyManager;
 import hey.bread.vm.manager.VmFileManager;
 import com.anbui.elephant.database.IdManager;
 
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.TextUtils;
 
@@ -48,9 +48,9 @@ public class PendingCommand {
                 command = "";
             } else {
                 if (command.startsWith("qemu-img")) {
-                    Terminal2 terminal2 = new Terminal2(activity);
-                    terminal2.setShowProgressDialog(true);
-                    terminal2.execute(command, new Terminal2.Terminal2Callback() {
+                    ProotRunner prootRunner = new ProotRunner(activity);
+                    prootRunner.setShowProgressDialog(true);
+                    prootRunner.execute(command, new ProotRunner.ProotRunnerCallback() {
                         @Override
                         public void onRunning(String command, String newLine) {
                             // Nothing to do.
@@ -59,7 +59,7 @@ public class PendingCommand {
                         @Override
                         public void onFinished(String command, String log, int status) {
                             new Handler(Looper.getMainLooper()).post(() -> {
-                                if (status == terminal2.SUCCESS) {
+                                if (status == prootRunner.SUCCESS) {
                                     Toast.makeText(activity, activity.getResources().getString(R.string.done), Toast.LENGTH_LONG).show();
                                 } else {
                                     Toast.makeText(activity, activity.getResources().getString(R.string.an_error_occurred_while_creating_the_virtual_drive), Toast.LENGTH_LONG).show();

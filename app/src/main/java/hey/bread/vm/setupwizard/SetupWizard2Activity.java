@@ -45,7 +45,7 @@ import hey.bread.vm.utils.IntentUtils;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.ListUtils;
 import hey.bread.vm.utils.PermissionUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 import hey.bread.terminal.TerminalManager;
 
 import java.io.File;
@@ -598,8 +598,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
     }
 
     private void execute(String command) {
-        Terminal2 terminal2 = new Terminal2(this);
-        terminal2.execute(command, new Terminal2.Terminal2Callback() {
+        ProotRunner prootRunner = new ProotRunner(this);
+        prootRunner.execute(command, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 runOnUiThread(() -> appendTextAndScroll(newLine + "\n"));
@@ -607,7 +607,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
             @Override
             public void onFinished(String command, String log, int status) {
-                if (status != terminal2.SUCCESS) {
+                if (status != prootRunner.SUCCESS) {
                     isExecutingCommand = false;
                     if (aria2Error && downloadBootstrapsCommand.contains("aria2c")) {
                         runOnUiThread(() -> {

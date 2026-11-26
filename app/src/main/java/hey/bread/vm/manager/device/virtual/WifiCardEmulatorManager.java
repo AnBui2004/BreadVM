@@ -7,7 +7,7 @@ import com.anbui.elephant.utils.IOFileUtils;
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 
@@ -25,7 +25,7 @@ public class WifiCardEmulatorManager {
             IOFileUtils.writeString(vmTemp.getAbsolutePath(), "wifi.asl", wifiAsl);
 
             if (IOFileUtils.exists(VmFileManager.getTempPath(context, vmId, "wifi.asl"))) {
-                String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl wifi.asl && echo Compiled");
+                String respond = new ProotRunner(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl wifi.asl && echo Compiled");
                 //Log.d(TAG, respond);
                 return respond.contains("Compiled");
             } else {

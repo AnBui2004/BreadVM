@@ -12,7 +12,7 @@ import com.anbui.elephant.dialog.ProgressDialog;
 import hey.bread.vm.R;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 public class HostSharedFolder {
     public static final String TAG = "HostSharedFolder";
@@ -29,15 +29,15 @@ public class HostSharedFolder {
         new Thread(() -> {
             boolean isRuning;
 
-            Terminal2 terminal2 = new Terminal2(context);
+            ProotRunner prootRunner = new ProotRunner(context);
 
-            if (terminal2.executeOnThisThread("pgrep -f 'http.server 19000'").isEmpty()) {
-                if (!terminal2.executeOnThisThread("which python3").contains("python3"))
-                    terminal2.executeOnThisThread("apk add python3");
+            if (prootRunner.executeOnThisThread("pgrep -f 'http.server 19000'").isEmpty()) {
+                if (!prootRunner.executeOnThisThread("which python3").contains("python3"))
+                    prootRunner.executeOnThisThread("apk add python3");
 
-                new Terminal2(context).execute("python3 -m http.server 19000 --bind 127.0.0.1 --directory " + SHARED_DIR);
+                new ProotRunner(context).execute("python3 -m http.server 19000 --bind 127.0.0.1 --directory " + SHARED_DIR);
 
-                isRuning = !terminal2.executeOnThisThread("sleep 1; pgrep -f 'http.server 19000'").isEmpty();
+                isRuning = !prootRunner.executeOnThisThread("sleep 1; pgrep -f 'http.server 19000'").isEmpty();
             } else {
                 isRuning = true;
             }

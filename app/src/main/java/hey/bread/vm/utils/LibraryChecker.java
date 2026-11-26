@@ -10,7 +10,7 @@ import com.anbui.elephant.utils.DeviceUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -68,9 +68,9 @@ public class LibraryChecker {
                     // Create the installation command
                     String installCommand = "apk add " + missingLibraries.replace("\n", " ");
 
-                    Terminal2 terminal2 = new Terminal2(context);
-                    terminal2.setShowProgressDialog(true);
-                    terminal2.execute(installCommand, new Terminal2.Terminal2Callback() {
+                    ProotRunner prootRunner = new ProotRunner(context);
+                    prootRunner.setShowProgressDialog(true);
+                    prootRunner.execute(installCommand, new ProotRunner.ProotRunnerCallback() {
                         @Override
                         public void onRunning(String command, String newLine) {
                             // Nothing to do.
@@ -79,7 +79,7 @@ public class LibraryChecker {
                         @Override
                         public void onFinished(String command, String log, int status) {
                             new Handler(Looper.getMainLooper()).post(() -> {
-                                if (status == terminal2.SUCCESS) {
+                                if (status == prootRunner.SUCCESS) {
                                     new AlertDialog()
                                             .setIcon(R.drawable.check_24px)
                                             .setTitle(R.string.done)
@@ -107,9 +107,8 @@ public class LibraryChecker {
     public void isPackageInstalled(String packageName, LibraryCheckerCallback callback) {
         String command = "apk info";
 
-        Terminal2 terminal2 = new Terminal2(context);
-        terminal2.setUseLogger(false);
-        terminal2.execute(command, new Terminal2.Terminal2Callback() {
+        ProotRunner prootRunner = new ProotRunner(context);
+        prootRunner.execute(command, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 // Nothing to do.
@@ -119,7 +118,7 @@ public class LibraryChecker {
             public void onFinished(String command, String log, int status) {
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (callback != null) {
-                        if (status == terminal2.SUCCESS) {
+                        if (status == prootRunner.SUCCESS) {
                             callback.onCommandCompleted(log, "");
                         } else {
                             callback.onCommandCompleted(log, log);
@@ -139,8 +138,8 @@ public class LibraryChecker {
     public static void isPackageInstalled2(Context context, String packageName, LibraryCheckerCallback callback) {
         String command = "apk info";
 
-        Terminal2 terminal2 = new Terminal2(context);
-        terminal2.execute(command, new Terminal2.Terminal2Callback() {
+        ProotRunner prootRunner = new ProotRunner(context);
+        prootRunner.execute(command, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 // Nothing to do.
@@ -150,7 +149,7 @@ public class LibraryChecker {
             public void onFinished(String command, String log, int status) {
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (callback != null) {
-                        if (status == terminal2.SUCCESS) {
+                        if (status == prootRunner.SUCCESS) {
                             callback.onCommandCompleted(log, "");
                         } else {
                             callback.onCommandCompleted(log, log);

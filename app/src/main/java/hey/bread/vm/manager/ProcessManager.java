@@ -6,14 +6,14 @@ import android.content.Context;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
 import hey.bread.vm.utils.DialogUtils;
 
 public class ProcessManager {
     public static boolean isQemuRunning(Context context) {
-        return new Terminal2(context).executeOnThisThread("ps -e").contains("qemu-system-");
+        return new ProotRunner(context).executeOnThisThread("ps -e").contains("qemu-system-");
     }
 
     public static void requestKillAllQemu(Activity activity, Runnable runnable) {
@@ -40,6 +40,6 @@ public class ProcessManager {
     }
 
     public static void killAllQemu(Context context) {
-        new Terminal2(context).executeOnThisThread("pkill -15 -f qemu-system-; sleep 1; pkill -9 -f qemu-system-");
+        new ProotRunner(context).executeOnThisThread("pkill -15 -f qemu-system-; sleep 1; pkill -9 -f qemu-system-");
     }
 }

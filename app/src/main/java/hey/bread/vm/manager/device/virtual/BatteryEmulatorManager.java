@@ -8,7 +8,7 @@ import com.anbui.elephant.utils.IOFileUtils;
 import hey.bread.vm.manager.QemuManager;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 
@@ -54,7 +54,7 @@ public class BatteryEmulatorManager {
             IOFileUtils.writeString(vmTemp.getAbsolutePath(), "battery.asl", batteryAsl);
 
             if (IOFileUtils.exists(VmFileManager.getTempPath(context, vmId, "battery.asl"))) {
-                String respond = new Terminal2(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl battery.asl && echo Compiled");
+                String respond = new ProotRunner(context).executeOnThisThread("cd '" + vmTemp.getAbsolutePath() + "' && iasl battery.asl && echo Compiled");
                 //Log.d(TAG, respond);
                 return respond.contains("Compiled");
             } else {

@@ -4,7 +4,7 @@ import android.content.Context;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.settings.ItemSettingsSelector;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 import java.util.HashMap;
@@ -34,7 +34,7 @@ public class QemuManager {
                 return (boolean) cached;
             }
         }
-        boolean supported = new Terminal2(context).executeOnThisThread(getQemuExecutableFile(context, arch) + " -vnc help").contains("refresh-rate");
+        boolean supported = new ProotRunner(context).executeOnThisThread(getQemuExecutableFile(context, arch) + " -vnc help").contains("refresh-rate");
         synchronized (refreshRateSupportCache) {
             refreshRateSupportCache.put(arch, supported);
             refreshRateSupportCache.put(arch + "fingerprint", fingerprint);

@@ -1,4 +1,4 @@
-package hey.bread.terminal;
+package com.anbui.elephant.proot;
 
 import android.content.Context;
 import android.os.Build;
@@ -10,22 +10,16 @@ import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
-import hey.bread.vm.AppConfig;
-import hey.bread.vm.R;
-import hey.bread.vm.logger.BreadStatus;
-import hey.bread.vm.utils.TextUtils;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.Objects;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class Terminal2 {
-    final String TAG = "Terminal2";
+public class ProotRunner {
+    final String TAG = "ProotRunner";
     public final int SUCCESS = 0;
     public final int ERROR = 1;
     public Context context;
@@ -41,13 +35,13 @@ public class Terminal2 {
 
     ProgressDialog progressDialog = null;
 
-    public interface Terminal2Callback {
+    public interface ProotRunnerCallback {
         void onRunning(String command, String newLine);
         void onFinished(String command, String log, int status);
         void onError(String command, Exception exception);
     }
 
-    public Terminal2(Context context) {
+    public ProotRunner(Context context) {
         this.context = context;
     }
 
@@ -101,11 +95,11 @@ public class Terminal2 {
         execute(command, null);
     }
 
-    public void execute(String command, Terminal2Callback callback) {
+    public void execute(String command, ProotRunnerCallback callback) {
         execute(command, callback, true);
     }
 
-    public void execute(String command, Terminal2Callback callback, boolean isNewThread) {
+    public void execute(String command, ProotRunnerCallback callback, boolean isNewThread) {
         ProcessBuilder processBuilder = new ProcessBuilder();
         processBuilder.redirectErrorStream(true);
 
@@ -141,11 +135,11 @@ public class Terminal2 {
                 "-b", "/dev",
                 "-b", "/proc",
                 "-b", "/sys",
-                "-b", AppConfig.internalDataDirPath + "distro" + home + ":/dev/shm",
+                "-b", filesDir + "/distro" + home + ":/dev/shm",
                 "-b", "/sdcard",
                 "-b", "/storage",
                 "-b", "/data",
-                "-b", AppConfig.internalDataDirPath + "usr/tmp:/tmp",
+                "-b", filesDir + "/usr/tmp:/tmp",
                 "-w", home,
                 shell,
                 "--login"
@@ -156,13 +150,13 @@ public class Terminal2 {
         execute(command, processBuilder, callback, isNewThread);
     }
 
-    public void execute(String command, ProcessBuilder processBuilder, Terminal2Callback callback, boolean isNewThread) {
+    public void execute(String command, ProcessBuilder processBuilder, ProotRunnerCallback callback, boolean isNewThread) {
         AtomicReference<Process> process = new AtomicReference<>();
 
         Runnable runnable = () -> {
             if (isShowProgressDialog) {
                 progressDialog = new ProgressDialog(context);
-                progressDialog.setText(context.getString(R.string.executing_command_please_wait));
+                progressDialog.setText(context.getString(com.anbui.elephant.R.string.just_a_moment));
                 new Handler(Looper.getMainLooper()).post((progressDialog::show));
             }
 
@@ -195,17 +189,16 @@ public class Terminal2 {
 
     Process runnningProcess;
 
-    resultData startProcess(String command, Process process, Terminal2Callback callback) {
+    resultData startProcess(String command, Process process, ProotRunnerCallback callback) {
         runnningProcess = process;
 
         resultData data = new resultData();
-        // Start as ERROR so a failure before waitFor() (stream setup,
-        // proot dying mid-read) is never mistaken for a clean exit 0.
-        AtomicInteger exitCode = new AtomicInteger(ERROR);
 
         int MAX_LOG_SIZE = 200_000; // ~200KB text
         StringBuilder output = new StringBuilder();
         try {
+            data.status = ERROR;
+
             BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
 
@@ -218,8 +211,6 @@ public class Terminal2 {
             long lastProgressUpdate = 0;
             while ((line = reader.readLine()) != null) {
 //                Log.d(TAG, line);
-                line = TextUtils.redactSecrets(line);
-                if (useLogger) BreadStatus.logError(line);
                 output.append(line).append("\n");
                 if (callback != null) callback.onRunning(command, line);
 
@@ -240,25 +231,21 @@ public class Terminal2 {
             }
 
             try {
-                exitCode.set(process.waitFor());
+                data.status = process.waitFor();
             } catch (InterruptedException e) {
-                exitCode.set(ERROR);
+                data.status = ERROR;
             }
 
             reader.close();
         } catch (Exception e) {
             output.append(e.getMessage());
-            exitCode.set(ERROR);
+            data.status = ERROR;
             Log.e(TAG, "streamLog: ", e);
-        } finally {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (process.isAlive()) {
-                    process.destroy();
-                }
-            }
         }
 
-        data.status = exitCode.get();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && process.isAlive())
+            process.destroy();
+
         data.log = output;
 
         addToLogs(command, output.toString());

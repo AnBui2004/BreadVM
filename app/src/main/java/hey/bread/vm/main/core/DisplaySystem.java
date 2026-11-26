@@ -26,7 +26,7 @@ import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.x11.X11Activity;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -96,9 +96,9 @@ public class DisplaySystem {
                         .setOnPositiveButtonClicked(R.string.install, () -> {
                                     String installCommand = "apk add " + necessaryPackage + " && echo \"Installed: " + necessaryPackage + "\"";
 
-                                    Terminal2 terminal2 = new Terminal2(context);
-                                    terminal2.setShowProgressDialog(true);
-                                    terminal2.execute(installCommand, new Terminal2.Terminal2Callback() {
+                                    ProotRunner prootRunner = new ProotRunner(context);
+                                    prootRunner.setShowProgressDialog(true);
+                                    prootRunner.execute(installCommand, new ProotRunner.ProotRunnerCallback() {
                                         @Override
                                         public void onRunning(String command, String newLine) {
                                             // Nothing to do.
@@ -107,7 +107,7 @@ public class DisplaySystem {
                                         @Override
                                         public void onFinished(String command, String log, int status) {
                                             new Handler(Looper.getMainLooper()).post(() -> {
-                                                if (status == terminal2.SUCCESS) {
+                                                if (status == prootRunner.SUCCESS) {
                                                     launchX11(context);
                                                 } else {
                                                     DialogUtils.oopsDialog(context, log);
@@ -151,9 +151,9 @@ public class DisplaySystem {
     }
 
     public static void startDesktop(Context context) {
-        Terminal2 terminal2 = new Terminal2(context);
-        terminal2.setDefaultShellBash();
-        terminal2.execute("export DISPLAY=:0 && fluxbox > /dev/null");
+        ProotRunner prootRunner = new ProotRunner(context);
+        prootRunner.setDefaultShellBash();
+        prootRunner.execute("export DISPLAY=:0 && fluxbox > /dev/null");
     }
 
     public static void startTermuxX11(Context context) {

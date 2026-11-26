@@ -24,7 +24,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.databinding.ActivityTurnipZinkSetupWizardBinding;
 import hey.bread.vm.utils.JSONUtils;
 import hey.bread.vm.utils.UIUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -51,7 +51,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
 
     ActivityTurnipZinkSetupWizardBinding binding;
 
-    Terminal2 terminal2;
+    ProotRunner prootRunner;
     String logs;
 
     @Override
@@ -82,7 +82,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
     }
 
     void initialize() {
-        terminal2 = new Terminal2(this);
+        prootRunner = new ProotRunner(this);
 
         binding.btnInstall.setOnClickListener(v -> install());
         binding.btnExit.setOnClickListener(v -> finish());
@@ -140,7 +140,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
     void install() {
         uiControllder(STEP_INSTALLING);
 
-        terminal2.clearLog();
+        prootRunner.clearLog();
 
         String command = " set -e;" +
                 " echo \"Starting setup...\";" +
@@ -160,7 +160,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
                 " chmod 755 /usr/local/bin/*;" +
                 " echo " + COMPLETED_MARK + ";";
 
-        terminal2.execute(command, new Terminal2.Terminal2Callback() {
+        prootRunner.execute(command, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 // Nothing to do.

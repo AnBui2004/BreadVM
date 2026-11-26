@@ -39,7 +39,7 @@ import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -769,9 +769,9 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
                         if (!isAdded()) return;
 
-                        Terminal2 terminal2 = new Terminal2(requireActivity());
-                        terminal2.setShowProgressDialog(true);
-                        terminal2.execute("mkisofs -o \"" + fileTempPath + "\" -r \"" + filePathData.path + "\" && echo \"" + COMPLETED_MARK + "\"", new Terminal2.Terminal2Callback() {
+                        ProotRunner prootRunner = new ProotRunner(requireActivity());
+                        prootRunner.setShowProgressDialog(true);
+                        prootRunner.execute("mkisofs -o \"" + fileTempPath + "\" -r \"" + filePathData.path + "\" && echo \"" + COMPLETED_MARK + "\"", new ProotRunner.ProotRunnerCallback() {
                             @Override
                             public void onRunning(String command, String newLine) {
                                 // Nothing to do.

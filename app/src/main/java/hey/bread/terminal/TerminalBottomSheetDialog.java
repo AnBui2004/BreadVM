@@ -13,6 +13,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.anbui.elephant.proot.ProotRunner;
 import hey.bread.vm.R;
 import hey.bread.terminal.view.ZoomableTextView;
 
@@ -34,7 +35,7 @@ public class TerminalBottomSheetDialog {
     LinearLayout inputContainer;
     boolean isAllowAddToResultCommand = true;
 
-    Terminal2 terminal2;
+    ProotRunner prootRunner;
 
     public TerminalBottomSheetDialog(Activity activity) {
         this.activity = activity;
@@ -53,7 +54,7 @@ public class TerminalBottomSheetDialog {
             return;
         }
 
-        terminal2 = new Terminal2(activity);
+        prootRunner = new ProotRunner(activity);
 
         TextView tvPrompt = view.findViewById(R.id.tvPrompt);
         updateUserPrompt(tvPrompt);
@@ -105,7 +106,7 @@ public class TerminalBottomSheetDialog {
 
         // Run this in a separate thread to not block UI
         new Thread(() -> {
-            String username = terminal2.getUsername();
+            String username = prootRunner.getUsername();
             // Update the prompt on the UI thread
             String finalUsername = username != null ? username : "root";
             activity.runOnUiThread(() -> promptView.setText(finalUsername.concat("@localhost:~$ ")));
@@ -155,7 +156,7 @@ public class TerminalBottomSheetDialog {
     // Method to execute the shell command
     public void executeShellCommand(String userCommand) {
         inputContainer.setVisibility(View.GONE);
-        terminal2.execute(userCommand, new Terminal2.Terminal2Callback() {
+        prootRunner.execute(userCommand, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;

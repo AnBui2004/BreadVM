@@ -24,7 +24,7 @@ import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.VmFileManager;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 import java.util.Objects;
@@ -108,7 +108,7 @@ public class CreateImageDialogFragment extends DialogFragment {
             String finalSize = imageSize.getText().toString();
 
             new Thread(() -> {
-                String result = new Terminal2(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + folder + finalName + ".qcow2\" " +
+                String result = new ProotRunner(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + folder + finalName + ".qcow2\" " +
                         finalSize + "G").trim();
 
                 if (isMarkPendingAdd) VmFileManager.markPendingAdd(folder + finalName + ".qcow2");

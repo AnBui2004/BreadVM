@@ -3,4 +3,4 @@ plugins {
 }
 rootProject.name = "Bread VM"
 
-include ':app', ':terminal-emulator', ':terminal-view', ':shell-loader:stub', ':shell-loader', ':anbui-elephant'
+include ':app', ':terminal-emulator', ':terminal-view', ':shell-loader:stub', ':shell-loader', ':anbui-elephant', ':anbui-elephant-proot'

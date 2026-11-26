@@ -88,7 +88,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import hey.bread.vm.utils.PermissionUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 public class VMCreatorActivity extends AppCompatActivity {
 
@@ -370,9 +370,9 @@ public class VMCreatorActivity extends AppCompatActivity {
                 setDefault();
                 if (MainSettingsManager.autoCreateDisk(this)) {
                     if (createVMFolder(true)) {
-                        Terminal2 terminal2 = new Terminal2(this);
-                        terminal2.setShowProgressDialog(true);
-                        terminal2.execute("qemu-img create -f qcow2 " + VmFileManager.getPath(vmID, "disk.qcow2") + " 128G", new Terminal2.Terminal2Callback() {
+                        ProotRunner prootRunner = new ProotRunner(this);
+                        prootRunner.setShowProgressDialog(true);
+                        prootRunner.execute("qemu-img create -f qcow2 " + VmFileManager.getPath(vmID, "disk.qcow2") + " 128G", new ProotRunner.ProotRunnerCallback() {
                             @Override
                             public void onRunning(String command, String newLine) {
                                 // Nothing to do.
@@ -381,7 +381,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             @Override
                             public void onFinished(String command, String log, int status) {
                                 new Handler(Looper.getMainLooper()).post(() -> {
-                                    if (status == terminal2.SUCCESS)
+                                    if (status == prootRunner.SUCCESS)
                                         current.hd0 = VmFileManager.getPath(vmID, "disk.qcow2");
                                 });
                             }

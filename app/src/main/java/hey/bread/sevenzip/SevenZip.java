@@ -10,9 +10,9 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
-public class SevenZip extends Terminal2 {
+public class SevenZip extends ProotRunner {
     public interface SevenZipCallback {
         void onRunning(String newLine, int Progress);
         void onFinished(String log, int status);
@@ -84,7 +84,7 @@ public class SevenZip extends Terminal2 {
         ProcessBuilder processBuilder = new ProcessBuilder(command);
         processBuilder.redirectErrorStream(true);
 
-        execute(Arrays.toString(command), processBuilder, new Terminal2.Terminal2Callback() {
+        execute(Arrays.toString(command), processBuilder, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
                 if (callback != null) callback.onRunning(newLine, getProgress(newLine));

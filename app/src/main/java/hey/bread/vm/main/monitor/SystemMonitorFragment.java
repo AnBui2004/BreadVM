@@ -35,7 +35,7 @@ import hey.bread.vm.manager.VmActions;
 import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
 import java.util.Locale;
@@ -231,7 +231,7 @@ public class SystemMonitorFragment extends Fragment {
             String qemuVersionName = CommandUtils.getQemuVersionName(requireContext());
 
             if (!isAdded()) return;
-            String result = new Terminal2(requireContext()).executeOnThisThread("ps -e command && echo \"psendhere\" && cat /proc/cpuinfo");
+            String result = new ProotRunner(requireContext()).executeOnThisThread("ps -e command && echo \"psendhere\" && cat /proc/cpuinfo");
 
             if (!isAdded()) return;
             requireActivity().runOnUiThread(() -> {

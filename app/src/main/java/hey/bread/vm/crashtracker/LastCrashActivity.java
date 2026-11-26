@@ -23,7 +23,7 @@ import hey.bread.vm.databinding.ActivityLastCrashBinding;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.ClipboardUltils;
 import hey.bread.vm.utils.DialogUtils;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 public class LastCrashActivity extends AppCompatActivity {
     ActivityLastCrashBinding binding;
@@ -94,9 +94,9 @@ public class LastCrashActivity extends AppCompatActivity {
                 }
 
                 runOnUiThread(() -> {
-                    Terminal2 terminal2 = new Terminal2(this);
-                    terminal2.setDefaultShellBash();
-                    terminal2.execute("curl -F \"file=@/tmp/" + fileName + "\" -H \"X-Upload-Token:2026_07_30\" https://go.anbui.ovh/uploadlog; rm /tmp/" + fileName, new Terminal2.Terminal2Callback() {
+                    ProotRunner prootRunner = new ProotRunner(this);
+                    prootRunner.setDefaultShellBash();
+                    prootRunner.execute("curl -F \"file=@/tmp/" + fileName + "\" -H \"X-Upload-Token:2026_07_30\" https://go.anbui.ovh/uploadlog; rm /tmp/" + fileName, new ProotRunner.ProotRunnerCallback() {
                         @Override
                         public void onRunning(String command, String newLine) {
                             // Nothing to do.

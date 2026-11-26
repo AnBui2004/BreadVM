@@ -24,6 +24,8 @@ import android.widget.ArrayAdapter;
 import hey.bread.terminal.TerminalManager;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
+
+import com.anbui.elephant.proot.ProotUtils;
 import com.termux.terminal.EmulatorDebug;
 import com.termux.terminal.TerminalSession;
 import com.termux.terminal.TerminalSession.SessionChangedCallback;
@@ -302,7 +304,7 @@ public final class TermuxService extends Service implements SessionChangedCallba
 
             if (executablePath == null) {
                 executablePath = "/system/bin/sh";
-                arguments = TerminalManager.termuxArguments(this);
+                arguments = ProotUtils.shellArguments(this);
             }
 
             isLoginShell = true;

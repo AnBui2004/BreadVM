@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 
 import hey.bread.vm.BreadVmApplication;
-import hey.bread.terminal.Terminal2;
+import com.anbui.elephant.proot.ProotRunner;
 
 public class CommandUtils {
     public static String createForSelectedMirror(boolean _https, String _url, String _beforemain) {
@@ -19,7 +19,7 @@ public class CommandUtils {
     }
 
     public static void run(String _command, boolean _isShowResult, Activity _activity) {
-        new Terminal2(_activity).execute(_command);
+        new ProotRunner(_activity).execute(_command);
     }
 
     public static String getQemuVersionName(Context context) {
@@ -32,10 +32,10 @@ public class CommandUtils {
     }
 
     public static String getQemuVersion(Context context) {
-        return BreadVmApplication.getContext() == null ? "Unknown" : new Terminal2(context).executeOnThisThread("qemu-system-x86_64 --version | head -n1 | awk '{print $4}'").replace("\n", "");
+        return BreadVmApplication.getContext() == null ? "Unknown" : new ProotRunner(context).executeOnThisThread("qemu-system-x86_64 --version | head -n1 | awk '{print $4}'").replace("\n", "");
     }
 
     public static boolean is3dfxVersion(Context context) {
-        return BreadVmApplication.getContext() != null && new Terminal2(context).executeOnThisThread("qemu-system-x86_64 --version").contains("3dfx");
+        return BreadVmApplication.getContext() != null && new ProotRunner(context).executeOnThisThread("qemu-system-x86_64 --version").contains("3dfx");
     }
 }

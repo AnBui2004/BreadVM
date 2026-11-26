@@ -20,6 +20,7 @@ import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.utils.usb.UsbKeeper;
 
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
+import hey.bread.vm.logger.BreadStatus;
 import hey.bread.vm.main.core.LogAnalyzer;
 import hey.bread.vm.main.core.MainStartVM;
 import hey.bread.vm.manager.ProcessManager;
@@ -27,8 +28,9 @@ import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.ClipboardUltils;
-import hey.bread.vm.utils.DialogUtils;
-import hey.bread.terminal.Terminal2;
+
+import com.anbui.elephant.proot.ProotRunner;
+import hey.bread.vm.utils.TextUtils;
 
 import java.util.Objects;
 
@@ -118,13 +120,13 @@ public class MainService extends Service {
     }
 
     public static void startCommand(String vmId, String vmName, String env, Context context) {
-        Terminal2 terminal2 = new Terminal2(activityContext);
-        terminal2.setDefaultShellBash();
-        terminal2.setStartup("export XDG_RUNTIME_DIR=/tmp && unset PULSE_SERVER");
-        terminal2.execute(env, new Terminal2.Terminal2Callback() {
+        ProotRunner prootRunner = new ProotRunner(activityContext);
+        prootRunner.setDefaultShellBash();
+        prootRunner.setStartup("export XDG_RUNTIME_DIR=/tmp && unset PULSE_SERVER");
+        prootRunner.execute(env, new ProotRunner.ProotRunnerCallback() {
             @Override
             public void onRunning(String command, String newLine) {
-                // Nothing to do.
+                BreadStatus.logError(TextUtils.redactSecrets(newLine));
             }
 
             @Override
@@ -143,7 +145,7 @@ public class MainService extends Service {
                         MainStartVM.dismissDialog();
 
                         if (!LogAnalyzer.isError(command, log, context)) {
-                            if (!SettingsData.alwaysShowLog(context) && status == terminal2.SUCCESS) return;
+                            if (!SettingsData.alwaysShowLog(context) && status == prootRunner.SUCCESS) return;
 
                             String finalLog = log.contains(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) ? log.substring(0, log.lastIndexOf(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) - 1) : log;
 
