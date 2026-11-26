@@ -14,11 +14,11 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
 import com.anbui.elephant.database.IdManager;
+import com.anbui.elephant.sevenzz.SevenZz;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.TextUtils;
 import com.anbui.elephant.zipper.Zipper;
 
-import hey.bread.sevenzip.SevenZip;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogImportBinding;
 import hey.bread.vm.manager.VmFileManager;
@@ -40,7 +40,7 @@ public class ImExporter extends DialogFragment {
     ImporterCallback callback;
 
     Zipper curentZipper;
-    SevenZip currentSevenZip;
+    SevenZz currentSevenZz;
 
     public interface ImporterCallback {
         void onCompleted();
@@ -80,7 +80,7 @@ public class ImExporter extends DialogFragment {
             cancel();
         });
 
-        currentSevenZip = null;
+        currentSevenZz = null;
 
         if (mode == IMPORT_MODE) {
             processImport();
@@ -138,8 +138,8 @@ public class ImExporter extends DialogFragment {
         new Thread(() -> {
             if (fileSource instanceof String filePath) {
                 // It can be used for both 7z and zip.
-                SevenZip sevenZip = new SevenZip(requireActivity());
-                sevenZip.view(filePath, new SevenZip.SevenZipCallback() {
+                SevenZz sevenZz = new SevenZz(requireActivity());
+                sevenZz.view(filePath, new SevenZz.SevenZzCallback() {
                     @Override
                     public void onRunning(String newLine, int progress) {
 
@@ -153,7 +153,7 @@ public class ImExporter extends DialogFragment {
                                 return;
                             }
 
-                            if (status == sevenZip.SUCCESS && (log.contains(VmFileManager.CONFIG_FILE_NAME) || log.contains(VmFileManager.OLD_CONFIG_FILE_NAME))) {
+                            if (status == sevenZz.SUCCESS && (log.contains(VmFileManager.CONFIG_FILE_NAME) || log.contains(VmFileManager.OLD_CONFIG_FILE_NAME))) {
                                 processImportSevenZip(filePath);
                             } else {
                                 if (callback != null) callback.onError(new Exception(log));
@@ -241,8 +241,8 @@ public class ImExporter extends DialogFragment {
     }
 
     void processImportSevenZip(String filePath) {
-        SevenZip sevenZip = new SevenZip(requireActivity());
-        sevenZip.extract(filePath, VmFileManager.getPath(vmId), new SevenZip.SevenZipCallback() {
+        SevenZz sevenZz = new SevenZz(requireActivity());
+        sevenZz.extract(filePath, VmFileManager.getPath(vmId), new SevenZz.SevenZzCallback() {
             @Override
             public void onRunning(String newLine, int progress) {
                 new Handler(Looper.getMainLooper()).post(() -> {
@@ -267,7 +267,7 @@ public class ImExporter extends DialogFragment {
                         processCancel();
                         return;
                     }
-                    if (status == sevenZip.SUCCESS && callback != null) callback.onCompleted();
+                    if (status == sevenZz.SUCCESS && callback != null) callback.onCompleted();
                     dismissDialog();
                 });
 
@@ -286,7 +286,7 @@ public class ImExporter extends DialogFragment {
             }
         });
 
-        currentSevenZip = sevenZip;
+        currentSevenZz = sevenZz;
     }
 
     public void startExport(String[] fileSource, Object fileDestination, ImporterCallback callback) {
@@ -375,8 +375,8 @@ public class ImExporter extends DialogFragment {
                     curentZipper.compress(files, uri);
                 } else if (fileDestination instanceof String filePath) {
                     if (filePath.endsWith(".cvbi7")) {
-                        SevenZip sevenZip = new SevenZip(requireActivity());
-                        sevenZip.compress(filePath, files, new SevenZip.SevenZipCallback() {
+                        SevenZz sevenZz = new SevenZz(requireActivity());
+                        sevenZz.compress(filePath, files, new SevenZz.SevenZzCallback() {
                             @Override
                             public void onRunning(String newLine, int progress) {
                                 new Handler(Looper.getMainLooper()).post(() -> {
@@ -400,7 +400,7 @@ public class ImExporter extends DialogFragment {
                                         processCancel();
                                         return;
                                     }
-                                    if (status == sevenZip.SUCCESS && callback != null) callback.onCompleted();
+                                    if (status == sevenZz.SUCCESS && callback != null) callback.onCompleted();
                                     dismissDialog();
                                 });
 
@@ -419,7 +419,7 @@ public class ImExporter extends DialogFragment {
                             }
                         });
 
-                        currentSevenZip = sevenZip;
+                        currentSevenZz = sevenZz;
                     } else {
                         curentZipper = new Zipper(activity, new Zipper.ZipperCallback() {
                             @Override
@@ -486,8 +486,8 @@ public class ImExporter extends DialogFragment {
         }
 
         if (fileSource != null && fileSource instanceof String filePath) {
-            SevenZip sevenZip = new SevenZip(requireActivity());
-            sevenZip.view(filePath, new SevenZip.SevenZipCallback() {
+            SevenZz sevenZz = new SevenZz(requireActivity());
+            sevenZz.view(filePath, new SevenZz.SevenZzCallback() {
                 @Override
                 public void onRunning(String newLine, int progress) {
 
@@ -496,7 +496,7 @@ public class ImExporter extends DialogFragment {
                 @Override
                 public void onFinished(String log, int status) {
                     if (thisCallback != null) {
-                        if (status == sevenZip.SUCCESS) {
+                        if (status == sevenZz.SUCCESS) {
                             thisCallback.onCompleted();
                         } else {
                             thisCallback.onError(new Exception(log));
@@ -523,7 +523,7 @@ public class ImExporter extends DialogFragment {
 
     public void cancel() {
         isCancel = true;
-        if (currentSevenZip != null) currentSevenZip.destroyProgress();
+        if (currentSevenZz != null) currentSevenZz.destroyProgress();
         if (curentZipper != null) curentZipper.breakNow();
         binding.icon.setImageResource(R.drawable.cleaning_services_24px);
         binding.tvTitle.setText(R.string.cleaning_up);
@@ -549,7 +549,7 @@ public class ImExporter extends DialogFragment {
     }
 
     public void dismissDialog() {
-        currentSevenZip = null;
+        currentSevenZz = null;
 
         if (!isAdded()) return;
 

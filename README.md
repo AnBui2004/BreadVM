@@ -81,6 +81,7 @@ This project is licensed under the following terms:
 
 * App icon includes graphics derived from Noto Emoji (Copyright © 2013 Google LLC), used under the [SIL Open Font License 1.1](LICENSE-OFL-1.1).
 * **[anbui-elephant](anbui-elephant/README.md)**: Licensed under [MIT license](anbui-elephant/LICENSE).
+* **[anbui-elephant-7zz](anbui-elephant-7zz/README.md)**: Java sources are licensed under [MIT](anbui-elephant-7zz/LICENSE), bundled 7-Zip native binaries are licensed under [7-Zip License](https://7-zip.org/license.txt).
 * **[anbui-elephant-proot](anbui-elephant-proot/README.md)**: Java sources are licensed under [MIT](anbui-elephant-proot/LICENSE), bundled PRoot native binaries are licensed under [GPLv2](LICENSE).
 * **The rest of the project**: Licensed under [GNU General Public License v2.0](LICENSE).
 * **Brand Assets (Logo / Icon / Name):** The logo, icon, and brand name are the intellectual property of **Nguyen Bao An Bui**. All rights reserved. You may use them but are **not permitted** to modify them. You are **not allowed** to use them in a way that is false or misleading. This applies to the following files: `nbablab.png`, `notebook_param_48.png`, and `nguyen_bao_an_bui.xml`.

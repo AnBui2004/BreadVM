@@ -1,8 +1,9 @@
-package hey.bread.sevenzip;
+package com.anbui.elephant.sevenzz;
 
 import android.content.Context;
 
 import com.anbui.elephant.database.IdManager;
+import com.anbui.elephant.proot.ProotRunner;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import java.util.Arrays;
@@ -10,21 +11,19 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.anbui.elephant.proot.ProotRunner;
-
-public class SevenZip extends ProotRunner {
-    public interface SevenZipCallback {
+public class SevenZz extends ProotRunner {
+    public interface SevenZzCallback {
         void onRunning(String newLine, int Progress);
         void onFinished(String log, int status);
         void onError(Exception exception);
     }
 
-    public SevenZip(Context context) {
+    public SevenZz(Context context) {
         super(context);
         this.context = context;
     }
 
-    public void compress(String outputPath, String[] paths, SevenZipCallback callback) {
+    public void compress(String outputPath, String[] paths, SevenZzCallback callback) {
         String cacheId = IdManager.generate();
         String pathstr = "";
         for (String path : paths) {
@@ -50,7 +49,7 @@ public class SevenZip extends ProotRunner {
         coreRun(command, callback, cacheId);
     }
 
-    public void extract(String filePath, String destDir, SevenZipCallback callback) {
+    public void extract(String filePath, String destDir, SevenZzCallback callback) {
         String[] command = {
                 getNativeDir("lib7zz.so"),
                 "x",
@@ -65,7 +64,7 @@ public class SevenZip extends ProotRunner {
         coreRun(command, callback, null);
     }
 
-    public void view(String filePath, SevenZipCallback callback) {
+    public void view(String filePath, SevenZzCallback callback) {
         String[] command = {
                 getNativeDir("lib7zz.so"),
                 "l",
@@ -78,7 +77,7 @@ public class SevenZip extends ProotRunner {
         coreRun(command, callback, null);
     }
 
-    void coreRun(String[] command, SevenZipCallback callback, String id) {
+    void coreRun(String[] command, SevenZzCallback callback, String id) {
         lastProgress = -1;
 
         ProcessBuilder processBuilder = new ProcessBuilder(command);

@@ -135,6 +135,7 @@ dependencies {
     compileOnly project(':shell-loader:stub')
     implementation project(":terminal-view")
     implementation project(":anbui-elephant")
+    implementation project(":anbui-elephant-7zz")
     implementation project(":anbui-elephant-proot")
     
     // Retrofit
