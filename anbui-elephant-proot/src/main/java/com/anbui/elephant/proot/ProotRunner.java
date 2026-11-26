@@ -4,9 +4,9 @@ import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 
 import com.anbui.elephant.dialog.ProgressDialog;
+import com.anbui.elephant.log.LogPrinter;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 
@@ -234,7 +234,7 @@ public class ProotRunner {
         } catch (Exception e) {
             output.append(e.getMessage());
             data.status = ERROR;
-            Log.e(TAG, "streamLog: ", e);
+            LogPrinter.print(TAG, "streamLog: ", e);
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && process.isAlive())
