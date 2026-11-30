@@ -36,12 +36,14 @@
                 android:paddingBottom="16dp"
                 android:text="@string/board" />
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_machine"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:title="@string/machine_type"
-                app:subtitle="@string/defaulttext"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:text="@string/machine_type"
                 android:background="@drawable/object_shape_top_high"/>
 
             <hey.bread.view.CheckBoxView
@@ -52,31 +54,37 @@
                 app:setText="@string/hpet"
                 android:background="@drawable/object_shape_bottom_high"/>
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_cpu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="2dp"
-                app:title="@string/processor"
-                app:subtitle="@string/defaulttext"
+                android:text="@string/processor"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_core"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
                 android:layout_marginBottom="2dp"
-                app:title="@string/cores"
-                app:subtitle="@string/defaulttext"
+                android:text="@string/cores"
                 android:background="@drawable/object_shape_middle_high"/>
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_thread"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:title="@string/threads"
-                app:subtitle="@string/defaulttext"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:text="@string/threads"
                 android:background="@drawable/object_shape_middle_high"/>
 
             <hey.bread.view.CheckBoxView

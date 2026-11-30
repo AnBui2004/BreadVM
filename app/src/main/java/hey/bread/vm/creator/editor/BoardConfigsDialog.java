@@ -111,7 +111,7 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvMachine.setOnClickListener(v -> VMCreatorSelector.machine(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.machine, ((position, name, value) -> {
             configs.machine = position;
-            binding.sbvMachine.setSubtitle(name);
+            binding.sbvMachine.setItemName(name);
         })));
 
         if (!MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH) &&
@@ -122,17 +122,17 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvCpu.setOnClickListener(v -> VMCreatorSelector.cpu(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.cpu, ((position, name, value) -> {
             configs.cpu = position;
-            binding.sbvCpu.setSubtitle(name);
+            binding.sbvCpu.setItemName(name);
         })));
 
         binding.sbvCore.setOnClickListener(v -> VMCreatorSelector.cpuCore(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.cores, ((position, name, value) -> {
             configs.cores = position;
-            binding.sbvCore.setSubtitle(name);
+            binding.sbvCore.setItemName(name);
         })));
 
         binding.sbvThread.setOnClickListener(v -> VMCreatorSelector.cpuThread(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.threads, ((position, name, value) -> {
             configs.threads = position;
-            binding.sbvThread.setSubtitle(name);
+            binding.sbvThread.setItemName(name);
         })));
 
         if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.PPC_ARCH)) {
@@ -192,12 +192,12 @@ public class BoardConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvMachine.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getMachine(requireContext(), MainSettingsManager.getArch(requireContext()), configs.machine).get("name")).toString());
+        binding.sbvMachine.setItemName(Objects.requireNonNull(VMCreatorSelector.getMachine(requireContext(), MainSettingsManager.getArch(requireContext()), configs.machine).get("name")).toString());
         binding.cbvHpet.setChecked(configs.hpet);
 
-        binding.sbvCpu.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getCpu(requireContext(), MainSettingsManager.getArch(requireContext()), configs.cpu).get("name")).toString());
-        binding.sbvCore.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getCpuCore(MainSettingsManager.getArch(requireContext()), configs.cores).get("value")).toString());
-        binding.sbvThread.setSubtitle(String.valueOf(configs.threads + 1));
+        binding.sbvCpu.setItemName(Objects.requireNonNull(VMCreatorSelector.getCpu(requireContext(), MainSettingsManager.getArch(requireContext()), configs.cpu).get("name")).toString());
+        binding.sbvCore.setItemName(Objects.requireNonNull(VMCreatorSelector.getCpuCore(MainSettingsManager.getArch(requireContext()), configs.cores).get("value")).toString());
+        binding.sbvThread.setItemName(String.valueOf(configs.threads + 1));
         binding.cbvNestedVirtualization.setChecked(configs.nvirt);
 
         binding.tietMemory.setText(String.valueOf(configs.memory));

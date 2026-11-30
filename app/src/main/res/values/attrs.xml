@@ -42,11 +42,6 @@
 
     </declare-styleable>
 
-    <declare-styleable name="SelectBoxView">
-        <attr name="title"/>
-        <attr name="subtitle"/>
-    </declare-styleable>
-
     <declare-styleable name="CheckBoxView">
         <attr name="setText"/>
         <attr name="setChecked"/>

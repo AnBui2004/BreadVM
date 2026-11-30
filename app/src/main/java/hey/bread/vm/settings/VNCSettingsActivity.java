@@ -57,7 +57,7 @@ public class VNCSettingsActivity extends AppCompatActivity {
 
         binding.sbvRefreshRate.setOnClickListener(v -> ItemSettingsSelector.vncRefreshRate(this, MainSettingsManager.getVncRefreshRate(this), ((position, name, value) -> {
             MainSettingsManager.setVncRefreshRate(this, position);
-            binding.sbvRefreshRate.setSubtitle(name);
+            binding.sbvRefreshRate.setItemName(name);
         })));
 
         binding.swExternal.setOnCheckedChangeListener((buttonView, isChecked) -> MainSettingsManager.setVncExternal(this, isChecked));
@@ -65,7 +65,7 @@ public class VNCSettingsActivity extends AppCompatActivity {
 
         binding.swForcerefesh.setChecked(MainSettingsManager.getForceRefeshVNCDisplay(this));
         binding.swLossless.setChecked(MainSettingsManager.getVncLosslessQuality(this));
-        binding.sbvRefreshRate.setSubtitle(ItemSettingsSelector.getVncRefreshRateValue(MainSettingsManager.getVncRefreshRate(this)));
+        binding.sbvRefreshRate.setItemName(ItemSettingsSelector.getVncRefreshRateValue(MainSettingsManager.getVncRefreshRate(this)));
         binding.swExternal.setChecked(MainSettingsManager.getVncExternal(this));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

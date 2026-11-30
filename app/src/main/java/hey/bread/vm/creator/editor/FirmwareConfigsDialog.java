@@ -97,7 +97,7 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvBootfrom.setOnClickListener(v -> VMCreatorSelector.bootFrom(requireActivity(), configs.bootFrom, ((position, name, value) -> {
             configs.bootFrom = position;
-            binding.sbvBootfrom.setSubtitle(name);
+            binding.sbvBootfrom.setItemName(name);
         })));
 
         binding.cbvShowbootmenu.setOnCheckedChangeListener((v, isChecked) -> configs.isShowBootMenu = isChecked);
@@ -122,7 +122,7 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvBootfrom.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getBootFrom(requireActivity(), configs.bootFrom).get("name")).toString());
+        binding.sbvBootfrom.setItemName(Objects.requireNonNull(VMCreatorSelector.getBootFrom(requireActivity(), configs.bootFrom).get("name")).toString());
 
         binding.cbvShowbootmenu.setChecked(configs.isShowBootMenu);
 

@@ -36,30 +36,36 @@
                 android:paddingBottom="16dp"
                 android:text="@string/input_devices" />
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_usb_controller"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
                 android:layout_marginBottom="16dp"
-                app:title="@string/usb_controller"
-                app:subtitle="@string/defaulttext"
+                android:text="@string/usb_controller"
                 android:background="@drawable/object_shape_single_high"/>
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_mouse"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
                 android:layout_marginBottom="2dp"
-                app:title="@string/mouse"
-                app:subtitle="@string/defaulttext"
+                android:text="@string/mouse"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_keyboard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:title="@string/keyboard"
-                app:subtitle="@string/defaulttext"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:text="@string/keyboard"
                 android:background="@drawable/object_shape_bottom_high"/>
 
         </LinearLayout>

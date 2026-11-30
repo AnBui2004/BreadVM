@@ -1,6 +1,8 @@
 package com.anbui.elephant;
 
 public class ElephantConfigs {
+    public static int ANIMATION_DURATION = 200;
+
     public static String DATABASE_FOLDER;
     public static String DATABASE_TREE_FOLDER;
     public static String DATABASE_TREE_BACKUP_FOLDER;

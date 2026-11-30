@@ -36,12 +36,14 @@
                 android:paddingBottom="16dp"
                 android:text="@string/graphics" />
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_card_type"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:title="@string/card_type"
-                app:subtitle="@string/defaulttext"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:text="@string/card_type"
                 android:background="@drawable/object_shape_single_high"/>
 
         </LinearLayout>

@@ -94,7 +94,7 @@ public class GraphicsConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.graphicsCard(requireActivity(), configs.graphicCard, ((position, name, value) -> {
             configs.graphicCard = position;
-            binding.sbvCardType.setSubtitle(name);
+            binding.sbvCardType.setItemName(name);
         })));
 
         load();
@@ -103,7 +103,7 @@ public class GraphicsConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(requireActivity(), configs.graphicCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(requireActivity(), configs.graphicCard).get("name")).toString());
     }
 
     private void save() {

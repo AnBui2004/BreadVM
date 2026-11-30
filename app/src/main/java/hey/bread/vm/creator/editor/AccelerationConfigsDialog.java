@@ -107,7 +107,7 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvType.setOnClickListener(v -> VMCreatorSelector.accel(requireActivity(), configs.accel, ((position, name, value) -> {
             configs.accel = position;
-            binding.sbvType.setSubtitle(name);
+            binding.sbvType.setItemName(name);
             binding.cpiCacheSize.setEnabled(position > 0);
             binding.tietCacheSize.setEnabled(position > 0);
         })));
@@ -163,7 +163,7 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvType.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getAccel(requireActivity(), configs.accel).get("name")).toString());
+        binding.sbvType.setItemName(Objects.requireNonNull(VMCreatorSelector.getAccel(requireActivity(), configs.accel).get("name")).toString());
         if (configs.accelCacheSize > 0) binding.tietCacheSize.setText(String.valueOf(configs.accelCacheSize));
 
         binding.cpiCacheSize.setEnabled(configs.accel > 0);

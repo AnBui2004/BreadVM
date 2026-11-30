@@ -36,13 +36,15 @@
                 android:paddingBottom="16dp"
                 android:text="@string/firmware" />
 
-            <hey.bread.view.SelectBoxView
+            <com.anbui.elephant.picker.PickerView
                 android:id="@+id/sbv_bootfrom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
                 android:layout_marginBottom="2dp"
-                app:title="@string/boot_from"
-                app:subtitle="@string/defaulttext"
+                android:text="@string/boot_from"
                 android:background="@drawable/object_shape_top_high"/>
 
             <hey.bread.view.CheckBoxView

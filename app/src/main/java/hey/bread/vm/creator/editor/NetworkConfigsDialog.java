@@ -97,7 +97,7 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.networkCard(requireActivity(), configs.networkCard, ((position, name, value) -> {
             configs.networkCard = position;
-            binding.sbvCardType.setSubtitle(name);
+            binding.sbvCardType.setItemName(name);
         })));
 
         load();
@@ -106,7 +106,7 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getNetworkCard(requireActivity(), configs.networkCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getNetworkCard(requireActivity(), configs.networkCard).get("name")).toString());
 
         if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.PPC_ARCH)) {
             binding.cbvWifiCardDummy.setVisibility(View.GONE);

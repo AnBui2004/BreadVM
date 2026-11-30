@@ -94,7 +94,7 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
 
         binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.soundCard(requireActivity(), configs.soundCard, ((position, name, value) -> {
             configs.soundCard = position;
-            binding.sbvCardType.setSubtitle(name);
+            binding.sbvCardType.setItemName(name);
         })));
 
         load();
@@ -103,7 +103,7 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setSubtitle(Objects.requireNonNull(VMCreatorSelector.getSoundCard(requireActivity(), configs.soundCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getSoundCard(requireActivity(), configs.soundCard).get("name")).toString());
     }
 
     private void save() {

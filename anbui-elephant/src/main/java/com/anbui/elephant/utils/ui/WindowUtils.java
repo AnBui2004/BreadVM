@@ -2,6 +2,7 @@ package com.anbui.elephant.utils.ui;
 
 import android.app.Activity;
 import android.content.Context;
+import android.view.View;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
@@ -35,5 +36,10 @@ public class WindowUtils {
         return WindowMetricsCalculator.getOrCreate()
                 .computeCurrentWindowMetrics(context)
                 .getBounds().height();
+    }
+
+    public static int dpToPx(View view, float dp) {
+        float density = view.getResources().getDisplayMetrics().density;
+        return Math.round(dp * density);
     }
 }
