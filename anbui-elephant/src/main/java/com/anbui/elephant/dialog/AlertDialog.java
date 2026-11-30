@@ -16,6 +16,9 @@ import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.LifecycleOwner;
 
 import com.anbui.elephant.databinding.ElephantDialogBinding;
 import com.anbui.elephant.utils.TextUtils;
@@ -23,8 +26,12 @@ import com.anbui.elephant.utils.ui.ViewUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
 import com.google.android.material.color.MaterialColors;
 
+import java.util.UUID;
+
 public class AlertDialog extends DialogFragment {
     ElephantDialogBinding binding;
+
+    String TAG = "elephant_dialog_" + UUID.randomUUID().toString();
 
     View.OnLayoutChangeListener layoutChangeListener;
 
@@ -395,7 +402,33 @@ public class AlertDialog extends DialogFragment {
     }
 
     public void showDialog(Activity activity) {
-        show(((FragmentActivity) activity).getSupportFragmentManager(), "elephant_dialog_" + System.currentTimeMillis());
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+
+        FragmentActivity fragmentActivity = (FragmentActivity) activity;
+        FragmentManager fragmentManager = fragmentActivity.getSupportFragmentManager();
+
+        if (fragmentManager.isStateSaved()) {
+            fragmentActivity.getLifecycle().addObserver(new DefaultLifecycleObserver() {
+                @Override
+                public void onResume(@NonNull LifecycleOwner owner) {
+                    owner.getLifecycle().removeObserver(this);
+                    if (
+                            !fragmentManager.isStateSaved()
+                            && !fragmentManager.isDestroyed()
+                            && fragmentManager.findFragmentByTag(TAG) == null
+                    ) {
+                        show(fragmentManager, TAG);
+                    }
+                }
+
+                @Override
+                public void onDestroy(@NonNull LifecycleOwner owner) {
+                    owner.getLifecycle().removeObserver(this);
+                }
+            });
+        } else {
+            show(fragmentManager, TAG);
+        }
     }
 
     long lastUpdateLayout = 0;
