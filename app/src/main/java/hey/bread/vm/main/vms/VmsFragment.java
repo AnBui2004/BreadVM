@@ -323,6 +323,7 @@ public class VmsFragment extends Fragment {
         if (!isAdded()) return;
 
         requireActivity().runOnUiThread(() -> {
+            if (!isAdded()) return;
             if (requireActivity() instanceof MainActivity activity) {
                 if (MainConfigs.historyBranchLevel.size() <= 1) {
                     activity.bindingContent.lnAddressBar.setVisibility(View.GONE);
