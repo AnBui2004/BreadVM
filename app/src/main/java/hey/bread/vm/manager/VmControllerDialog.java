@@ -293,11 +293,11 @@ public class VmControllerDialog extends DialogFragment {
                     }
 
                     if (isHavingOpticalDisc() || isHavingSecondaryOpticalDisc()) {
-                        if (!infoBlock.contains(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
+                        if (!infoBlock.contains(AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso"))
                             binding.ivEject3dfx.setVisibility(View.GONE);
 
                         binding.ln3dfx.setOnClickListener(v -> {
-                            if (infoBlock.contains(AppConfig.basefiledir + "3dfx-wrappers-i686.iso")) {
+                            if (infoBlock.contains(AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso")) {
                                 QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
                             } else {
                                 ToolsManager.mount3dfxWrappers(requireActivity());
@@ -305,11 +305,11 @@ public class VmControllerDialog extends DialogFragment {
                             dismiss();
                         });
 
-                        if (!infoBlock.contains(AppConfig.basefiledir + "virtio-win.iso"))
+                        if (!infoBlock.contains(AppConfig.firmwareDirectory + "virtio-win.iso"))
                             binding.ivEjectvirtio.setVisibility(View.GONE);
 
                         binding.lnVirtio.setOnClickListener(v -> {
-                            if (infoBlock.contains(AppConfig.basefiledir + "virtio-win.iso")) {
+                            if (infoBlock.contains(AppConfig.firmwareDirectory + "virtio-win.iso")) {
                                 QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
                             } else {
                                 ToolsManager.mountVirtIOWin(requireActivity());

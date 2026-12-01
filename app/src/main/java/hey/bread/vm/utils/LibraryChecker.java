@@ -10,6 +10,8 @@ import com.anbui.elephant.utils.DeviceUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
+import hey.bread.vm.setupwizard.SetupConfigs;
+
 import com.anbui.elephant.proot.ProotRunner;
 
 import java.util.HashSet;
@@ -28,7 +30,7 @@ public class LibraryChecker {
 
     public void checkMissingLibraries(Activity activity) {
         // List of required libraries
-        String[] requiredLibraries = DeviceUtils.is64bit() ? AppConfig.neededPkgs().split(" ") : AppConfig.neededPkgs32bit().split(" ");
+        String[] requiredLibraries = SetupConfigs.requiredPackages().split(" ");
 
         // Get the list of installed packages
         isPackageInstalled(null, (output, errors) -> {

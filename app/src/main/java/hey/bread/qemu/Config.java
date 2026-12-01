@@ -102,7 +102,7 @@ public class Config {
         return cacheDir.toString();
     }
     public static final String getBasefileDir() {
-        return AppConfig.basefiledir;
+        return AppConfig.firmwareDirectory;
     }
 
     public static String machineFolder = "machines/";

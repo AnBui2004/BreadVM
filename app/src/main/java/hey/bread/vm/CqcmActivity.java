@@ -91,11 +91,11 @@ public class CqcmActivity extends AppCompatActivity {
     }
 
     private void startAdd() {
-        if (!IOFileUtils.exists(AppConfig.romsdatajson)) {
-            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
+        if (!IOFileUtils.exists(AppConfig.databaseFile)) {
+            IOFileUtils.writeString(AppConfig.databaseFile, "[]");
         }
 
-        if (JSONUtils.isValidFromFile(AppConfig.romsdatajson)) {
+        if (JSONUtils.isValidFromFile(AppConfig.databaseFile)) {
             if (getIntent().hasExtra("content")) {
                 PendingCommand.vmId = getIntent().getStringExtra("vmId");
                 PendingCommand.vmConfig = getIntent().getStringExtra("content");

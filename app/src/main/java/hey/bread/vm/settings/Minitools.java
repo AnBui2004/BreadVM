@@ -225,15 +225,15 @@ public class Minitools extends AppCompatActivity {
                         .setTitle(R.string.done)
                         .setMessage(result + " " + getString(R.string.items_have_been_cleared))
                         .setOnPositiveButtonClicked(R.string.show_recycle_bin, () -> {
-                            IOFileUtils.makeDirectory(AppConfig.recyclebin);
+                            IOFileUtils.makeDirectory(AppConfig.recycleBinDirectory);
                             if (new FilePickerSettingsData(this).enable()) {
                                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                                 filePickerDialog.setHomeName(getString(R.string.app_name));
                                 filePickerDialog.setLockHome(true);
-                                filePickerDialog.browse(this, AppConfig.recyclebin);
+                                filePickerDialog.browse(this, AppConfig.recycleBinDirectory);
                             } else {
                                 try {
-                                    FileUtils.openFolder(this, AppConfig.recyclebin);
+                                    FileUtils.openFolder(this, AppConfig.recycleBinDirectory);
                                 } catch (Exception e) {
                                     DialogUtils.oopsDialog(this, getString(R.string.something_went_wrong));
                                 }
@@ -276,12 +276,12 @@ public class Minitools extends AppCompatActivity {
             ProcessManager.killAllQemu(this);
             MainService.stopService();
             IOFileUtils.delete(new File(AppConfig.vmFolder));
-            IOFileUtils.delete(new File(AppConfig.recyclebin));
+            IOFileUtils.delete(new File(AppConfig.recycleBinDirectory));
             IOFileUtils.delete(new File(AppConfig.vmTree));
-            IOFileUtils.delete(new File(AppConfig.romsdatajson));
-            File vDir = new File(AppConfig.maindirpath);
-            if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
+            IOFileUtils.delete(new File(AppConfig.databaseFile));
+            File vDir = new File(AppConfig.mainDirectory);
+            if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.mainDirectory);
+            IOFileUtils.writeString(AppConfig.databaseFile, "[]");
             IOFileUtils.writeString(DatabaseTree.getBranchPath(), "[]");
 
             runOnUiThread(() -> {
@@ -302,10 +302,10 @@ public class Minitools extends AppCompatActivity {
         new Thread(() -> {
             ProcessManager.killAllQemu(this);
             MainService.stopService();
-            IOFileUtils.delete(new File(AppConfig.maindirpath));
-            File vDir = new File(AppConfig.maindirpath);
-            if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.maindirpath);
-            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
+            IOFileUtils.delete(new File(AppConfig.mainDirectory));
+            File vDir = new File(AppConfig.mainDirectory);
+            if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.mainDirectory);
+            IOFileUtils.writeString(AppConfig.databaseFile, "[]");
 
            runOnUiThread(() -> {
                 progressDialog.dismiss();

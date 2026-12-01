@@ -97,7 +97,7 @@ public class SoftwareStoreFragment extends Fragment {
 
         binding.linearload.setVisibility(View.VISIBLE);
 
-        Retrofit2Utils.get(AppConfig.dataRaw + "software-store.json", ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.softwareUrl, ((isSuccess, body, status, error) -> {
             binding.linearload.setVisibility(View.GONE);
             if (isSuccess) {
                 if (!body.isEmpty())

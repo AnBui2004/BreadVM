@@ -594,7 +594,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.navigation_item_info) {
                 startActivity(new Intent(this, AboutActivity.class));
             } else if (id == R.id.navigation_item_help) {
-                IntentUtils.openUrl(this, AppConfig.community, true);
+                IntentUtils.openUrl(this, AppConfig.communityUrl, true);
             } else if (id == R.id.navigation_item_desktop) {
                 DisplaySystem.launch(this);
             } else if (id == R.id.navigation_item_terminal) {
@@ -608,9 +608,9 @@ public class MainActivity extends AppCompatActivity {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
                     filePickerDialog.setHomeName(getString(R.string.app_name));
                     filePickerDialog.setLockHome(true);
-                    filePickerDialog.browse(this, AppConfig.maindirpath);
+                    filePickerDialog.browse(this, AppConfig.mainDirectory);
                 } else {
-                    FileUtils.openFolder(this, AppConfig.maindirpath);
+                    FileUtils.openFolder(this, AppConfig.mainDirectory);
                 }
             } else if (id == R.id.mini_tools) {
                 Intent intent = new Intent();
@@ -660,7 +660,7 @@ public class MainActivity extends AppCompatActivity {
         long versionCode = PackageUtils.versionCode(getApplicationContext());
 //        String versionName = PackageUtils.getThisVersionName(getApplicationContext());
 
-        Retrofit2Utils.get(AppConfig.updateJson, ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.updateConfigUrl, ((isSuccess, body, status, error) -> {
             if (isSuccess) {
                 if (!body.isEmpty()) {
                     try {

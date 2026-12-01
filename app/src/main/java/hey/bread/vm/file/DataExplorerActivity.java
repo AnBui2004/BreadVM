@@ -168,7 +168,7 @@ public class DataExplorerActivity extends AppCompatActivity {
                                         public void onClick(DialogInterface dialog, int which) {
 
                                             file.delete();
-                                            getDir(AppConfig.maindirpath);
+                                            getDir(AppConfig.mainDirectory);
 
                                         }
 

@@ -25,17 +25,17 @@ import java.io.File;
 public class ToolsManager {
     public static void mount3dfxWrappers(Activity activity) {
         new Thread(() -> {
-            if (!IOFileUtils.exists(AppConfig.basefiledir + "3dfx-wrappers-i686.iso"))
-                SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.basefiledir + "3dfx-wrappers-i686.iso");
+            if (!IOFileUtils.exists(AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso"))
+                SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso");
 
-            activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "3dfx-wrappers-i686.iso", ""));
+            activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso", ""));
         }).start();
     }
 
     public static void mountVirtIOWin(Activity activity) {
         new Thread(() -> {
-            if (!IOFileUtils.exists(AppConfig.basefiledir + "virtio-win.iso")) {
-                IOFileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
+            if (!IOFileUtils.exists(AppConfig.firmwareDirectory + "virtio-win.iso")) {
+                IOFileUtils.delete(new File(AppConfig.firmwareDirectory + "virtio-win.bin"));
 
                 activity.runOnUiThread(() -> new AlertDialog()
                         .setIcon(R.drawable.arrow_downward_24px)
@@ -62,7 +62,7 @@ public class ToolsManager {
                             builder.setProgress(100, 0, false);
                             manager.notify(notificationId, builder.build());
 
-                            Retrofit2Utils.download(AppConfig.virtIOWinUrl, AppConfig.basefiledir + "virtio-win.bin", new Retrofit2Utils.DownloadCallback() {
+                            Retrofit2Utils.download(AppConfig.virtIOWinUrl, AppConfig.firmwareDirectory + "virtio-win.bin", new Retrofit2Utils.DownloadCallback() {
                                 @Override
                                 public void onProgress(int percent) {
                                     builder.setProgress(100, percent, false)
@@ -74,7 +74,7 @@ public class ToolsManager {
                                 @Override
                                 public void onResult(boolean success, String path, Throwable error) {
                                     if (success) {
-                                        IOFileUtils.move(AppConfig.basefiledir + "virtio-win.bin", AppConfig.basefiledir + "virtio-win.iso");
+                                        IOFileUtils.move(AppConfig.firmwareDirectory + "virtio-win.bin", AppConfig.firmwareDirectory + "virtio-win.iso");
 
                                         if (DialogUtils.isAllowShow(activity)) {
                                             NotificationUtils.recall(activity, notificationId);
@@ -83,7 +83,7 @@ public class ToolsManager {
                                                     .setIcon(R.drawable.check_24px)
                                                     .setTitle(R.string.virtio_tools_for_windows_is_now_ready_to_use)
                                                     .setMessage(R.string.do_you_want_to_insert_it_into_the_optical_drive_right_now)
-                                                    .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", ""))
+                                                    .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "virtio-win.iso", ""))
                                                     .setOnNegativeButtonClicked(R.string.cancel)
                                                     .setEqualButtons(true)
                                                     .setNegativeBehavior(true)
@@ -99,7 +99,7 @@ public class ToolsManager {
                                             manager.notify(notificationId, builder.build());
                                         }
                                     } else {
-                                        IOFileUtils.delete(new File(AppConfig.basefiledir + "virtio-win.bin"));
+                                        IOFileUtils.delete(new File(AppConfig.firmwareDirectory + "virtio-win.bin"));
 
                                         if (DialogUtils.isAllowShow(activity)) {
                                             activity.runOnUiThread(() -> DialogUtils.oopsDialog(activity, activity.getString(R.string.download_failed_note)));
@@ -120,7 +120,7 @@ public class ToolsManager {
                         .setOnNegativeButtonClicked(R.string.cancel)
                         .showDialog(activity));
             } else {
-                QmpSender.changeDynamicOpticalDisc(activity, AppConfig.basefiledir + "virtio-win.iso", "");
+                QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "virtio-win.iso", "");
             }
         }).start();
     }

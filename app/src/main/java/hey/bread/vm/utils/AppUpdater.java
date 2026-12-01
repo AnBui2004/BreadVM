@@ -3,8 +3,10 @@ package hey.bread.vm.utils;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.AsyncTask;
+
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -16,7 +18,7 @@ public class AppUpdater extends AsyncTask<String, String, String> {
     private OnUpdateListener listener;
     private ProgressDialog progressDialog;
     private boolean isOnCreate;
-	
+
     public AppUpdater(Context context, OnUpdateListener listener) {
         this.context = context;
         this.listener = listener;
@@ -35,7 +37,7 @@ public class AppUpdater extends AsyncTask<String, String, String> {
     protected String doInBackground(String... strings) {
         try {
             StringBuilder sb = new StringBuilder();
-			URL url = new URL(AppConfig.updateJson);
+            URL url = new URL(AppConfig.updateConfigUrl);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setConnectTimeout(30000);
             conn.setReadTimeout(30000);
@@ -48,7 +50,7 @@ public class AppUpdater extends AsyncTask<String, String, String> {
             while ((response = br.readLine()) != null) {
                 sb.append(response);
             }
-			return sb.toString();
+            return sb.toString();
         } catch (ExceptionInInitializerError ex) {
             ex.printStackTrace();
             return "Error on getting data: " + ex.getMessage();

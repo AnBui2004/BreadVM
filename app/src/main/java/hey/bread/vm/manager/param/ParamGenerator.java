@@ -35,7 +35,6 @@ import java.util.Arrays;
 import java.util.Objects;
 
 public class ParamGenerator {
-    public static String cache;
     private static DataItem vmConfigs;
 
     public static String env(Activity activity, DataItem vmData) {
@@ -344,10 +343,10 @@ public class ParamGenerator {
                     bios += "pc-bios";
                 } else if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
-                        IOFileUtils.copyFile(AppConfig.basefiledir + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
+                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
-                    bios += "file=" + AppConfig.basefiledir + "QEMU_EFI.img,format=raw,readonly=on,if=pflash";
+                    bios += "file=" + AppConfig.firmwareDirectory + "QEMU_EFI.img,format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
                     bios += "file=" + VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img") + ",format=raw,if=pflash";
                 } else if (vmConfigs.isUseUefi) {
@@ -355,15 +354,15 @@ public class ParamGenerator {
                     String varsFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-vars.fd";
 
                     if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, varsFile)))
-                        IOFileUtils.copyFile(AppConfig.basefiledir + varsFile, VmFileManager.getPath(vmConfigs.id));
+                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + varsFile, VmFileManager.getPath(vmConfigs.id));
 
                     bios = "-drive ";
-                    bios += "file=" + AppConfig.basefiledir + codeFile + ",format=raw,readonly=on,if=pflash";
+                    bios += "file=" + AppConfig.firmwareDirectory + codeFile + ",format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
                     bios += "file=" + VmFileManager.getPath(vmConfigs.id, varsFile) + ",format=raw,if=pflash";
                 } else {
                     bios = "-bios ";
-                    bios += AppConfig.basefiledir + "bios-256k.bin";
+                    bios += AppConfig.firmwareDirectory + "bios-256k.bin";
                 }
             }
 

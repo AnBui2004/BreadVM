@@ -67,7 +67,7 @@ public class VmListManager {
     }
 
     public static boolean isValid() {
-        return isValid(AppConfig.romsdatajson);
+        return isValid(AppConfig.databaseFile);
     }
 
     public static boolean isValid(String filePath) {

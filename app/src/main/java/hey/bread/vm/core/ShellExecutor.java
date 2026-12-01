@@ -28,7 +28,7 @@ public class ShellExecutor {
     }
 
     public void exec(String command) {
-        String logPath = AppConfig.maindirpath + "shell-executor.log";
+        String logPath = AppConfig.mainDirectory + "shell-executor.log";
         String shellPath = "/system/bin/sh";
 
         Runnable processRunnable = () -> {

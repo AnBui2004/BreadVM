@@ -11,7 +11,6 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.anbui.elephant.dialog.AlertDialog;
-import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.termux.app.TermuxService;
@@ -19,11 +18,11 @@ import com.termux.app.TermuxService;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
-import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.core.ShellExecutor;
 import hey.bread.vm.core.TermuxX11;
+import hey.bread.vm.setupwizard.SetupConfigs;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.PermissionUtils;
@@ -73,7 +72,7 @@ public class DisplaySystem {
         }
 
         // XFCE4 meta-package
-        String necessaryPackages = AppConfig.x11Packages();
+        String necessaryPackages = SetupConfigs.requiredX11Packages();
 
         // Check if XFCE4 is installed
         isPackageInstalled2(context, "fluxbox", (output, errors) -> {

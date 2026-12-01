@@ -48,7 +48,7 @@ public class JSONUtils {
 
     public static boolean isValidVmList() {
         try {
-            String jsonRaw = IOFileUtils.read(AppConfig.romsdatajson);
+            String jsonRaw = IOFileUtils.read(AppConfig.databaseFile);
             return isValidVmList(jsonRaw);
         } catch (Exception e) {
             return false;

@@ -327,12 +327,12 @@ public class VmFileManager {
         return content.replace(TEXT_MARK_VM_PATH, getPath(vmId))
                 .replace(TEXT_MARK_VM_PATH_OLD, getTempPath(context, vmId))
                 .replace(TEXT_MARK_VM_TEMP_PATH, getTempPath(context, vmId))
-                .replace(TEXT_MARK_EXTERNAL_DATA_PATH, AppConfig.datadirpath(context) + "/");
+                .replace(TEXT_MARK_EXTERNAL_DATA_PATH, context.getExternalFilesDir("data").getAbsolutePath() + "/");
     }
 
     public static String pathToTextMark(Context context, String vmId, String content) {
         return content.replace(getPath(vmId), TEXT_MARK_VM_PATH)
                 .replace(getTempPath(context, vmId), TEXT_MARK_VM_TEMP_PATH)
-                .replace(AppConfig.datadirpath(context) + "/", TEXT_MARK_EXTERNAL_DATA_PATH);
+                .replace(context.getExternalFilesDir("data").getAbsolutePath() + "/", TEXT_MARK_EXTERNAL_DATA_PATH);
     }
 }

@@ -111,10 +111,10 @@ public class PendingCommand {
     }
 
     public static boolean addVm(String vmId, String vmConfig, String paramsNotebookConfig, boolean forceCreate) {
-        if (!IOFileUtils.exists(AppConfig.romsdatajson))
-            if (!IOFileUtils.writeString(AppConfig.romsdatajson, "[]")) return false;
+        if (!IOFileUtils.exists(AppConfig.databaseFile))
+            if (!IOFileUtils.writeString(AppConfig.databaseFile, "[]")) return false;
 
-        if (!JSONUtils.isValidFromFile(AppConfig.romsdatajson))  return false;
+        if (!JSONUtils.isValidFromFile(AppConfig.databaseFile))  return false;
 
         String vmIdReady = vmId.isEmpty() ? DatabaseCenter.generateId() : vmId;
         DataItem data = new Gson().fromJson(vmConfig, new TypeToken<DataItem>() {

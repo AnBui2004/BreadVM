@@ -173,11 +173,11 @@ public class VmsFragment extends Fragment {
     }
 
     private void loadDataVbi() {
-        if (!IOFileUtils.exists(AppConfig.romsdatajson))
-            IOFileUtils.writeString(AppConfig.romsdatajson, "[]");
+        if (!IOFileUtils.exists(AppConfig.databaseFile))
+            IOFileUtils.writeString(AppConfig.databaseFile, "[]");
 
         if (!IOFileUtils.exists(DatabaseTree.getBranchPath(MainConfigs.currentBranch))) {
-            String vmList = IOFileUtils.read(AppConfig.romsdatajson);
+            String vmList = IOFileUtils.read(AppConfig.databaseFile);
             IOFileUtils.writeString(DatabaseTree.getBranchPath(MainConfigs.currentBranch), MainConfigs.currentBranch.equals(DatabaseTree.MAIN_BRANCH) && JSONUtils.isValidFromString(vmList) ? vmList : "[]");
         }
 
@@ -239,9 +239,9 @@ public class VmsFragment extends Fragment {
                                         String oldPath = new File(Environment.getExternalStorageDirectory(), "Documents/VectrasVM").getAbsolutePath() + "/";
                                         IOFileUtils.rename(oldPath, "BreadVM");
 
-                                        String rawDatabase = IOFileUtils.read(AppConfig.romsdatajson);
+                                        String rawDatabase = IOFileUtils.read(AppConfig.databaseFile);
                                         if (rawDatabase == null || rawDatabase.isEmpty()) return;
-                                        IOFileUtils.writeString(AppConfig.romsdatajson, rawDatabase.replace(oldPath, AppConfig.maindirpath));
+                                        IOFileUtils.writeString(AppConfig.databaseFile, rawDatabase.replace(oldPath, AppConfig.mainDirectory));
 
                                         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
                                         if (vmFolders != null) {
@@ -251,7 +251,7 @@ public class VmsFragment extends Fragment {
 
                                                     String rawConfig = IOFileUtils.read(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
                                                     if (rawConfig == null || rawConfig.isEmpty()) continue;
-                                                    IOFileUtils.writeString(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, rawConfig.replace(oldPath, AppConfig.maindirpath));
+                                                    IOFileUtils.writeString(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, rawConfig.replace(oldPath, AppConfig.mainDirectory));
                                                     IOFileUtils.delete(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
 
                                                     DataItem vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/" + VmFileManager.CONFIG_FILE_NAME);

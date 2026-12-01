@@ -1,81 +1,61 @@
 package hey.bread.vm;
 
 import android.content.Context;
+import android.os.Environment;
 
-import com.anbui.elephant.utils.DeviceUtils;
+import com.anbui.elephant.ElephantConfigs;
 
-import java.io.File;
+import hey.bread.qemu.Config;
 
 /**
  * @author dev
  */
 public class AppConfig {
-
-    // App Config
-    public static String appVersion;
-    public static long appVersionCode;
     public static final int standardSetupVersion = 202609;
     public static final int coreSetupVersion = 0;
+
     public static String website = "https://anbui.ovh/";
-    public static String websiteRaw = "https://gitlab.com/anbui62/bread-vm/-/raw/master/web/";
-    public static String bootstrapfileslink = websiteRaw + "data/setupconfig.json?ref_type=heads";
-    public static String community = website + "community";
-    public static String dataRaw = websiteRaw + "data/";
-    public static String updateJson = dataRaw + "updateconfig.json?ref_type=heads";
+    public static String communityUrl = website + "community";
+
+    public static String databaseUrl = "https://gitlab.com/anbui62/bread-vm/-/raw/master/web/data/";
+    public static String setupConfigUrl = databaseUrl + "setupconfig.json?ref_type=heads";
+    public static String updateConfigUrl = databaseUrl + "updateconfig.json?ref_type=heads";
+    public static String romStoreUrl = databaseUrl + "vroms-store.json";
+    public static String softwareUrl = databaseUrl + "software-store.json";
 
     public static String gitHub = "https://github.com/AnBui2004/BreadVM";
     public static String gitLab = "https://gitlab.com/anbui62/bread-vm";
 
-    // App config
-    public static String datadirpath(Context activity) {
-        File f = new File(activity.getExternalFilesDir("data") + "/BreadVM");
-        return activity.getExternalFilesDir("data") + "/BreadVM";
-        //return FileUtils.getExternalFilesDirectory(activity).getPath();
-    }
-    public static String internalDataDirPath = "/data/data/hey.bread.vm/files/";
-    public static String basefiledir = "/.qemu/";
-    public static String maindirpath = "/sdcard/Documents/BreadVM/";
-    public static String recyclebin = maindirpath + "recyclebin/";
-    //public static String basefiledir = datadirpath(SplashActivity.activity) + "/.qemu/";
-    //public static String maindirpath = FileUtils.getExternalFilesDirectory(SplashActivity.activity).getPath() + "/";
-    public static String sharedFolder = "SharedFolder/";
-    public static String romsdatajson = "roms-data.json";
-    public static String vmTree = "tree/";
-    public static String vmTreeThumbnail = "tree/.thumbnail/";
-    public static String vmTreeBackup = "tree/.bak/";
-    public static String vmFolder = "roms/";
-    public static String lastCrashLogPath = "logs/lastcrash.txt";
+    public static String internalDataDirPath;
+    public static String firmwareDirectory;
+    public static String mainDirectory;
+    public static String recycleBinDirectory;
+    public static String sharedFolder;
+    public static String databaseFile;
+    public static String vmTree;
+    public static String vmTreeThumbnail;
+    public static String vmTreeBackup;
+    public static String vmFolder;
+    public static String lastCrashLogPath;
 
-    public static String neededPkgs() {
-        if (DeviceUtils.isArm()) {
-            return "sudo bash aria2 tar libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
-                    " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
-        } else {
-            return "sudo bash aria2 tar libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
-                    " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
-        }
-    }
+    public static void initialize(Context context) {
+        internalDataDirPath = context.getFilesDir().getPath() + "/";
+        firmwareDirectory = context.getExternalFilesDir("data") + "/firmware/";
+        mainDirectory = Environment.getExternalStorageDirectory() + "/" + Environment.DIRECTORY_DOCUMENTS + "/BreadVM/";
+        sharedFolder = mainDirectory + "SharedFolder/";
+        databaseFile = mainDirectory + "roms-data.json";
+        vmTree = mainDirectory + "tree/";
+        vmTreeThumbnail = mainDirectory + "tree/.thumbnail/";
+        vmTreeBackup = mainDirectory + "tree/.bak/";
+        vmFolder = mainDirectory + "roms/";
+        recycleBinDirectory = mainDirectory + "recyclebin/";
+        lastCrashLogPath = internalDataDirPath + "logs/lastcrash.txt";
 
-    public static String neededPkgs32bit() {
-        if (DeviceUtils.isArm()) {
-            return "sudo bash aria2 tar libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
-                    " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
-        } else {
-            return "sudo bash aria2 tar libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
-                    " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl libatomic iasl cdrkit";
-        }
-    }
+        Config.cacheDir = context.getCacheDir().getAbsolutePath();
+        Config.storagedir = Environment.getExternalStorageDirectory().toString();
 
-    public static String x11Packages() {
-        return "fluxbox dwm xterm virglrenderer mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-egl" + (DeviceUtils.is64bit() && DeviceUtils.isArm() ? " mesa-gbm mesa-vulkan-ati mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-panfrost" : "");
+        ElephantConfigs.setDatabaseFolder(mainDirectory);
+        ElephantConfigs.setDatabaseFile(databaseFile);
     }
 
     public static boolean needreinstallsystem = false;
@@ -84,10 +64,6 @@ public class AppConfig {
     public static String virtIOWinUrlMd5 = "9e650d0e7c6e017a91ca299c8f7ed766";
 
     public static boolean isGmsAvailable = false;
-
-    public static int SORT_BY_DEFAULT = 0;
-    public static int SORT_BY_NAME = 1;
-    public static int SORT_BY_LATEST = 2;
 
     public static boolean forceDisableQuickLaunch;
 }

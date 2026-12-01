@@ -106,7 +106,7 @@ public class UpdaterActivity extends AppCompatActivity {
         long versionCode = PackageUtils.versionCode(getApplicationContext());
         String versionName = PackageUtils.versionName(getApplicationContext());
 
-        Retrofit2Utils.get(AppConfig.dataRaw + "UpdateConfig.json", ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.updateConfigUrl, ((isSuccess, body, status, error) -> {
             if (isSuccess) {
                 binding.lpiProgressbar.setVisibility(View.GONE);
                 binding.lnBottombar.setVisibility(View.VISIBLE);

@@ -111,7 +111,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
         uiControllder(STEP_CONNECT_TO_SERVER);
         AtomicInteger nextStep = new AtomicInteger(STEP_OFFLINE);
 
-        Retrofit2Utils.get(AppConfig.bootstrapfileslink, ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.setupConfigUrl, ((isSuccess, body, status, error) -> {
             if (isSuccess) {
                 if (JSONUtils.isValidFromString(body)) {
                     HashMap<String, Object> mmap;
@@ -146,7 +146,7 @@ public class TurnipZinkSetupWizardActivity extends AppCompatActivity {
                 " echo \"Starting setup...\";" +
                 " apk update;" +
                 " echo \"Installing packages...\";" +
-                " apk add aria2 " + AppConfig.x11Packages() + ";" +
+                " apk add aria2 " + SetupConfigs.requiredX11Packages() + ";" +
                 " echo \"Downloading...\";" +
                 " aria2c -x 4 --async-dns=false --disable-ipv6 -o setup0.tar.gz " + libglvndFileUrl + ";" +
                 " aria2c -x 4 --async-dns=false --disable-ipv6 -o setup1.tar.gz " + mesaFileUrl + ";" +

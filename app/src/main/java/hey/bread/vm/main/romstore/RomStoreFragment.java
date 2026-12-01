@@ -94,7 +94,7 @@ public class RomStoreFragment extends Fragment {
 
         binding.linearload.setVisibility(View.VISIBLE);
 
-        Retrofit2Utils.get(AppConfig.dataRaw + "vroms-store.json", ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.romStoreUrl, ((isSuccess, body, status, error) -> {
             binding.linearload.setVisibility(View.GONE);
             if (isSuccess) {
                 if (!body.isEmpty())

@@ -59,7 +59,7 @@ public class UniversalActions {
     public static int restoreAll() {
         if (!JSONUtils.isValidVmList()) return 0;
 
-        String tempDatabaseRaw = IOFileUtils.read(AppConfig.romsdatajson);
+        String tempDatabaseRaw = IOFileUtils.read(AppConfig.databaseFile);
         if (tempDatabaseRaw == null || !JSONUtils.isValidVmList(tempDatabaseRaw)) return 0;
         JsonArray arr = JsonParser.parseString(tempDatabaseRaw).getAsJsonArray();
 
@@ -97,7 +97,7 @@ public class UniversalActions {
             }
         }
 
-        IOFileUtils.writeString(AppConfig.romsdatajson, finalvmList);
+        IOFileUtils.writeString(AppConfig.databaseFile, finalvmList);
         IOFileUtils.writeString(DatabaseTree.getBranchPath(), mainBranchList);
         return restoredVms.size();
     }
@@ -112,7 +112,7 @@ public class UniversalActions {
                     IOFileUtils.delete(new File(f.getAbsolutePath()));
                     cleared++;
                 } else if (!IOFileUtils.exists(VmFileManager.getConfigFile(f.getName()))) {
-                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recyclebin);
+                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recycleBinDirectory);
                     cleared++;
                 }
             }
@@ -123,15 +123,15 @@ public class UniversalActions {
     public static int moveAllBrokenToRecycleBin() {
         if (!IOFileUtils.exists(AppConfig.vmFolder)) return 0;
         int moved = 0;
-        IOFileUtils.makeDirectory(AppConfig.recyclebin);
-        String vmList = IOFileUtils.read(AppConfig.romsdatajson);
+        IOFileUtils.makeDirectory(AppConfig.recycleBinDirectory);
+        String vmList = IOFileUtils.read(AppConfig.databaseFile);
         if (vmList != null && !vmList.isEmpty()) {
             File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
             if (vmFolders == null) return 0;
             for (File f : vmFolders) {
                 // If it is not in VM list, is not a hidden VM and the VM's config data is valid.
                 if (!vmList.contains(f.getName()) && !(VmFileManager.isHidden(f.getName()) && JSONUtils.isValidFromFile(VmFileManager.getConfigFile(f.getName())))) {
-                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recyclebin);
+                    IOFileUtils.moveFile(f.getAbsolutePath(), AppConfig.recycleBinDirectory);
                     moved++;
                 }
             }
@@ -205,7 +205,7 @@ public class UniversalActions {
         // captured position would remove and delete a different VM's entry
         // and folder.
         if (vmId == null || vmId.isEmpty()) return false;
-        int position = DatabaseManager.getPosition(AppConfig.romsdatajson, vmId);
+        int position = DatabaseManager.getPosition(AppConfig.databaseFile, vmId);
         if (position < 0) return false;
         return deleteVm(context, position, vmId, isKeepFiles);
     }
@@ -265,7 +265,7 @@ public class UniversalActions {
         }
 
         if (isCompleted)
-            isCompleted = IOFileUtils.writeString(AppConfig.romsdatajson, rawData);
+            isCompleted = IOFileUtils.writeString(AppConfig.databaseFile, rawData);
 
         if (isCompleted)
             isCompleted = IOFileUtils.writeString(DatabaseTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);

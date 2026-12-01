@@ -192,7 +192,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                 uiController(STEP_SYSTEM_UPDATE);
                 binding.btnSkipSystemUpdate.setVisibility(View.GONE);
             } else if (isLibProotError) {
-                IntentUtils.openUrl(this, AppConfig.community, true);
+                IntentUtils.openUrl(this, AppConfig.communityUrl, true);
             } else if (SetupFeatureCore.isInstalledSystemFiles(this)) {
                 getDataForStandardSetup();
             } else {
@@ -206,7 +206,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
         bindingFinalSteps.btnContinue.setOnClickListener(v -> {
             if (currentStep == STEP_JOIN_COMMUNITY) {
                 uiControllerFinalSteps(currentStep + 1);
-                IntentUtils.openUrl(this, AppConfig.community, true);
+                IntentUtils.openUrl(this, AppConfig.communityUrl, true);
             } else {
                 startActivity(new Intent(this, MainActivity.class));
                 finish();
@@ -406,7 +406,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
     private void getDataForStandardSetup() {
         uiController(STEP_GETTING_DATA);
 
-        Retrofit2Utils.get(AppConfig.bootstrapfileslink, ((isSuccess, body, status, error) -> {
+        Retrofit2Utils.get(AppConfig.setupConfigUrl, ((isSuccess, body, status, error) -> {
             if (isSuccess) {
                 if (JSONUtils.isValidFromString(body)) {
                     HashMap<String, Object> mmap;
@@ -474,8 +474,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
                         " echo \"Starting setup...\";" +
                         " apk update;" +
                         " echo \"Installing packages...\";" +
-                        " apk add " + (DeviceUtils.is64bit() ? AppConfig.neededPkgs()
-                        : AppConfig.neededPkgs32bit()) + ";";
+                        " apk add " + SetupConfigs.requiredPackages() + ";";
 
                 if (ACTION == ACTION_SYSTEM_UPDATE) {
                     cmd += "echo \"Uninstalling...\";" +
@@ -550,8 +549,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
                 cmd += " echo \"Installation successful! xssFjnj58Id\"";
 
-                if (AppConfig.basefiledir.contains("/.qemu"))
-                    IOFileUtils.delete(AppConfig.basefiledir);
+                if (AppConfig.firmwareDirectory.contains("/.qemu"))
+                    IOFileUtils.delete(AppConfig.firmwareDirectory);
 
                 execute(cmd);
             });

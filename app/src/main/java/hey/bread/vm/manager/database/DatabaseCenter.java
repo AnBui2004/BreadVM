@@ -129,7 +129,7 @@ public class DatabaseCenter {
                 }
             }
 
-        if (!IOFileUtils.writeString(AppConfig.romsdatajson, addedCount > 0 ? arr.toString() : "[]"))
+        if (!IOFileUtils.writeString(AppConfig.databaseFile, addedCount > 0 ? arr.toString() : "[]"))
             return -1;
 
         return addedCount;

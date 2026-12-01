@@ -21,7 +21,6 @@ import hey.bread.vm.crashtracker.CrashTrackerData;
 import hey.bread.vm.crashtracker.CrashTrackerUtils;
 import hey.bread.vm.crashtracker.LastCrashActivity;
 import hey.bread.vm.main.MainActivity;
-import hey.bread.vm.manager.param.ParamGenerator;
 import hey.bread.vm.manager.VmFileManager;
 import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
@@ -29,8 +28,6 @@ import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.FileUtils;
 
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -47,7 +44,6 @@ public class SplashActivity extends AppCompatActivity {
         WindowInsetsUtils.setOnApplyListener(findViewById(R.id.main));
 
         new Thread(() -> {
-            setupFolders();
             MainSettingsManager.setOrientationSetting(this, 1);
             setupFiles();
             cleanUp();
@@ -66,10 +62,10 @@ public class SplashActivity extends AppCompatActivity {
             }
         }
 
-        File vDir = new File(AppConfig.maindirpath);
+        File vDir = new File(AppConfig.mainDirectory);
         if (!vDir.exists()) {
             if (!vDir.mkdirs())
-                Log.e(TAG, AppConfig.maindirpath + ": Directory creation failed!");
+                Log.e(TAG, AppConfig.mainDirectory + ": Directory creation failed!");
         }
 
         File distroDir = new File(AppConfig.internalDataDirPath + "distro");
@@ -81,33 +77,6 @@ public class SplashActivity extends AppCompatActivity {
         if (!sharedDir.exists()) {
             if (!sharedDir.mkdirs())
                 Log.e(TAG, AppConfig.sharedFolder + ": Directory creation failed!");
-        }
-
-        File jsonFile = new File(AppConfig.maindirpath
-                + "roms-data.json");
-        if (!jsonFile.exists())
-            try {
-
-                if (!jsonFile.exists()) {
-                    jsonFile.createNewFile();
-                }
-
-                FileWriter writer = new FileWriter(jsonFile);
-                writer.write("[]");
-                writer.flush();
-                writer.close();
-            } catch (IOException e) {
-                Log.e(TAG, "Create roms-data.json file failed: ", e);
-            }
-
-        //FileInstaller.installFiles(this, true);
-    }
-
-    private void setupFolders() {
-        try {
-            ParamGenerator.cache = getCacheDir().getAbsolutePath();
-        } catch (Exception e) {
-            Log.e(TAG, getCacheDir().getAbsolutePath() + ": Directory creation failed!", e);
         }
     }
 
