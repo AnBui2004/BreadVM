@@ -1208,6 +1208,7 @@ public class MainVNCActivity extends VncCanvasActivity {
             );
             binding.vncCanvasLayout.setRenderEffect(blurEffect);
             binding.vncControlLayout.setRenderEffect(blurEffect);
+            bindingControls.mainControl.setRenderEffect(blurEffect);
         }
     }
 
@@ -1218,6 +1219,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             binding.vncCanvasLayout.setRenderEffect(null);
             binding.vncControlLayout.setRenderEffect(null);
+            bindingControls.mainControl.setRenderEffect(null);
         }
     }
 
