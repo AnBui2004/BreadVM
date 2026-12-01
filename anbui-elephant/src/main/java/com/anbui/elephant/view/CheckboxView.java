@@ -32,6 +32,7 @@ public class CheckboxView extends LinearLayout {
                 LayoutParams.WRAP_CONTENT
         ));
         checkBox.setLayoutDirection(LAYOUT_DIRECTION_RTL);
+        checkBox.setClickable(false);
 
         addView(checkBox);
 
@@ -50,6 +51,8 @@ public class CheckboxView extends LinearLayout {
         checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (listener != null) listener.onCheckedChanged(this, isChecked);
         });
+
+        setOnClickListener(_v -> setChecked(!checkBox.isChecked()));
     }
 
     public void setChecked(boolean value) {
