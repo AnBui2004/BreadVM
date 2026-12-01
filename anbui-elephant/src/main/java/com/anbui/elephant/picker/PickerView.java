@@ -94,4 +94,11 @@ public class PickerView extends LinearLayout {
             itemName.animate().alpha(1f).setDuration(ElephantConfigs.ANIMATION_DURATION);
         });
     }
+
+    @Override
+    public void setEnabled(boolean enabled) {
+        if (isEnabled() == enabled) return;
+        super.setEnabled(enabled);
+        setAlpha(enabled ? 1f : 0.5f);
+    }
 }
