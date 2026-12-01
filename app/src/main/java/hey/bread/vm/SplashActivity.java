@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +25,7 @@ import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.VmFileManager;
 import com.anbui.elephant.database.DatabaseTree;
 
+import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.setupwizard.SetupConfigs;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
@@ -80,6 +82,9 @@ public class SplashActivity extends AppCompatActivity {
             if (!sharedDir.mkdirs())
                 Log.e(TAG, AppConfig.sharedFolder + ": Directory creation failed!");
         }
+
+        if (IOFileUtils.exists(AppConfig.mainDirectory + "/roms-data.json") && VmListManager.isValid(AppConfig.mainDirectory + "/roms-data.json"))
+            IOFileUtils.move(AppConfig.mainDirectory + "/roms-data.json", AppConfig.databaseFile);
     }
 
     private void cleanUp() {

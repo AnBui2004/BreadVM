@@ -40,7 +40,7 @@ public class AppConfig {
         firmwareDirectory = context.getExternalFilesDir("data") + "/firmware/";
         mainDirectory = Environment.getExternalStorageDirectory() + "/" + Environment.DIRECTORY_DOCUMENTS + "/BreadVM/";
         sharedFolder = mainDirectory + "SharedFolder/";
-        databaseFile = mainDirectory + "roms-data.json";
+        databaseFile = mainDirectory + "tree.json";
         vmTree = mainDirectory + "tree/";
         vmTreeThumbnail = mainDirectory + "tree/.thumbnail/";
         vmTreeBackup = mainDirectory + "tree/.bak/";

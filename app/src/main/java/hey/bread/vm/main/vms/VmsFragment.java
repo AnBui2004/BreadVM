@@ -263,6 +263,8 @@ public class VmsFragment extends Fragment {
                                             }
                                         }
 
+                                        IOFileUtils.move(new File(AppConfig.mainDirectory, "roms-data.json").getAbsolutePath(), AppConfig.databaseFile);
+
                                         new Handler(Looper.getMainLooper()).post(() -> {
                                             if (!isAdded()) return;
                                             progressDialog.reset();
