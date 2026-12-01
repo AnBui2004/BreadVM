@@ -3,6 +3,9 @@ package hey.bread.vm.setupwizard;
 import com.anbui.elephant.utils.DeviceUtils;
 
 public class SetupConfigs {
+    public static final int standardSetupVersion = 202609;
+    public static final int coreSetupVersion = 0;
+
     public static String requiredPackages() {
         return "sudo bash aria2 tar libslirp pixman" +
                 " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +

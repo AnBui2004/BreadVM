@@ -23,6 +23,8 @@ import hey.bread.vm.crashtracker.LastCrashActivity;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.VmFileManager;
 import com.anbui.elephant.database.DatabaseTree;
+
+import hey.bread.vm.setupwizard.SetupConfigs;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.FileUtils;
@@ -91,12 +93,12 @@ public class SplashActivity extends AppCompatActivity {
         if (MainSettingsManager.getShowLastCrashLog(this)) {
             startActivity(new Intent(this, LastCrashActivity.class));
         } else if (SetupFeatureCore.isInstalledQemu(this)) {
-            if (MainSettingsManager.getCoreSetupVersion(this) != AppConfig.coreSetupVersion) {
+            if (MainSettingsManager.getCoreSetupVersion(this) != SetupConfigs.coreSetupVersion) {
                 Intent intent = new Intent();
                 intent.putExtra("action", SetupWizard2Activity.ACTION_CORE_SYSTEM_UPDATE);
                 intent.setClass(this, SetupWizard2Activity.class);
                 startActivity(intent);
-            } else if (MainSettingsManager.getStandardSetupVersion(this) != AppConfig.standardSetupVersion &&
+            } else if (MainSettingsManager.getStandardSetupVersion(this) != SetupConfigs.standardSetupVersion &&
                     !MainSettingsManager.getsetUpWithManualSetupBefore(this)) {
                 Intent intent = new Intent();
                 intent.putExtra("action", SetupWizard2Activity.ACTION_SYSTEM_UPDATE);

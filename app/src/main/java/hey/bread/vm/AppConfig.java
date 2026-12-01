@@ -11,9 +11,6 @@ import hey.bread.qemu.Config;
  * @author dev
  */
 public class AppConfig {
-    public static final int standardSetupVersion = 202609;
-    public static final int coreSetupVersion = 0;
-
     public static String website = "https://anbui.ovh/";
     public static String communityUrl = website + "community";
 

@@ -641,8 +641,8 @@ public class SetupWizard2Activity extends AppCompatActivity {
 
         if (newLog.contains("xssFjnj58Id")) {
             isExecutingCommand = false;
-            MainSettingsManager.setStandardSetupVersion(this, AppConfig.standardSetupVersion);
-            MainSettingsManager.setCoreSetupVersion(this, AppConfig.coreSetupVersion);
+            MainSettingsManager.setStandardSetupVersion(this, SetupConfigs.standardSetupVersion);
+            MainSettingsManager.setCoreSetupVersion(this, SetupConfigs.coreSetupVersion);
             MainSettingsManager.setsetUpWithManualSetupBefore(this, isCustomSetupMode);
             uiController(STEP_JOIN_COMMUNITY);
             if (ACTION == ACTION_SYSTEM_UPDATE) {
