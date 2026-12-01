@@ -295,8 +295,8 @@ public class RomOptionsDialog {
                 if (vmConfig.isFolder) {
                     new AlertDialog()
                             .setIcon(R.drawable.delete_24px)
-                            .setTitle(R.string.do_you_want_to_delete_this_folder)
-                            .setMessage(vmConfig.name)
+                            .setTitle(activity.getString(R.string.remove) + " " + vmConfig.name)
+                            .setMessage(R.string.do_you_want_to_remove_this_folder)
                             .setOnPositiveButtonClicked(R.string.remove, () -> new Thread(() -> {
                                 DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
                                 activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
