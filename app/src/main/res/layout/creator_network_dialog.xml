@@ -46,12 +46,15 @@
                 android:text="@string/card_type"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_wifi_card_dummy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                app:setText="@string/wifi_card_dummy"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/wifi_card_dummy"
                 android:background="@drawable/object_shape_bottom_high"/>
 
         </LinearLayout>

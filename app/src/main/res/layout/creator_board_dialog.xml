@@ -46,12 +46,15 @@
                 android:text="@string/machine_type"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_hpet"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                app:setText="@string/hpet"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/hpet"
                 android:background="@drawable/object_shape_bottom_high"/>
 
             <com.anbui.elephant.picker.PickerView
@@ -87,12 +90,15 @@
                 android:text="@string/threads"
                 android:background="@drawable/object_shape_middle_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_nested_virtualization"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                app:setText="@string/nested_virtualization"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/nested_virtualization"
                 android:background="@drawable/object_shape_bottom_high"/>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -115,12 +121,15 @@
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_battery"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:setText="@string/battery"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/battery"
                 android:background="@drawable/object_shape_single_high"/>
 
         </LinearLayout>

@@ -47,37 +47,49 @@
                 android:text="@string/boot_from"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_showbootmenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="2dp"
-                app:setText="@string/show_boot_menu"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/show_boot_menu"
                 android:background="@drawable/object_shape_middle_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_uselocaltime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:setText="@string/use_local_time"
-                app:setChecked="true"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/use_local_time"
+                android:checked="true"
                 android:background="@drawable/object_shape_bottom_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_useuefi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="2dp"
-                app:setText="@string/use_uefi"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/use_uefi"
                 android:background="@drawable/object_shape_top_high"/>
 
-            <hey.bread.view.CheckBoxView
+            <com.anbui.elephant.view.CheckboxView
                 android:id="@+id/cbv_use_default_bios"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:setText="@string/use_default_bios_uefi"
-                app:setChecked="true"
+                android:paddingVertical="8dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:text="@string/use_default_bios_uefi"
+                android:checked="true"
                 android:background="@drawable/object_shape_bottom_high"/>
 
         </LinearLayout>

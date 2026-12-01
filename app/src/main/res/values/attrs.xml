@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="colorCard" format="color"/>
-    <attr name="setText" format="string"/>
     <attr name="title" format="string"/>
     <attr name="subtitle" format="string"/>
     <attr name="setChecked" format="boolean"/>
@@ -40,12 +39,6 @@
 
         </attr>
 
-    </declare-styleable>
-
-    <declare-styleable name="CheckBoxView">
-        <attr name="setText"/>
-        <attr name="setChecked"/>
-        <attr name="setEnable"/>
     </declare-styleable>
 
     <declare-styleable name="SwitchView">
