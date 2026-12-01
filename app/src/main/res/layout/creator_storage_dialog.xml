@@ -216,13 +216,16 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <hey.bread.view.SwitchView
+            <com.anbui.elephant.view.SwitchView
                 android:id="@+id/sv_shared_folder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:title="@string/shared_folder"
-                app:subtitle="SharedFolder/"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:text="@string/shared_folder"
+                android:hint="SharedFolder/"
                 android:background="@drawable/object_shape_single_high"/>
 
         </LinearLayout>

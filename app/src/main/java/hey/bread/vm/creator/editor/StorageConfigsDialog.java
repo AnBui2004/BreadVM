@@ -463,7 +463,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         });
 
 
-        binding.svSharedFolder.setSubTitle(AppConfig.sharedFolder);
+        binding.svSharedFolder.setHint(AppConfig.sharedFolder);
 
         load();
     }

@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="colorCard" format="color"/>
-    <attr name="title" format="string"/>
-    <attr name="subtitle" format="string"/>
-    <attr name="setChecked" format="boolean"/>
-    <attr name="setEnable" format="boolean"/>
 
     <declare-styleable name="JoystickView">
 
@@ -40,12 +36,4 @@
         </attr>
 
     </declare-styleable>
-
-    <declare-styleable name="SwitchView">
-        <attr name="title"/>
-        <attr name="subtitle"/>
-        <attr name="setChecked"/>
-        <attr name="setEnable"/>
-    </declare-styleable>
-
 </resources>
