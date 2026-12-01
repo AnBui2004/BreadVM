@@ -20,9 +20,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.anbui.elephant.databinding.ElephantDialogFilePickerBinding;
+import com.anbui.elephant.databinding.ElephantDialogFilePickerItemBinding;
 import com.anbui.elephant.file.FilePickerSettingsData;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -38,7 +38,6 @@ public class TreeBrowserDialog extends DialogFragment {
     FilePickerSettingsData settings;
 
     String currentBranch;
-    String homeBranch;
     String blockBranch;
     String blockSecondaryBranch;
     int pickType = -1;
@@ -88,7 +87,15 @@ public class TreeBrowserDialog extends DialogFragment {
             }
         });
 
-        adapter.load((homeBranch != null && !homeBranch.trim().isEmpty() ? DatabaseTree.MAIN_BRANCH : homeBranch));
+        if (history.isEmpty()) {
+            adapter.load(DatabaseTree.MAIN_BRANCH);
+        } else {
+            DataItem dataItem = new DataItem();
+            dataItem.setId(history.get(history.size() - 1).path);
+            dataItem.setName(history.get(history.size() - 1).name);
+            history.remove(history.size() - 1);
+            adapter.load(dataItem);
+        }
 
         binding.btnHome.setVisibility(View.VISIBLE);
         binding.btnHome.setOnClickListener(v -> {
@@ -118,18 +125,18 @@ public class TreeBrowserDialog extends DialogFragment {
         return dialog;
     }
 
-    public void setHomeBranch(String path) {
-        homeBranch = new File(path).getAbsolutePath();
+    public void setHistory(List<DataItem> dataItems) {
+        for (DataItem item : dataItems) {
+            HistoryItem historyItem = new HistoryItem();
+            historyItem.path = item.id;
+            historyItem.name = item.name;
+            history.add(historyItem);
+        }
     }
 
     public void browse(Activity activity) {
         pickType = BROWSE_MODE;
         show(((FragmentActivity) activity).getSupportFragmentManager(), "file_picker");
-    }
-
-    public void browse(Activity activity, String path) {
-        setHomeBranch(path);
-        browse(activity);
     }
 
     public void pick(Activity activity, int type, TreeBrowserDialogCallback callback) {
@@ -158,7 +165,7 @@ public class TreeBrowserDialog extends DialogFragment {
 
         new Handler(Looper.getMainLooper()).post(() -> binding.btnUp.setVisibility(history.size() > 1 ? View.VISIBLE : View.GONE));
 
-        String branchName = name == null ? (getString(branchId == null || branchId.isEmpty() || branchId.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknown)) : name;
+        String branchName = name == null || name.isEmpty() ? (getString(branchId == null || branchId.isEmpty() || branchId.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknown)) : name;
         if (!isBacking) {
             HistoryItem historyItem = new HistoryItem();
             historyItem.path = branchId;
@@ -171,7 +178,7 @@ public class TreeBrowserDialog extends DialogFragment {
         StringBuilder path = new StringBuilder();
         for (int i = 0; i < history.size(); i++) {
             if (path.length() > 0) path.append("/");
-            path.append(history.get(i).name);
+            path.append(i == 0 ? getString(R.string.home) : history.get(i).name);
         }
         binding.tvFullPath.setText(path);
 
@@ -232,7 +239,7 @@ public class TreeBrowserDialog extends DialogFragment {
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             LayoutInflater inflater = activity.getLayoutInflater();
-            ElephantDialogFilePickerBinding binding1 = ElephantDialogFilePickerBinding.inflate(inflater, parent, false);
+            ElephantDialogFilePickerItemBinding binding1 = ElephantDialogFilePickerItemBinding.inflate(inflater, parent, false);
             return new ViewHolder(binding1.getRoot());
         }
 
