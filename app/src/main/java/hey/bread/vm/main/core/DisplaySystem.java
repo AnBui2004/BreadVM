@@ -11,6 +11,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.anbui.elephant.dialog.AlertDialog;
+import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.termux.app.TermuxService;
@@ -18,6 +19,7 @@ import com.termux.app.TermuxService;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
+import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.core.ShellExecutor;
@@ -71,10 +73,10 @@ public class DisplaySystem {
         }
 
         // XFCE4 meta-package
-        String necessaryPackage = "fluxbox";
+        String necessaryPackages = AppConfig.x11Packages();
 
         // Check if XFCE4 is installed
-        isPackageInstalled2(context, necessaryPackage, (output, errors) -> {
+        isPackageInstalled2(context, "fluxbox", (output, errors) -> {
             boolean isInstalled = false;
 
             // Check if the package exists in the installed packages output
@@ -84,7 +86,7 @@ public class DisplaySystem {
                     installedPackages.add(installedPackage.trim());
                 }
 
-                isInstalled = installedPackages.contains(necessaryPackage.trim());
+                isInstalled = installedPackages.contains("fluxbox");
             }
 
             // If not installed, show a dialog to install it
@@ -94,7 +96,7 @@ public class DisplaySystem {
                         .setTitle(R.string.action_needed)
                         .setMessage(R.string.the_required_package_is_not_installed_content)
                         .setOnPositiveButtonClicked(R.string.install, () -> {
-                                    String installCommand = "apk add " + necessaryPackage + " && echo \"Installed: " + necessaryPackage + "\"";
+                                    String installCommand = "apk add " + necessaryPackages + " && echo \"Installed: " + necessaryPackages + "\"";
 
                                     ProotRunner prootRunner = new ProotRunner(context);
                                     prootRunner.setShowProgressDialog(true);

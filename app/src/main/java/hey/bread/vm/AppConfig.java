@@ -48,34 +48,34 @@ public class AppConfig {
 
     public static String neededPkgs() {
         if (DeviceUtils.isArm()) {
-            return "sudo bash aria2 tar dwm xterm libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core fluxbox" +
+            return "sudo bash aria2 tar libslirp pixman" +
+                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
                     " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-utils mesa-egl mesa-gbm mesa-vulkan-ati mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-panfrost" +
                     " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
         } else {
-            return "sudo bash aria2 tar dwm xterm libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core fluxbox" +
+            return "sudo bash aria2 tar libslirp pixman" +
+                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
                     " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-utils mesa-egl" +
                     " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
         }
     }
 
     public static String neededPkgs32bit() {
         if (DeviceUtils.isArm()) {
-            return "sudo bash aria2 tar dwm xterm libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core fluxbox" +
+            return "sudo bash aria2 tar libslirp pixman" +
+                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
                     " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-utils mesa-egl" +
                     " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl iasl cdrkit";
         } else {
-            return "sudo bash aria2 tar dwm xterm libslirp pixman" +
-                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core fluxbox" +
+            return "sudo bash aria2 tar libslirp pixman" +
+                    " spice libusbredirparser sndio-libs sdl2 sdl2_image-dev libepoxy-dev virglrenderer rdma-core" +
                     " libusb libaio ncurses-libs curl libnfs gtk+3.0 libseccomp jack liburing pulseaudio" +
-                    " mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-utils mesa-egl" +
                     " capstone libcbor snappy lzo ndctl keyutils-libs vde2-libs libbpf linux-pam fuse3-libs libssh vte3 numactl libatomic iasl cdrkit";
         }
+    }
+
+    public static String x11Packages() {
+        return "fluxbox dwm xterm virglrenderer mesa-dri-gallium mesa-vulkan-swrast vulkan-loader mesa-egl" + (DeviceUtils.is64bit() && DeviceUtils.isArm() ? " mesa-gbm mesa-vulkan-ati mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-panfrost" : "");
     }
 
     public static boolean needreinstallsystem = false;
