@@ -116,10 +116,14 @@ public class DatabaseTree {
     }
 
     public static boolean deleteBranch(String branch, String folderId) {
+        return deleteBranch(branch, folderId, MAIN_BRANCH);
+    }
+
+    public static boolean deleteBranch(String branch, String folderId, String parentBranch) {
         List<DataItem> list = getList(folderId);
         if (list != null && !list.isEmpty()) {
             for (int i = 0; i < list.size(); i++) {
-                add(MAIN_BRANCH, list.get(i));
+                add(parentBranch, list.get(i));
             }
         }
 

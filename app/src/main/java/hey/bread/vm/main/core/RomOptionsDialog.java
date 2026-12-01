@@ -298,7 +298,11 @@ public class RomOptionsDialog {
                             .setTitle(activity.getString(R.string.remove) + " " + vmConfig.name)
                             .setMessage(R.string.do_you_want_to_remove_this_folder)
                             .setOnPositiveButtonClicked(R.string.remove, () -> new Thread(() -> {
-                                DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
+                                if (MainConfigs.historyBranchLevel.size() > 1) {
+                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id, MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id);
+                                } else {
+                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
+                                }
                                 activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
                             }).start())
                             .setOnNegativeButtonClicked(R.string.cancel)
