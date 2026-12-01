@@ -11,6 +11,8 @@ import static hey.bread.vm.x11.input.InputStub.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import android.graphics.PointF;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -41,6 +43,7 @@ public final class InputEventSender {
     private final float[] mappedPoint = new float[2];
 
     public boolean tapToMove = false;
+    public boolean invertScrolling = false;
     public boolean preferScancodes = false;
     public boolean pointerCapture = false;
     public boolean scaleTouchpad = false;
@@ -111,10 +114,15 @@ public final class InputEventSender {
         }
     }
 
+    private static final long CLICK_RELEASE_DELAY_MS = 30;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable pendingRelease;
+
     private static final List<Integer> buttons = List.of(BUTTON_UNDEFINED, BUTTON_LEFT, BUTTON_MIDDLE, BUTTON_RIGHT);
     public void sendMouseEvent(PointF pos, int button, boolean down, boolean relative) {
         if (!buttons.contains(button))
             return;
+        flushPendingRelease();
         mInjector.sendMouseEvent(pos != null ? (int) pos.x : 0, pos != null ? (int) pos.y : 0, button, down, relative);
     }
 
@@ -125,23 +133,38 @@ public final class InputEventSender {
     public void sendMouseDown(int button, boolean relative) {
         if (!buttons.contains(button))
             return;
+        flushPendingRelease();
         mInjector.sendMouseEvent(0, 0, button, true, relative);
     }
 
     public void sendMouseUp(int button, boolean relative) {
         if (!buttons.contains(button))
             return;
+        flushPendingRelease();
         mInjector.sendMouseEvent(0, 0, button, false, relative);
     }
 
     public void sendMouseClick(int button, boolean relative) {
         if (!buttons.contains(button))
             return;
+        flushPendingRelease();
         mInjector.sendMouseEvent(0, 0, button, true, relative);
-        mInjector.sendMouseEvent(0, 0, button, false, relative);
+        pendingRelease = () -> {
+            pendingRelease = null;
+            mInjector.sendMouseEvent(0, 0, button, false, relative);
+        };
+        handler.postDelayed(pendingRelease, CLICK_RELEASE_DELAY_MS);
+    }
+
+    private void flushPendingRelease() {
+        if (pendingRelease == null)
+            return;
+        handler.removeCallbacks(pendingRelease);
+        pendingRelease.run();
     }
 
     public void sendCursorMove(float x, float y, boolean relative) {
+        flushPendingRelease();
         mInjector.sendMouseEvent(x, y, BUTTON_UNDEFINED, false, relative);
     }
 
@@ -316,7 +339,11 @@ public final class InputEventSender {
     // as real keyboard input.
     private boolean shouldBlockKeyEvent(KeyEvent event) {
         InputDevice device = event.getDevice();
-        int sources = device != null ? device.getSources() : 0;
+        // Keyboard cases with a touchpad are a single device with both sources.
+        if (device == null || device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC)
+            return false;
+
+        int sources = device.getSources();
         return (sources & InputDevice.SOURCE_KEYBOARD) != 0
                 && (sources & (InputDevice.SOURCE_TOUCHSCREEN | InputDevice.SOURCE_TOUCHPAD)) != 0
                 && (sources & InputDevice.SOURCE_STYLUS) == 0

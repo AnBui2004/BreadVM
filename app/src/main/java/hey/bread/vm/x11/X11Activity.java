@@ -771,6 +771,17 @@ public class X11Activity extends AppCompatActivity {
         }
     }
 
+    void cursorWindowChanged(Surface surface) {
+        if (service == null || serverStalled())
+            return;
+
+        try {
+            service.cursorWindowChanged(surface);
+        } catch (RemoteException e) {
+            Log.e("MainActivity", "Failed to hand the cursor surface over to the X server", e);
+        }
+    }
+
     public void disconnectService() {
         service = null;
 
@@ -1344,6 +1355,8 @@ public class X11Activity extends AppCompatActivity {
             boolean connected = getLorieView().connected();
             if (!connected)
                 setCapturingEnabled(false);
+            else if (mExtraKeys != null)
+                mExtraKeys.unsetSpecialKeys();
 
             // A picture-in-picture window has nothing to show without a client, and there is no way
             // back to the normal size from it, so the window is closed.
