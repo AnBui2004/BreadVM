@@ -241,7 +241,7 @@ public class VmsFragment extends Fragment {
 
                                         String rawDatabase = IOFileUtils.read(AppConfig.databaseFile);
                                         if (rawDatabase == null || rawDatabase.isEmpty()) return;
-                                        IOFileUtils.writeString(AppConfig.databaseFile, rawDatabase.replace(oldPath, AppConfig.mainDirectory));
+                                        IOFileUtils.writeString(AppConfig.databaseFile, rawDatabase.replace(oldPath, AppConfig.mainDirectory).replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
 
                                         File[] vmFolders = new File(AppConfig.vmFolder).listFiles();
                                         if (vmFolders != null) {
@@ -251,7 +251,13 @@ public class VmsFragment extends Fragment {
 
                                                     String rawConfig = IOFileUtils.read(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
                                                     if (rawConfig == null || rawConfig.isEmpty()) continue;
-                                                    IOFileUtils.writeString(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, rawConfig.replace(oldPath, AppConfig.mainDirectory));
+
+                                                    IOFileUtils.writeString(f.getAbsolutePath(), VmFileManager.CONFIG_FILE_NAME, rawConfig.replace(oldPath, AppConfig.mainDirectory).replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+
+                                                    rawConfig = IOFileUtils.read(f.getAbsolutePath() + "/cqcm.json");
+                                                    if (rawConfig != null && !rawConfig.isEmpty())
+                                                        IOFileUtils.writeString(f.getAbsolutePath(), "cqcm.json", rawConfig.replace(oldPath, AppConfig.mainDirectory).replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+
                                                     IOFileUtils.delete(f.getAbsolutePath() + "/" + VmFileManager.OLD_CONFIG_FILE_NAME);
 
                                                     DataItem vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/" + VmFileManager.CONFIG_FILE_NAME);
@@ -263,6 +269,7 @@ public class VmsFragment extends Fragment {
                                             }
                                         }
 
+                                        IOFileUtils.move(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder);
                                         IOFileUtils.move(new File(AppConfig.mainDirectory, "roms-data.json").getAbsolutePath(), AppConfig.databaseFile);
 
                                         new Handler(Looper.getMainLooper()).post(() -> {

@@ -12,6 +12,8 @@ import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.anbui.elephant.ElephantConfigs;
+import com.anbui.elephant.database.DataCoordinationCenter;
+import com.anbui.elephant.database.DatabaseManager;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.ui.WindowInsetsUtils;
 import com.anbui.elephant.utils.ui.WindowUtils;
@@ -85,6 +87,44 @@ public class SplashActivity extends AppCompatActivity {
 
         if (IOFileUtils.exists(AppConfig.mainDirectory + "/roms-data.json") && VmListManager.isValid(AppConfig.mainDirectory + "/roms-data.json"))
             IOFileUtils.move(AppConfig.mainDirectory + "/roms-data.json", AppConfig.databaseFile);
+
+        String raw = IOFileUtils.read(AppConfig.databaseFile);
+        if (raw == null) return;
+
+        File oldVmFolder = new File(AppConfig.mainDirectory, "roms");
+        if (oldVmFolder.isDirectory() && raw.contains(oldVmFolder.getAbsolutePath())) {
+
+            IOFileUtils.move(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder);
+            IOFileUtils.writeString(AppConfig.databaseFile, raw.replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+
+            File treeFolder = new File(AppConfig.vmTree);
+            if (treeFolder.listFiles() != null) {
+                for (File file : treeFolder.listFiles()) {
+                    if (file.isFile() && file.getName().endsWith(".json") && DatabaseManager.read(file.getAbsolutePath()) != null) {
+                        String rawBranch = IOFileUtils.read(file.getAbsolutePath());
+                        if (rawBranch == null) continue;
+                        IOFileUtils.writeString(file.getAbsolutePath(), rawBranch.replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+                    }
+                }
+            }
+
+            File vmFolder = new File(AppConfig.vmFolder);
+            if (vmFolder.listFiles() != null) {
+                for (File file : vmFolder.listFiles()) {
+                    if (DatabaseManager.read(VmFileManager.getConfigFile(file.getName())) != null) {
+                        String rawConfig = IOFileUtils.read(VmFileManager.getConfigFile(file.getName()));
+                        if (rawConfig == null) continue;
+                        IOFileUtils.writeString(VmFileManager.getConfigFile(file.getName()), rawConfig.replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+                    }
+
+                    if (DatabaseManager.read(VmFileManager.getCreateCommandConfigFile(file.getName())) != null) {
+                        String rawConfig = IOFileUtils.read(VmFileManager.getCreateCommandConfigFile(file.getName()));
+                        if (rawConfig == null) continue;
+                        IOFileUtils.writeString(VmFileManager.getCreateCommandConfigFile(file.getName()), rawConfig.replace(new File(AppConfig.mainDirectory, "roms").getAbsolutePath(), AppConfig.vmFolder));
+                    }
+                }
+            }
+        }
     }
 
     private void cleanUp() {

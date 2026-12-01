@@ -44,7 +44,7 @@ public class AppConfig {
         vmTree = mainDirectory + "tree/";
         vmTreeThumbnail = mainDirectory + "tree/.thumbnail/";
         vmTreeBackup = mainDirectory + "tree/.bak/";
-        vmFolder = mainDirectory + "roms/";
+        vmFolder = mainDirectory + "vms/";
         recycleBinDirectory = mainDirectory + "recyclebin/";
         lastCrashLogPath = internalDataDirPath + "logs/lastcrash.txt";
 
