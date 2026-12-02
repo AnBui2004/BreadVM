@@ -8,67 +8,67 @@ import java.io.Serializable;
 are kept via @SerializedName for backward compatibility. **/
 
 public class DataItem implements Serializable {
-    public boolean isEnabled = true;
-    public boolean pin;
-    public boolean isFolder;
+    protected boolean isEnabled = true;
+    protected boolean pin;
+    protected boolean isFolder;
 
-    public long edited;
-    public long created;
+    protected long edited;
+    protected long created;
 
     @SerializedName(value = "id", alternate = { "vmID" })
-    public String id = "";
+    protected String id = "";
     @SerializedName(value = "arch", alternate = { "itemArch", "imgArch" })
-    public String arch = "";
+    protected String arch = "";
 
     @SerializedName(value = "thumbnail", alternate = { "icon", "imgIcon", "itemIcon" })
-    public String thumbnail = "";
+    protected String thumbnail = "";
     @SerializedName(value = "name", alternate = { "title", "imgName", "itemName" })
-    public String name = "";
+    protected String name = "";
 
-    public int machine;
-    public boolean hpet = true;
-    public int cpu;
-    public int cores;
-    public int threads;
-    public boolean nvirt;
-    public int memory;
+    protected int machine;
+    protected boolean hpet = true;
+    protected int cpu;
+    protected int cores;
+    protected int threads;
+    protected boolean nvirt;
+    protected int memory;
 
-    public boolean battery;
-    public boolean wifi;
+    protected boolean battery;
+    protected boolean wifi;
 
     @SerializedName(value = "hd0", alternate = { "itemPath", "imgPath", "drive" })
-    public String hd0 = "";
-    public String hd1 = "";
-    public int hdInterface;
-    public int hdL2CacheSize;
+    protected String hd0 = "";
+    protected String hd1 = "";
+    protected int hdInterface;
+    protected int hdL2CacheSize;
     @SerializedName(value = "cdrom0", alternate = { "cdrom", "imgCdrom" })
-    public String cdrom0 = "";
-    public String cdrom1 = "";
-    public String fda = "";
-    public String fdb = "";
-    public boolean sharedFolder;
+    protected String cdrom0 = "";
+    protected String cdrom1 = "";
+    protected String fda = "";
+    protected String fdb = "";
+    protected boolean sharedFolder;
 
-    public int usbController;
-    public int mouse;
-    public int keyboard;
+    protected int usbController;
+    protected int mouse;
+    protected int keyboard;
 
-    public int graphicCard;
+    protected int graphicCard;
 
-    public int networkCard;
+    protected int networkCard;
 
-    public int soundCard;
+    protected int soundCard;
 
-    public int bootFrom;
-    public boolean isShowBootMenu;
-    public boolean isUseLocalTime = true;
-    public boolean isUseUefi;
-    public boolean isUseDefaultBios = true;
+    protected int bootFrom;
+    protected boolean isShowBootMenu;
+    protected boolean isUseLocalTime = true;
+    protected boolean isUseUefi;
+    protected boolean isUseDefaultBios = true;
 
-    public int accel;
-    public int accelCacheSize;
+    protected int accel;
+    protected int accelCacheSize;
 
     @SerializedName(value = "extra", alternate = { "qemu", "imgExtra", "itemExtra" })
-    public String extra = "";
+    protected String extra = "";
 
     public boolean isEnabled() {
         return isEnabled;

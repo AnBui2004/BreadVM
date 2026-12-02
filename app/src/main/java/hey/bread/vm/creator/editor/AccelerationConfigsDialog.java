@@ -39,7 +39,7 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -105,8 +105,8 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvType.setOnClickListener(v -> VMCreatorSelector.accel(requireActivity(), configs.accel, ((position, name, value) -> {
-            configs.accel = position;
+        binding.sbvType.setOnClickListener(v -> VMCreatorSelector.accel(requireActivity(), configs.getAccel(), ((position, name, value) -> {
+            configs.setAccel(position);
             binding.sbvType.setItemName(name);
             binding.cpiCacheSize.setEnabled(position > 0);
             binding.tietCacheSize.setEnabled(position > 0);
@@ -163,14 +163,14 @@ public class AccelerationConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvType.setItemName(Objects.requireNonNull(VMCreatorSelector.getAccel(requireActivity(), configs.accel).get("name")).toString());
-        if (configs.accelCacheSize > 0) binding.tietCacheSize.setText(String.valueOf(configs.accelCacheSize));
+        binding.sbvType.setItemName(Objects.requireNonNull(VMCreatorSelector.getAccel(requireActivity(), configs.getAccel()).get("name")).toString());
+        if (configs.getAccelCacheSize() > 0) binding.tietCacheSize.setText(String.valueOf(configs.getAccelCacheSize()));
 
-        binding.cpiCacheSize.setEnabled(configs.accel > 0);
-        binding.tietCacheSize.setEnabled(configs.accel > 0);
+        binding.cpiCacheSize.setEnabled(configs.getAccel() > 0);
+        binding.tietCacheSize.setEnabled(configs.getAccel() > 0);
     }
 
     private void save() {
-        configs.accelCacheSize = binding.tietCacheSize.getText() == null || binding.tietCacheSize.getText().toString().isEmpty() ? 0 : Integer.parseInt(binding.tietCacheSize.getText().toString());
+        configs.setAccelCacheSize(binding.tietCacheSize.getText() == null || binding.tietCacheSize.getText().toString().isEmpty() ? 0 : Integer.parseInt(binding.tietCacheSize.getText().toString()));
     }
 }

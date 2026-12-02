@@ -29,7 +29,7 @@ public class GraphicsConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -92,8 +92,8 @@ public class GraphicsConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.graphicsCard(requireActivity(), configs.graphicCard, ((position, name, value) -> {
-            configs.graphicCard = position;
+        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.graphicsCard(requireActivity(), configs.getGraphicCard(), ((position, name, value) -> {
+            configs.setGraphicCard(position);
             binding.sbvCardType.setItemName(name);
         })));
 
@@ -103,7 +103,7 @@ public class GraphicsConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(requireActivity(), configs.graphicCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(requireActivity(), configs.getGraphicCard()).get("name")).toString());
     }
 
     private void save() {

@@ -30,7 +30,6 @@ import hey.bread.vm.databinding.DialogNewBranchBinding;
 import hey.bread.vm.main.core.MainConfigs;
 import hey.bread.vm.main.core.RomOptionsDialog;
 import com.anbui.elephant.database.bread.DataItem;
-import com.anbui.elephant.database.IdManager;
 import com.anbui.elephant.database.DatabaseTree;
 import hey.bread.vm.utils.DialogUtils;
 
@@ -55,21 +54,21 @@ public class BranchCreator extends DialogFragment {
         if (config != null) {
             binding.tvTitle.setText(R.string.edit);
             binding.btnCreate.setText(R.string.save);
-            binding.edNewName.setText(config.name);
-            binding.edNewName.setSelection(config.name.length());
+            binding.edNewName.setText(config.getName());
+            binding.edNewName.setSelection(config.getName().length());
         }
 
         binding.btnCreate.setOnClickListener(v -> {
             save();
 
             if (isPickedNewThumbnail)
-                if (!config.thumbnail.isEmpty() && !DatabaseTree.saveThumbnail(config.id)) {
+                if (!config.getThumbnail().isEmpty() && !DatabaseTree.saveThumbnail(config.getId())) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
                     isEdit = true;
                     return;
-                } else if (config.thumbnail.isEmpty()) {
-                    IOFileUtils.delete(DatabaseTree.getTempThumbnailPath(config.id));
-                    IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
+                } else if (config.getThumbnail().isEmpty()) {
+                    IOFileUtils.delete(DatabaseTree.getTempThumbnailPath(config.getId()));
+                    IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.getId()));
                 }
 
             if (isEdit) {
@@ -84,7 +83,7 @@ public class BranchCreator extends DialogFragment {
                 }
             }
 
-            RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
+            RomOptionsDialog.requestRefreshVmList(requireActivity(), config.getId());
             dismiss();
         });
 
@@ -116,10 +115,10 @@ public class BranchCreator extends DialogFragment {
         }, 400);
 
         if (config != null)
-            updateThumbnailViewer(config.thumbnail);
+            updateThumbnailViewer(config.getThumbnail());
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (config.thumbnail.isEmpty() || !IOFileUtils.exists(config.thumbnail)) {
+            if (config.getThumbnail().isEmpty() || !IOFileUtils.exists(config.getThumbnail())) {
                 thumbnailPicker.launch("image/*");
             } else {
                 new com.anbui.elephant.dialog.AlertDialog()
@@ -130,7 +129,7 @@ public class BranchCreator extends DialogFragment {
                         .setOnNegativeButtonClicked(R.string.remove, () -> {
                             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
                             binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
-                            config.thumbnail = "";
+                            config.setThumbnail("");
                             isPickedNewThumbnail = true;
                             isValid();
                         })
@@ -150,7 +149,7 @@ public class BranchCreator extends DialogFragment {
     void isValid() {
         String name = binding.edNewName.getText().toString().trim();
         if (isEdit) {
-            binding.btnCreate.setEnabled(!(name.trim().equals(config.name.trim()) && !isPickedNewThumbnail));
+            binding.btnCreate.setEnabled(!(name.trim().equals(config.getName().trim()) && !isPickedNewThumbnail));
         } else {
             binding.btnCreate.setEnabled(!name.isEmpty());
         }
@@ -203,15 +202,15 @@ public class BranchCreator extends DialogFragment {
                 binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             }
 
-            config.thumbnail = DatabaseTree.getThumbnailPath(config.getId());
+            config.setThumbnail(DatabaseTree.getThumbnailPath(config.getId()));
         } else {
             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
         }
     }
 
     void save() {
-        config.name = binding.edNewName.getText().toString().trim();
-        if (config.thumbnail.isEmpty())
+        config.setName(binding.edNewName.getText().toString().trim());
+        if (config.getThumbnail().isEmpty())
             IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.getId()));
     }
 }

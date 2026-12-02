@@ -59,8 +59,8 @@ public class VmListManager {
 
         PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
         for (int i = 0; i < data.size(); i++) {
-            if (data.get(i) != null && data.get(i).name != null && data.get(i).id != null)
-                pickerDialogListBuilder.add(data.get(i).name, data.get(i).id);
+            if (data.get(i) != null && data.get(i).getName() != null && data.get(i).getId() != null)
+                pickerDialogListBuilder.add(data.get(i).getName(), data.get(i).getId());
         }
 
         return pickerDialogListBuilder.getData();

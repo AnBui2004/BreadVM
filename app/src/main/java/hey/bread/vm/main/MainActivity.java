@@ -192,7 +192,7 @@ public class MainActivity extends AppCompatActivity {
         bindingContent.tvAddressBar.setOnClickListener(view -> {
             PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
             for (DataItem item : MainConfigs.historyBranchLevel) {
-                pickerDialogListBuilder.add(item.name.isEmpty() ? getString(item.id.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : item.name, item.id);
+                pickerDialogListBuilder.add(item.getName().isEmpty() ? getString(item.getId().equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : item.getName(), item.getId());
             }
 
             PickerDialog.show(this, pickerDialogListBuilder.getData(), MainConfigs.historyBranchLevel.size() - 1, ((position, name, value) -> {
@@ -771,13 +771,13 @@ public class MainActivity extends AppCompatActivity {
                 if (currentSearchMode == SEARCH_VM) {
                     filteredVmsData = (SharedData.dataVms.stream())
                             .filter(rom -> {
-                                String romName = (rom.name != null) ? rom.name : "";
-                                String romKernel = (rom.arch != null) ? rom.arch : "";
+                                String romName = (rom.getName() != null) ? rom.getName() : "";
+                                String romKernel = (rom.getArch() != null) ? rom.getArch() : "";
 
                                 return (
                                         romName.toLowerCase().contains(finalKeyword2) ||
                                                 romKernel.toLowerCase().contains(finalKeyword2)
-                                ) && isCreatorTaged(rom.isFolder ? SEARCH_FOLDER_TAG : rom.arch, creatorsTaged);
+                                ) && isCreatorTaged(rom.isFolder() ? SEARCH_FOLDER_TAG : rom.getArch(), creatorsTaged);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -799,10 +799,10 @@ public class MainActivity extends AppCompatActivity {
                     for (DataItem rom : SharedData.dataVms) {
                         if (
                                 (
-                                        rom.name.toLowerCase().contains(finalKeyword) ||
-                                                rom.arch.toLowerCase().contains(finalKeyword)
+                                        rom.getName().toLowerCase().contains(finalKeyword) ||
+                                                rom.getArch().toLowerCase().contains(finalKeyword)
                                 ) &&
-                                        isCreatorTaged(rom.isFolder ? SEARCH_FOLDER_TAG : rom.arch, creatorsTaged)
+                                        isCreatorTaged(rom.isFolder() ? SEARCH_FOLDER_TAG : rom.getArch(), creatorsTaged)
                         ) {
                             filteredVmsData.add(rom);
                         }

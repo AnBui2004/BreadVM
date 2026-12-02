@@ -223,7 +223,7 @@ public class UniversalActions {
             DatabaseManager.delete(list, id);
             DatabaseManager.delete(listBranch, id);
         } else {
-            id = listBranch.get(position).id;
+            id = listBranch.get(position).getId();
             DatabaseManager.delete(list, id);
             listBranch.remove(position);
         }

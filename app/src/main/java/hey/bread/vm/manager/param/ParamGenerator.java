@@ -38,15 +38,15 @@ public class ParamGenerator {
     private static DataItem vmConfigs;
 
     public static String env(Activity activity, DataItem vmData) {
-        if (RunManager.exist(vmData.id)) return "";
+        if (RunManager.exist(vmData.getId())) return "";
 
         ListManager.refreshMark();
         String suffix = DatabaseCenter.generateId();
 
         vmConfigs = vmData;
 
-        if (FreezeManager.exist(vmConfigs.id) && IOFileUtils.exists(VmFileManager.getSnapshotSh(vmConfigs.id))) {
-            String snapshotParams = IOFileUtils.read(VmFileManager.getSnapshotSh(vmConfigs.id));
+        if (FreezeManager.exist(vmConfigs.getId()) && IOFileUtils.exists(VmFileManager.getSnapshotSh(vmConfigs.getId()))) {
+            String snapshotParams = IOFileUtils.read(VmFileManager.getSnapshotSh(vmConfigs.getId()));
             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                 snapshotParams = snapshotParams.replace("\n", "");
                 if (SafetyManager.checkCommand(snapshotParams) == SafetyManager.VALID) {
@@ -55,30 +55,30 @@ public class ParamGenerator {
                     snapshotParams = removeDisplayParams(snapshotParams);
                     snapshotParams = getQmpParams() + " " + snapshotParams;
                     snapshotParams = QemuManager.getQemuExecutableFile(activity) + " " + snapshotParams;
-                    snapshotParams += " " + getDisplayParams(activity, vmConfigs.extra);
+                    snapshotParams += " " + getDisplayParams(activity, vmConfigs.getExtra());
                     if (!snapshotParams.contains("-incoming defer"))
                         snapshotParams += " -incoming defer";
                     Log.d("ParamGenerator.env", TextUtils.redactSecrets(snapshotParams));
 
-                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
-                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.id, VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.id));
+                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.getId(), VmFileManager.COMPILED_BATERRY_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.getId()));
+                    IOFileUtils.copyFile(VmFileManager.getPath(vmConfigs.getId(), VmFileManager.COMPILED_WIFI_CARD_ACPI_FILE_NAME), VmFileManager.getTempPath(activity, vmConfigs.getId()));
 
                     return snapshotParams;
                 }
             }
         }
 
-        String extraParams = vmData.extra;
+        String extraParams = vmData.getExtra();
 
         String machineParams = "";
         if (!ParamManager.hasMachine(extraParams)) {
-            String machine = Objects.requireNonNull(VMCreatorSelector.getMachine(activity, MainSettingsManager.getArch(activity), vmData.machine).get("value")).toString();
+            String machine = Objects.requireNonNull(VMCreatorSelector.getMachine(activity, MainSettingsManager.getArch(activity), vmData.getMachine()).get("value")).toString();
             if (!machine.isEmpty()) {
                 machineParams += machine;
             }
 
             if (
-                    !vmConfigs.hpet &&
+                    !vmConfigs.isHpet() &&
                             (
                                     MainSettingsManager.getArch(activity).equals(MainSettingsManager.X86_64_ARCH) ||
                                             MainSettingsManager.getArch(activity).equals(MainSettingsManager.I386_ARCH)
@@ -89,7 +89,7 @@ public class ParamGenerator {
             }
 
             if (
-                    vmConfigs.nvirt &&
+                    vmConfigs.isNvirt() &&
                             !MainSettingsManager.getArch(activity).equals(MainSettingsManager.PPC_ARCH) &&
                             MainSettingsManager.getArch(activity).equals(MainSettingsManager.ARM64_ARCH)
             ) {
@@ -104,11 +104,11 @@ public class ParamGenerator {
 
         String cpuParams = "";
         if (!ParamManager.hasCpu(extraParams)) {
-            String cpu = Objects.requireNonNull(VMCreatorSelector.getCpu(activity, MainSettingsManager.getArch(activity), vmData.cpu).get("value")).toString();
+            String cpu = Objects.requireNonNull(VMCreatorSelector.getCpu(activity, MainSettingsManager.getArch(activity), vmData.getCpu()).get("value")).toString();
 
             String flags = "";
             if (
-                    vmConfigs.nvirt &&
+                    vmConfigs.isNvirt() &&
                             (
                                     MainSettingsManager.getArch(activity).equals(MainSettingsManager.X86_64_ARCH) ||
                                             MainSettingsManager.getArch(activity).equals(MainSettingsManager.I386_ARCH)
@@ -134,8 +134,8 @@ public class ParamGenerator {
         if (!ParamManager.hasSmp(extraParams)) {
             CpuUtils cpuUtils = new CpuUtils();
 
-            int cores = Integer.parseInt(Objects.requireNonNull(VMCreatorSelector.getCpuCore(MainSettingsManager.getArch(activity), vmConfigs.cores).get("value")).toString());
-            int threads = Math.max(1, vmConfigs.threads + 1);
+            int cores = Integer.parseInt(Objects.requireNonNull(VMCreatorSelector.getCpuCore(MainSettingsManager.getArch(activity), vmConfigs.getCores()).get("value")).toString());
+            int threads = Math.max(1, vmConfigs.getThreads() + 1);
 
             if (cores * threads > cpuUtils.getCpuThreads()) {
                 cpuParams += " -smp sockets=1,cores=" + cpuUtils.getCpuCores() + ",threads=1";
@@ -150,23 +150,23 @@ public class ParamGenerator {
         String memoryParams = "";
         if (!ParamManager.hasMemory(extraParams)) {
             memoryParams = "-m ";
-            if (vmConfigs.memory > 0) {
-                memoryParams += vmConfigs.memory;
+            if (vmConfigs.getMemory() > 0) {
+                memoryParams += vmConfigs.getMemory();
             } else {
                 memoryParams += String.valueOf(DeviceUtils.getAvailableMemoryCapacity(activity) / 100 * 80);
             }
         }
 
         String inputDevicesParams = "";
-        String mouse = Objects.requireNonNull(VMCreatorSelector.getMouse(activity, MainSettingsManager.getArch(activity), vmData.mouse).get("value")).toString();
+        String mouse = Objects.requireNonNull(VMCreatorSelector.getMouse(activity, MainSettingsManager.getArch(activity), vmData.getMouse()).get("value")).toString();
         if (!mouse.isEmpty()) {
             inputDevicesParams += " -device " + mouse;
         }
-        String keyboard = Objects.requireNonNull(VMCreatorSelector.getKeyboard(activity, MainSettingsManager.getArch(activity), vmData.keyboard).get("value")).toString();
+        String keyboard = Objects.requireNonNull(VMCreatorSelector.getKeyboard(activity, MainSettingsManager.getArch(activity), vmData.getKeyboard()).get("value")).toString();
         if (!keyboard.isEmpty()) {
             inputDevicesParams += " -device " + keyboard;
         }
-        String usbController = Objects.requireNonNull(VMCreatorSelector.getUsbController(activity, vmData.usbController).get("value")).toString();
+        String usbController = Objects.requireNonNull(VMCreatorSelector.getUsbController(activity, vmData.getUsbController()).get("value")).toString();
         if (!usbController.equals(ListManager.NONE_VALUE)) {
             inputDevicesParams = (usbController.isEmpty() ? (" -usb -device usb-ehci,id="  + UsbOtgDirectManager.DEFAULT_CONTROLLER_ID) : (" -device " + usbController + " -device " + usbController + ",id=" + UsbOtgDirectManager.DEFAULT_CONTROLLER_ID)) + inputDevicesParams;
         } else if (!inputDevicesParams.isEmpty() && !ParamManager.hasUsb(extraParams)) {
@@ -176,32 +176,32 @@ public class ParamGenerator {
 
 
         String graphicsParams = "";
-        String graphics = Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(activity, vmData.graphicCard).get("value")).toString();
+        String graphics = Objects.requireNonNull(VMCreatorSelector.getGraphicsCard(activity, vmData.getGraphicCard()).get("value")).toString();
         if (!graphics.isEmpty()) {
             graphicsParams = graphics.equals(ListManager.NONE_VALUE) ? " -vga none" : " -device " + graphics;
         }
 
         String storageParams = "";
-        String storage = Objects.requireNonNull(VMCreatorSelector.getDiskInterface(activity, vmData.hdInterface).get("value")).toString();
-        if (!vmData.hd0.isEmpty()) {
-            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.hd0 + "'")
+        String storage = Objects.requireNonNull(VMCreatorSelector.getDiskInterface(activity, vmData.getHdInterface()).get("value")).toString();
+        if (!vmData.getHd0().isEmpty()) {
+            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.getHd0() + "'")
                     .replace(ListManager.DRIVE_ID_MARK, "drive0" + suffix)
                     .replace(ListManager.CONTROLLER_ID_MARK, "disk-interface0" + suffix);
 
-            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.hd0))
-                storageParams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
+            if (vmConfigs.getHdL2CacheSize() > 0 && FormatManager.isQcow2Format(vmConfigs.getHd0()))
+                storageParams += ",l2-cache-size=" + vmConfigs.getHdL2CacheSize() + "M";
         }
-        if (!vmData.hd1.isEmpty()) {
-            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.hd1 + "'")
+        if (!vmData.getHd1().isEmpty()) {
+            storageParams += " " + storage.replace(ListManager.FILE_MARK, "'" + vmData.getHd1() + "'")
                     .replace(ListManager.DRIVE_ID_MARK, "drive1" + suffix)
                     .replace(ListManager.CONTROLLER_ID_MARK, "disk-interface1" + suffix);
 
-            if (vmConfigs.hdL2CacheSize > 0 && FormatManager.isQcow2Format(vmConfigs.hd1))
-                storageParams += ",l2-cache-size=" + vmConfigs.hdL2CacheSize + "M";
+            if (vmConfigs.getHdL2CacheSize() > 0 && FormatManager.isQcow2Format(vmConfigs.getHd1()))
+                storageParams += ",l2-cache-size=" + vmConfigs.getHdL2CacheSize() + "M";
         }
 
         String networkParams = "";
-        String network = Objects.requireNonNull(VMCreatorSelector.getNetworkCard(activity, vmData.networkCard).get("value")).toString();
+        String network = Objects.requireNonNull(VMCreatorSelector.getNetworkCard(activity, vmData.getNetworkCard()).get("value")).toString();
         if (!network.isEmpty()) {
             String netDevId = "netdev" + suffix;
 
@@ -209,7 +209,7 @@ public class ParamGenerator {
         }
 
         String soundParams = "";
-        String sound = Objects.requireNonNull(VMCreatorSelector.getSoundCard(activity, vmData.soundCard).get("value")).toString();
+        String sound = Objects.requireNonNull(VMCreatorSelector.getSoundCard(activity, vmData.getSoundCard()).get("value")).toString();
         if (!sound.isEmpty()) {
             String audioDevId = "audiodev" + suffix;
 
@@ -225,31 +225,31 @@ public class ParamGenerator {
                     " -audiodev wav,id=" +
                     audioDevId +
                     ",out.frequency=48000,path=" +
-                    VmFileManager.getAudioRaw(BreadVmApplication.getContext(), vmConfigs.id);
+                    VmFileManager.getAudioRaw(BreadVmApplication.getContext(), vmConfigs.getId());
         }
 
-        String bootFromParams = Objects.requireNonNull(VMCreatorSelector.getBootFrom(activity, vmData.bootFrom).get("value")).toString();
-        String showBootMenuParams = vmData.isShowBootMenu ? "menu=on" : "";
+        String bootFromParams = Objects.requireNonNull(VMCreatorSelector.getBootFrom(activity, vmData.getBootFrom()).get("value")).toString();
+        String showBootMenuParams = vmData.isShowBootMenu() ? "menu=on" : "";
         String bootParams = "";
         if (!bootFromParams.isEmpty() || !showBootMenuParams.isEmpty()) {
             bootParams = " -boot " + bootFromParams + (!bootFromParams.isEmpty() && !showBootMenuParams.isEmpty() ? "," : "") + showBootMenuParams + " ";
         }
 
         String accelParams = "";
-        String accel = Objects.requireNonNull(VMCreatorSelector.getAccel(activity, vmData.accel).get("value")).toString();
+        String accel = Objects.requireNonNull(VMCreatorSelector.getAccel(activity, vmData.getAccel()).get("value")).toString();
         if (!accel.isEmpty()) {
-            accelParams = " -accel " + ((vmData.accel > 1 && !DeviceUtils.is64bit()) ? Objects.requireNonNull(VMCreatorSelector.getAccel(activity, 1).get("value")).toString() : accel);
-            if (vmData.accelCacheSize > 0) accelParams += ",tb-size=" + vmData.accelCacheSize;
+            accelParams = " -accel " + ((vmData.getAccel() > 1 && !DeviceUtils.is64bit()) ? Objects.requireNonNull(VMCreatorSelector.getAccel(activity, 1).get("value")).toString() : accel);
+            if (vmData.getAccelCacheSize() > 0) accelParams += ",tb-size=" + vmData.getAccelCacheSize();
         }
 
         extraParams = machineParams + inputDevicesParams + cpuParams + memoryParams + bootParams + storageParams + graphicsParams + networkParams + soundParams + accelParams + " " + extraParams;
-        return env(activity, extraParams, vmData.hd0, false);
+        return env(activity, extraParams, vmData.getHd0(), false);
     }
 
     public static String env(Activity activity, String extras, String img, boolean isQuickRun) {
         if (isQuickRun) {
             vmConfigs = new DataItem();
-            vmConfigs.isUseLocalTime = false;
+            vmConfigs.setUseLocalTime(false);
         }
 
         String filesDir = activity.getFilesDir().getAbsolutePath();
@@ -274,38 +274,38 @@ public class ParamGenerator {
 
             params.add(getQmpParams());
 
-            if (!vmConfigs.cdrom0.isEmpty() || !vmConfigs.cdrom1.isEmpty()) {
+            if (!vmConfigs.getCdrom0().isEmpty() || !vmConfigs.getCdrom1().isEmpty()) {
                 params.add("-device");
                 params.add("nec-usb-xhci,id=usb-optical-drive");
             }
 
             String cdrom = "";
-            if (!vmConfigs.cdrom0.isEmpty()) {
+            if (!vmConfigs.getCdrom0().isEmpty()) {
                 if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     cdrom += " -device";
                     cdrom += " usb-storage,bus=usb-optical-drive.0,drive=optical-drive0";
                     cdrom += " -drive";
-                    cdrom += " if=none,id=optical-drive0,format=raw,media=cdrom,file='" + vmConfigs.cdrom0 + "'";
+                    cdrom += " if=none,id=optical-drive0,format=raw,media=cdrom,file='" + vmConfigs.getCdrom0() + "'";
                 } else {
                     cdrom = "-drive";
                     cdrom += " id=optical-drive0,format=raw,media=cdrom";
-                    cdrom += ",file='" + vmConfigs.cdrom0 + "'";
+                    cdrom += ",file='" + vmConfigs.getCdrom0() + "'";
                 }
                 params.add(cdrom);
             }
 
-            if (!vmConfigs.cdrom1.isEmpty()) {
+            if (!vmConfigs.getCdrom1().isEmpty()) {
                 String cdromParams;
 
                 if (MainSettingsManager.getArch(activity).equals("ARM64")) {
                     cdromParams = " -device";
                     cdromParams += " usb-storage,bus=usb-optical-drive.0,drive=optical-drive1";
                     cdromParams += " -drive";
-                    cdromParams += " if=none,id=optical-drive1,format=raw,media=cdrom,file='" + vmConfigs.cdrom1 + "'";
+                    cdromParams += " if=none,id=optical-drive1,format=raw,media=cdrom,file='" + vmConfigs.getCdrom1() + "'";
                 } else {
                     cdromParams = "-drive";
                     cdromParams += " id=optical-drive1,format=raw,media=cdrom";
-                    cdromParams += ",file='" + vmConfigs.cdrom1 + "'";
+                    cdromParams += ",file='" + vmConfigs.getCdrom1() + "'";
                 }
                 params.add(cdromParams);
             }
@@ -320,53 +320,53 @@ public class ParamGenerator {
 //                params.add(hdd1);
 //            }
 
-            if (!vmConfigs.fda.isEmpty() && !MainSettingsManager.getArch(activity).equals("ARM64")) {
-                params.add("-drive if=floppy,file='" + vmConfigs.fda + "'");
+            if (!vmConfigs.getFda().isEmpty() && !MainSettingsManager.getArch(activity).equals("ARM64")) {
+                params.add("-drive if=floppy,file='" + vmConfigs.getFda() + "'");
             }
 
-            if (!vmConfigs.fdb.isEmpty() && !MainSettingsManager.getArch(activity).equals("ARM64")) {
-                params.add("-drive if=floppy,file='" + vmConfigs.fdb + "'");
+            if (!vmConfigs.getFdb().isEmpty() && !MainSettingsManager.getArch(activity).equals("ARM64")) {
+                params.add("-drive if=floppy,file='" + vmConfigs.getFdb() + "'");
             }
 
-            if (vmConfigs.sharedFolder) {
+            if (vmConfigs.isSharedFolder()) {
                 String driveParams = "-drive ";
                 driveParams += "file=fat:rw:'"; //Disk Drives are always Read/Write
                 driveParams += AppConfig.sharedFolder + "',format=raw";
                 params.add(driveParams);
             }
 
-            if (vmConfigs.isUseDefaultBios) {
+            if (vmConfigs.isUseDefaultBios()) {
                 extractFirmware(activity);
 
                 if (MainSettingsManager.getArch(activity).equals("PPC")) {
                     bios = "-L ";
                     bios += "pc-bios";
                 } else if (MainSettingsManager.getArch(activity).equals("ARM64")) {
-                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img")))
-                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.id));
+                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.getId(), "QEMU_VARS.img")))
+                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + "QEMU_VARS.img", VmFileManager.getPath(vmConfigs.getId()));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.firmwareDirectory + "QEMU_EFI.img,format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
-                    bios += "file=" + VmFileManager.getPath(vmConfigs.id, "QEMU_VARS.img") + ",format=raw,if=pflash";
-                } else if (vmConfigs.isUseUefi) {
+                    bios += "file=" + VmFileManager.getPath(vmConfigs.getId(), "QEMU_VARS.img") + ",format=raw,if=pflash";
+                } else if (vmConfigs.isUseUefi()) {
                     String codeFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-code.fd";
                     String varsFile = "edk2-" + MainSettingsManager.getArch(activity).toLowerCase() + "-vars.fd";
 
-                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.id, varsFile)))
-                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + varsFile, VmFileManager.getPath(vmConfigs.id));
+                    if (!IOFileUtils.exists(VmFileManager.getPath(vmConfigs.getId(), varsFile)))
+                        IOFileUtils.copyFile(AppConfig.firmwareDirectory + varsFile, VmFileManager.getPath(vmConfigs.getId()));
 
                     bios = "-drive ";
                     bios += "file=" + AppConfig.firmwareDirectory + codeFile + ",format=raw,readonly=on,if=pflash";
                     bios += " -drive ";
-                    bios += "file=" + VmFileManager.getPath(vmConfigs.id, varsFile) + ",format=raw,if=pflash";
+                    bios += "file=" + VmFileManager.getPath(vmConfigs.getId(), varsFile) + ",format=raw,if=pflash";
                 } else {
                     bios = "-bios ";
                     bios += AppConfig.firmwareDirectory + "bios-256k.bin";
                 }
             }
 
-            if (vmConfigs.isUseLocalTime) {
+            if (vmConfigs.isUseLocalTime()) {
                 params.add("-rtc");
                 params.add("base=localtime");
             }
@@ -382,19 +382,19 @@ public class ParamGenerator {
 
         params.add(getDisplayParams(activity, extras));
 
-        if (FreezeManager.exist(vmConfigs.id)) {
+        if (FreezeManager.exist(vmConfigs.getId())) {
             params.add("-incoming");
             params.add("defer");
         }
 
-        if (vmConfigs.battery) {
-            if (BatteryEmulatorManager.setup(activity, vmConfigs.id))
-                params.add("-acpitable file=" + VmFileManager.getCompiledBatteryAcpi(activity, vmConfigs.id));
+        if (vmConfigs.isBattery()) {
+            if (BatteryEmulatorManager.setup(activity, vmConfigs.getId()))
+                params.add("-acpitable file=" + VmFileManager.getCompiledBatteryAcpi(activity, vmConfigs.getId()));
         }
 
-        if (vmConfigs.wifi) {
-            if (WifiCardEmulatorManager.setup(activity, vmConfigs.id))
-                params.add("-acpitable file=" + VmFileManager.getCompiledWifiCardAcpi(activity, vmConfigs.id));
+        if (vmConfigs.isWifi()) {
+            if (WifiCardEmulatorManager.setup(activity, vmConfigs.getId()))
+                params.add("-acpitable file=" + VmFileManager.getCompiledWifiCardAcpi(activity, vmConfigs.getId()));
         }
 
         return String.join(" ", params);
@@ -474,6 +474,6 @@ public class ParamGenerator {
     }
 
     public static void extractFirmware(Context context) {
-        FirmwareManager.extract(context, vmConfigs.isUseUefi);
+        FirmwareManager.extract(context, vmConfigs.isUseUefi());
     }
 }

@@ -70,7 +70,7 @@ public class VmActions {
     }
 
     public static boolean clone(String branch, DataItem vmConfig) {
-        String mainVMFolder = VmFileManager.getPath(vmConfig.id);
+        String mainVMFolder = VmFileManager.getPath(vmConfig.getId());
         File[] files = new File(mainVMFolder).listFiles();
 
         if (files == null) return false;
@@ -89,14 +89,14 @@ public class VmActions {
 
         if (!isCopied) return false;
 
-        vmConfig.id = newId;
-        vmConfig.hd0 = vmConfig.hd0.replace(mainVMFolder, newVMFolder);
-        vmConfig.hd1 = vmConfig.hd1.replace(mainVMFolder, newVMFolder);
-        vmConfig.cdrom0 = vmConfig.cdrom0.replace(mainVMFolder, newVMFolder);
-        vmConfig.cdrom1 = vmConfig.cdrom1.replace(mainVMFolder, newVMFolder);
-        vmConfig.fda = vmConfig.fda.replace(mainVMFolder, newVMFolder);
-        vmConfig.fdb = vmConfig.fdb.replace(mainVMFolder, newVMFolder);
-        vmConfig.extra = vmConfig.extra.replace(mainVMFolder, newVMFolder);
+        vmConfig.setId(newId);
+        vmConfig.setHd0(vmConfig.getHd0().replace(mainVMFolder, newVMFolder));
+        vmConfig.setHd1(vmConfig.getHd1().replace(mainVMFolder, newVMFolder));
+        vmConfig.setCdrom0(vmConfig.getCdrom0().replace(mainVMFolder, newVMFolder));
+        vmConfig.setCdrom1(vmConfig.getCdrom1().replace(mainVMFolder, newVMFolder));
+        vmConfig.setFda(vmConfig.getFda().replace(mainVMFolder, newVMFolder));
+        vmConfig.setFdb(vmConfig.getFdb().replace(mainVMFolder, newVMFolder));
+        vmConfig.setExtra(vmConfig.getExtra().replace(mainVMFolder, newVMFolder));
 
         if (DataCoordinationCenter.add(branch, vmConfig)) {
             return true;

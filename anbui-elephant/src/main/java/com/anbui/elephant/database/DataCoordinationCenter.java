@@ -30,16 +30,16 @@ public class DataCoordinationCenter {
     }
 
     public static boolean add(String branch, DataItem item) {
-        if (item == null || item.id == null || item.id.isEmpty()) return false;
+        if (item == null || item.getId() == null || item.getId().isEmpty()) return false;
         long now = System.currentTimeMillis();
-        item.created = now;
-        item.edited = now;
+        item.setCreated(now);
+        item.setEdited(now);
         return DatabaseManager.add(ElephantConfigs.DATABASE_FILE, item, true) && DatabaseTree.add(branch, item);
     }
 
     public static boolean edit(String branch, DataItem item) {
-        if (item == null || item.id == null || item.id.isEmpty()) return false;
-        item.edited = System.currentTimeMillis();
+        if (item == null || item.getId() == null || item.getId().isEmpty()) return false;
+        item.setEdited(System.currentTimeMillis());
         return DatabaseManager.set(ElephantConfigs.DATABASE_FILE, item, true) && DatabaseTree.edit(branch, item);
     }
 
@@ -54,12 +54,12 @@ public class DataCoordinationCenter {
         if (
                 listBranch == null
                         || listBranch.get(position) == null
-                        || listBranch.get(position).id == null
-                        || listBranch.get(position).id.isEmpty()
+                        || listBranch.get(position).getId() == null
+                        || listBranch.get(position).getId().isEmpty()
         )
             return false;
 
-        return delete(branch, listBranch.get(position).id);
+        return delete(branch, listBranch.get(position).getId());
     }
 
     public static boolean isItemExist(String vmId) {

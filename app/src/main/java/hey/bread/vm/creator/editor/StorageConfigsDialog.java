@@ -62,7 +62,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
             if (isAdded()) utils = new CreatorUtils(requireActivity(), vmId);
         }
     }
@@ -382,8 +382,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             }
         });
 
-        binding.sbvInterfaceType.setOnClickListener(v -> VMCreatorSelector.diskInterface(requireActivity(), configs.hdInterface, ((position, name, value) -> {
-            configs.hdInterface = position;
+        binding.sbvInterfaceType.setOnClickListener(v -> VMCreatorSelector.diskInterface(requireActivity(), configs.getHdInterface(), ((position, name, value) -> {
+            configs.setHdInterface(position);
             binding.sbvInterfaceType.setItemName(name);
         })));
 
@@ -555,7 +555,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         CreateImageDialogFragment dialogFragment = new CreateImageDialogFragment();
         dialogFragment.folder = VmFileManager.getPath(vmId);
         dialogFragment.customRom = true;
-        dialogFragment.filename = configs.name;
+        dialogFragment.filename = configs.getName();
         dialogFragment.drive = peddingTextInputEditText;
         dialogFragment.driveLayout = peddingTextInputLayout;
         dialogFragment.isMarkPendingAdd = true;
@@ -649,7 +649,7 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
         paramCollection += "\n" + Objects.requireNonNull(binding.tieCdrom1.getText());
         paramCollection += "\n" + Objects.requireNonNull(binding.tieFda.getText());
         paramCollection += "\n" + Objects.requireNonNull(binding.tieFdb.getText());
-        paramCollection += "\n" + Objects.requireNonNull(configs.extra);
+        paramCollection += "\n" + Objects.requireNonNull(configs.getExtra());
 
         return paramCollection.contains(path);
     }
@@ -676,54 +676,54 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
     }
 
     private void load() {
-        if (configs.hd0 != null && !configs.hd0.isEmpty()) {
-            setDrive(SELECT_DISK_0_FILE_MODE, (configs.hd0.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.hd0));
+        if (configs.getHd0() != null && !configs.getHd0().isEmpty()) {
+            setDrive(SELECT_DISK_0_FILE_MODE, (configs.getHd0().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getHd0()));
         }
 
-        if (configs.hd1 != null && !configs.hd1.isEmpty()) {
-            setDrive(SELECT_DISK_1_FILE_MODE, (configs.hd1.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.hd1));
+        if (configs.getHd1() != null && !configs.getHd1().isEmpty()) {
+            setDrive(SELECT_DISK_1_FILE_MODE, (configs.getHd1().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getHd1()));
         }
 
-        binding.sbvInterfaceType.setItemName(Objects.requireNonNull(VMCreatorSelector.getDiskInterface(requireActivity(), configs.hdInterface).get("name")).toString());
+        binding.sbvInterfaceType.setItemName(Objects.requireNonNull(VMCreatorSelector.getDiskInterface(requireActivity(), configs.getHdInterface()).get("name")).toString());
 
-        if (configs.hdL2CacheSize > 0) binding.tietL2CacheSize.setText(String.valueOf(configs.hdL2CacheSize));
+        if (configs.getHdL2CacheSize() > 0) binding.tietL2CacheSize.setText(String.valueOf(configs.getHdL2CacheSize()));
 
         if (MainSettingsManager.getArch(getContext()).equals(MainSettingsManager.ARM64_ARCH)) {
             binding.lnFloppyContainer.setVisibility(View.GONE);
         } else {
-            if (configs.fda != null && !configs.fda.isEmpty()) {
-                setDrive(SELECT_FLOPPY_A_FILE_MODE, (configs.fda.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.fda));
+            if (configs.getFda() != null && !configs.getFda().isEmpty()) {
+                setDrive(SELECT_FLOPPY_A_FILE_MODE, (configs.getFda().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getFda()));
             }
 
-            if (configs.fdb != null && !configs.fdb.isEmpty()) {
-                setDrive(SELECT_FLOPPY_B_FILE_MODE, (configs.fdb.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.fdb));
+            if (configs.getFdb() != null && !configs.getFdb().isEmpty()) {
+                setDrive(SELECT_FLOPPY_B_FILE_MODE, (configs.getFdb().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getFdb()));
             }
         }
 
-        if (configs.cdrom0 != null && !configs.cdrom0.isEmpty()) {
-            setDrive(SELECT_CDROM_0_FILE_MODE, (configs.cdrom0.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.cdrom0));
+        if (configs.getCdrom0() != null && !configs.getCdrom0().isEmpty()) {
+            setDrive(SELECT_CDROM_0_FILE_MODE, (configs.getCdrom0().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getCdrom0()));
         }
 
-        if (configs.cdrom1 != null && !configs.cdrom1.isEmpty()) {
-            setDrive(SELECT_CDROM_1_FILE_MODE, (configs.cdrom1.contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.cdrom1));
+        if (configs.getCdrom1() != null && !configs.getCdrom1().isEmpty()) {
+            setDrive(SELECT_CDROM_1_FILE_MODE, (configs.getCdrom1().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getCdrom1()));
         }
 
-        binding.svSharedFolder.setChecked(configs.sharedFolder);
+        binding.svSharedFolder.setChecked(configs.isSharedFolder());
     }
 
     private void save() {
-        configs.hd0 = Objects.requireNonNull(binding.drive.getText()).toString();
-        configs.hd1 = Objects.requireNonNull(binding.tieHd1.getText()).toString();
+        configs.setHd0(Objects.requireNonNull(binding.drive.getText()).toString());
+        configs.setHd1(Objects.requireNonNull(binding.tieHd1.getText()).toString());
 
-        configs.hdL2CacheSize = binding.tietL2CacheSize.getText() == null || binding.tietL2CacheSize.getText().toString().isEmpty() ? 0 : Integer.parseInt(binding.tietL2CacheSize.getText().toString());
+        configs.setHdL2CacheSize(binding.tietL2CacheSize.getText() == null || binding.tietL2CacheSize.getText().toString().isEmpty() ? 0 : Integer.parseInt(binding.tietL2CacheSize.getText().toString()));
 
-        configs.fda = Objects.requireNonNull(binding.tieFda.getText()).toString();
-        configs.fdb = Objects.requireNonNull(binding.tieFdb.getText()).toString();
+        configs.setFda(Objects.requireNonNull(binding.tieFda.getText()).toString());
+        configs.setFdb(Objects.requireNonNull(binding.tieFdb.getText()).toString());
 
-        configs.cdrom0 = Objects.requireNonNull(binding.cdrom.getText()).toString();
-        configs.cdrom1 = Objects.requireNonNull(binding.tieCdrom1.getText()).toString();
+        configs.setCdrom0(Objects.requireNonNull(binding.cdrom.getText()).toString());
+        configs.setCdrom1(Objects.requireNonNull(binding.tieCdrom1.getText()).toString());
 
-        configs.sharedFolder = binding.svSharedFolder.isChecked();
+        configs.setSharedFolder(binding.svSharedFolder.isChecked());
     }
 
     private void createOpticalDisk(int mode) {

@@ -31,7 +31,7 @@ public class VmsDiffUtil extends DiffUtil.Callback {
 
     @Override
     public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
-        return oldList.get(oldItemPosition) != null && newList.get(newItemPosition) != null && oldList.get(oldItemPosition).id.equals(newList.get(newItemPosition).id);
+        return oldList.get(oldItemPosition) != null && newList.get(newItemPosition) != null && oldList.get(oldItemPosition).getId().equals(newList.get(newItemPosition).getId());
     }
 
     @Override
@@ -39,7 +39,7 @@ public class VmsDiffUtil extends DiffUtil.Callback {
         DataItem oldItem = oldList.get(oldItemPosition);
         DataItem newItem = newList.get(newItemPosition);
         if (oldItem == null || newItem == null) return false;
-        return !MainConfigs.refreshVmIds.contains(newItem.id) && DataItemUtils.isSameOnUi(oldItem, newItem);
+        return !MainConfigs.refreshVmIds.contains(newItem.getId()) && DataItemUtils.isSameOnUi(oldItem, newItem);
     }
 }
 

@@ -90,23 +90,23 @@ public class MainStartVM {
     public static void startNow(Activity activity, DataItem vmConfig) {
         breakNow = false;
 
-        Config.vmID = vmConfig.id;
+        Config.vmID = vmConfig.getId();
 
-        UniversalActions.setArch(vmConfig.arch, activity);
+        UniversalActions.setArch(vmConfig.getArch(), activity);
 
         new Thread(() -> {
-            if (!RunManager.exist(vmConfig.id)) {
+            if (!RunManager.exist(vmConfig.getId())) {
                 activity.runOnUiThread(() -> {
                     if (
                             MainSettingsManager.getVmUi(activity).equals("VNC") ||
                                     (MainSettingsManager.getVmUi(activity).equals("X11") && !DisplaySystem.isUseBuiltInX11())
                     ) {
-                        showDialog(activity, vmConfig.id, vmConfig.name, vmConfig.thumbnail, activity.getString(R.string.preparing));
+                        showDialog(activity, vmConfig.getId(), vmConfig.getName(), vmConfig.getThumbnail(), activity.getString(R.string.preparing));
                     }
                 });
 
                 try {
-                    VmFileManager.removeTemp(activity, vmConfig.id);
+                    VmFileManager.removeTemp(activity, vmConfig.getId());
                 } catch (SecurityException e) {
                     LogAnalyzer.isStopedWithError = true;
 
@@ -119,7 +119,7 @@ public class MainStartVM {
             }
 
             String env = ParamGenerator.env(activity, vmConfig);
-            activity.runOnUiThread(() -> startNow(activity, vmConfig.name, env, vmConfig.id, vmConfig.thumbnail, dialog));
+            activity.runOnUiThread(() -> startNow(activity, vmConfig.getName(), env, vmConfig.getId(), vmConfig.getThumbnail(), dialog));
         }).start();
     }
 

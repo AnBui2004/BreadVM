@@ -68,7 +68,7 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         UIUtils.setBackgroundItemInList(myHolder.linearItem, position, displayList.size(), isBrighterItemBackground);
 
-        if (current == null || !IdManager.isValid(current.id)) {
+        if (current == null || !IdManager.isValid(current.getId())) {
             myHolder.ivIcon.setImageResource(R.drawable.default_vm_thumbnail);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textSize.setText(activity.getString(R.string.unknow));
@@ -81,9 +81,9 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             myHolder.linearItem.setAlpha(1f);
         }
 
-        myHolder.textName.setText(current.name);
+        myHolder.textName.setText(current.getName());
 
-        if (current.isFolder) {
+        if (current.isFolder()) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             myHolder.textSize.setText(R.string.folder);
 
@@ -95,32 +95,32 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
-            myHolder.textSize.setText(current.arch);
+            myHolder.textSize.setText(current.getArch());
             myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));
 
 
         }
 
-        if (!current.thumbnail.isEmpty() && IOFileUtils.exists(current.thumbnail)){
-            File file = new File(current.thumbnail);
+        if (!current.getThumbnail().isEmpty() && IOFileUtils.exists(current.getThumbnail())){
+            File file = new File(current.getThumbnail());
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
-                    .error(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                    .placeholder(current.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                    .error(current.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
-        } else if (!current.isFolder && VmFileManager.isScreenshotPngExists(current.id)) {
-            File file = new File(VmFileManager.getScreenshotPng(current.id));
+        } else if (!current.isFolder() && VmFileManager.isScreenshotPngExists(current.getId())) {
+            File file = new File(VmFileManager.getScreenshotPng(current.getId()));
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
                     .placeholder(R.drawable.default_vm_thumbnail)
                     .error(R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
-        } else if (current.isFolder) {
+        } else if (current.isFolder()) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.name));
+            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.getName()));
         }
 
         myHolder.textAvail.setVisibility(View.GONE);

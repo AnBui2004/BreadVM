@@ -29,7 +29,7 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -92,8 +92,8 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.soundCard(requireActivity(), configs.soundCard, ((position, name, value) -> {
-            configs.soundCard = position;
+        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.soundCard(requireActivity(), configs.getSoundCard(), ((position, name, value) -> {
+            configs.setSoundCard(position);
             binding.sbvCardType.setItemName(name);
         })));
 
@@ -103,7 +103,7 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getSoundCard(requireActivity(), configs.soundCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getSoundCard(requireActivity(), configs.getSoundCard()).get("name")).toString());
     }
 
     private void save() {

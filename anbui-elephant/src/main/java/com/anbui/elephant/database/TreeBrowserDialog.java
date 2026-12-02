@@ -128,8 +128,8 @@ public class TreeBrowserDialog extends DialogFragment {
     public void setHistory(List<DataItem> dataItems) {
         for (DataItem item : dataItems) {
             HistoryItem historyItem = new HistoryItem();
-            historyItem.path = item.id;
-            historyItem.name = item.name;
+            historyItem.path = item.getId();
+            historyItem.name = item.getName();
             history.add(historyItem);
         }
     }

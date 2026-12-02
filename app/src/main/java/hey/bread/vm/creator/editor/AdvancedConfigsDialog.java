@@ -30,7 +30,7 @@ public class AdvancedConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -125,10 +125,10 @@ public class AdvancedConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.qemu.setText(configs.extra);
+        binding.qemu.setText(configs.getExtra());
     }
 
     private void save() {
-        configs.extra = Objects.requireNonNull(binding.qemu.getText()).toString();
+        configs.setExtra(Objects.requireNonNull(binding.qemu.getText()).toString());
     }
 }

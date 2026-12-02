@@ -32,7 +32,7 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -95,24 +95,24 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvBootfrom.setOnClickListener(v -> VMCreatorSelector.bootFrom(requireActivity(), configs.bootFrom, ((position, name, value) -> {
-            configs.bootFrom = position;
+        binding.sbvBootfrom.setOnClickListener(v -> VMCreatorSelector.bootFrom(requireActivity(), configs.getBootFrom(), ((position, name, value) -> {
+            configs.setBootFrom(position);
             binding.sbvBootfrom.setItemName(name);
         })));
 
-        binding.cbvShowbootmenu.setOnCheckedChangeListener((v, isChecked) -> configs.isShowBootMenu = isChecked);
+        binding.cbvShowbootmenu.setOnCheckedChangeListener((v, isChecked) -> configs.setShowBootMenu(isChecked));
 
-        binding.cbvUselocaltime.setOnCheckedChangeListener((v, isChecked) -> configs.isUseLocalTime = isChecked);
+        binding.cbvUselocaltime.setOnCheckedChangeListener((v, isChecked) -> configs.setUseLocalTime(isChecked));
 
         if (!MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH) && !MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.I386_ARCH)) {
             binding.cbvUseuefi.setVisibility(View.GONE);
             binding.cbvUseDefaultBios.setBackground(AppCompatResources.getDrawable(requireContext(), R.drawable.object_shape_single_high));
         } else {
-            binding.cbvUseuefi.setOnCheckedChangeListener((v, isChecked) -> configs.isUseUefi = isChecked);
+            binding.cbvUseuefi.setOnCheckedChangeListener((v, isChecked) -> configs.setUseUefi(isChecked));
         }
 
         binding.cbvUseDefaultBios.setOnCheckedChangeListener((v, isChecked) -> {
-            configs.isUseDefaultBios = isChecked;
+            configs.setUseDefaultBios(isChecked);
             binding.cbvUseuefi.setEnabled(isChecked);
         });
 
@@ -122,28 +122,28 @@ public class FirmwareConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvBootfrom.setItemName(Objects.requireNonNull(VMCreatorSelector.getBootFrom(requireActivity(), configs.bootFrom).get("name")).toString());
+        binding.sbvBootfrom.setItemName(Objects.requireNonNull(VMCreatorSelector.getBootFrom(requireActivity(), configs.getBootFrom()).get("name")).toString());
 
-        binding.cbvShowbootmenu.setChecked(configs.isShowBootMenu);
+        binding.cbvShowbootmenu.setChecked(configs.isShowBootMenu());
 
         if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.X86_64_ARCH)) {
-            binding.cbvUseuefi.setChecked(configs.isUseUefi);
+            binding.cbvUseuefi.setChecked(configs.isUseUefi());
         } else {
             binding.cbvUseuefi.setVisibility(View.GONE);
         }
 
-        binding.cbvUseDefaultBios.setChecked(configs.isUseDefaultBios);
+        binding.cbvUseDefaultBios.setChecked(configs.isUseDefaultBios());
 
-        binding.cbvUseuefi.setEnabled(configs.isUseDefaultBios);
+        binding.cbvUseuefi.setEnabled(configs.isUseDefaultBios());
 
-        binding.cbvUselocaltime.setChecked(configs.isUseLocalTime);
+        binding.cbvUselocaltime.setChecked(configs.isUseLocalTime());
     }
 
     private void save() {
-        configs.isShowBootMenu = binding.cbvShowbootmenu.isChecked();
+        configs.setShowBootMenu(binding.cbvShowbootmenu.isChecked());
 
-        configs.isUseUefi = binding.cbvUseuefi.isChecked();
-        configs.isUseDefaultBios = binding.cbvUseDefaultBios.isChecked();
-        configs.isUseLocalTime = binding.cbvUselocaltime.isChecked();
+        configs.setUseUefi(binding.cbvUseuefi.isChecked());
+        configs.setUseDefaultBios(binding.cbvUseDefaultBios.isChecked());
+        configs.setUseLocalTime(binding.cbvUselocaltime.isChecked());
     }
 }

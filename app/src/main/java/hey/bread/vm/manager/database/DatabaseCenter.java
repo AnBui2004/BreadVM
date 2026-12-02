@@ -74,7 +74,7 @@ public class DatabaseCenter {
                                         showFixedResult(activity, result);
 
                                     DataItem dataMainRoms = new DataItem();
-                                    dataMainRoms.id = MainConfigs.currentBranch;
+                                    dataMainRoms.setId(MainConfigs.currentBranch);
 
                                     SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) context).get(SharedViewModel.class);
                                     sharedViewModel.loadBranch.setValue(new Event<>(dataMainRoms));

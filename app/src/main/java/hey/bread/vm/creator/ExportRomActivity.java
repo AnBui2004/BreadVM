@@ -74,15 +74,15 @@ public class ExportRomActivity extends AppCompatActivity {
                 filePickerDialog.pick(this, FilePickerDialog.TYPE_FOLDER, (path -> new Thread(() -> {
                     String exportFolder = path + "/";
                     String outputPath;
-                    String outputFileName = current.name + ".cvbi7";
+                    String outputFileName = current.getName() + ".cvbi7";
 
-                    if (!IOFileUtils.exists(exportFolder + current.name + ".cvbi7")) {
+                    if (!IOFileUtils.exists(exportFolder + current.getName() + ".cvbi7")) {
                         outputPath = exportFolder + outputFileName;
                     } else {
                         int prefix = 0;
                         while (true) {
-                            if (!IOFileUtils.exists(exportFolder + current.name + " (" + prefix + ").cvbi7")) {
-                                outputFileName = current.name + " (" + prefix + ").cvbi7";
+                            if (!IOFileUtils.exists(exportFolder + current.getName() + " (" + prefix + ").cvbi7")) {
+                                outputFileName = current.getName() + " (" + prefix + ").cvbi7";
                                 outputPath = exportFolder + outputFileName;
                                 break;
                             } else {
@@ -96,8 +96,8 @@ public class ExportRomActivity extends AppCompatActivity {
                     runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath)), path));
                 }).start()));
             } else {
-                this.outputFileName = current.name + ".cvbi7";
-                folderPicker.launch(current.name + ".cvbi7");
+                this.outputFileName = current.getName() + ".cvbi7";
+                folderPicker.launch(current.getName() + ".cvbi7");
             }
         });
 
@@ -144,79 +144,79 @@ public class ExportRomActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private void startCreate(Uri uri, String realFolderPath) {
-        String getRomPath = VmFileManager.getPath(current.id);
+        String getRomPath = VmFileManager.getPath(current.getId());
         HashMap<String, Object> vmConfigMap = new HashMap<>();
 
         vmConfigMap.put("breadVersionCode", PackageUtils.versionCode(getApplicationContext()));
 
-        vmConfigMap.put("name", current.name);
+        vmConfigMap.put("name", current.getName());
 
-        if (IOFileUtils.exists(current.thumbnail))
-            vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.thumbnail).getPath())).getName());
+        if (IOFileUtils.exists(current.getThumbnail()))
+            vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.getThumbnail()).getPath())).getName());
 
-        vmConfigMap.put("machine", current.machine);
+        vmConfigMap.put("machine", current.getMachine());
 
-        if (current.arch.equals(MainSettingsManager.X86_64_ARCH) ||
-                current.arch.equals(MainSettingsManager.I386_ARCH))
-            vmConfigMap.put("hpet", current.hpet);
+        if (current.getArch().equals(MainSettingsManager.X86_64_ARCH) ||
+                current.getArch().equals(MainSettingsManager.I386_ARCH))
+            vmConfigMap.put("hpet", current.isHpet());
 
-        vmConfigMap.put("cpu", current.cpu);
-        vmConfigMap.put("cores", current.cores);
-        vmConfigMap.put("threads", current.threads);
-        if (!current.arch.equals(MainSettingsManager.PPC_ARCH))
-            vmConfigMap.put("nvirt", current.nvirt);
+        vmConfigMap.put("cpu", current.getCpu());
+        vmConfigMap.put("cores", current.getCores());
+        vmConfigMap.put("threads", current.getThreads());
+        if (!current.getArch().equals(MainSettingsManager.PPC_ARCH))
+            vmConfigMap.put("nvirt", current.isNvirt());
 
-        vmConfigMap.put("memory", current.memory);
+        vmConfigMap.put("memory", current.getMemory());
 
-        vmConfigMap.put("battery", current.battery);
+        vmConfigMap.put("battery", current.isBattery());
 
-        vmConfigMap.put("usbController", current.usbController);
-        vmConfigMap.put("mouse", current.mouse);
-        vmConfigMap.put("keyboard", current.keyboard);
+        vmConfigMap.put("usbController", current.getUsbController());
+        vmConfigMap.put("mouse", current.getMouse());
+        vmConfigMap.put("keyboard", current.getKeyboard());
 
-        if (IOFileUtils.exists(current.hd0))
-            vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.hd0).getPath())).getName());
+        if (IOFileUtils.exists(current.getHd0()))
+            vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.getHd0()).getPath())).getName());
 
-        if (IOFileUtils.exists(current.hd1))
-            vmConfigMap.put("hd1", new File(Objects.requireNonNull(Uri.parse(current.hd1).getPath())).getName());
+        if (IOFileUtils.exists(current.getHd1()))
+            vmConfigMap.put("hd1", new File(Objects.requireNonNull(Uri.parse(current.getHd1()).getPath())).getName());
 
-        vmConfigMap.put("hdInterface", current.hdInterface);
-        vmConfigMap.put("hdL2CacheSize", current.hdL2CacheSize);
+        vmConfigMap.put("hdInterface", current.getHdInterface());
+        vmConfigMap.put("hdL2CacheSize", current.getHdL2CacheSize());
 
-        if (IOFileUtils.exists(current.cdrom0))
-            vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.cdrom0).getPath())).getName());
+        if (IOFileUtils.exists(current.getCdrom0()))
+            vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.getCdrom0()).getPath())).getName());
 
-        if (IOFileUtils.exists(current.cdrom1))
-            vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.cdrom1).getPath())).getName());
+        if (IOFileUtils.exists(current.getCdrom1()))
+            vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.getCdrom1()).getPath())).getName());
 
-        if (IOFileUtils.exists(current.fda))
-            vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.fda).getPath())).getName());
+        if (IOFileUtils.exists(current.getFda()))
+            vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.getFda()).getPath())).getName());
 
-        if (IOFileUtils.exists(current.fdb))
-            vmConfigMap.put("fdb", new File(Objects.requireNonNull(Uri.parse(current.fdb).getPath())).getName());
+        if (IOFileUtils.exists(current.getFdb()))
+            vmConfigMap.put("fdb", new File(Objects.requireNonNull(Uri.parse(current.getFdb()).getPath())).getName());
 
-        vmConfigMap.put("sharedFolder", current.sharedFolder);
+        vmConfigMap.put("sharedFolder", current.isSharedFolder());
 
-        vmConfigMap.put("graphicCard", current.graphicCard);
+        vmConfigMap.put("graphicCard", current.getGraphicCard());
 
-        vmConfigMap.put("networkCard", current.networkCard);
+        vmConfigMap.put("networkCard", current.getNetworkCard());
 
-        vmConfigMap.put("wifi", current.wifi);
+        vmConfigMap.put("wifi", current.isWifi());
 
-        vmConfigMap.put("soundCard", current.soundCard);
+        vmConfigMap.put("soundCard", current.getSoundCard());
 
-        vmConfigMap.put("bootFrom", current.bootFrom);
-        vmConfigMap.put("isShowBootMenu", current.isShowBootMenu);
-        vmConfigMap.put("isUseLocalTime", current.isUseLocalTime);
+        vmConfigMap.put("bootFrom", current.getBootFrom());
+        vmConfigMap.put("isShowBootMenu", current.isShowBootMenu());
+        vmConfigMap.put("isUseLocalTime", current.isUseLocalTime());
 
-        vmConfigMap.put("isUseUefi", current.isUseUefi);
-        vmConfigMap.put("isUseDefaultBios", current.isUseDefaultBios);
+        vmConfigMap.put("isUseUefi", current.isUseUefi());
+        vmConfigMap.put("isUseDefaultBios", current.isUseDefaultBios());
 
-        vmConfigMap.put("accel", current.accel);
-        vmConfigMap.put("accelCacheSize", current.accelCacheSize);
+        vmConfigMap.put("accel", current.getAccel());
+        vmConfigMap.put("accelCacheSize", current.getAccelCacheSize());
 
-        vmConfigMap.put("extra", VmFileManager.pathToTextMark(this, current.id, current.extra));
-        vmConfigMap.put("arch", current.arch);
+        vmConfigMap.put("extra", VmFileManager.pathToTextMark(this, current.getId(), current.getExtra()));
+        vmConfigMap.put("arch", current.getArch());
 
         if (Objects.requireNonNull(binding.edAuthor.getText()).toString().isEmpty()) {
             vmConfigMap.put("author", "Unknow");
@@ -231,14 +231,14 @@ public class ExportRomActivity extends AppCompatActivity {
 
         vmConfigMap.put("versioncode", PackageUtils.versionCode(getApplicationContext()));
 
-        String tempFolder = VmFileManager.getTempPath(this, current.id + "/export");
+        String tempFolder = VmFileManager.getTempPath(this, current.getId() + "/export");
 
         IOFileUtils.writeString(tempFolder, VmFileManager.CONFIG_FILE_NAME, new Gson().toJson(vmConfigMap));
 
         String[] filePaths = new String[0];
 
         ArrayList<String> _filelist = new ArrayList<>();
-        IOFileUtils.getList(VmFileManager.getPath(current.id), _filelist);
+        IOFileUtils.getList(VmFileManager.getPath(current.getId()), _filelist);
         if (!_filelist.isEmpty()) {
             ArrayList<String> pathList = new ArrayList<>();
 
@@ -249,19 +249,19 @@ public class ExportRomActivity extends AppCompatActivity {
                     if (_filelist.get(_repeat).endsWith(VmFileManager.CONFIG_FILE_NAME) || _filelist.get(_repeat).endsWith(VmFileManager.OLD_CONFIG_FILE_NAME)) {
                         pathList.add(tempFolder + VmFileManager.CONFIG_FILE_NAME);
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.SNAPSHOT_SH_FILE_NAME)) {
-                        if (VmFileManager.isSnapshotBinExists(current.id)) {
+                        if (VmFileManager.isSnapshotBinExists(current.getId())) {
                             String snapshotParams = IOFileUtils.read(_filelist.get(_repeat));
                             if (snapshotParams != null && !snapshotParams.isEmpty()) {
                                 snapshotParams = ParamGenerator.removeQmpParams(snapshotParams);
                                 snapshotParams = ParamGenerator.removeDisplayParams(snapshotParams);
-                                IOFileUtils.writeString(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, snapshotParams));
+                                IOFileUtils.writeString(tempFolder, VmFileManager.SNAPSHOT_SH_FILE_NAME, VmFileManager.pathToTextMark(this, current.getId(), snapshotParams));
                                 pathList.add(tempFolder + VmFileManager.SNAPSHOT_SH_FILE_NAME);
                             }
                         }
                     } else if (_filelist.get(_repeat).endsWith(VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME)) {
                         String rawParamNotebookConfig = IOFileUtils.read(_filelist.get(_repeat));
                         if (rawParamNotebookConfig != null && !rawParamNotebookConfig.isEmpty()) {
-                            IOFileUtils.writeString(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.pathToTextMark(this, current.id, rawParamNotebookConfig));
+                            IOFileUtils.writeString(tempFolder, VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME, VmFileManager.pathToTextMark(this, current.getId(), rawParamNotebookConfig));
                             pathList.add(tempFolder + VmFileManager.CREATE_COMMAND_CONFIG_FILE_NAME);
                         }
 
@@ -279,7 +279,7 @@ public class ExportRomActivity extends AppCompatActivity {
         String outputPath = FileUtils.getPath(this, uri);
 
         if (outputPath != null) {
-            if (outputPath.startsWith(VmFileManager.quickGetPath(current.id))) {
+            if (outputPath.startsWith(VmFileManager.quickGetPath(current.getId()))) {
                 if (new File(outputPath).isFile()) IOFileUtils.delete(outputPath);
                 DialogUtils.oopsDialog(this, getString(R.string.cannot_save_here_please_choose_another_location));
                 return;
@@ -290,7 +290,7 @@ public class ExportRomActivity extends AppCompatActivity {
 
         isExporting = true;
 
-        ImExporter importer = new ImExporter(this, current.id);
+        ImExporter importer = new ImExporter(this, current.getId());
         String finalOutputPath = outputPath;
         importer.startExport(filePaths, realFolderPath != null ? realFolderPath + "/" + outputFileName : uri, new ImExporter.ImporterCallback() {
             @Override
@@ -344,7 +344,7 @@ public class ExportRomActivity extends AppCompatActivity {
 
     void cleanUp() {
         try {
-            VmFileManager.removeTemp(ExportRomActivity.this, current.id);
+            VmFileManager.removeTemp(ExportRomActivity.this, current.getId());
         } catch (Exception e) {
             Log.e(TAG, "startCreate: ", e);
         }

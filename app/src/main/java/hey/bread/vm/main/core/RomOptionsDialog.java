@@ -51,8 +51,8 @@ import java.io.File;
 
 public class RomOptionsDialog {
     public static void show(Activity activity, DataItem vmConfig) {
-        if (!vmConfig.isFolder && RunManager.exist(vmConfig.id)) {
-            Config.vmID = vmConfig.id;
+        if (!vmConfig.isFolder() && RunManager.exist(vmConfig.getId())) {
+            Config.vmID = vmConfig.getId();
 
             VmControllerDialog vmControllerDialog = new VmControllerDialog();
             vmControllerDialog.audioStreamer = VmAudioManager.audioStreamer;
@@ -68,37 +68,37 @@ public class RomOptionsDialog {
             });
 
             View v = activity.getLayoutInflater().inflate(R.layout.rom_options_dialog, null);
-            if (vmConfig.isFolder) hideOptionsForVmOnly(v);
+            if (vmConfig.isFolder()) hideOptionsForVmOnly(v);
             bottomSheetDialog.setContentView(v);
 
             ImageView thumbnail = v.findViewById(R.id.ivIcon);
             TextView name = v.findViewById(R.id.textName);
             TextView arch = v.findViewById(R.id.textArch);
 
-            name.setText(vmConfig.name);
-            arch.setText(vmConfig.isFolder ? activity.getString(R.string.folder) : vmConfig.arch);
+            name.setText(vmConfig.getName());
+            arch.setText(vmConfig.isFolder() ? activity.getString(R.string.folder) : vmConfig.getArch());
 
 
-            if (!vmConfig.thumbnail.isEmpty() && IOFileUtils.exists(vmConfig.thumbnail)){
-                File file = new File(vmConfig.thumbnail);
+            if (!vmConfig.getThumbnail().isEmpty() && IOFileUtils.exists(vmConfig.getThumbnail())){
+                File file = new File(vmConfig.getThumbnail());
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
-                        .error(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .placeholder(vmConfig.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .error(vmConfig.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                         .into(thumbnail);
-            } else if (VmFileManager.isScreenshotPngExists(vmConfig.id)) {
-                File file = new File(VmFileManager.getScreenshotPng(vmConfig.id));
+            } else if (VmFileManager.isScreenshotPngExists(vmConfig.getId())) {
+                File file = new File(VmFileManager.getScreenshotPng(vmConfig.getId()));
                 Glide.with(thumbnail)
                         .load(file)
                         .signature(new ObjectKey(file.lastModified()))
-                        .placeholder(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
-                        .error(vmConfig.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .placeholder(vmConfig.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                        .error(vmConfig.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                         .into(thumbnail);
-            } else if (vmConfig.isFolder) {
+            } else if (vmConfig.isFolder()) {
                 thumbnail.setImageResource(R.drawable.default_folder_thumbnail);
             } else {
-                thumbnail.setImageResource(UIUtils.getDefaultThumbnail(vmConfig.name));
+                thumbnail.setImageResource(UIUtils.getDefaultThumbnail(vmConfig.getName()));
             }
 
             v.findViewById(R.id.btn_start).setOnClickListener(v4 -> {
@@ -110,16 +110,16 @@ public class RomOptionsDialog {
                 bottomSheetDialog.cancel();
             });
 
-            if (vmConfig.pin) {
+            if (vmConfig.isPin()) {
                 ((ImageView) v.findViewById(R.id.iv_pin)).setImageDrawable(AppCompatResources.getDrawable(activity, R.drawable.keep_off_24px));
                 ((TextView) v.findViewById(R.id.tv_pin)).setText(activity.getString(R.string.unpin));
             }
 
             v.findViewById(R.id.ln_pin).setOnClickListener(v9 -> {
                 if (DatabaseTree.pin(MainConfigs.currentBranch, vmConfig)) {
-                    MainConfigs.refreshVmIds.add(vmConfig.id);
+                    MainConfigs.refreshVmIds.add(vmConfig.getId());
 
-                    requestRefreshVmList(activity, vmConfig.id);
+                    requestRefreshVmList(activity, vmConfig.getId());
 
                     if (activity instanceof MainActivity mainActivity)
                         mainActivity.binding.searchview.hide();
@@ -130,9 +130,9 @@ public class RomOptionsDialog {
                 bottomSheetDialog.cancel();
             });
 
-            if (DatabaseTree.canMoveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
+            if (DatabaseTree.canMoveUp(activity, MainConfigs.currentBranch, vmConfig.getId())) {
                 v.findViewById(R.id.ln_move_up).setOnClickListener(v9 -> {
-                    if (!DatabaseTree.moveUp(activity, MainConfigs.currentBranch, vmConfig.id)) {
+                    if (!DatabaseTree.moveUp(activity, MainConfigs.currentBranch, vmConfig.getId())) {
                         DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
                         return;
                     }
@@ -148,9 +148,9 @@ public class RomOptionsDialog {
                 v.findViewById(R.id.ln_move_up).setVisibility(GONE);
             }
 
-            if (DatabaseTree.canMoveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
+            if (DatabaseTree.canMoveDown(activity, MainConfigs.currentBranch, vmConfig.getId())) {
                 v.findViewById(R.id.ln_move_down).setOnClickListener(v9 -> {
-                    if (!DatabaseTree.moveDown(activity, MainConfigs.currentBranch, vmConfig.id)) {
+                    if (!DatabaseTree.moveDown(activity, MainConfigs.currentBranch, vmConfig.getId())) {
                         DialogUtils.oopsDialog(activity, activity.getString(R.string.something_went_wrong_please_try_again_later));
                         return;
                     }
@@ -167,11 +167,11 @@ public class RomOptionsDialog {
             }
 
             v.findViewById(R.id.ln_edit).setOnClickListener(v3 -> {
-                if (vmConfig.isFolder) {
+                if (vmConfig.isFolder()) {
                     BranchCreator branchCreator = new BranchCreator(vmConfig);
                     branchCreator.show(((FragmentActivity) activity).getSupportFragmentManager(), "new_folder_dialog");
                 } else {
-                    activity.startActivity(new Intent(activity, VMCreatorActivity.class).putExtra("data", vmConfig).putExtra("VMID", vmConfig.id));
+                    activity.startActivity(new Intent(activity, VMCreatorActivity.class).putExtra("data", vmConfig).putExtra("VMID", vmConfig.getId()));
                 }
 
                 if (activity instanceof MainActivity mainActivity)
@@ -225,13 +225,13 @@ public class RomOptionsDialog {
             v.findViewById(R.id.ln_cut).setOnClickListener(v10 -> {
                 TreeBrowserDialog treeBrowserDialog = new TreeBrowserDialog();
                 treeBrowserDialog.setBlockBranch(MainConfigs.currentBranch);
-                if (vmConfig.isFolder) treeBrowserDialog.setBlockSecondaryBranch(vmConfig.id);
+                if (vmConfig.isFolder()) treeBrowserDialog.setBlockSecondaryBranch(vmConfig.getId());
                 treeBrowserDialog.setChooseButtonText(activity.getString(R.string.paste));
                 if (!MainConfigs.historyBranchLevel.isEmpty())
                     treeBrowserDialog.setHistory(MainConfigs.historyBranchLevel);
                 treeBrowserDialog.pick(activity, TreeBrowserDialog.TYPE_BRANCH, id -> {
                     DatabaseTree.move(MainConfigs.currentBranch, vmConfig, id == null || id.isEmpty() ? DatabaseTree.MAIN_BRANCH : id);
-                    requestRefreshVmList(activity, vmConfig.id);
+                    requestRefreshVmList(activity, vmConfig.getId());
                 });
                 bottomSheetDialog.cancel();
             });
@@ -242,7 +242,7 @@ public class RomOptionsDialog {
                 progressDialog.show();
 
                 new Thread(() -> {
-                    VmFileManager.removeTemp(activity, vmConfig.id);
+                    VmFileManager.removeTemp(activity, vmConfig.getId());
                     activity.runOnUiThread(() -> {
                         progressDialog.reset();
                         Toast.makeText(activity, activity.getString(R.string.done), Toast.LENGTH_SHORT).show();
@@ -251,7 +251,7 @@ public class RomOptionsDialog {
                 }).start();
             });
 
-            if (vmConfig.isUseDefaultBios && FirmwareManager.isAVarFileExist(VmFileManager.getPath(vmConfig.id)) && !FreezeManager.exist(vmConfig.id)) {
+            if (vmConfig.isUseDefaultBios() && FirmwareManager.isAVarFileExist(VmFileManager.getPath(vmConfig.getId())) && !FreezeManager.exist(vmConfig.getId())) {
                 v.findViewById(R.id.ln_reset_uefi_bios).setOnClickListener(v7 -> {
                     new AlertDialog()
                             .setIcon(R.drawable.restore_page_24px)
@@ -262,7 +262,7 @@ public class RomOptionsDialog {
                                 progressDialog.show();
 
                                 new Thread(() -> {
-                                    FirmwareManager.erase(VmFileManager.getPath(vmConfig.id));
+                                    FirmwareManager.erase(VmFileManager.getPath(vmConfig.getId()));
                                     activity.runOnUiThread(() -> {
                                         progressDialog.dismiss();
                                         Toast.makeText(activity, activity.getString(R.string.done), Toast.LENGTH_LONG).show();
@@ -282,35 +282,35 @@ public class RomOptionsDialog {
             v.findViewById(R.id.ln_show_in_folder).setOnClickListener(v6 -> {
                 if (new FilePickerSettingsData(activity).enable()) {
                     FilePickerDialog filePickerDialog = new FilePickerDialog();
-                    filePickerDialog.setHomeName(vmConfig.name);
+                    filePickerDialog.setHomeName(vmConfig.getName());
                     filePickerDialog.setLockHome(true);
-                    filePickerDialog.browse(activity, VmFileManager.getPath(vmConfig.id));
+                    filePickerDialog.browse(activity, VmFileManager.getPath(vmConfig.getId()));
                 } else {
-                    FileUtils.openFolder(activity, VmFileManager.getPath(vmConfig.id));
+                    FileUtils.openFolder(activity, VmFileManager.getPath(vmConfig.getId()));
                 }
                 bottomSheetDialog.cancel();
             });
 
             v.findViewById(R.id.ln_remove).setOnClickListener(v1 -> {
-                if (vmConfig.isFolder) {
+                if (vmConfig.isFolder()) {
                     new AlertDialog()
                             .setIcon(R.drawable.delete_24px)
-                            .setTitle(activity.getString(R.string.remove) + " " + vmConfig.name)
+                            .setTitle(activity.getString(R.string.remove) + " " + vmConfig.getName())
                             .setMessage(R.string.do_you_want_to_remove_this_folder)
                             .setOnPositiveButtonClicked(R.string.remove, () -> new Thread(() -> {
                                 if (MainConfigs.historyBranchLevel.size() > 1) {
-                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id, MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id);
+                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.getId(), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).getId());
                                 } else {
-                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.id);
+                                    DatabaseTree.deleteBranch(MainConfigs.currentBranch, vmConfig.getId());
                                 }
-                                activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.id));
+                                activity.runOnUiThread(() -> requestRefreshVmList(activity, vmConfig.getId()));
                             }).start())
                             .setOnNegativeButtonClicked(R.string.cancel)
                             .setError(true)
                             .setNegativeBehavior(true)
                             .showDialog(activity);
                 } else {
-                    UniversalActions.requestDeleteVm(vmConfig.name, vmConfig.id, activity);
+                    UniversalActions.requestDeleteVm(vmConfig.getName(), vmConfig.getId(), activity);
                 }
 
                 if (activity instanceof MainActivity mainActivity)

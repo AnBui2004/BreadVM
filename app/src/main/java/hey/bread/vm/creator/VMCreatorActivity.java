@@ -127,7 +127,7 @@ public class VMCreatorActivity extends AppCompatActivity {
         } else if (id == R.id.show_in_folder) {
             if (new FilePickerSettingsData(this).enable()) {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
-                filePickerDialog.setHomeName(current.name);
+                filePickerDialog.setHomeName(current.getName());
                 filePickerDialog.setLockHome(true);
                 filePickerDialog.browse(this, VmFileManager.getPath(vmID));
             } else {
@@ -315,7 +315,7 @@ public class VMCreatorActivity extends AppCompatActivity {
 //                vmID = VMManager.idGenerator();
 //            }
 
-            previousName = current.name;
+            previousName = current.getName();
         } else {
             checkVMID();
             stopCheckId = true;
@@ -326,7 +326,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 if (!getIntent().hasExtra("romextra") || Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
                     setDefault();
                 } else {
-                    current.extra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
+                    current.setExtra(VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra"))));
                 }
 
                 if (getIntent().hasExtra("romname"))
@@ -348,9 +348,9 @@ public class VMCreatorActivity extends AppCompatActivity {
                         handleDiskFile(Uri.fromFile(new File((Objects.requireNonNull(getIntent().getStringExtra("rompath"))))), false);
                     }
                     if (!Objects.requireNonNull(getIntent().getStringExtra("addtodrive")).isEmpty()) {
-                        current.hd0 =  VmFileManager.getPath(vmID, getIntent().getStringExtra("romfilename"));
+                        current.setHd0(VmFileManager.getPath(vmID, getIntent().getStringExtra("romfilename")));
                     } else {
-                        current.hd0 = "";
+                        current.setHd0("");
                     }
                 }
 
@@ -382,7 +382,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             public void onFinished(String command, String log, int status) {
                                 new Handler(Looper.getMainLooper()).post(() -> {
                                     if (status == prootRunner.SUCCESS)
-                                        current.hd0 = VmFileManager.getPath(vmID, "disk.qcow2");
+                                        current.setHd0(VmFileManager.getPath(vmID, "disk.qcow2"));
                                 });
                             }
 
@@ -394,7 +394,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         });
                     }
                 } else {
-                    current.hd0 = "";
+                    current.setHd0("");
                 }
 
             }
@@ -532,53 +532,53 @@ public class VMCreatorActivity extends AppCompatActivity {
     private void loadConfig(DataItem vmConfig) {
         if (vmConfig != null) current = vmConfig;
         if (binding != null && current != null) {
-            if (!current.id.isEmpty()) {
-                vmID = current.id;
+            if (!current.getId().isEmpty()) {
+                vmID = current.getId();
                 checkVMID();
             }
 
             utils = new CreatorUtils(this, vmID);
 
-            if (current.arch != null) {
-                UniversalActions.setArch(current.arch, this);
+            if (current.getArch() != null) {
+                UniversalActions.setArch(current.getArch(), this);
                 binding.collapsingToolbarLayout.setSubtitle(MainSettingsManager.getArch(this));
             }
 
-            if (current.name != null) {
-                binding.title.setText(current.name);
+            if (current.getName() != null) {
+                binding.title.setText(current.getName());
             }
 
             ArrayList<HashMap<String, Object>> listCpuCores = ListManager.cores(MainSettingsManager.getArch(this));
-            if (current.cores >= listCpuCores.size())
-                current.cores = listCpuCores.size() - 1;
+            if (current.getCores() >= listCpuCores.size())
+                current.setCores(listCpuCores.size() - 1);
 
-            if (current.thumbnail != null && !current.thumbnail.isEmpty()) {
-                thumbnailPath = (current.thumbnail.contains("/") ? current.thumbnail : VmFileManager.getPath(vmID, current.thumbnail));
+            if (current.getThumbnail() != null && !current.getThumbnail().isEmpty()) {
+                thumbnailPath = (current.getThumbnail().contains("/") ? current.getThumbnail() : VmFileManager.getPath(vmID, current.getThumbnail()));
             } else {
                 thumbnailPath = "";
             }
 
             updateThumbnailViewer(tempThumbnailFile != null ? tempThumbnailFile : thumbnailPath);
 
-            if (current.hd0 != null && !current.hd0.isEmpty())
-                current.hd0 = (current.hd0.contains("/") ? current.hd0 : VmFileManager.getPath(vmID, current.hd0));
+            if (current.getHd0() != null && !current.getHd0().isEmpty())
+                current.setHd0(current.getHd0().contains("/") ? current.getHd0() : VmFileManager.getPath(vmID, current.getHd0()));
 
-            if (current.hd1 != null && !current.hd1.isEmpty())
-                current.hd1 = (current.hd1.contains("/") ? current.hd1 : VmFileManager.getPath(vmID, current.hd1));
-
-
-            if (current.cdrom0 != null && !current.cdrom0.isEmpty())
-                current.cdrom0 = (current.cdrom0.contains("/") ? current.cdrom0 : VmFileManager.getPath(vmID, current.cdrom0));
-
-            if (current.cdrom1 != null && !current.cdrom1.isEmpty())
-                current.cdrom1 = (current.cdrom1.contains("/") ? current.cdrom1 : VmFileManager.getPath(vmID, current.cdrom1));
+            if (current.getHd1() != null && !current.getHd1().isEmpty())
+                current.setHd1(current.getHd1().contains("/") ? current.getHd1() : VmFileManager.getPath(vmID, current.getHd1()));
 
 
-            if (current.fda != null && !current.fda.isEmpty())
-                current.fda = (current.fda.contains("/") ? current.fda : VmFileManager.getPath(vmID, current.fda));
+            if (current.getCdrom0() != null && !current.getCdrom0().isEmpty())
+                current.setCdrom0(current.getCdrom0().contains("/") ? current.getCdrom0() : VmFileManager.getPath(vmID, current.getCdrom0()));
 
-            if (current.fdb != null && !current.fdb.isEmpty())
-                current.fdb = (current.fdb.contains("/") ? current.fdb : VmFileManager.getPath(vmID, current.fdb));
+            if (current.getCdrom1() != null && !current.getCdrom1().isEmpty())
+                current.setCdrom1(current.getCdrom1().contains("/") ? current.getCdrom1() : VmFileManager.getPath(vmID, current.getCdrom1()));
+
+
+            if (current.getFda() != null && !current.getFda().isEmpty())
+                current.setFda(current.getFda().contains("/") ? current.getFda() : VmFileManager.getPath(vmID, current.getFda()));
+
+            if (current.getFdb() != null && !current.getFdb().isEmpty())
+                current.setFdb(current.getFdb().contains("/") ? current.getFdb() : VmFileManager.getPath(vmID, current.getFdb()));
         }
     }
 
@@ -591,38 +591,38 @@ public class VMCreatorActivity extends AppCompatActivity {
 
         switch (currentArch) {
             case MainSettingsManager.X86_64_ARCH ->
-                    current.cores = Math.min(1, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1));
+                    current.setCores(Math.min(1, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1)));
             case MainSettingsManager.ARM64_ARCH -> {
-                current.cores = Math.min(2, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1));
-                current.nvirt = true;
+                current.setCores(Math.min(2, VMCreatorSelector.getCpuCorePosition(new CpuUtils().getCpuCores() - 1)));
+                current.setNvirt(true);
             }
-            case MainSettingsManager.PPC_ARCH -> current.cores = 0;
+            case MainSettingsManager.PPC_ARCH -> current.setCores(0);
         }
 
-        current.memory = 512;
+        current.setMemory(512);
 
         // Force the display output from the graphic card to take priority over the monitor when using ARM64.
-        current.graphicCard = currentArch.equals(MainSettingsManager.ARM64_ARCH) ? 2 : 1; // Standard VGA : Default
+        current.setGraphicCard(currentArch.equals(MainSettingsManager.ARM64_ARCH) ? 2 : 1); // Standard VGA : Default
 
-        current.networkCard = 3; // Intel E1000 (82540EM)
+        current.setNetworkCard(3); // Intel E1000 (82540EM)
 
         // ENSONIQ AudioPCI ES1370 : Intel HD Audio Controller (ich6)
-        current.soundCard = currentArch.equals(MainSettingsManager.PPC_ARCH) ? 5 : 2;
+        current.setSoundCard(currentArch.equals(MainSettingsManager.PPC_ARCH) ? 5 : 2);
 
         if (currentArch.equals(MainSettingsManager.X86_64_ARCH) || currentArch.equals(MainSettingsManager.I386_ARCH)) {
             // Default
-            current.usbController = 1;
+            current.setUsbController(1);
         } else if (currentArch.equals(MainSettingsManager.ARM64_ARCH)) {
             // QEMU XHCI
-            current.usbController = 3;
+            current.setUsbController(3);
             // USB tablet
-            current.mouse = 2;
+            current.setMouse(2);
             // USB keyboard
-            current.keyboard = 1;
+            current.setKeyboard(1);
         }
 
         // TCG (multi-threaded) : TCG (single-threaded)
-        current.accel = DeviceUtils.is64bit() ? 2 : 1;
+        current.setAccel(DeviceUtils.is64bit() ? 2 : 1);
     }
 
     boolean stopCheckId;
@@ -650,7 +650,7 @@ public class VMCreatorActivity extends AppCompatActivity {
     private void startCreateVM() {
         save();
 
-        if (current.name.isEmpty()) {
+        if (current.getName().isEmpty()) {
             DialogUtils.oopsDialog(this, getString(R.string.need_set_name));
         } else {
             String _contentDialog = "";
@@ -658,14 +658,14 @@ public class VMCreatorActivity extends AppCompatActivity {
 //                _contentDialog = getResources().getString(R.string.qemu_params_is_empty);
 //            }
 
-            if (isAllDriveEmpty() && !ParamManager.hasADrive(current.extra)) {
+            if (isAllDriveEmpty() && !ParamManager.hasADrive(current.getExtra())) {
 //                if (!_contentDialog.isEmpty()) {
 //                    _contentDialog += "\n\n";
 //                }
                 _contentDialog += getResources().getString(R.string.you_have_not_added_any_storage_devices);
             }
 
-            if (current.graphicCard == 0 && !ParamManager.hasVga(current.extra)) {
+            if (current.getGraphicCard() == 0 && !ParamManager.hasVga(current.getExtra())) {
                 if (!_contentDialog.isEmpty()) _contentDialog += "\n\n";
                 _contentDialog += getResources().getString(R.string.no_graphics_card_is_attached_content);
             }
@@ -698,8 +698,8 @@ public class VMCreatorActivity extends AppCompatActivity {
         }
 
         // Clean up the old rom-data.json after import and save.
-        if (IOFileUtils.exists(VmFileManager.getOldConfigFile(current.id)))
-            IOFileUtils.move(VmFileManager.getOldConfigFile(current.id), VmFileManager.quickGetPath(current.id, VmFileManager.CONFIG_FILE_NAME));
+        if (IOFileUtils.exists(VmFileManager.getOldConfigFile(current.getId())))
+            IOFileUtils.move(VmFileManager.getOldConfigFile(current.getId()), VmFileManager.quickGetPath(current.getId(), VmFileManager.CONFIG_FILE_NAME));
 
         created = true;
 
@@ -708,7 +708,7 @@ public class VMCreatorActivity extends AppCompatActivity {
             MainActivity.isOpenHome = true;
         }
 
-        if (modify) MainConfigs.refreshVmIds.add(current.id);
+        if (modify) MainConfigs.refreshVmIds.add(current.getId());
 
         ProgressDialog progressDialog = new ProgressDialog(this);
         progressDialog.show();
@@ -735,14 +735,14 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private void save() {
-        current.id = vmID;
-        current.arch = MainSettingsManager.getArch(this);
+        current.setId(vmID);
+        current.setArch(MainSettingsManager.getArch(this));
 
-        current.name = Objects.requireNonNull(binding.title.getText()).toString();
-        current.thumbnail = thumbnailPath;
+        current.setName(Objects.requireNonNull(binding.title.getText()).toString());
+        current.setThumbnail(thumbnailPath);
 
         // Place it here so that it remains functional even when the rom is imported.
-        current.extra = current.extra.trim().replace("\n", " ");
+        current.setExtra(current.getExtra().trim().replace("\n", " "));
     }
 
     String tempThumbnailFile;
@@ -848,7 +848,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                             return;
                         }
                         if (_addtodrive) {
-                            current.hd0 = path;
+                            current.setHd0(path);
                         }
                     });
                 } catch (Exception e) {
@@ -868,7 +868,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                     if (!FileUtils.isValidFilePath(this, path, false)) {
                         DialogUtils.oopsDialog(this, getString(R.string.invalid_file_path_content));
                     } else {
-                        current.hd0 = path;
+                        current.setHd0(path);
                     }
                 });
             }).start();
@@ -955,13 +955,13 @@ public class VMCreatorActivity extends AppCompatActivity {
                         addromnowdone = true;
                         if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).isEmpty()) {
                             setDefault();
-                            current.hd0 = _getDiskFile;
+                            current.setHd0(_getDiskFile);
                         } else {
                             if (Objects.requireNonNull(getIntent().getStringExtra("romextra")).contains(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")))) {
-                                current.extra = Objects.requireNonNull(getIntent().getStringExtra("romextra")).replaceAll(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")), "\"" + _getDiskFile + "\"");
+                                current.setExtra(Objects.requireNonNull(getIntent().getStringExtra("romextra")).replaceAll(Objects.requireNonNull(getIntent().getStringExtra("finalromfilename")), "\"" + _getDiskFile + "\""));
                             } else {
-                                current.hd0 = _getDiskFile;
-                                current.extra = VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra")));
+                                current.setHd0(_getDiskFile);
+                                current.setExtra(VmFileManager.textMarkToPath(this, vmID, Objects.requireNonNull(getIntent().getStringExtra("romextra"))));
                             }
                         }
 
@@ -971,11 +971,11 @@ public class VMCreatorActivity extends AppCompatActivity {
                             handleThumbnail(Uri.parse(getIntent().getStringExtra("romicon")));
                         }
                     } else {
-                        if (current.extra.isEmpty()) setDefault();
+                        if (current.getExtra().isEmpty()) setDefault();
                         if (Objects.requireNonNull(binding.title.getText()).toString().isEmpty() || binding.title.getText().toString().equals("New VM")) {
                             binding.title.setText(_filename.replace(".cvbi", ""));
                         }
-                        current.hd0 = _getDiskFile;
+                        current.setHd0(_getDiskFile);
                         UniversalActions.setArch("", this);
                     }
 
@@ -1008,7 +1008,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                         return;
                     }
 
-                    newConfigs.extra = VmFileManager.textMarkToPath(this, vmID, newConfigs.extra);
+                    newConfigs.setExtra(VmFileManager.textMarkToPath(this, vmID, newConfigs.getExtra()));
                     loadConfig(newConfigs);
                     stopCheckId = true;
                 } catch (JsonSyntaxException e) {
@@ -1042,7 +1042,7 @@ public class VMCreatorActivity extends AppCompatActivity {
                 } else if (!jObj.isNull("versioncode") && TextUtils.isNumberOnly(jObj.getString("versioncode"))) {
                     // Compatible with older roms to avoid issues where a graphics card is missing.
                     if (jObj.isNull("breadVersionCode") && Integer.parseInt(jObj.getString("versioncode")) < 155)
-                        current.graphicCard = ParamManager.hasVga(current.extra) ? 1 : 2;
+                        current.setGraphicCard(ParamManager.hasVga(current.getExtra()) ? 1 : 2);
                 }
 
                 if (jObj.has("author") && !jObj.isNull("author") && jObj.has("desc") && !jObj.isNull("desc")) {
@@ -1079,12 +1079,12 @@ public class VMCreatorActivity extends AppCompatActivity {
     }
 
     private boolean isAllDriveEmpty() {
-        return (current.hd0.isEmpty() &&
-                current.hd1.isEmpty() &&
-                current.cdrom0.isEmpty() &&
-                current.cdrom1.isEmpty() &&
-                current.fda.isEmpty() &&
-                current.fdb.isEmpty());
+        return (current.getHd0().isEmpty() &&
+                current.getHd1().isEmpty() &&
+                current.getCdrom0().isEmpty() &&
+                current.getCdrom1().isEmpty() &&
+                current.getFda().isEmpty() &&
+                current.getFdb().isEmpty());
     }
 
     private void checkCreateCommandConfig() {

@@ -119,7 +119,7 @@ public class PendingCommand {
         String vmIdReady = vmId.isEmpty() ? DatabaseCenter.generateId() : vmId;
         DataItem data = new Gson().fromJson(vmConfig, new TypeToken<DataItem>() {
         }.getType());
-        data.id = vmIdReady;
+        data.setId(vmIdReady);
         if (!forceCreate && DataCoordinationCenter.isItemExist(vmIdReady)) {
             if (!DataCoordinationCenter.edit(MainConfigs.currentBranch, data)) return false;
         } else {

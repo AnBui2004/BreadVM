@@ -52,7 +52,7 @@ public class DatabaseFixer {
                     ArrayList<DataItem> getVmList = DatabaseTree.getList(file.getName().replace(".json", ""));
                     if (getVmList != null && !getVmList.isEmpty())
                         for (DataItem vm : getVmList)
-                            availableIds.add(vm.id);
+                            availableIds.add(vm.getId());
                 } else {
                     String rawData = IOFileUtils.read(file.getAbsolutePath());
                     if (rawData != null) {
@@ -82,7 +82,7 @@ public class DatabaseFixer {
         if (dataBase == null || dataBase.isEmpty()) return -1;
 
         for (DataItem vm : dataBase) {
-            if (!availableIds.contains(vm.id)) {
+            if (!availableIds.contains(vm.getId())) {
                 DatabaseTree.add(finalBranch, vm);
             }
         }

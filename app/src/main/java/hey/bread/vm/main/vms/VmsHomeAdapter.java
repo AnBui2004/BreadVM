@@ -87,7 +87,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         final MyHolder myHolder = (MyHolder) holder;
         final DataItem current = data.get(position);
 
-        if (current == null || !IdManager.isValid(current.id)) {
+        if (current == null || !IdManager.isValid(current.getId())) {
             myHolder.ivIcon.setImageResource(R.drawable.default_vm_thumbnail);
             myHolder.textName.setText(activity.getString(R.string.unknow));
             myHolder.textArch.setText(activity.getString(R.string.unknow));
@@ -100,8 +100,8 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                         boolean isDeleted;
 
                         // Prevent accidental deletion if id already exists.
-                        if (current != null && current.id != null && !current.id.isEmpty())
-                            isDeleted = DataCoordinationCenter.delete(MainConfigs.currentBranch, current.id);
+                        if (current != null && current.getId() != null && !current.getId().isEmpty())
+                            isDeleted = DataCoordinationCenter.delete(MainConfigs.currentBranch, current.getId());
                         else
                             isDeleted = DataCoordinationCenter.delete(MainConfigs.currentBranch, position);
 
@@ -117,9 +117,9 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             return;
         }
 
-        myHolder.textName.setText(current.name);
+        myHolder.textName.setText(current.getName());
 
-        if (current.isFolder) {
+        if (current.isFolder()) {
             myHolder.textArch.setText(R.string.folder);
 
             myHolder.cdRoms.setOnClickListener(v -> {
@@ -127,33 +127,33 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
         } else {
-            myHolder.textArch.setText(current.arch);
+            myHolder.textArch.setText(current.getArch());
             myHolder.cdRoms.setOnClickListener(view -> MainStartVM.startNow(activity, current));
         }
 
-        if (!current.thumbnail.isEmpty() && IOFileUtils.exists(current.thumbnail)){
-            File file = new File(current.thumbnail);
+        if (!current.getThumbnail().isEmpty() && IOFileUtils.exists(current.getThumbnail())){
+            File file = new File(current.getThumbnail());
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
-                    .placeholder(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
-                    .error(current.isFolder ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                    .placeholder(current.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
+                    .error(current.isFolder() ? R.drawable.default_folder_thumbnail : R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
-        } else if (!current.isFolder && VmFileManager.isScreenshotPngExists(current.id)) {
-            File file = new File(VmFileManager.getScreenshotPng(current.id));
+        } else if (!current.isFolder() && VmFileManager.isScreenshotPngExists(current.getId())) {
+            File file = new File(VmFileManager.getScreenshotPng(current.getId()));
             Glide.with(myHolder.ivIcon)
                     .load(file)
                     .signature(new ObjectKey(file.lastModified()))
                     .placeholder(R.drawable.default_vm_thumbnail)
                     .error(R.drawable.default_vm_thumbnail)
                     .into(myHolder.ivIcon);
-        } else if (current.isFolder) {
+        } else if (current.isFolder()) {
             myHolder.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
         } else {
-            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.name));
+            myHolder.ivIcon.setImageResource(UIUtils.getDefaultThumbnail(current.getName()));
         }
 
-        myHolder.pin.setImageResource(current.pin ? R.drawable.keep_24px : R.drawable.fiber_manual_record_24px);
+        myHolder.pin.setImageResource(current.isPin() ? R.drawable.keep_24px : R.drawable.fiber_manual_record_24px);
 
         myHolder.cdRoms.setOnLongClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
@@ -173,7 +173,7 @@ public class VmsHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             return false;
         });
 
-        MainConfigs.refreshVmIds.remove(current.id);
+        MainConfigs.refreshVmIds.remove(current.getId());
     }
 
     // return total item from List

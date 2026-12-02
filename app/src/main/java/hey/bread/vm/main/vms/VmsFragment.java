@@ -163,7 +163,7 @@ public class VmsFragment extends Fragment {
         sharedViewModel.loadBranch.observe(requireActivity(), event -> {
             DataItem data = event.getIfNotHandled();
             if (data != null) {
-                MainConfigs.currentBranch = data.id.trim().isEmpty() ? DatabaseTree.MAIN_BRANCH : data.id;
+                MainConfigs.currentBranch = data.getId().trim().isEmpty() ? DatabaseTree.MAIN_BRANCH : data.getId();
                 MainConfigs.historyBranchLevel.add(data);
                 checkAndLoad();
             }
@@ -263,7 +263,7 @@ public class VmsFragment extends Fragment {
 
                                                     DataItem vmConfig = DatabaseManager.readItem(f.getAbsolutePath() + "/" + VmFileManager.CONFIG_FILE_NAME);
                                                     if (vmConfig != null) {
-                                                        vmConfig.created = lastModified;
+                                                        vmConfig.setEdited(lastModified);
                                                         DataCoordinationCenter.edit(MainConfigs.currentBranch, vmConfig);
                                                     }
                                                 }
@@ -321,7 +321,7 @@ public class VmsFragment extends Fragment {
     public boolean backBranchLevel() {
         if (MainConfigs.historyBranchLevel.size() > 1) {
             MainConfigs.historyBranchLevel.remove(MainConfigs.historyBranchLevel.size() - 1);
-            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id;
+            MainConfigs.currentBranch = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).getId();
             checkAndLoad();
             return true;
         } else {
@@ -342,14 +342,14 @@ public class VmsFragment extends Fragment {
                 }
 
                 DataItem dataItem = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1);
-                activity.bindingContent.searchbar.setHint(dataItem.name.isEmpty() ? getString(dataItem.id.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : dataItem.name);
+                activity.bindingContent.searchbar.setHint(dataItem.getName().isEmpty() ? getString(dataItem.getId().equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : dataItem.getName());
 
                 activity.bindingContent.lnAddressBar.setVisibility(View.VISIBLE);
 
                 StringBuilder path = new StringBuilder();
                 for (int i = 0; i < MainConfigs.historyBranchLevel.size(); i++) {
                     if (path.length() > 0) path.append("/");
-                    String name = MainConfigs.historyBranchLevel.get(i).name;
+                    String name = MainConfigs.historyBranchLevel.get(i).getName();
                     path.append(name != null && !name.isEmpty() ? name : getString(R.string.home));
                 }
 
@@ -359,7 +359,7 @@ public class VmsFragment extends Fragment {
 
             if (
                     MainConfigs.historyBranchLevel.size() > 1 &&
-                            MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).id.equals(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)
+                            MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1).getId().equals(MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).getId())
             ) {
                 backBranchLevel();
             }

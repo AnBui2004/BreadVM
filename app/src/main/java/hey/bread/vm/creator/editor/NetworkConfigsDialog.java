@@ -32,7 +32,7 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -95,8 +95,8 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.networkCard(requireActivity(), configs.networkCard, ((position, name, value) -> {
-            configs.networkCard = position;
+        binding.sbvCardType.setOnClickListener(v -> VMCreatorSelector.networkCard(requireActivity(), configs.getNetworkCard(), ((position, name, value) -> {
+            configs.setNetworkCard(position);
             binding.sbvCardType.setItemName(name);
         })));
 
@@ -106,17 +106,17 @@ public class NetworkConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getNetworkCard(requireActivity(), configs.networkCard).get("name")).toString());
+        binding.sbvCardType.setItemName(Objects.requireNonNull(VMCreatorSelector.getNetworkCard(requireActivity(), configs.getNetworkCard()).get("name")).toString());
 
         if (MainSettingsManager.getArch(requireContext()).equals(MainSettingsManager.PPC_ARCH)) {
             binding.cbvWifiCardDummy.setVisibility(View.GONE);
             binding.sbvCardType.setBackground(AppCompatResources.getDrawable(requireContext(), R.drawable.object_shape_single_high));
         } else {
-            binding.cbvWifiCardDummy.setChecked(configs.wifi);
+            binding.cbvWifiCardDummy.setChecked(configs.isWifi());
         }
     }
 
     private void save() {
-        configs.wifi = binding.cbvWifiCardDummy.isChecked();
+        configs.setWifi(binding.cbvWifiCardDummy.isChecked());
     }
 }

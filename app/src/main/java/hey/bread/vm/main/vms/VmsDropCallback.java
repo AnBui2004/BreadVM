@@ -65,7 +65,7 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
     public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
         targetViewHolder = target;
         DataItem item = adapter.getItem(target.getAbsoluteAdapterPosition());
-        viewHolder.itemView.animate().scaleX(item.isFolder ? 0.9f : 1).scaleY(item.isFolder ? 0.9f : 1).setDuration(200).start();
+        viewHolder.itemView.animate().scaleX(item.isFolder() ? 0.9f : 1).scaleY(item.isFolder() ? 0.9f : 1).setDuration(200).start();
         return true;
     }
 
@@ -86,10 +86,10 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
         if (isOverflowTopEdge) {
             if (!MainConfigs.currentBranch.equals(DatabaseTree.MAIN_BRANCH) && MainConfigs.historyBranchLevel.size() > 1) {
                 viewHolder.itemView.animate().alpha(0).translationY(recyclerView.getHeight() * -1).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                    if (!DatabaseTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).id)) {
+                    if (!DatabaseTree.move(MainConfigs.currentBranch, adapter.getItem(viewHolder.getAbsoluteAdapterPosition()), MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 2).getId())) {
                         viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                     }
-                    requestRefreshVmList(itemFrom.id);
+                    requestRefreshVmList(itemFrom.getId());
                 }).start();
             }
 
@@ -99,7 +99,7 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
 
             if (fromPosition != RecyclerView.NO_POSITION && toPosition != RecyclerView.NO_POSITION) {
                 DataItem itemTo = adapter.getItem(toPosition);
-                if (itemTo.isFolder) {
+                if (itemTo.isFolder()) {
                     float currentCenterX = viewHolder.itemView.getX() + (viewHolder.itemView.getWidth() / 2f);
                     float currentCenterY = viewHolder.itemView.getY() + (viewHolder.itemView.getHeight() / 2f);
 
@@ -110,11 +110,11 @@ public class VmsDropCallback extends ItemTouchHelper.Callback {
                     float dy = targetCenterY - currentCenterY;
 
                     viewHolder.itemView.animate().alpha(0).translationX(dx).translationY(dy).scaleX(0).scaleY(0).alpha(0).setDuration(200).withEndAction(() -> {
-                        if (!DatabaseTree.move(MainConfigs.currentBranch, itemFrom, itemTo.id)) {
+                        if (!DatabaseTree.move(MainConfigs.currentBranch, itemFrom, itemTo.getId())) {
                             viewHolder.itemView.animate().translationX(0).translationY(0).scaleX(1).scaleY(1).alpha(1).setDuration(200).start();
                         }
 
-                        requestRefreshVmList(itemFrom.id);
+                        requestRefreshVmList(itemFrom.getId());
                     }).start();
                 }
             }

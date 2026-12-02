@@ -31,7 +31,7 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     public void setConfigs(DataItem configs) {
         this.configs = configs;
         if (configs != null) {
-            vmId = configs.id;
+            vmId = configs.getId();
         }
     }
 
@@ -94,25 +94,25 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     private void initialize() {
         if (!isAdded()) return;
 
-        binding.sbvUsbController.setOnClickListener(v -> VMCreatorSelector.usbController(requireActivity(), configs.usbController, ((position, name, value) -> {
+        binding.sbvUsbController.setOnClickListener(v -> VMCreatorSelector.usbController(requireActivity(), configs.getUsbController(), ((position, name, value) -> {
             if (position == 0 && ParamManager.isUsbControllerRequired(configs)) {
                 DialogUtils.oopsDialog(requireActivity(), getString(R.string.usb_controller_required_content));
                 return;
             }
 
-            configs.usbController = position;
+            configs.setUsbController(position);
             binding.sbvUsbController.setItemName(name);
         })));
 
-        binding.sbvMouse.setOnClickListener(v -> VMCreatorSelector.mouse(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.mouse, ((position, name, value) -> {
-            configs.mouse = position;
+        binding.sbvMouse.setOnClickListener(v -> VMCreatorSelector.mouse(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.getMouse(), ((position, name, value) -> {
+            configs.setMouse(position);
             binding.sbvMouse.setItemName(name);
 
             checkUsbController();
         })));
 
-        binding.sbvKeyboard.setOnClickListener(v -> VMCreatorSelector.keyboard(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.keyboard, ((position, name, value) -> {
-            configs.keyboard = position;
+        binding.sbvKeyboard.setOnClickListener(v -> VMCreatorSelector.keyboard(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.getKeyboard(), ((position, name, value) -> {
+            configs.setKeyboard(position);
             binding.sbvKeyboard.setItemName(name);
 
             checkUsbController();
@@ -124,9 +124,9 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     private void load() {
         if (!isAdded()) return;
 
-        binding.sbvUsbController.setItemName(Objects.requireNonNull(VMCreatorSelector.getUsbController(requireActivity(), configs.usbController).get("name")).toString());
-        binding.sbvMouse.setItemName(Objects.requireNonNull(VMCreatorSelector.getMouse(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.mouse).get("name")).toString());
-        binding.sbvKeyboard.setItemName(Objects.requireNonNull(VMCreatorSelector.getKeyboard(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.keyboard).get("name")).toString());
+        binding.sbvUsbController.setItemName(Objects.requireNonNull(VMCreatorSelector.getUsbController(requireActivity(), configs.getUsbController()).get("name")).toString());
+        binding.sbvMouse.setItemName(Objects.requireNonNull(VMCreatorSelector.getMouse(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.getMouse()).get("name")).toString());
+        binding.sbvKeyboard.setItemName(Objects.requireNonNull(VMCreatorSelector.getKeyboard(requireActivity(), MainSettingsManager.getArch(requireContext()), configs.getKeyboard()).get("name")).toString());
     }
 
     private void save() {
@@ -134,9 +134,9 @@ public class InputDevicesConfigsDialog extends BottomSheetDialogFragment {
     }
 
     void checkUsbController() {
-        if (configs.usbController == 0 && ParamManager.isUsbControllerRequired(configs)) {
-            configs.usbController = 1;
-            binding.sbvUsbController.setItemName(Objects.requireNonNull(VMCreatorSelector.getUsbController(requireActivity(), configs.usbController).get("name")).toString());
+        if (configs.getUsbController() == 0 && ParamManager.isUsbControllerRequired(configs)) {
+            configs.setUsbController(1);
+            binding.sbvUsbController.setItemName(Objects.requireNonNull(VMCreatorSelector.getUsbController(requireActivity(), configs.getUsbController()).get("name")).toString());
         }
     }
 }
