@@ -61,7 +61,8 @@ public class DatabaseTree {
     }
 
     public static boolean createBranch(String branch, DataItem branchConfig) {
-        branchConfig.setId(getNewBranchId(branchConfig.getId()));
+        if (!IdManager.isValid(branchConfig.getId()))
+            branchConfig.setId(getNewBranchId(branchConfig.getId()));
         branchConfig.setFolder(true);
         long now = System.currentTimeMillis();
         branchConfig.setCreated(now);

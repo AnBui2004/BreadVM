@@ -61,6 +61,17 @@ public class BranchCreator extends DialogFragment {
 
         binding.btnCreate.setOnClickListener(v -> {
             save();
+
+            if (isPickedNewThumbnail)
+                if (!config.thumbnail.isEmpty() && !DatabaseTree.saveThumbnail(config.id)) {
+                    DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
+                    isEdit = true;
+                    return;
+                } else if (config.thumbnail.isEmpty()) {
+                    IOFileUtils.delete(DatabaseTree.getTempThumbnailPath(config.id));
+                    IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
+                }
+
             if (isEdit) {
                 if (!DatabaseTree.editBranch(MainConfigs.currentBranch, config)) {
                     DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
@@ -72,16 +83,6 @@ public class BranchCreator extends DialogFragment {
                     return;
                 }
             }
-
-            if (isPickedNewThumbnail)
-                if (!config.thumbnail.isEmpty() && !DatabaseTree.saveThumbnail(config.id)) {
-                    DialogUtils.oopsDialog(requireActivity(), getString(R.string.something_went_wrong_please_try_again_later));
-                    isEdit = true;
-                    return;
-                } else if (config.thumbnail.isEmpty()) {
-                    IOFileUtils.delete(DatabaseTree.getTempThumbnailPath(config.id));
-                    IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
-                }
 
             RomOptionsDialog.requestRefreshVmList(requireActivity(), config.id);
             dismiss();
@@ -168,7 +169,7 @@ public class BranchCreator extends DialogFragment {
         progressDialog.show();
         new Thread(() -> {
             try {
-                String tempThumbnailFile = DatabaseTree.getTempThumbnailPath(config.id);
+                String tempThumbnailFile = DatabaseTree.getTempThumbnailPath(config.getId());
                 ImageUtils.convertToPngForThumbnail(requireActivity(), uri, tempThumbnailFile);
                 requireActivity().runOnUiThread(() -> {
                     updateThumbnailViewer(tempThumbnailFile);
@@ -202,7 +203,7 @@ public class BranchCreator extends DialogFragment {
                 binding.ivIcon.setImageResource(R.drawable.default_folder_thumbnail);
             }
 
-            config.thumbnail = DatabaseTree.getThumbnailPath(config.id);
+            config.thumbnail = DatabaseTree.getThumbnailPath(config.getId());
         } else {
             binding.ivAddThubnail.setImageResource(R.drawable.add_24px);
         }
@@ -211,7 +212,7 @@ public class BranchCreator extends DialogFragment {
     void save() {
         config.name = binding.edNewName.getText().toString().trim();
         if (config.thumbnail.isEmpty())
-            IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.id));
+            IOFileUtils.delete(DatabaseTree.getThumbnailPath(config.getId()));
     }
 }
 
