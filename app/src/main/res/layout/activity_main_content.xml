@@ -27,7 +27,7 @@
                 android:layout_marginEnd="8dp"
                 android:layout_marginStart="8dp"
                 android:paddingStart="16dp"
-                android:hint="@string/search"
+                android:hint="@string/home"
                 app:textCentered="false">
             </com.google.android.material.search.SearchBar>
         </com.google.android.material.appbar.MaterialToolbar>
@@ -44,6 +44,7 @@
                 android:id="@+id/tv_address_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
                 android:paddingVertical="8dp"
                 android:paddingHorizontal="4dp"
                 android:singleLine="true"

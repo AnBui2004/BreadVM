@@ -98,9 +98,10 @@ public class VmsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (MainConfigs.historyBranchLevel.isEmpty()) {
-            DataItem dataMainRoms = new DataItem();
-            dataMainRoms.id = MainConfigs.currentBranch;
-            MainConfigs.historyBranchLevel.add(dataMainRoms);
+            DataItem dataItem = new DataItem();
+            dataItem.setName(getString(R.string.home));
+            dataItem.setId(MainConfigs.currentBranch);
+            MainConfigs.historyBranchLevel.add(dataItem);
         }
 
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
@@ -336,8 +337,12 @@ public class VmsFragment extends Fragment {
             if (requireActivity() instanceof MainActivity activity) {
                 if (MainConfigs.historyBranchLevel.size() <= 1) {
                     activity.bindingContent.lnAddressBar.setVisibility(View.GONE);
+                    activity.bindingContent.searchbar.setHint(getString(R.string.home));
                     return;
                 }
+
+                DataItem dataItem = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1);
+                activity.bindingContent.searchbar.setHint(dataItem.name.isEmpty() ? getString(dataItem.id.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : dataItem.name);
 
                 activity.bindingContent.lnAddressBar.setVisibility(View.VISIBLE);
 

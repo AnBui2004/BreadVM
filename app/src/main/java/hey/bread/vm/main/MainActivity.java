@@ -34,9 +34,12 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anbui.elephant.database.DatabaseSettingsData;
 import com.anbui.elephant.database.DatabaseTree;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
+import com.anbui.elephant.picker.PickerDialog;
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.retrofit2utils.Retrofit2Utils;
 import com.anbui.elephant.utils.ColorUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -184,6 +187,24 @@ public class MainActivity extends AppCompatActivity {
             BranchCreator branchCreator = new BranchCreator(null);
             branchCreator.show(getSupportFragmentManager(), "new_folder_dialog");
             fabMenu();
+        });
+
+        bindingContent.tvAddressBar.setOnClickListener(view -> {
+            PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+            for (DataItem item : MainConfigs.historyBranchLevel) {
+                pickerDialogListBuilder.add(item.name.isEmpty() ? getString(item.id.equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : item.name, item.id);
+            }
+
+            PickerDialog.show(this, pickerDialogListBuilder.getData(), MainConfigs.historyBranchLevel.size() - 1, ((position, name, value) -> {
+                if (position == MainConfigs.historyBranchLevel.size() - 1) return;
+                DataItem branchData = MainConfigs.historyBranchLevel.get(position);
+
+                while (MainConfigs.historyBranchLevel.size() - 1 >= position) {
+                    MainConfigs.historyBranchLevel.remove(MainConfigs.historyBranchLevel.size() - 1);
+                }
+
+                sharedViewModel.loadBranch.setValue(new Event<>(branchData));
+            }), getString(R.string.go_to));
         });
 
         setSupportActionBar(bindingContent.toolbar);

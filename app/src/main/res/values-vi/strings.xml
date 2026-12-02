@@ -662,6 +662,7 @@
     <string name="move_up">Di chuyển lên</string>
     <string name="move_down">Di chuyển xuống</string>
     <string name="interface_type">Loại giao thức</string>
+    <string name="go_to">Đi đến</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

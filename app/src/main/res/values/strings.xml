@@ -702,6 +702,7 @@
     <string name="has_been_disconnected">%s has been disconnected.</string>
     <string name="usb_otg_plug_failed_tips">You can shut down the virtual machine and try switching to a different USB controller. The device might be busy because it is being used by another app, or there could be an issue with the device itself.</string>
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
+    <string name="go_to">Go to</string>
 
 
     <!--======================TERMUX STRINGS====================-->
