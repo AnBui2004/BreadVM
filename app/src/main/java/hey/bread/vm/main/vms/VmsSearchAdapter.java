@@ -94,11 +94,15 @@ public class VmsSearchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 SharedViewModel sharedViewModel = new ViewModelProvider((ViewModelStoreOwner) activity).get(SharedViewModel.class);
                 sharedViewModel.loadBranch.setValue(new Event<>(current));
             });
+
+            myHolder.linearItem.setOnLongClickListener(v -> {
+                RomOptionsDialog.show(activity, current);
+                return true;
+            });
         } else {
             myHolder.textSize.setText(current.getArch());
             myHolder.linearItem.setOnClickListener(view -> RomOptionsDialog.show(activity, current));
-
-
+            myHolder.linearItem.setOnLongClickListener(null);
         }
 
         if (!current.getThumbnail().isEmpty() && IOFileUtils.exists(current.getThumbnail())){
