@@ -8,7 +8,7 @@
     android:transitionGroup="true"
     tools:context=".main.vms.VmsFragment">
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    <com.anbui.elephant.view.PullRefreshLayout
         android:id="@+id/wrl_romlist"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -21,7 +21,7 @@
             android:clipToPadding="false"
             tools:listitem="@layout/container_main_roms" />
 
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </com.anbui.elephant.view.PullRefreshLayout>
 
     <LinearLayout
         android:id="@+id/ln_nothinghere"
@@ -140,4 +140,13 @@
             android:layout_height="wrap_content" />
 
     </LinearLayout>
+
+    <com.google.android.material.loadingindicator.LoadingIndicator
+        style="@style/Widget.Material3.LoadingIndicator.Contained"
+        android:id="@+id/li_refresh"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone"/>
 </FrameLayout>

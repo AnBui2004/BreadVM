@@ -51,6 +51,7 @@ public class AppConfig {
         Config.cacheDir = context.getCacheDir().getAbsolutePath();
         Config.storagedir = Environment.getExternalStorageDirectory().toString();
 
+        ElephantConfigs.init(context);
         ElephantConfigs.setDatabaseFolder(mainDirectory);
         ElephantConfigs.setDatabaseFile(databaseFile);
     }

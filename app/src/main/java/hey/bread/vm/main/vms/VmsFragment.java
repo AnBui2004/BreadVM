@@ -1,14 +1,19 @@
 package hey.bread.vm.main.vms;
 
+import com.anbui.elephant.ElephantConfigs;
 import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.database.bread.DataItem;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.content.res.Configuration;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -26,6 +31,7 @@ import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
+import com.anbui.elephant.utils.ui.WindowUtils;
 import com.google.android.material.transition.MaterialFadeThrough;
 
 import hey.bread.vm.AppConfig;
@@ -156,8 +162,51 @@ public class VmsFragment extends Fragment {
         });
 
         binding.wrlRomlist.setOnRefreshListener(() -> {
-            checkAndLoad();
-            binding.wrlRomlist.setRefreshing(false);
+            if (binding.liRefresh.getVisibility() == View.GONE || binding.liRefresh.getScaleX() < 1) {
+                binding.liRefresh.setVisibility(View.VISIBLE);
+                binding.liRefresh.animate().scaleX(1).scaleY(1).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION);
+
+                ValueAnimator animator = ValueAnimator.ofInt(binding.rvRomlist.getPaddingTop(), binding.liRefresh.getHeight() + WindowUtils.dpToPx(binding.rvRomlist, 32));
+                animator.setDuration(ElephantConfigs.ANIMATION_DURATION);
+                animator.setInterpolator(new FastOutSlowInInterpolator());
+                animator.addUpdateListener(animator1 -> {
+                    binding.rvRomlist.setPadding(0, (int) animator1.getAnimatedValue(), 0, binding.rvRomlist.getPaddingBottom());
+                });
+                animator.start();
+
+                new Handler(Looper.getMainLooper()).postDelayed(this::checkAndLoad, ElephantConfigs.ANIMATION_DURATION);
+            } else {
+                checkAndLoad();
+            }
+        });
+
+        binding.wrlRomlist.setOnPullListener(fraction -> {
+            if (binding.wrlRomlist.isRefreshing()) return;
+            if (fraction == 0) {
+                binding.liRefresh.animate().scaleX(0).scaleY(0).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION).withEndAction(() -> {
+                    if (binding.liRefresh.getScaleX() == 0) binding.liRefresh.setVisibility(View.GONE);
+                });
+
+                ValueAnimator animator = ValueAnimator.ofInt(binding.rvRomlist.getPaddingTop(), 0);
+                animator.setDuration(ElephantConfigs.ANIMATION_DURATION);
+                animator.setInterpolator(new FastOutSlowInInterpolator());
+                animator.addUpdateListener(animator1 -> {
+                    binding.rvRomlist.setPadding(0, (int) animator1.getAnimatedValue(), 0, binding.rvRomlist.getPaddingBottom());
+                });
+                animator.addListener(new AnimatorListenerAdapter() {
+                    @Override public void onAnimationEnd(Animator an) {
+                        binding.rvRomlist.setPadding(0, 0, 0, binding.rvRomlist.getPaddingBottom());
+                    }
+                });
+                animator.start();
+            } else {
+                int translationY = binding.liRefresh.getHeight() - WindowUtils.dpToPx(binding.liRefresh, 12);
+                binding.liRefresh.setVisibility(View.VISIBLE);
+                binding.liRefresh.setScaleX(fraction);
+                binding.liRefresh.setScaleY(fraction);
+                binding.liRefresh.setTranslationY(translationY * -1 + translationY * fraction);
+                binding.rvRomlist.setPadding(0, (int) (binding.liRefresh.getHeight() + WindowUtils.dpToPx(binding.rvRomlist, 32) * fraction), 0, binding.rvRomlist.getPaddingBottom());
+            }
         });
 
         sharedViewModel.loadBranch.observe(requireActivity(), event -> {
@@ -215,6 +264,7 @@ public class VmsFragment extends Fragment {
             if (!isAdded()) return;
             List<DataItem> finalTempdata = tempdata;
             requireActivity().runOnUiThread(() -> {
+                binding.wrlRomlist.setRefreshing(false);
                 binding.lnLoad.setVisibility(View.GONE);
                 if (finalTempdata == null || finalTempdata.isEmpty()) {
                     binding.rvRomlist.setVisibility(View.GONE);
