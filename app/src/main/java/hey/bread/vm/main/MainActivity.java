@@ -343,7 +343,8 @@ public class MainActivity extends AppCompatActivity {
                 bindingContent.efabCreate.setVisibility(View.VISIBLE);
 
                 bindingContent.searchbar.setEnabled(true);
-                bindingContent.searchbar.setHint(getText(R.string.search));
+                DataItem currentBranchInfo = MainConfigs.historyBranchLevel.get(MainConfigs.historyBranchLevel.size() - 1);
+                bindingContent.searchbar.setHint(currentBranchInfo.getName().isEmpty() ? getString(currentBranchInfo.getId().equals(DatabaseTree.MAIN_BRANCH) ? R.string.home : R.string.unknow) : currentBranchInfo.getName());
 
                 currentSearchMode = SEARCH_VM;
                 adapterVms = new VmsSearchAdapter(this, listVmsSearchData, true);
