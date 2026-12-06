@@ -26,6 +26,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.dialog.ProgressDialog;
@@ -162,13 +163,14 @@ public class VmsFragment extends Fragment {
         });
 
         binding.wrlRomlist.setOnRefreshListener(() -> {
+            binding.liRefresh.getDrawable().setVisible(true, true, true);
             if (binding.liRefresh.getVisibility() == View.GONE || binding.liRefresh.getScaleX() < 1) {
                 binding.liRefresh.setVisibility(View.VISIBLE);
-                binding.liRefresh.animate().scaleX(1).scaleY(1).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION);
+                binding.liRefresh.animate().scaleX(1).scaleY(1).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION).setInterpolator(new OvershootInterpolator(8f));
 
                 ValueAnimator animator = ValueAnimator.ofInt(binding.rvRomlist.getPaddingTop(), binding.liRefresh.getHeight() + WindowUtils.dpToPx(binding.rvRomlist, 32));
                 animator.setDuration(ElephantConfigs.ANIMATION_DURATION);
-                animator.setInterpolator(new FastOutSlowInInterpolator());
+                animator.setInterpolator(new OvershootInterpolator(8f));
                 animator.addUpdateListener(animator1 -> {
                     binding.rvRomlist.setPadding(0, (int) animator1.getAnimatedValue(), 0, binding.rvRomlist.getPaddingBottom());
                 });
@@ -183,16 +185,14 @@ public class VmsFragment extends Fragment {
         binding.wrlRomlist.setOnPullListener(fraction -> {
             if (binding.wrlRomlist.isRefreshing()) return;
             if (fraction == 0) {
-                binding.liRefresh.animate().scaleX(0).scaleY(0).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION).withEndAction(() -> {
+                binding.liRefresh.animate().scaleX(0).scaleY(0).translationY(0).setDuration(ElephantConfigs.ANIMATION_DURATION).setInterpolator(null).withEndAction(() -> {
                     if (binding.liRefresh.getScaleX() == 0) binding.liRefresh.setVisibility(View.GONE);
                 });
 
                 ValueAnimator animator = ValueAnimator.ofInt(binding.rvRomlist.getPaddingTop(), 0);
                 animator.setDuration(ElephantConfigs.ANIMATION_DURATION);
                 animator.setInterpolator(new FastOutSlowInInterpolator());
-                animator.addUpdateListener(animator1 -> {
-                    binding.rvRomlist.setPadding(0, (int) animator1.getAnimatedValue(), 0, binding.rvRomlist.getPaddingBottom());
-                });
+                animator.addUpdateListener(animator1 -> binding.rvRomlist.setPadding(0, Math.max(0, (int) animator1.getAnimatedValue()), 0, binding.rvRomlist.getPaddingBottom()));
                 animator.addListener(new AnimatorListenerAdapter() {
                     @Override public void onAnimationEnd(Animator an) {
                         binding.rvRomlist.setPadding(0, 0, 0, binding.rvRomlist.getPaddingBottom());
@@ -200,11 +200,11 @@ public class VmsFragment extends Fragment {
                 });
                 animator.start();
             } else {
-                int translationY = binding.liRefresh.getHeight() - WindowUtils.dpToPx(binding.liRefresh, 12);
                 binding.liRefresh.setVisibility(View.VISIBLE);
+                binding.liRefresh.getDrawable().setVisible(true, false, false);
+                binding.liRefresh.setRotation(-360 * fraction);
                 binding.liRefresh.setScaleX(fraction);
                 binding.liRefresh.setScaleY(fraction);
-                binding.liRefresh.setTranslationY(translationY * -1 + translationY * fraction);
                 binding.rvRomlist.setPadding(0, (int) (binding.liRefresh.getHeight() + WindowUtils.dpToPx(binding.rvRomlist, 32) * fraction), 0, binding.rvRomlist.getPaddingBottom());
             }
         });
