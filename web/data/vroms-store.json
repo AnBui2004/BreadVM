@@ -3461,6 +3461,25 @@
     "verified": true,
     "vecid": "windowsxpstartereditioncvbi",
     "id": "99684"
+  },{
+    "rom_name": "Windows XP SP3",
+    "rom_icon": "https://vuetiwuvbyxywfukompp.supabase.co/storage/v1/object/public/getmyos/v1/files/2018/10/12/windows_2001_logo_1_abcd7f82240a9d6d4ef94d5c6223130b.png",
+    "rom_url": "https://youtu.be/PBvCduqxwgQ",
+    "rom_path": "Windows XP SP3.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "VL",
+    "rom_arch": "X86_64",
+    "rom_kernel": "windows",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nWindows XP is a major release of Microsoft's Windows NT operating system. It was released to manufacturing on August 24, 2001, and later to retail on October 25 that year. It is a direct successor to Windows 2000 for high-end and business users and Windows Me for home users.",
+    "file_size": "2 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "windowsxpsp3cvbi",
+    "id": "99572"
   },
   {
     "rom_name": "Windows XP x64",
