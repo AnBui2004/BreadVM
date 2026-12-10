@@ -134,9 +134,9 @@ dependencies {
     implementation libs.androidx.constraintlayout
     compileOnly project(':shell-loader:stub')
     implementation project(":terminal-view")
-    implementation project(":anbui-elephant")
-    implementation project(":anbui-elephant-7zz")
-    implementation project(":anbui-elephant-proot")
+    implementation project(":elephant")
+    implementation project(":elephant-7zz")
+    implementation project(":elephant-proot")
     
     // Retrofit
     implementation libs.retrofit

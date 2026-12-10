@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.anbui.elephant.proot"
+    namespace = "com.anbui.elephant.sevenzz"
     compileSdk {
         version = release(37)
     }
@@ -34,5 +34,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":anbui-elephant"))
+    implementation(project(":elephant"))
+    implementation(project(":elephant-proot"))
 }
