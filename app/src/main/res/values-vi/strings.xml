@@ -664,6 +664,8 @@
     <string name="interface_type">Loại giao thức</string>
     <string name="go_to">Đi đến</string>
     <string name="always_use_optical_drive">Luôn dùng ổ quang</string>
+    <string name="select_a_virtual_machine">Chọn một máy ảo</string>
+    <string name="connecting_to">Đang kết nối đến %s</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

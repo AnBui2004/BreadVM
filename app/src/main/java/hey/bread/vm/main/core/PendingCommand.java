@@ -12,7 +12,6 @@ import com.anbui.elephant.utils.IOFileUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
 import com.anbui.elephant.database.bread.DataItem;
@@ -77,14 +76,14 @@ public class PendingCommand {
                 } else if (command.startsWith("qemu-system")) {
                     Log.i(TAG, "Run VM...");
 
-                    Config.vmID = "quick_run_" + DatabaseCenter.generateId();
+                    String tempId = "quick_run_" + DatabaseCenter.generateId();
                     new Thread(() -> {
-                        VmFileManager.removeTemp(activity, Config.vmID);
+                        VmFileManager.removeTemp(activity, tempId);
 
-                        String env = ParamGenerator.env(activity, command, "", true);
-                        IOFileUtils.makeDirectory(AppConfig.vmFolder + Config.vmID);
+                        String env = ParamGenerator.env(activity, tempId, command, true);
+                        IOFileUtils.makeDirectory(AppConfig.vmFolder + tempId);
                         activity.runOnUiThread(() -> {
-                            MainStartVM.startNow(activity, "Quick run", env, Config.vmID, null, null);
+                            MainStartVM.startNow(activity, "Quick run", env, tempId, null, null);
                             command = "";
                         });
                     }).start();

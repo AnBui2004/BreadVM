@@ -9,48 +9,48 @@ import hey.bread.qemu.utils.QmpClient;
 public class QmpHumanInterfaceSender {
     static final String TAG = "QmpHumanInterfaceSender";
 
-    public static void sendLeftMouseKey() {
-        pressAKey("left");
+    public static void sendLeftMouseKey(String vmId) {
+        pressAKey(vmId, "left");
     }
 
-    public static void sendRightMouseKey() {
-        pressAKey("right");
+    public static void sendRightMouseKey(String vmId) {
+        pressAKey(vmId, "right");
     }
 
-    public static void sendMiddleMouseKey() {
-        pressAKey("middle");
+    public static void sendMiddleMouseKey(String vmId) {
+        pressAKey(vmId, "middle");
     }
 
-    public static void sendSuperKey() {
-        keyDown("KEY_LEFTMETA");
+    public static void sendSuperKey(String vmId) {
+        keyDown(vmId, "KEY_LEFTMETA");
     }
 
-    public static void sendHoldSuperKey() {
-        keyDown("KEY_LEFTMETA");
+    public static void sendHoldSuperKey(String vmId) {
+        keyDown(vmId, "KEY_LEFTMETA");
     }
 
-    public static void sendReleaseSuperKey() {
-        keyUp("KEY_LEFTMETA");
+    public static void sendReleaseSuperKey(String vmId) {
+        keyUp(vmId, "KEY_LEFTMETA");
     }
 
-    public static void pressAKey(String key) {
+    public static void pressAKey(String vmId, String key) {
         new Thread(() -> {
             try {
-                keyDown(key);
+                keyDown(vmId, key);
                 sleep(50);
-                keyUp(key);
+                keyUp(vmId, key);
             } catch (InterruptedException e) {
                 Log.d(TAG, "pressAKey: " + e.getMessage());
             }
         }).start();
     }
 
-    public static void keyDown(String key) {
-        QmpClient.sendCommand(sendKeyCommand(key, true));
+    public static void keyDown(String vmId, String key) {
+        QmpClient.sendCommand(vmId, sendKeyCommand(key, true));
     }
 
-    public static void keyUp(String key) {
-        QmpClient.sendCommand(sendKeyCommand(key, false));
+    public static void keyUp(String vmId, String key) {
+        QmpClient.sendCommand(vmId, sendKeyCommand(key, false));
     }
 
     public static String sendKeyCommand(String key, Boolean isDown) {

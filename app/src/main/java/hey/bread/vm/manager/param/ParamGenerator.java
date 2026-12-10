@@ -53,9 +53,9 @@ public class ParamGenerator {
                     snapshotParams = removeQemuSystem(snapshotParams);
                     snapshotParams = removeQmpParams(snapshotParams);
                     snapshotParams = removeDisplayParams(snapshotParams);
-                    snapshotParams = getQmpParams() + " " + snapshotParams;
+                    snapshotParams = getQmpParams(vmData.getId()) + " " + snapshotParams;
                     snapshotParams = QemuManager.getQemuExecutableFile(activity) + " " + snapshotParams;
-                    snapshotParams += " " + getDisplayParams(activity, vmConfigs.getExtra());
+                    snapshotParams += " " + getDisplayParams(activity, vmConfigs.getId(), vmConfigs.getExtra());
                     if (!snapshotParams.contains("-incoming defer"))
                         snapshotParams += " -incoming defer";
                     Log.d("ParamGenerator.env", TextUtils.redactSecrets(snapshotParams));
@@ -243,10 +243,10 @@ public class ParamGenerator {
         }
 
         extraParams = machineParams + inputDevicesParams + cpuParams + memoryParams + bootParams + storageParams + graphicsParams + networkParams + soundParams + accelParams + " " + extraParams;
-        return env(activity, extraParams, vmData.getHd0(), false);
+        return env(activity, vmData.getId(), extraParams, false);
     }
 
-    public static String env(Activity activity, String extras, String img, boolean isQuickRun) {
+    public static String env(Activity activity, String vmId, String extras, boolean isQuickRun) {
         if (isQuickRun) {
             vmConfigs = new DataItem();
             vmConfigs.setUseLocalTime(false);
@@ -272,7 +272,7 @@ public class ParamGenerator {
             else if (MainSettingsManager.getArch(activity).equals("PPC"))
                 params.add("qemu-system-ppc");
 
-            params.add(getQmpParams());
+            params.add(getQmpParams(vmId));
 
             if (!vmConfigs.getCdrom0().isEmpty() || !vmConfigs.getCdrom1().isEmpty()) {
                 params.add("-device");
@@ -385,10 +385,10 @@ public class ParamGenerator {
         params.add(finalextra);
 
         if (isQuickRun) {
-            params.add(getQmpParams());
+            params.add(getQmpParams(vmId));
         }
 
-        params.add(getDisplayParams(activity, extras));
+        params.add(getDisplayParams(activity, vmId, extras));
 
         if (FreezeManager.exist(vmConfigs.getId())) {
             params.add("-incoming");
@@ -413,8 +413,8 @@ public class ParamGenerator {
     }
 
 
-    public static String getQmpParams() {
-        return "-qmp unix:" + Config.getLocalQMPSocketPath() + ",server,nowait";
+    public static String getQmpParams(String vmId) {
+        return "-qmp unix:" + Config.getLocalQMPSocketPath(vmId) + ",server,nowait";
     }
 
     public static String removeQmpParams(String params) {
@@ -422,7 +422,7 @@ public class ParamGenerator {
     }
 
 
-    public static String getDisplayParams(Context context, String mainParams) {
+    public static String getDisplayParams(Context context, String vmId, String mainParams) {
         String params = "";
 
         if (MainSettingsManager.getVmUi(context).equals("VNC")) {
@@ -448,7 +448,7 @@ public class ParamGenerator {
 
                 params += vncParams;
             } else {
-                params += "unix:" + Config.getLocalVNCSocketPath() + (MainSettingsManager.getVncLosslessQuality(context) ? ",lossy=off" : ",lossy=on");
+                params += "unix:" + Config.getLocalVNCSocketPath(vmId) + (MainSettingsManager.getVncLosslessQuality(context) ? ",lossy=off" : ",lossy=on");
 
                 if (QemuManager.isSupportSetRefreshRate(context))
                     params += ",refresh-rate=" + ((context instanceof Activity activity) ? QemuManager.getAppropriateRefreshRate(activity, mainParams, DeviceUtils.getMaxRefreshRate(activity)) : Integer.parseInt(ItemSettingsSelector.getVncRefreshRateValue(MainSettingsManager.getVncRefreshRate(context))));

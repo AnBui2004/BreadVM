@@ -37,7 +37,7 @@ import java.util.Objects;
 public class MainService extends Service {
     public static String CHANNEL_ID = "Bread VM Service";
     private final int NOTIFICATION_ID = 1;
-    public static String vmId = "";
+    public static String thisVmId = "";
     public static String vmName = "Bread VM";
     public static String env = null;
     private static String TAG = "MainService";
@@ -69,7 +69,7 @@ public class MainService extends Service {
 
         if (env != null) {
             if (service != null) {
-                startCommand(vmId, vmName, env, activityContext);
+                startCommand(thisVmId, vmName, env, activityContext);
             }
         } else {
             Log.e(TAG, "env is null");
@@ -142,9 +142,9 @@ public class MainService extends Service {
 
                 if (!(log.trim().isEmpty() || log.trim().equals(MainStartVM.TAG_FINISHED_WITHOUT_ERROR))) {
                     new Handler(Looper.getMainLooper()).post(() -> {
-                        MainStartVM.dismissDialog();
+                        MainStartVM.dismissDialog(vmId);
 
-                        if (!LogAnalyzer.isError(command, log, context)) {
+                        if (!LogAnalyzer.isError(vmId, command, log, context)) {
                             if (!SettingsData.alwaysShowLog(context) && status == prootRunner.SUCCESS) return;
 
                             String finalLog = log.contains(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) ? log.substring(0, log.lastIndexOf(MainStartVM.TAG_FINISHED_WITHOUT_ERROR) - 1) : log;
@@ -178,7 +178,7 @@ public class MainService extends Service {
 
                 new Handler(Looper.getMainLooper()).post(() -> {
                     LogAnalyzer.isStopedWithError = true;
-                    MainStartVM.dismissDialog();
+                    MainStartVM.dismissDialog(vmId);
 
                     if (Objects.requireNonNull(exception.getMessage()).contains("android.content.Context.getFilesDir()")) {
                         CrashTrackerUtils.showCoreFeatureErrorDialog(activity, exception);

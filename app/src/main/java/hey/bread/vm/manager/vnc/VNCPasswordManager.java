@@ -10,19 +10,19 @@ import hey.bread.vm.manager.qmp.QmpSender;
 public class VNCPasswordManager {
     static final String TAG = "VNCPasswordManager";
 
-    public static void setVNCPasswordWithDelay(String _password) {
+    public static void setVNCPasswordWithDelay(String vmId, String _password) {
         new Thread(() -> {
             try {
                 sleep(1000);
-                setVNCPassword(_password);
+                setVNCPassword(vmId, _password);
             } catch (InterruptedException e) {
                 Log.d(TAG, "setVNCPasswordWithDelay: " + e.getMessage());
             }
         }).start();
     }
 
-    public static void setVNCPassword(String _password) {
-        String _result = QmpClient.sendCommand(changeVNCPasswordQMPCommand(_password));
+    public static void setVNCPassword(String vmId, String _password) {
+        String _result = QmpClient.sendCommand(vmId, changeVNCPasswordQMPCommand(_password));
         if (QmpSender.isSuccess(_result)) {
             Log.d(TAG, "setVNCPassword: Success");
         } else {

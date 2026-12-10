@@ -30,6 +30,7 @@ import android.view.View;
 
 import androidx.fragment.app.FragmentTransaction;
 
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.sound.AudioStreamer;
 import com.anbui.elephant.view.BubbleController;
 
@@ -90,14 +91,14 @@ public class AddIn {
     public void startVM() {
         MainStartVM.startPending(activity, new MainStartVM.MainStartVMCallback() {
                     @Override
-                    public void onStarted(int statusCode, String message) {
-                        MainStartVM.dismissDialog();
+                    public void onStarted(String vmId, int statusCode, String message) {
+                        MainStartVM.dismissDialog(vmId);
                         setupSound();
                     }
 
                     @Override
-                    public void onError(int errorCode, String message) {
-                        MainStartVM.dismissDialog();
+                    public void onError(String vmId, int errorCode, String message) {
+                        MainStartVM.dismissDialog(vmId);
                         if (errorCode == MainStartVM.PENDDING_EMPTY) setupSound();
                     }
                 }
@@ -472,9 +473,7 @@ public class AddIn {
         if (list.isEmpty()) {
             DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_available));
         } else if (list.size() == 1) {
-            Config.vmID = Objects.requireNonNull(list.get(0).get("value")).toString();
-
-            VmControllerDialog vmControllerDialog = new VmControllerDialog();
+            VmControllerDialog vmControllerDialog = new VmControllerDialog(DataCoordinationCenter.get(Objects.requireNonNull(list.get(0).get("value")).toString()));
             vmControllerDialog.audioStreamer = audioStreamer;
             vmControllerDialog.show(activity.getSupportFragmentManager(), "VmControllerDialog");
 
@@ -487,15 +486,13 @@ public class AddIn {
             VmPicker vmPicker = new VmPicker(activity);
             vmPicker.currentVmId = "";
             vmPicker.listVm = list;
-            vmPicker.pick((position, name, value) -> {
+            vmPicker.pick((position, name, id) -> {
                 if (position < 0) {
                     DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_available));
                     return;
                 }
 
-                Config.vmID = value;
-
-                VmControllerDialog vmControllerDialog = new VmControllerDialog();
+                VmControllerDialog vmControllerDialog = new VmControllerDialog(DataCoordinationCenter.get(id));
                 vmControllerDialog.audioStreamer = audioStreamer;
                 vmControllerDialog.show(activity.getSupportFragmentManager(), "VmControllerDialog");
 
@@ -531,12 +528,6 @@ public class AddIn {
             if (!audioStreamer.isPlaying()) audioStreamer.play();
             playSoundRequests--;
         }, 100);
-    }
-
-    public void shutdownthisvm() {
-        QmpSender.quickShutdown();
-        Config.setDefault();
-        activity.finish();
     }
 
     boolean isBlurring;

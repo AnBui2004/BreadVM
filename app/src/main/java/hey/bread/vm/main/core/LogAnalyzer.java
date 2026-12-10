@@ -21,7 +21,7 @@ public class LogAnalyzer {
     public static boolean isStopedWithError = false;
     public static boolean isTryAgain = false;
 
-    public static boolean isError(@NonNull String _command, String _result, Context _activity) {
+    public static boolean isError(String vmId, @NonNull String _command, String _result, Context _activity) {
         if (!_command.contains("qemu-system")) {
             isStopedWithError = false;
             return false;
@@ -149,7 +149,7 @@ public class LogAnalyzer {
         }
 
         if (isStopedWithError) {
-            MainStartVM.dismissDialog();
+            MainStartVM.dismissDialog(vmId);
         }
 
         return isStopedWithError;

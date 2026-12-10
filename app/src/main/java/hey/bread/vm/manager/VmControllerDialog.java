@@ -59,12 +59,16 @@ public class VmControllerDialog extends DialogFragment {
 
     private DialogChangeRemovableDevicesBinding binding;
     private String infoBlock = "";
-    public DataItem vmConfig;
+    DataItem vmConfig;
     public AudioStreamer audioStreamer;
     public VncCanvas vncCanvas;
     public View screenshotFrame;
 
     float lastVolume;
+
+    public VmControllerDialog(DataItem vmConfig) {
+        this.vmConfig = vmConfig;
+    }
 
     @NonNull
     @Override
@@ -90,7 +94,7 @@ public class VmControllerDialog extends DialogFragment {
         new Thread(() -> {
             try {
                 ExecutorService executor = Executors.newSingleThreadExecutor();
-                Future<String> getInfoBlock = executor.submit(QmpSender::getAllDevice);
+                Future<String> getInfoBlock = executor.submit(() -> QmpSender.getAllDevice(vmConfig.getId()));
                 infoBlock = getInfoBlock.get(3, TimeUnit.SECONDS);
             } catch (Exception e) {
                 infoBlock = "";
@@ -101,16 +105,16 @@ public class VmControllerDialog extends DialogFragment {
                 return;
             }
 
-            long audioFileSize = IOFileUtils.getSize(VmFileManager.findAudioRaw(requireContext(), Config.vmID));
+            long audioFileSize = IOFileUtils.getSize(VmFileManager.findAudioRaw(requireContext(), vmConfig.getId()));
 
             isGotInfo.set(true);
             new Handler(Looper.getMainLooper()).post(() -> {
                 if (!isAdded()) return;
                 progressDialog.reset();
 
-                if (vmConfig != null) {
+                if (!(requireActivity() instanceof MainVNCActivity || requireActivity() instanceof X11Activity)) {
                     binding.lnConnect.setOnClickListener(v -> {
-                        if (isAdded()) DisplaySystem.launch(requireActivity());
+                        if (isAdded()) DisplaySystem.launch(requireActivity(), vmConfig.getId());
                         dismiss();
                     });
 
@@ -137,17 +141,17 @@ public class VmControllerDialog extends DialogFragment {
                 } else if (requireActivity() instanceof MainVNCActivity) {
                     ArrayList<HashMap<String, Object>> list = VmListManager.getAllVmForPickRunningVncSocketOnly();
 
-                    if (list.isEmpty() || (list.size() == 1 && Objects.requireNonNull(list.get(0).get("value")).toString().equals(Config.vmID))) {
+                    if (list.isEmpty() || (list.size() == 1 && Objects.requireNonNull(list.get(0).get("value")).toString().equals(vmConfig.getId()))) {
                         binding.lnManage.setVisibility(View.GONE);
                     } else {
                         binding.lnSwitch.setOnClickListener(v -> {
                             if (isAdded()) {
                                 VmPicker vmPicker = new VmPicker(requireActivity());
-                                vmPicker.currentVmId = Config.vmID;
+                                vmPicker.currentVmId = vmConfig.getId();
                                 vmPicker.title = getString(R.string.switch_to);
                                 vmPicker.listVm = list;
                                 vmPicker.pick((position, name, value) -> {
-                                    if (Config.vmID.equals(value)) return;
+                                    if (vmConfig.getId().equals(value)) return;
 
                                     if (position < 0) {
                                         DialogUtils.oopsDialog(requireActivity(), getString(R.string.no_vms_are_available));
@@ -176,7 +180,7 @@ public class VmControllerDialog extends DialogFragment {
                     binding.lnPower.setVisibility(View.GONE);
                 } else {
                     binding.lnPower.setOnClickListener(v -> {
-                        if (isAdded()) VmActions.showPowerOptions(requireActivity());
+                        if (isAdded()) VmActions.showPowerOptions(requireActivity(), vmConfig.getId());
                         dismiss();
                     });
                 }
@@ -189,14 +193,14 @@ public class VmControllerDialog extends DialogFragment {
 
 
                 binding.lnConsole.setOnClickListener(v -> {
-                    QemuConsoleDialog qemuConsoleDialog = new QemuConsoleDialog();
+                    QemuConsoleDialog qemuConsoleDialog = new QemuConsoleDialog(vmConfig.getId());
                     qemuConsoleDialog.show(requireActivity().getSupportFragmentManager(), "QemuConsoleDialogFragment");
                     dismiss();
                 });
 
 
                 binding.lnPause.setOnClickListener(v -> {
-                    FreezeManager.requestPause(requireActivity(), Config.vmID);
+                    FreezeManager.requestPause(requireActivity(), vmConfig.getId());
                     dismiss();
                 });
 
@@ -210,11 +214,11 @@ public class VmControllerDialog extends DialogFragment {
                         audioStreamer = new AudioStreamer(requireActivity().getApplicationContext());
                     if (!audioStreamer.isPlaying()) {
                         binding.sliderVolume.setVisibility(View.GONE);
-                        VmAudioManager.set(Config.vmID);
+                        VmAudioManager.set(vmConfig.getId());
                     }
                 }
 
-                if (audioStreamer == null || !isAdded() || audioFileSize == 0 || !(requireActivity() instanceof MainVNCActivity) && !(requireActivity() instanceof X11Activity) && !VmAudioManager.currentVmId.equals(Config.vmID)
+                if (audioStreamer == null || !isAdded() || audioFileSize == 0 || !(requireActivity() instanceof MainVNCActivity) && !(requireActivity() instanceof X11Activity) && !VmAudioManager.currentVmId.equals(vmConfig.getId())
                 ) {
                     binding.lnMute.setVisibility(View.GONE);
                     binding.sliderVolume.setVisibility(View.GONE);
@@ -223,7 +227,7 @@ public class VmControllerDialog extends DialogFragment {
                     binding.sliderVolume.addOnChangeListener((slider, value, fromUser) -> audioStreamer.setVolume(value));
 
                     if (isAdded() && requireActivity() instanceof X11Activity) {
-                        if (!audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), Config.vmID)) || !audioStreamer.isPlaying()) {
+                        if (!audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), vmConfig.getId())) || !audioStreamer.isPlaying()) {
 //                            binding.ivMute.setImageResource(R.drawable.volume_up_24px);
 //                            binding.tvMute.setText(R.string.unmute);
                             binding.sliderVolume.setVisibility(View.GONE);
@@ -260,7 +264,7 @@ public class VmControllerDialog extends DialogFragment {
                         });
 
                         binding.ivEjectcdrom.setOnClickListener(v -> {
-                            QmpSender.ejectOpticalDisc1(requireActivity());
+                            QmpSender.ejectOpticalDisc1(requireActivity(), vmConfig.getId());
                             dismiss();
                         });
 
@@ -282,7 +286,7 @@ public class VmControllerDialog extends DialogFragment {
                         });
 
                         binding.ivSecondaryEjectcdrom.setOnClickListener(v -> {
-                            QmpSender.ejectOpticalDisc2(requireActivity());
+                            QmpSender.ejectOpticalDisc2(requireActivity(), vmConfig.getId());
                             dismiss();
                         });
 
@@ -298,9 +302,9 @@ public class VmControllerDialog extends DialogFragment {
 
                         binding.ln3dfx.setOnClickListener(v -> {
                             if (infoBlock.contains(AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso")) {
-                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
+                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), vmConfig.getId(), infoBlock);
                             } else {
-                                ToolsManager.mount3dfxWrappers(requireActivity());
+                                ToolsManager.mount3dfxWrappers(requireActivity(), vmConfig.getId());
                             }
                             dismiss();
                         });
@@ -310,9 +314,9 @@ public class VmControllerDialog extends DialogFragment {
 
                         binding.lnVirtio.setOnClickListener(v -> {
                             if (infoBlock.contains(AppConfig.firmwareDirectory + "virtio-win.iso")) {
-                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), infoBlock);
+                                QmpSender.ejectDynamicOpticalDisc(requireActivity(), vmConfig.getId(), infoBlock);
                             } else {
-                                ToolsManager.mountVirtIOWin(requireActivity());
+                                ToolsManager.mountVirtIOWin(requireActivity(), vmConfig.getId());
                             }
                             dismiss();
                         });
@@ -333,7 +337,7 @@ public class VmControllerDialog extends DialogFragment {
                         });
 
                         binding.ivEjectfda.setOnClickListener(v -> {
-                            QmpSender.ejectFloppyDiskA(requireActivity());
+                            QmpSender.ejectFloppyDiskA(requireActivity(), vmConfig.getId());
                             dismiss();
                         });
 
@@ -356,7 +360,7 @@ public class VmControllerDialog extends DialogFragment {
                         });
 
                         binding.ivEjectfdb.setOnClickListener(v -> {
-                            QmpSender.ejectFloppyDiskB(requireActivity());
+                            QmpSender.ejectFloppyDiskB(requireActivity(), vmConfig.getId());
                             dismiss();
                         });
 
@@ -379,7 +383,7 @@ public class VmControllerDialog extends DialogFragment {
                         });
 
                         binding.ivEjectsd.setOnClickListener(v -> {
-                            QmpSender.ejectMemoryCard(requireActivity());
+                            QmpSender.ejectMemoryCard(requireActivity(), vmConfig.getId());
                             dismiss();
                         });
                     } else {
@@ -395,20 +399,20 @@ public class VmControllerDialog extends DialogFragment {
                 }
 
                 binding.lnOtherdevice.setOnClickListener(v -> {
-                    ChangeDeviceDialog changeDeviceDialog = new ChangeDeviceDialog();
+                    ChangeDeviceDialog changeDeviceDialog = new ChangeDeviceDialog(vmConfig.getId());
                     changeDeviceDialog.show(requireActivity().getSupportFragmentManager(), "ChangeDeviceDialog");
                     dismiss();
                 });
 
                 binding.lnUsbOtg.setOnClickListener(v -> {
                     if (!isAdded() || getActivity() == null) return;
-                    UsbOtgDirectManager.pick(getActivity(), true);
+                    UsbOtgDirectManager.pick(getActivity(), vmConfig.getId(), true);
                     dismiss();
                 });
 
                 binding.ivEjectUsbOtg.setOnClickListener(v -> {
                     if (!isAdded() || getActivity() == null) return;
-                    UsbOtgDirectManager.pick(getActivity(), false);
+                    UsbOtgDirectManager.pick(getActivity(), vmConfig.getId(), false);
                     dismiss();
                 });
 
@@ -596,7 +600,7 @@ public class VmControllerDialog extends DialogFragment {
         }
 
         new Thread(() -> {
-            boolean isSaved = VmActions.takeScreenshot(requireActivity(), true);
+            boolean isSaved = VmActions.takeScreenshot(requireActivity(), vmConfig.getId(), true);
 
             new Handler(Looper.getMainLooper()).post(() -> {
                 if (!isAdded()) return;
@@ -624,14 +628,14 @@ public class VmControllerDialog extends DialogFragment {
 
     private void mute() {
         if (isAdded() && requireActivity() instanceof X11Activity) {
-            if (audioStreamer.isPlaying() && audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), Config.vmID))) {
+            if (audioStreamer.isPlaying() && audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), vmConfig.getId()))) {
                 audioStreamer.stop();
 //                binding.ivMute.setImageResource(R.drawable.volume_up_24px);
 //                binding.tvMute.setText(R.string.unmute);
             } else {
-                if (!audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), Config.vmID))) {
+                if (!audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), vmConfig.getId()))) {
                     audioStreamer.stop();
-                    audioStreamer.setFile(VmFileManager.findAudioRaw(getContext(), Config.vmID));
+                    audioStreamer.setFile(VmFileManager.findAudioRaw(getContext(), vmConfig.getId()));
                 }
                 audioStreamer.play();
 //                binding.ivMute.setImageResource(R.drawable.volume_off_24px);
@@ -647,7 +651,7 @@ public class VmControllerDialog extends DialogFragment {
             if (isAdded() && requireActivity() instanceof MainVNCActivity) {
                 audioStreamer.play();
             } else {
-                VmAudioManager.stream(Config.vmID);
+                VmAudioManager.stream(vmConfig.getId());
             }
 //            binding.ivMute.setImageResource(R.drawable.volume_off_24px);
 //            binding.tvMute.setText(R.string.mute);
@@ -684,7 +688,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeOpticalDisc1(requireActivity(), selectedFilePath.getAbsolutePath());
+                            QmpSender.changeOpticalDisc1(requireActivity(), vmConfig.getId(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }
@@ -707,7 +711,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeOpticalDisc2(requireActivity(), selectedFilePath.getAbsolutePath());
+                            QmpSender.changeOpticalDisc2(requireActivity(), vmConfig.getId(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }
@@ -736,7 +740,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeFloppyDiskA(requireActivity(), path);
+                            QmpSender.changeFloppyDiskA(requireActivity(), vmConfig.getId(), path);
                             dismiss();
                         });
                     }
@@ -759,7 +763,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeFloppyDiskB(requireActivity(), selectedFilePath.getAbsolutePath());
+                            QmpSender.changeFloppyDiskB(requireActivity(), vmConfig.getId(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }
@@ -789,7 +793,7 @@ public class VmControllerDialog extends DialogFragment {
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
-                            QmpSender.changeMemoryCard(requireActivity(), selectedFilePath.getAbsolutePath());
+                            QmpSender.changeMemoryCard(requireActivity(), vmConfig.getId(), selectedFilePath.getAbsolutePath());
                             dismiss();
                         });
                     }

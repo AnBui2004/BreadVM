@@ -704,6 +704,8 @@
     <string name="this_vm_does_not_have_a_usb_controller_available_please_edit_the_vm_and_add_one">This virtual machine does not have a USB controller available. Please edit the virtual machine and add one.</string>
     <string name="go_to">Go to</string>
     <string name="always_use_optical_drive">Always use optical drive</string>
+    <string name="select_a_virtual_machine">Select a virtual machine</string>
+    <string name="connecting_to">Connecting to %s</string>
 
 
     <!--======================TERMUX STRINGS====================-->

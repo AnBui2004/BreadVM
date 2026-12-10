@@ -52,11 +52,8 @@ import java.io.File;
 public class RomOptionsDialog {
     public static void show(Activity activity, DataItem vmConfig) {
         if (!vmConfig.isFolder() && RunManager.exist(vmConfig.getId())) {
-            Config.vmID = vmConfig.getId();
-
-            VmControllerDialog vmControllerDialog = new VmControllerDialog();
+            VmControllerDialog vmControllerDialog = new VmControllerDialog(vmConfig);
             vmControllerDialog.audioStreamer = VmAudioManager.audioStreamer;
-            vmControllerDialog.vmConfig = vmConfig;
             vmControllerDialog.show(((FragmentActivity) activity).getSupportFragmentManager(), "VmControllerDialog");
         } else {
             BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(activity);

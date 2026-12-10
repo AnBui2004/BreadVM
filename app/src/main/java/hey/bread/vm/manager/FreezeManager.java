@@ -21,12 +21,12 @@ public class FreezeManager {
     static final String TAG = "FreezeManager";
 
     public static String start(String vmId) {
-        return QmpSender.send("migrate \"exec:cat > " + VmFileManager.getSnapshotBin(vmId) + "\"");
+        return QmpSender.send(vmId, "migrate \"exec:cat > " + VmFileManager.getSnapshotBin(vmId) + "\"");
     }
 
-    public static Boolean[] status() {
+    public static Boolean[] status(String vmId) {
         Boolean[] result = new Boolean[2];
-        String response = QmpClient.sendCommand("{\"execute\": \"query-migrate\"}");
+        String response = QmpClient.sendCommand(vmId, "{\"execute\": \"query-migrate\"}");
 
         result[0] = response != null && response.contains("\"status\": \"completed\"");
         result[1] = response != null && (!response.contains("\"status\": ") || response.contains("\"status\": \"failed\""));
@@ -35,7 +35,7 @@ public class FreezeManager {
     }
 
     public static String load(String vmId) {
-        return QmpSender.send("migrate_incoming \"exec:cat " + VmFileManager.getSnapshotBin(vmId) + "\"");
+        return QmpSender.send(vmId, "migrate_incoming \"exec:cat " + VmFileManager.getSnapshotBin(vmId) + "\"");
     }
 
     public static boolean exist(String vmId) {
@@ -67,13 +67,13 @@ public class FreezeManager {
                     progressDialog.setFixTextColor(true);
                     progressDialog.show();
                     new Thread(() -> {
-                        VmActions.takeScreenshot(activity, false);
-                        QmpSender.pause();
+                        VmActions.takeScreenshot(activity, vmId, false);
+                        QmpSender.pause(vmId);
 
                         String migrateResult = start(vmId);
 
                         if (migrateResult == null || !migrateResult.contains("terminal does not allow synchronous migration, continuing detached")) {
-                            QmpSender.resume();
+                            QmpSender.resume(vmId);
                             activity.runOnUiThread(() -> {
                                 DialogUtils.oopsDialog(activity, activity.getString(R.string.vm_state_save_failed_note));
                                 progressDialog.reset();
@@ -82,7 +82,7 @@ public class FreezeManager {
                             return;
                         }
 
-                        Boolean[] result = status();
+                        Boolean[] result = status(vmId);
 
                         // Treat an unreachable/errored QMP response as failure
                         // after a grace period so this loop can never spin
@@ -99,17 +99,17 @@ public class FreezeManager {
                             } catch (Exception ignored) {
 
                             }
-                            result = status();
+                            result = status(vmId);
                         }
 
                         if (result[1]) {
-                            QmpSender.resume();
+                            QmpSender.resume(vmId);
                             activity.runOnUiThread(() -> DialogUtils.oopsDialog(activity, activity.getString(R.string.vm_state_save_failed_note)));
                         } else {
                             IOFileUtils.copyFile(VmFileManager.getCompiledBatteryAcpi(activity, vmId), VmFileManager.getPath(vmId));
                             IOFileUtils.copyFile(VmFileManager.getCompiledWifiCardAcpi(activity, vmId), VmFileManager.getPath(vmId));
 
-                            QmpSender.quickShutdown();
+                            QmpSender.quickShutdown(vmId);
                         }
 
                         activity.runOnUiThread(progressDialog::reset);

@@ -20,51 +20,47 @@ import hey.bread.vm.manager.qmp.QmpSender;
 import java.io.File;
 
 public class VmActions {
-    public static void showPowerOptions(Activity activity) {
+    public static void showPowerOptions(Activity activity, String vmId) {
         new AlertDialog()
                 .setIcon(R.drawable.power_settings_new_24px)
                 .setTitle(R.string.power)
                 .setMessage(R.string.shutdown_or_reset_content)
-                .setOnPositiveButtonClicked(R.string.shutdown, QmpSender::quickShutdown)
-                .setOnNegativeButtonClicked(R.string.reset, QmpSender::quickReset)
-                .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
+                .setOnPositiveButtonClicked(R.string.shutdown, () -> QmpSender.quickShutdown(vmId))
+                .setOnNegativeButtonClicked(R.string.reset, () -> QmpSender.quickReset(vmId))
+                .setOnNeutralButtonClicked(R.string.power, () -> QmpSender.quickPowerDown(vmId))
                 .setEqualButtons(true)
                 .setNegativeBehavior(true)
                 .showDialog(activity);
     }
 
-    public static void pressPowerButton() {
-        new Thread(() -> QmpClient.sendCommand("{ \"execute\": \"system_powerdown\" }")).start();
-    }
-
-    public static boolean takeScreenshot(Context context, boolean isSaveToGallery) {
-        boolean isSaved = QmpSender.takeScreenshot();
+    public static boolean takeScreenshot(Context context, String vmId, boolean isSaveToGallery) {
+        boolean isSaved = QmpSender.takeScreenshot(vmId);
         if (isSaved) {
             try {
                 if (isSaveToGallery) {
                     Uri imageFile = ImageUtils.saveToGallery(
                             context,
-                            ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, Config.vmID))),
+                            ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, vmId))),
                             String.valueOf(System.currentTimeMillis())
                     );
 
-                    IOFileUtils.copy(context, imageFile, VmFileManager.getScreenshotPng(Config.vmID));
+                    IOFileUtils.copy(context, imageFile, VmFileManager.getScreenshotPng(vmId));
                 } else {
                     ImageUtils.saveBitmapToPNGFile(
-                            ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, Config.vmID))),
-                            VmFileManager.getPath(Config.vmID),
+                            ImageUtils.ppmToBitmap(new File(VmFileManager.findScreenshotPpm(context, vmId))),
+                            VmFileManager.getPath(vmId),
                             "screenshot.png"
                     );
                 }
 
-                if (IOFileUtils.exists(VmFileManager.getThumbnail(Config.vmID)))
-                    MainConfigs.refreshVmIds.add(Config.vmID);
+                if (IOFileUtils.exists(VmFileManager.getThumbnail(vmId)))
+                    MainConfigs.refreshVmIds.add(vmId);
             } catch (Exception e) {
                 isSaved = false;
             }
         }
 
-        VmFileManager.removeScreenshotPpm(context, Config.vmID);
+        VmFileManager.removeScreenshotPpm(context, vmId);
 
         return isSaved;
     }

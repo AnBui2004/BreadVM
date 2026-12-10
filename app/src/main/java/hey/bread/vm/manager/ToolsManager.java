@@ -23,16 +23,16 @@ import hey.bread.vm.utils.NotificationUtils;
 import java.io.File;
 
 public class ToolsManager {
-    public static void mount3dfxWrappers(Activity activity) {
+    public static void mount3dfxWrappers(Activity activity, String vmId) {
         new Thread(() -> {
             if (!IOFileUtils.exists(AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso"))
                 SetupFeatureCore.copyAssetToFile(activity, "driver/3dfx-wrappers-i686.iso", AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso");
 
-            activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso", ""));
+            activity.runOnUiThread(() -> QmpSender.changeDynamicOpticalDisc(activity, vmId, AppConfig.firmwareDirectory + "3dfx-wrappers-i686.iso", ""));
         }).start();
     }
 
-    public static void mountVirtIOWin(Activity activity) {
+    public static void mountVirtIOWin(Activity activity, String vmId) {
         new Thread(() -> {
             if (!IOFileUtils.exists(AppConfig.firmwareDirectory + "virtio-win.iso")) {
                 IOFileUtils.delete(new File(AppConfig.firmwareDirectory + "virtio-win.bin"));
@@ -83,7 +83,7 @@ public class ToolsManager {
                                                     .setIcon(R.drawable.check_24px)
                                                     .setTitle(R.string.virtio_tools_for_windows_is_now_ready_to_use)
                                                     .setMessage(R.string.do_you_want_to_insert_it_into_the_optical_drive_right_now)
-                                                    .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "virtio-win.iso", ""))
+                                                    .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, vmId, AppConfig.firmwareDirectory + "virtio-win.iso", ""))
                                                     .setOnNegativeButtonClicked(R.string.cancel)
                                                     .showDialog(activity);
                                         } else {
@@ -121,7 +121,7 @@ public class ToolsManager {
                         .setOnNegativeButtonClicked(R.string.cancel)
                         .showDialog(activity));
             } else {
-                QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "virtio-win.iso", "");
+                QmpSender.changeDynamicOpticalDisc(activity, vmId, AppConfig.firmwareDirectory + "virtio-win.iso", "");
             }
         }).start();
     }

@@ -29,7 +29,12 @@ import java.util.Objects;
 
 public class ChangeDeviceDialog extends DialogFragment {
     private DialogChangeADeviceBinding binding;
-    private String deviceId = "";
+    String vmId;
+    String deviceId = "";
+
+    public ChangeDeviceDialog(String vmId) {
+        this.vmId = vmId;
+    }
 
     @NonNull
     @Override
@@ -103,7 +108,7 @@ public class ChangeDeviceDialog extends DialogFragment {
         binding.circularProgressIndicator.setVisibility(View.VISIBLE);
 
         new Thread(() -> {
-            boolean isChanged = QmpSender.isSuccess(QmpSender.changeDevice(id, filePath));
+            boolean isChanged = QmpSender.isSuccess(QmpSender.changeDevice(vmId, id, filePath));
 
             new Handler(Looper.getMainLooper()).post(() -> {
 
@@ -128,7 +133,7 @@ public class ChangeDeviceDialog extends DialogFragment {
         binding.circularProgressIndicator.setVisibility(View.VISIBLE);
 
         new Thread(() -> {
-            boolean isEjected = QmpSender.isSuccess(QmpSender.ejectDevice(id));
+            boolean isEjected = QmpSender.isSuccess(QmpSender.ejectDevice(vmId, id));
 
             new Handler(Looper.getMainLooper()).post(() -> {
                 binding.edDeviceId.setKeyListener(originalKeyListener);

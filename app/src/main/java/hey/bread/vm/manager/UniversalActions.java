@@ -230,10 +230,7 @@ public class UniversalActions {
 
         if (id == null || id.isEmpty()) return false;
 
-        String oldVmId = Config.vmID;
-        Config.vmID = id;
-
-        QmpSender.shutdown();
+        QmpSender.shutdown(knownVmId);
 
         try {
             Thread.sleep(500);
@@ -269,8 +266,6 @@ public class UniversalActions {
 
         if (isCompleted)
             isCompleted = IOFileUtils.writeString(DatabaseTree.getBranchPath(MainConfigs.currentBranch), rawDataBranch);
-
-        Config.vmID = oldVmId;
 
         return isCompleted;
     }

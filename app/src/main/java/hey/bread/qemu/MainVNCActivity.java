@@ -54,6 +54,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
 
+import com.anbui.elephant.database.DataCoordinationCenter;
 import com.anbui.elephant.sound.AudioStreamer;
 import com.anbui.elephant.utils.DeviceUtils;
 import com.anbui.elephant.utils.IOFileUtils;
@@ -782,9 +783,6 @@ public class MainVNCActivity extends VncCanvasActivity {
     public static boolean toggleKeyboardFlag = true;
 
     private void onMonitor() {
-        if (Config.showToast)
-            UIUtils.toastShort(this, "Connecting to QEMU Monitor");
-
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(500);
@@ -805,8 +803,6 @@ public class MainVNCActivity extends VncCanvasActivity {
     }
 
     private void onVNC() {
-        UIUtils.toastShort(this, "Connecting to VM");
-
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(500);
@@ -980,7 +976,7 @@ public class MainVNCActivity extends VncCanvasActivity {
     private void shutdownthisvm() {
         started = false;
         bindingSendKey.sendtextEdittext.setEnabled(false);
-        QmpSender.quickShutdown();
+        QmpSender.quickShutdown(Config.vmID);
         Config.setDefault();
         finish();
     }
@@ -1089,7 +1085,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                                 0);
                         ((TouchpadInputHandler) VncCanvasActivity.inputHandler).middleClick(e);
                     } catch (Exception e) {
-                        QmpHumanInterfaceSender.sendMiddleMouseKey();
+                        QmpHumanInterfaceSender.sendMiddleMouseKey(Config.vmID);
                     }
                 } else if (pointerCount == 2 && !isScaling) {
                     try {
@@ -1097,7 +1093,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                                 0);
                         ((TouchpadInputHandler) VncCanvasActivity.inputHandler).rightClick(e);
                     } catch (Exception e) {
-                        QmpHumanInterfaceSender.sendRightMouseKey();
+                        QmpHumanInterfaceSender.sendRightMouseKey(Config.vmID);
                     }
                 }
                 break;
@@ -1131,8 +1127,8 @@ public class MainVNCActivity extends VncCanvasActivity {
                     .setTitle(R.string.power)
                     .setMessage(R.string.shutdown_or_reset_content_vnc)
                     .setOnPositiveButtonClicked(R.string.shutdown, this::shutdownthisvm)
-                    .setOnNegativeButtonClicked(R.string.reset, QmpSender::quickReset)
-                    .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
+                    .setOnNegativeButtonClicked(R.string.reset, () -> QmpSender.quickReset(Config.vmID))
+                    .setOnNeutralButtonClicked(R.string.power, () -> QmpSender.quickPowerDown(Config.vmID))
                     .setOnDismiss(this::unBlurLayout)
                     .setEqualButtons(true)
                     .setNegativeBehavior(true)
@@ -1178,7 +1174,7 @@ public class MainVNCActivity extends VncCanvasActivity {
         bindingControls.btnMode.setOnClickListener(v -> showSwitchControlLayoutDialog());
 
         bindingControls.btnSettings.setOnClickListener(v -> {
-            VmControllerDialog vmControllerDialog = new VmControllerDialog();
+            VmControllerDialog vmControllerDialog = new VmControllerDialog(DataCoordinationCenter.get(Config.vmID));
             vmControllerDialog.vncCanvas = vncCanvas;
             vmControllerDialog.audioStreamer = audioStreamer;
             vmControllerDialog.screenshotFrame = binding.sceenshotFrame;
@@ -1322,7 +1318,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).rightClick(e);
             } catch (Exception e) {
-                QmpHumanInterfaceSender.sendRightMouseKey();
+                QmpHumanInterfaceSender.sendRightMouseKey(Config.vmID);
             }
         });
 
@@ -1332,8 +1328,8 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).middleClick(e);
             } catch (Exception e) {
-                QmpHumanInterfaceSender.sendMiddleMouseKey();
-                QmpHumanInterfaceSender.sendMiddleMouseKey();
+                QmpHumanInterfaceSender.sendMiddleMouseKey(Config.vmID);
+                QmpHumanInterfaceSender.sendMiddleMouseKey(Config.vmID);
             }
         });
 
@@ -1343,7 +1339,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                         0);
                 ((TouchpadInputHandler) inputHandler).leftClick(e);
             } catch (Exception e) {
-                QmpHumanInterfaceSender.sendLeftMouseKey();
+                QmpHumanInterfaceSender.sendLeftMouseKey(Config.vmID);
             }
         });
 
@@ -1593,7 +1589,7 @@ public class MainVNCActivity extends VncCanvasActivity {
                     Boolean useKeyEvent = (Boolean) _data.get(_position).get("useKeyEvent");
                     Boolean sendWithQMP = (Boolean) _data.get(_position).get("useQMP");
                     if (sendWithQMP != null && sendWithQMP) {
-                        QmpHumanInterfaceSender.pressAKey(Objects.requireNonNull(_data.get(_position).get("keycode")).toString());
+                        QmpHumanInterfaceSender.pressAKey(Config.vmID, Objects.requireNonNull(_data.get(_position).get("keycode")).toString());
                     } else if (useKeyEvent != null && useKeyEvent) {
                         dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, Integer.parseInt(Objects.requireNonNull(_data.get(_position).get("keycode")).toString())));
                         dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, Integer.parseInt(Objects.requireNonNull(_data.get(_position).get("keycode")).toString())));

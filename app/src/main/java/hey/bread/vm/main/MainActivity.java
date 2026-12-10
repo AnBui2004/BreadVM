@@ -235,7 +235,7 @@ public class MainActivity extends AppCompatActivity {
                         intent.putExtra("importcvbinow", "");
                         startActivity(intent);
                     } else if (menuItem.getItemId() == R.id.backtothedisplay) {
-                        DisplaySystem.launch(this);
+                        DisplaySystem.launch(this, null);
                     }
                     return true;
                 });
@@ -618,7 +618,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.navigation_item_help) {
                 IntentUtils.openUrl(this, AppConfig.communityUrl, true);
             } else if (id == R.id.navigation_item_desktop) {
-                DisplaySystem.launch(this);
+                DisplaySystem.launch(this, null);
             } else if (id == R.id.navigation_item_terminal) {
                 TerminalManager.openTerminal(this);
             } else if (id == R.id.navigation_item_view_logs) {

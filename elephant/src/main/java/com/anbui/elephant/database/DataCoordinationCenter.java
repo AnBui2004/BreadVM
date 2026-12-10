@@ -24,6 +24,15 @@ public class DataCoordinationCenter {
         return IOFileUtils.read(ElephantConfigs.DATABASE_FILE);
     }
 
+    public static DataItem get(String id) {
+        for (DataItem item : get()) {
+            if (item.getId().equals(id))
+                return item;
+        }
+
+        return null;
+    }
+
     public boolean write(ArrayList<DataItem> list) {
         if (list == null) return false;
         return DatabaseManager.write(ElephantConfigs.DATABASE_FILE, list);

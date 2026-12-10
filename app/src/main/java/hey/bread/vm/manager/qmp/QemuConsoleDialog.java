@@ -26,7 +26,12 @@ import java.util.concurrent.Executors;
 public class QemuConsoleDialog extends DialogFragment {
 
     private DialogQemuConsoleBinding binding;
+    String vmId;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public QemuConsoleDialog(String vmId) {
+        this.vmId = vmId;
+    }
 
     @SuppressLint("SetTextI18n")
     @NonNull
@@ -105,7 +110,7 @@ public class QemuConsoleDialog extends DialogFragment {
         updateConsole(true, command);
 
         executor.execute(() -> {
-            String response = QmpSender.send(command);
+            String response = QmpSender.send(vmId, command);
             if (!isAdded()) return;
             requireActivity().runOnUiThread(() -> {
 

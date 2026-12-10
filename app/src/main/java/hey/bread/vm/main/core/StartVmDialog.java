@@ -89,7 +89,7 @@ public class StartVmDialog {
             ivStop.setVisibility(View.GONE);
             vmBootNote.setText(R.string.shutting_down);
             new Thread(() -> {
-                QmpSender.shutdown();
+                QmpSender.shutdown(vmId);
                 new Handler(Looper.getMainLooper()).post(callBack::onStop);
 
                 final int MAX_TRY = 10;
@@ -104,11 +104,9 @@ public class StartVmDialog {
                     });
                 } else {
                     while (true) {
-                        Config.vmID = vmId;
-
                         isVmRuning = RunManager.exist(vmId);
 
-                        QmpSender.shutdown();
+                        QmpSender.shutdown(vmId);
 
                         if (!isVmRuning || LogAnalyzer.isStopedWithError || triedCount >= MAX_TRY) {
                             if (triedCount < MAX_TRY) IOFileUtils.delete(Config.getLocalQMPSocketPath(vmId));

@@ -9,8 +9,11 @@ import android.content.pm.Signature;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
 
 import com.anbui.elephant.dialog.AlertDialog;
+import com.anbui.elephant.picker.PickerDialogListBuilder;
 import com.anbui.elephant.utils.IOFileUtils;
 import com.anbui.elephant.utils.PackageUtils;
 import com.termux.app.TermuxService;
@@ -22,6 +25,9 @@ import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
 import hey.bread.vm.core.ShellExecutor;
 import hey.bread.vm.core.TermuxX11;
+import hey.bread.vm.manager.database.VmListManager;
+import hey.bread.vm.manager.database.VmPicker;
+import hey.bread.vm.manager.memory.RunManager;
 import hey.bread.vm.setupwizard.SetupConfigs;
 import hey.bread.vm.setupwizard.SetupFeatureCore;
 import hey.bread.vm.utils.DialogUtils;
@@ -29,7 +35,10 @@ import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.x11.X11Activity;
 import com.anbui.elephant.proot.ProotRunner;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class DisplaySystem {
@@ -41,9 +50,42 @@ public class DisplaySystem {
         return !MainSettingsManager.getExternalX11(BreadVmApplication.getContext());
     }
 
-    public static void launch(Context context) {
+    public static void launch(Context context, String vmId) {
+        if (vmId != null) Config.vmID = vmId;
+
         if (MainSettingsManager.getVmUi(context).equals("VNC")) {
-            context.startActivity(new Intent(context, MainVNCActivity.class));
+            if (vmId == null && !RunManager.exist(Config.vmID)) {
+                PickerDialogListBuilder pickerDialogListBuilder = new PickerDialogListBuilder();
+                pickerDialogListBuilder.set(VmListManager.getAllVmForPickRunningVncSocketOnly());
+
+                if (pickerDialogListBuilder.isEmpty()) {
+                    if (context instanceof Activity activity)
+                        DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_available));
+
+                    return;
+                }
+
+                if (pickerDialogListBuilder.getSize() == 1) {
+                    Config.vmID = pickerDialogListBuilder.getValue(0).toString();
+                    MainVNCActivity.started = true;
+                    context.startActivity(new Intent(context, MainVNCActivity.class));
+                    Toast.makeText(context, context.getString(R.string.connecting_to, pickerDialogListBuilder.getName(0).toString()), Toast.LENGTH_SHORT).show();
+                } else {
+                    if (context instanceof Activity activity) {
+                        VmPicker vmPicker = new VmPicker(activity);
+                        vmPicker.title = context.getString(R.string.select_a_virtual_machine);
+                        vmPicker.listVm = pickerDialogListBuilder.getData();
+                        vmPicker.pick((position, name, value) -> {
+                            Config.vmID = value;
+                            MainVNCActivity.started = true;
+                            context.startActivity(new Intent(context, MainVNCActivity.class));
+                        });
+                    }
+                }
+            } else {
+                MainVNCActivity.started = true;
+                context.startActivity(new Intent(context, MainVNCActivity.class));
+            }
         } else if (MainSettingsManager.getVmUi(context).equals("X11")) {
             DisplaySystem.launchX11(context);
         }

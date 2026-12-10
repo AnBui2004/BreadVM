@@ -20,7 +20,6 @@ import com.anbui.elephant.utils.ServiceUtils;
 
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
-import hey.bread.qemu.MainVNCActivity;
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
@@ -83,15 +82,13 @@ public class MainStartVM {
     public static final int ERROR_RESUME = 18;
 
     public interface MainStartVMCallback {
-        void onStarted(int statusCode, String message);
+        void onStarted(String vmId, int statusCode, String message);
 
-        void onError(int errorCode, String message);
+        void onError(String vmId, int errorCode, String message);
     }
 
     public static void startNow(Activity activity, DataItem vmConfig) {
         breakNow = false;
-
-        Config.vmID = vmConfig.getId();
 
         UniversalActions.setArch(vmConfig.getArch(), activity);
 
@@ -172,8 +169,8 @@ public class MainStartVM {
 
         if (breakNow) {
             breakNow = false;
-            dismissDialog();
-            if (callback != null) callback.onError(PENDDING_EMPTY, "");
+            dismissDialog(vmID);
+            if (callback != null) callback.onError(vmID, PENDDING_EMPTY, "");
             return;
         }
 
@@ -183,7 +180,7 @@ public class MainStartVM {
         if (isLaunchFromPending) {
             isLaunchFromPending = false;
             if (!IdManager.isValid(pendingVMID)) {
-                if (callback != null) callback.onError(ERROR_INVALID_VM_ID, "");
+                if (callback != null) callback.onError(vmID, ERROR_INVALID_VM_ID, "");
                 return;
             }
             pendingVMID = "";
@@ -213,7 +210,7 @@ public class MainStartVM {
                     pendingEnv = env;
                     pendingVMID = vmID;
                     pendingThumbnailFile = thumbnailFile;
-                    DisplaySystem.launch(context);
+                    DisplaySystem.launch(context, vmID);
                     return;
                 }
             }
@@ -223,22 +220,20 @@ public class MainStartVM {
 
         // It is unlikely that this will happen.
         if (!IdManager.isValid(vmID)) {
-            if (callback != null) callback.onError(ERROR_INVALID_VM_ID, "");
+            if (callback != null) callback.onError(vmID, ERROR_INVALID_VM_ID, "");
             return;
         }
 
-        Config.vmID = vmID;
-
         if (RunManager.exist(vmID)) {
-            dismissDialog();
-            DisplaySystem.launch(context);
+            dismissDialog(vmID);
+            DisplaySystem.launch(context, vmID);
             if (
                     !MainSettingsManager.getVmUi(context).equals("VNC") &&
                             !DisplaySystem.isUseBuiltInX11()
             )
                 VmAudioManager.stream(vmID);
 
-            if (callback != null) callback.onStarted(STARTED_VM_READY_RUNNING, "");
+            if (callback != null) callback.onStarted(vmID, STARTED_VM_READY_RUNNING, "");
             return;
         }
 
@@ -251,8 +246,8 @@ public class MainStartVM {
             if (!romDir.mkdirs()) {
                 DialogUtils.oopsDialog(context, context.getString(R.string.vm_cache_dir_failed_to_create_content));
 
-                dismissDialog();
-                if (callback != null) callback.onError(ERROR_MAKE_TEMP_FOLDER, "");
+                dismissDialog(vmID);
+                if (callback != null) callback.onError(vmID, ERROR_MAKE_TEMP_FOLDER, "");
                 return;
             }
         }
@@ -269,8 +264,8 @@ public class MainStartVM {
                         .showDialog(activity);
             }
 
-            dismissDialog();
-            if (callback != null) callback.onError(ERROR_UNSAFE_COMMAND, "");
+            dismissDialog(vmID);
+            if (callback != null) callback.onError(vmID, ERROR_UNSAFE_COMMAND, "");
             return;
         }
 
@@ -289,8 +284,8 @@ public class MainStartVM {
                             .showDialog(activity);
                 }
 
-                dismissDialog();
-                if (callback != null) callback.onError(ERROR_ACCEL, "");
+                dismissDialog(vmID);
+                if (callback != null) callback.onError(vmID, ERROR_ACCEL, "");
                 return;
             }
         }
@@ -306,8 +301,8 @@ public class MainStartVM {
                         .setOnNegativeButtonClicked(R.string.close)
                         .showDialog(activity);
             }
-            dismissDialog();
-            if (callback != null) callback.onError(ERROR_VNC_TCP_PORT, "");
+            dismissDialog(vmID);
+            if (callback != null) callback.onError(vmID, ERROR_VNC_TCP_PORT, "");
             return;
         }
 
@@ -346,14 +341,14 @@ public class MainStartVM {
                                 .showDialog(activity);
                     }
 
-                    dismissDialog();
-                    if (callback != null) callback.onError(ERROR_SHARED_FOLDER, "");
+                    dismissDialog(vmID);
+                    if (callback != null) callback.onError(vmID, ERROR_SHARED_FOLDER, "");
                     return;
                 }
 
                 if (breakNow) {
-                    dismissDialog();
-                    if (callback != null) callback.onError(ERROR_BREAK, "");
+                    dismissDialog(vmID);
+                    if (callback != null) callback.onError(vmID, ERROR_BREAK, "");
                     return;
                 }
 
@@ -397,8 +392,8 @@ public class MainStartVM {
         Log.i(TAG, TextUtils.redactSecrets(finalCommand));
 
         if (breakNow) {
-            dismissDialog();
-            if (callback != null) callback.onError(ERROR_BREAK, "");
+            dismissDialog(vmID);
+            if (callback != null) callback.onError(vmID, ERROR_BREAK, "");
             return;
         }
 
@@ -408,7 +403,7 @@ public class MainStartVM {
             Intent serviceIntent = new Intent(context, MainService.class);
             MainService.activityContext = context;
             MainService.env = finalCommand;
-            MainService.vmId = vmID;
+            MainService.thisVmId = vmID;
             MainService.vmName = vmName;
             MainService.CHANNEL_ID = vmName;
             if (SDK_INT >= Build.VERSION_CODES.O) {
@@ -421,7 +416,7 @@ public class MainStartVM {
         tickForLaunch = new Runnable() {
             @Override
             public void run() {
-                if (breakNow || LogAnalyzer.isStopedWithError || IOFileUtils.exists(Config.getLocalQMPSocketPath())) {
+                if (breakNow || LogAnalyzer.isStopedWithError || IOFileUtils.exists(Config.getLocalQMPSocketPath(vmID))) {
                     handlerForLaunch.removeCallbacks(this);
 
                     Activity activity = context instanceof Activity ? (Activity) context : null;
@@ -435,7 +430,7 @@ public class MainStartVM {
                                 String loadMigrateResponse = FreezeManager.load(vmID);
                                 Log.d(TAG, "loadMigrateResponse: " + loadMigrateResponse);
 
-                                Boolean[] result = FreezeManager.status();
+                                Boolean[] result = FreezeManager.status(vmID);
 
                                 // Treat an unreachable/errored QMP response as
                                 // failure after a grace period so this loop can
@@ -454,16 +449,16 @@ public class MainStartVM {
 
                                     }
 
-                                    result = FreezeManager.status();
+                                    result = FreezeManager.status(vmID);
                                 }
 
                                 if (result[0]) {
                                     FreezeManager.delete(vmID);
                                 } else {
-                                    QmpSender.quickShutdown();
+                                    QmpSender.quickShutdown(vmID);
                                     assert activity != null;
                                     activity.runOnUiThread(() -> {
-                                        activity.runOnUiThread(MainStartVM::dismissDialog);
+                                        activity.runOnUiThread(() -> dismissDialog(vmID));
 
                                         new AlertDialog()
                                                 .setIcon(R.drawable.error_96px)
@@ -481,7 +476,7 @@ public class MainStartVM {
                                                 .setError(true)
                                                 .showDialog(activity);
 
-                                        if (callback != null) callback.onError(ERROR_RESUME, "");
+                                        if (callback != null) callback.onError(vmID, ERROR_RESUME, "");
                                     });
 
                                     return;
@@ -492,7 +487,7 @@ public class MainStartVM {
                                     activity.runOnUiThread(() -> dialog.setStatus(R.string.booting_up));
                             }
 
-                            QmpSender.resume();
+                            QmpSender.resume(vmID);
 
                             RunManager.addCommand(vmID, vmCommand);
 
@@ -509,15 +504,14 @@ public class MainStartVM {
                                                 .showDialog((Activity) context));
                                     }
                                 } else {
-                                    MainVNCActivity.started = true;
-                                    context.startActivity(new Intent(context, MainVNCActivity.class));
+                                    DisplaySystem.launch(context, vmID);
                                 }
 //                    } else if (MainSettingsManager.getVmUi(activity).equals("SPICE")) {
 //                        //This feature is not available yet.
-                            } else if (MainSettingsManager.getVmUi(context).equals("X11") && !DisplaySystem.isUseBuiltInX11()) {
+                            } else {
                                 assert activity != null;
                                 activity.runOnUiThread(() -> {
-                                    DisplaySystem.launch(context);
+                                    DisplaySystem.launch(context, vmID);
                                     VmAudioManager.stream(vmID);
                                 });
                             }
@@ -528,16 +522,16 @@ public class MainStartVM {
 
                             if (activity != null) {
                                 activity.runOnUiThread(() -> {
-                                    MainStartVM.dismissDialog();
-                                    if (callback != null) callback.onStarted(STARTED_VM, "");
+                                    MainStartVM.dismissDialog(vmID);
+                                    if (callback != null) callback.onStarted(vmID, STARTED_VM, "");
                                 });
                             }
                         }).start();
                     } else {
                         assert activity != null;
                         activity.runOnUiThread(() -> {
-                            MainStartVM.dismissDialog();
-                            if (callback != null) callback.onError(ERROR_VM, "");
+                            MainStartVM.dismissDialog(vmID);
+                            if (callback != null) callback.onError(vmID, ERROR_VM, "");
                         });
                     }
 
@@ -580,10 +574,10 @@ public class MainStartVM {
         if (status != null) dialog.setStatus(status);
     }
 
-    public static void dismissDialog() {
+    public static void dismissDialog(String vmId) {
         if (dialog != null) dialog.dismiss();
         if (breakNow) {
-            new Thread(QmpSender::shutdown).start();
+            new Thread(() -> QmpSender.shutdown(vmId)).start();
         }
     }
 

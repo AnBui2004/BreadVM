@@ -22,11 +22,11 @@ public class QmpClient {
     private static String requestCommandMode = "{ \"execute\": \"qmp_capabilities\" }";
     public static boolean allow_external = false;
 
-	public synchronized static String sendCommand(String command) {
-		return sendCommand(command, null);
+	public synchronized static String sendCommand(String id, String command) {
+		return sendCommand(id, command, null);
 	}
 
-    public synchronized static String sendCommand(String command, FileDescriptor fileDescriptor) {
+    public synchronized static String sendCommand(String id, String command, FileDescriptor fileDescriptor) {
         String response = null;
         int trial = 0;
         Socket pingSocket = null;
@@ -42,8 +42,7 @@ public class QmpClient {
                 in = new BufferedReader(new InputStreamReader(pingSocket.getInputStream()));
             } else {
                 localSocket = new LocalSocket();
-                String localQMPSocketPath = Config.getLocalQMPSocketPath();
-                LocalSocketAddress localSocketAddr = new LocalSocketAddress(localQMPSocketPath, LocalSocketAddress.Namespace.FILESYSTEM);
+                LocalSocketAddress localSocketAddr = new LocalSocketAddress(Config.getLocalQMPSocketPath(id), LocalSocketAddress.Namespace.FILESYSTEM);
 
 				if (fileDescriptor != null)
 					localSocket.setFileDescriptorsForSend(new FileDescriptor[]{ fileDescriptor });

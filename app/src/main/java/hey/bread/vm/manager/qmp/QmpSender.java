@@ -12,7 +12,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.Strictness;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
-import hey.bread.qemu.Config;
+
 import hey.bread.qemu.utils.QmpClient;
 import hey.bread.vm.R;
 import hey.bread.vm.BreadVmApplication;
@@ -34,7 +34,7 @@ public class QmpSender {
 
     public static boolean isShowErrorDialog = true;
 
-    public static String send(String command) {
+    public static String send(String vmId, String command) {
         JsonObject arguments = new JsonObject();
         arguments.addProperty("command-line", command);
 
@@ -42,11 +42,11 @@ public class QmpSender {
         payload.addProperty("execute", "human-monitor-command");
         payload.add("arguments", arguments);
 
-        return getResult(QmpClient.sendCommand(payload.toString()));
+        return getResult(QmpClient.sendCommand(vmId, payload.toString()));
     }
 
-    public static String sendRawJson(String jsonRaw, boolean isGetJsonRaw) {
-        String reponse = QmpClient.sendCommand(jsonRaw);
+    public static String sendRawJson(String vmId, String jsonRaw, boolean isGetJsonRaw) {
+        String reponse = QmpClient.sendCommand(vmId, jsonRaw);
         return isGetJsonRaw ? reponse : getResult(reponse);
     }
 
@@ -89,181 +89,189 @@ public class QmpSender {
         return response.trim().startsWith("Error: Device '") && response.trim().endsWith("not found");
     }
 
-    public static void quickShutdown() {
-        new Thread(() -> shutdown()).start();
+    public static void quickShutdown(String vmId) {
+        new Thread(() -> shutdown(vmId)).start();
     }
 
-    public static String shutdown() {
-        return send("quit");
+    public static String shutdown(String vmId) {
+        return send(vmId, "quit");
     }
 
-    public static void quickReset() {
-        new Thread(() -> reset()).start();
+    public static void quickReset(String vmId) {
+        new Thread(() -> reset(vmId)).start();
     }
 
-    public static String reset() {
-        return send("system_reset");
+    public static String reset(String vmId) {
+        return send(vmId, "system_reset");
     }
 
-    public static void quickPause() {
-        new Thread(() -> pause()).start();
+    public static String powerDown(String vmId) {
+        return send(vmId, "system_powerdown");
     }
 
-    public static String pause() {
-        return send("stop");
+    public static void quickPowerDown(String vmId) {
+        new Thread(() -> powerDown(vmId)).start();
     }
 
-    public static void quickResume() {
-        new Thread(() -> resume()).start();
+    public static void quickPause(String vmId) {
+        new Thread(() -> pause(vmId)).start();
     }
 
-    public static String resume() {
-        return send("cont");
+    public static String pause(String vmId) {
+        return send(vmId, "stop");
     }
 
-    public static void quickMigrate() {
-        new Thread(() -> migrate()).start();
+    public static void quickResume(String vmId) {
+        new Thread(() -> resume(vmId)).start();
     }
 
-    public static String migrate() {
-        return send("migrate \"exec:cat > " + VmFileManager.getSnapshotBin(Config.vmID) + "\"");
+    public static String resume(String vmId) {
+        return send(vmId, "cont");
     }
 
-    public static boolean takeScreenshot() {
-        return isSuccess(send("screendump " + VmFileManager.getScreenshotPpm(BreadVmApplication.getContext(), Config.vmID)));
+    public static void quickMigrate(String vmId) {
+        new Thread(() -> migrate(vmId)).start();
     }
 
-    public static String getAllDevice() {
-        return send("info block").trim();
+    public static String migrate(String vmId) {
+        return send(vmId, "migrate \"exec:cat > " + VmFileManager.getSnapshotBin(vmId) + "\"");
     }
 
-    public static String changeOpticalDisc(Context context, String filePath, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
+    public static boolean takeScreenshot(String vmId) {
+        return isSuccess(send(vmId, "screendump " + VmFileManager.getScreenshotPpm(BreadVmApplication.getContext(), vmId)));
+    }
+
+    public static String getAllDevice(String vmId) {
+        return send(vmId, "info block").trim();
+    }
+
+    public static String changeOpticalDisc(Context context, String vmId, String filePath, String infoBlock) {
+        String device = infoBlock.trim().isEmpty() ? getAllDevice(vmId) : infoBlock;
 
         if (device.contains(DEFAULT_OPTICAL_DISC_2_ID)) {
-            return changeOpticalDisc2(context, filePath);
+            return changeOpticalDisc2(context, vmId, filePath);
         } else if (device.contains(DEFAULT_OPTICAL_DISC_1_ID)) {
-            return changeOpticalDisc1(context, filePath);
+            return changeOpticalDisc1(context, vmId, filePath);
         }
 
         return "";
     }
 
-    public static String ejectOpticalDisc(Context context, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
+    public static String ejectOpticalDisc(Context context, String vmId, String infoBlock) {
+        String device = infoBlock.trim().isEmpty() ? getAllDevice(vmId) : infoBlock;
 
         if (device.contains(DEFAULT_OPTICAL_DISC_2_ID)) {
-            return ejectOpticalDisc2(context);
+            return ejectOpticalDisc2(context, vmId);
         } else if (device.contains(DEFAULT_OPTICAL_DISC_1_ID)) {
-            return ejectOpticalDisc1(context);
+            return ejectOpticalDisc1(context, vmId);
         }
 
         return "";
     }
 
-    public static String changeOpticalDisc1(Context context, String filePath) {
+    public static String changeOpticalDisc1(Context context, String vmId, String filePath) {
         if (context == null) {
-            return changeDevice(DEFAULT_OPTICAL_DISC_1_ID, filePath);
+            return changeDevice(vmId, DEFAULT_OPTICAL_DISC_1_ID, filePath);
         } else {
-            quickChangeDevice(context, DEFAULT_OPTICAL_DISC_1_ID, filePath);
+            quickChangeDevice(context, vmId, DEFAULT_OPTICAL_DISC_1_ID, filePath);
         }
         return "";
     }
 
-    public static String ejectOpticalDisc1(Context context) {
+    public static String ejectOpticalDisc1(Context context, String vmId) {
         if (context == null) {
-            return ejectDevice(DEFAULT_OPTICAL_DISC_1_ID);
+            return ejectDevice(vmId, DEFAULT_OPTICAL_DISC_1_ID);
         } else {
-            quickEjectDevice(context, DEFAULT_OPTICAL_DISC_1_ID);
+            quickEjectDevice(context, vmId, DEFAULT_OPTICAL_DISC_1_ID);
         }
         return "";
     }
 
-    public static String changeOpticalDisc2(Context context, String filePath) {
+    public static String changeOpticalDisc2(Context context, String vmId, String filePath) {
         if (context == null) {
-            return changeDevice(DEFAULT_OPTICAL_DISC_2_ID, filePath);
+            return changeDevice(vmId, DEFAULT_OPTICAL_DISC_2_ID, filePath);
         } else {
-            quickChangeDevice(context, DEFAULT_OPTICAL_DISC_2_ID, filePath);
+            quickChangeDevice(context, vmId, DEFAULT_OPTICAL_DISC_2_ID, filePath);
         }
         return "";
     }
 
-    public static String ejectOpticalDisc2(Context context) {
+    public static String ejectOpticalDisc2(Context context, String vmId) {
         if (context == null) {
-            return ejectDevice(DEFAULT_OPTICAL_DISC_2_ID);
+            return ejectDevice(vmId, DEFAULT_OPTICAL_DISC_2_ID);
         } else {
-            quickEjectDevice(context, DEFAULT_OPTICAL_DISC_2_ID);
+            quickEjectDevice(context, vmId, DEFAULT_OPTICAL_DISC_2_ID);
         }
         return "";
     }
 
-    public static String changeDynamicOpticalDisc(Context context, String filePath, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-        return changeOpticalDisc(context, filePath, device);
+    public static String changeDynamicOpticalDisc(Context context, String vmId, String filePath, String infoBlock) {
+        String device = infoBlock.trim().isEmpty() ? getAllDevice(vmId) : infoBlock;
+        return changeOpticalDisc(context, vmId, filePath, device);
     }
 
-    public static String ejectDynamicOpticalDisc(Context context, String infoBlock) {
-        String device = infoBlock.trim().isEmpty() ? getAllDevice() : infoBlock;
-        return ejectOpticalDisc(context, device);
+    public static String ejectDynamicOpticalDisc(Context context, String vmId, String infoBlock) {
+        String device = infoBlock.trim().isEmpty() ? getAllDevice(vmId) : infoBlock;
+        return ejectOpticalDisc(context, vmId, device);
     }
 
-    public static String changeFloppyDiskA(Context context, String filePath) {
+    public static String changeFloppyDiskA(Context context, String vmId, String filePath) {
         if (context == null) {
-            return changeDevice(DEFAULT_FLOPPY_DISK_0_ID, filePath);
+            return changeDevice(vmId, DEFAULT_FLOPPY_DISK_0_ID, filePath);
         } else {
-            quickChangeDevice(context, DEFAULT_FLOPPY_DISK_0_ID, filePath);
+            quickChangeDevice(context, vmId, DEFAULT_FLOPPY_DISK_0_ID, filePath);
         }
         return "";
     }
 
-    public static String ejectFloppyDiskA(Context context) {
+    public static String ejectFloppyDiskA(Context context, String vmId) {
         if (context == null) {
-            return ejectDevice(DEFAULT_FLOPPY_DISK_0_ID);
+            return ejectDevice(vmId, DEFAULT_FLOPPY_DISK_0_ID);
         } else {
-            quickEjectDevice(context, DEFAULT_FLOPPY_DISK_0_ID);
+            quickEjectDevice(context, vmId, DEFAULT_FLOPPY_DISK_0_ID);
         }
         return "";
     }
 
-    public static String changeFloppyDiskB(Context context, String filePath) {
+    public static String changeFloppyDiskB(Context context, String vmId, String filePath) {
         if (context == null) {
-            return changeDevice(DEFAULT_FLOPPY_DISK_1_ID, filePath);
+            return changeDevice(vmId, DEFAULT_FLOPPY_DISK_1_ID, filePath);
         } else {
-            quickChangeDevice(context, DEFAULT_FLOPPY_DISK_1_ID, filePath);
+            quickChangeDevice(context, vmId, DEFAULT_FLOPPY_DISK_1_ID, filePath);
         }
         return "";
     }
 
-    public static String ejectFloppyDiskB(Context context) {
+    public static String ejectFloppyDiskB(Context context, String vmId) {
         if (context == null) {
-            return ejectDevice(DEFAULT_FLOPPY_DISK_1_ID);
+            return ejectDevice(vmId, DEFAULT_FLOPPY_DISK_1_ID);
         } else {
-            quickEjectDevice(context, DEFAULT_FLOPPY_DISK_1_ID);
+            quickEjectDevice(context, vmId, DEFAULT_FLOPPY_DISK_1_ID);
         }
         return "";
     }
 
-    public static String changeMemoryCard(Context context, String filePath) {
+    public static String changeMemoryCard(Context context, String vmId, String filePath) {
         if (context == null) {
-            return changeDevice(DEFAULT_MEMORY_CARD_ID, filePath);
+            return changeDevice(vmId, DEFAULT_MEMORY_CARD_ID, filePath);
         } else {
-            quickChangeDevice(context, DEFAULT_MEMORY_CARD_ID, filePath);
+            quickChangeDevice(context, vmId, DEFAULT_MEMORY_CARD_ID, filePath);
         }
         return "";
     }
 
-    public static String ejectMemoryCard(Context context) {
+    public static String ejectMemoryCard(Context context, String vmId) {
         if (context == null) {
-            return ejectDevice(DEFAULT_MEMORY_CARD_ID);
+            return ejectDevice(vmId, DEFAULT_MEMORY_CARD_ID);
         } else {
-            quickEjectDevice(context, DEFAULT_MEMORY_CARD_ID);
+            quickEjectDevice(context, vmId, DEFAULT_MEMORY_CARD_ID);
         }
         return "";
     }
 
-    public static void quickChangeDevice(Context context, String deviceId, String filePath) {
+    public static void quickChangeDevice(Context context, String vmId, String deviceId, String filePath) {
         new Thread(() -> {
-            String response = changeDevice(deviceId, filePath);
+            String response = changeDevice(vmId, deviceId, filePath);
 
             if (context == null) return;
 
@@ -285,15 +293,15 @@ public class QmpSender {
         }).start();
     }
 
-    public static String changeDevice(String deviceId, String filePath) {
-        if (filePath.trim().isEmpty()) return ejectDevice(deviceId);
+    public static String changeDevice(String vmId, String deviceId, String filePath) {
+        if (filePath.trim().isEmpty()) return ejectDevice(vmId, deviceId);
 
-        return send("change " + deviceId + " \"" + filePath + "\"");
+        return send(vmId, "change " + deviceId + " \"" + filePath + "\"");
     }
 
-    public static void quickEjectDevice(Context context, String deviceId) {
+    public static void quickEjectDevice(Context context, String vmId, String deviceId) {
         new Thread(() -> {
-            String response = ejectDevice(deviceId);
+            String response = ejectDevice(vmId, deviceId);
 
             if (context == null) return;
 
@@ -315,7 +323,7 @@ public class QmpSender {
         }).start();
     }
 
-    public static String ejectDevice(String deviceId) {
-        return send("eject " + deviceId);
+    public static String ejectDevice(String vmId, String deviceId) {
+        return send(vmId, "eject " + deviceId);
     }
 }

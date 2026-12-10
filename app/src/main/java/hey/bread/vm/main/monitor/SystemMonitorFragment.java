@@ -24,17 +24,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.anbui.elephant.dialog.AlertDialog;
 import com.google.android.material.transition.MaterialFadeThrough;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
 import hey.bread.vm.databinding.FragmentHomeSystemMonitorBinding;
 import hey.bread.vm.manager.ProcessManager;
-import hey.bread.vm.manager.VmActions;
-import hey.bread.vm.manager.qmp.QmpSender;
 import hey.bread.vm.utils.CommandUtils;
-import hey.bread.vm.utils.DialogUtils;
+
 import com.anbui.elephant.proot.ProotRunner;
 
 import java.io.File;
@@ -114,25 +111,15 @@ public class SystemMonitorFragment extends Fragment {
             if (Config.currentVNCServervmID.isEmpty()) {
                 binding.btStopvmvnc.setVisibility(View.GONE);
             } else {
-                new AlertDialog()
-                        .setIcon(R.drawable.power_settings_new_24px)
-                        .setTitle(R.string.shutdown)
-                        .setMessage(R.string.shutdown_or_reset_content)
-                        .setOnPositiveButtonClicked(R.string.shutdown, () -> {
-                            Config.vmID = Config.currentVNCServervmID;
-                            QmpSender.quickShutdown();
-                            Config.currentVNCServervmID = "";
-                            binding.btStopvmvnc.setVisibility(View.GONE);
-                            getQemuInfo();
-                        })
-                        .setOnNegativeButtonClicked(R.string.reset, () -> {
-                            Config.vmID = Config.currentVNCServervmID;
-                            QmpSender.quickReset();
-                        })
-                        .setOnNeutralButtonClicked(R.string.power, VmActions::pressPowerButton)
-                        .setEqualButtons(true)
-                        .setNegativeBehavior(true)
-                        .showDialog(requireActivity());
+                ProcessManager.requestKillAllQemu(requireActivity(),  () -> {
+
+                    executorUpdate = Executors.newSingleThreadScheduledExecutor();
+                    executorUpdate.schedule(() -> {
+                        if (getContext() != null) {
+                            requireActivity().runOnUiThread(this::getQemuInfo);
+                        }
+                    }, 2000, TimeUnit.MILLISECONDS);
+                });
             }
         });
     }
