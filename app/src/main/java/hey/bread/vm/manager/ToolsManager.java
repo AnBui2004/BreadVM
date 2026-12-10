@@ -45,8 +45,8 @@ public class ToolsManager {
 
                             int notificationId = 30;
 
-                            if (!NotificationUtils.isChannelExist(NotificationUtils.downloadChannelId, activity)) {
-                                NotificationUtils.createChannel("Download", "View the file download process.",
+                            if (!com.anbui.elephant.utils.NotificationUtils.isChannelExist(NotificationUtils.downloadChannelId, activity)) {
+                                com.anbui.elephant.utils.NotificationUtils.createChannel("Download", "View the file download process.",
                                         NotificationUtils.downloadChannelId, NotificationManager.IMPORTANCE_DEFAULT, activity);
                             }
 
@@ -77,7 +77,7 @@ public class ToolsManager {
                                         IOFileUtils.move(AppConfig.firmwareDirectory + "virtio-win.bin", AppConfig.firmwareDirectory + "virtio-win.iso");
 
                                         if (DialogUtils.isAllowShow(activity)) {
-                                            NotificationUtils.recall(activity, notificationId);
+                                            com.anbui.elephant.utils.NotificationUtils.recall(activity, notificationId);
 
                                             new AlertDialog()
                                                     .setIcon(R.drawable.check_24px)
@@ -102,7 +102,7 @@ public class ToolsManager {
                                         if (DialogUtils.isAllowShow(activity)) {
                                             activity.runOnUiThread(() -> {
                                                 DialogUtils.oopsDialog(activity, activity.getString(R.string.download_failed_note));
-                                                NotificationUtils.recall(activity, notificationId);
+                                                com.anbui.elephant.utils.NotificationUtils.recall(activity, notificationId);
                                             });
                                         } else {
                                             Context context = BreadVmApplication.getContext();

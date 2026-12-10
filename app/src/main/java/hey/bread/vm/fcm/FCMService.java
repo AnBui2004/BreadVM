@@ -29,7 +29,7 @@ public class FCMService
             if (Objects.equals(data.get("activityClass"), "update")) activityClass = UpdaterActivity.class;
         }
 
-        NotificationUtils.pushNow(this,
+        com.anbui.elephant.utils.NotificationUtils.pushNow(this,
                 1,
                 NotificationUtils.generalChannelId,
                 data.get("title") != null ? data.get("title") : getString(R.string.new_notification),

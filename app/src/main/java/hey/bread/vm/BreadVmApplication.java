@@ -39,6 +39,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.settings.SettingsData;
 import hey.bread.vm.utils.GmsChecker;
+import hey.bread.vm.utils.NotificationUtils;
 import hey.bread.vm.utils.UIUtils;
 
 import java.lang.ref.WeakReference;
@@ -79,6 +80,7 @@ public class BreadVmApplication extends Application {
         }
         setupTheme();
         setupLocale();
+        NotificationUtils.createAllChannel(this);
 
 //        Locale locale = Locale.getDefault();
 //        String language = locale.getLanguage();

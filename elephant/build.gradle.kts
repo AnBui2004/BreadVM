@@ -39,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.preference)
@@ -51,6 +52,8 @@ dependencies {
     implementation(libs.gson)
 
     implementation(libs.retrofit)
+
+    implementation(libs.glide)
 
     implementation(libs.commons.compress)
 }

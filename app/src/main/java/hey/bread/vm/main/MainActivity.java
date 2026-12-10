@@ -462,12 +462,12 @@ public class MainActivity extends AppCompatActivity {
                 checkMissingLibraries(this);
 
         setupDrawer();
-        NotificationUtils.clearAll(this);
+        com.anbui.elephant.utils.NotificationUtils.clearAll(this);
 
         if (MainSettingsManager.getPromptUpdateVersion(this))
             updateApp();
 
-        NotificationUtils.requestPermission(this);
+        com.anbui.elephant.utils.NotificationUtils.requestPermission(this);
 
         if (MainSettingsManager.getSuggestionsAndTipsNotification(this))
             FCMManager.subscribe();
@@ -531,7 +531,7 @@ public class MainActivity extends AppCompatActivity {
         Config.forceRefeshVNCDisplay = MainSettingsManager.getForceRefeshVNCDisplay(this);
 
         if (!MainSettingsManager.getVncExternal(this))
-            NotificationUtils.clearAll(this);
+            com.anbui.elephant.utils.NotificationUtils.clearAll(this);
         Config.ui = MainSettingsManager.getVmUi(this);
 
         DisplaySystem.reLaunchVNC(this);
