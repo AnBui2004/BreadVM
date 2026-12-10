@@ -502,6 +502,7 @@
     <string name="switchtext">Chuyển đổi</string>
     <string name="switch_to">Chuyển sang</string>
     <string name="no_vms_are_available">Không có máy ảo nào khả dụng.</string>
+    <string name="no_vms_are_running">Không có máy ảo nào đang chạy.</string>
     <string name="hard_drive_0">Ổ cứng 0</string>
     <string name="hard_drive_1">Ổ cứng 1</string>
     <string name="optical_drive_0">Ổ quang 0</string>

@@ -60,7 +60,7 @@ public class DisplaySystem {
 
                 if (pickerDialogListBuilder.isEmpty()) {
                     if (context instanceof Activity activity)
-                        DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_available));
+                        DialogUtils.oopsDialog(activity, activity.getString(R.string.no_vms_are_running));
 
                     return;
                 }
