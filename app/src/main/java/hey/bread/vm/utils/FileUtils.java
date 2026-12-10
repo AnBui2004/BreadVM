@@ -40,11 +40,6 @@ import java.util.Objects;
 public class FileUtils {
     public static final String TAG = "FileUtils";
 
-    @NonNull
-    public static File getExternalFilesDirectory(Context context) {
-        return new File(Environment.getExternalStorageDirectory(), "Documents/BreadVM");
-    }
-
     public static void chmod(File file, int mode) {
         try {
             Os.chmod(file.getAbsolutePath(), mode);
@@ -204,12 +199,6 @@ public class FileUtils {
         return null;
     }
 
-    private static boolean fileExists(String filePath) {
-        File file = new File(filePath);
-
-        return file.exists();
-    }
-
     private static String getPathFromExtSD(String[] pathData) {
         final String type = pathData[0];
         final String relativePath = "/" + pathData[1];
@@ -222,7 +211,7 @@ public class FileUtils {
         // so no "primary" type, but let the check here for other devices
         if ("primary".equalsIgnoreCase(type)) {
             fullPath = Environment.getExternalStorageDirectory() + relativePath;
-            if (fileExists(fullPath)) {
+            if (IOFileUtils.exists(fullPath)) {
                 return fullPath;
             }
         }
@@ -233,7 +222,7 @@ public class FileUtils {
         // instead, for each possible path, check if file exists
         // we'll start with secondary storage as this could be our (physically) removable sd card
         fullPath = System.getenv("SECONDARY_STORAGE") + relativePath;
-        if (fileExists(fullPath)) {
+        if (IOFileUtils.exists(fullPath)) {
             return fullPath;
         }
 

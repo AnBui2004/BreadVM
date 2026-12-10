@@ -21,6 +21,7 @@ import com.anbui.elephant.utils.ServiceUtils;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.qemu.MainVNCActivity;
+import hey.bread.vm.AppConfig;
 import hey.bread.vm.MainService;
 import hey.bread.vm.R;
 import hey.bread.vm.manager.param.ParamGenerator;
@@ -315,7 +316,7 @@ public class MainStartVM {
             Exception exception = null;
 
             try {
-                isExceeded = env.contains(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") && IOFileUtils.getSize(FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder") * Math.pow(10, -6) > 516;
+                isExceeded = env.contains(AppConfig.sharedFolder) && IOFileUtils.getSize(AppConfig.sharedFolder) * Math.pow(10, -6) > 516;
             } catch (SecurityException e) {
                 exception = e;
             }
@@ -340,7 +341,7 @@ public class MainStartVM {
                                 .setIcon(R.drawable.warning_48px)
                                 .setTitle(R.string.problem_has_been_detected)
                                 .setMessage(R.string.shared_folder_is_too_large_content)
-                                .setOnPositiveButtonClicked(R.string.open_shared_folder, () -> FileUtils.openFolder(context, FileUtils.getExternalFilesDirectory(context).getPath() + "/SharedFolder"))
+                                .setOnPositiveButtonClicked(R.string.open_shared_folder, () -> FileUtils.openFolder(context, AppConfig.sharedFolder))
                                 .setOnNegativeButtonClicked(R.string.close)
                                 .showDialog(activity);
                     }
