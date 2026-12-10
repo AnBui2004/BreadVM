@@ -58,8 +58,8 @@ public class AppConfig {
 
     public static boolean needreinstallsystem = false;
 
-    public static String virtIOWinUrl = "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.285-1/virtio-win.iso";
-    public static String virtIOWinUrlMd5 = "9e650d0e7c6e017a91ca299c8f7ed766";
+    public static String virtIOWinUrl = "https://fedora-virt.repo.nfrance.com/virtio-win/direct-downloads/stable-virtio/virtio-win-0.1.302.iso";
+    public static String virtIOWinUrlMd5 = "a0cfa46204a995f1899f996f4cd632cf";
 
     public static boolean isGmsAvailable = false;
 

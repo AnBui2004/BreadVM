@@ -85,8 +85,6 @@ public class ToolsManager {
                                                     .setMessage(R.string.do_you_want_to_insert_it_into_the_optical_drive_right_now)
                                                     .setOnPositiveButtonClicked(R.string.ok, () -> QmpSender.changeDynamicOpticalDisc(activity, AppConfig.firmwareDirectory + "virtio-win.iso", ""))
                                                     .setOnNegativeButtonClicked(R.string.cancel)
-                                                    .setEqualButtons(true)
-                                                    .setNegativeBehavior(true)
                                                     .showDialog(activity);
                                         } else {
                                             Context context = BreadVmApplication.getContext();
@@ -102,7 +100,10 @@ public class ToolsManager {
                                         IOFileUtils.delete(new File(AppConfig.firmwareDirectory + "virtio-win.bin"));
 
                                         if (DialogUtils.isAllowShow(activity)) {
-                                            activity.runOnUiThread(() -> DialogUtils.oopsDialog(activity, activity.getString(R.string.download_failed_note)));
+                                            activity.runOnUiThread(() -> {
+                                                DialogUtils.oopsDialog(activity, activity.getString(R.string.download_failed_note));
+                                                NotificationUtils.recall(activity, notificationId);
+                                            });
                                         } else {
                                             Context context = BreadVmApplication.getContext();
 
