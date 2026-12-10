@@ -292,6 +292,14 @@ public class ParamGenerator {
                     cdrom += ",file='" + vmConfigs.getCdrom0() + "'";
                 }
                 params.add(cdrom);
+            } else if (vmConfigs.isAlwaysUseCdrom()) {
+                if (MainSettingsManager.getArch(activity).equals("ARM64")) {
+                    cdrom += " -device usb-storage,bus=usb-optical-drive.0,drive=optical-drive0";
+                    cdrom += " -drive if=none,id=optical-drive0,media=cdrom";
+                } else {
+                    cdrom = "-drive id=optical-drive0,media=cdrom";
+                }
+                params.add(cdrom);
             }
 
             if (!vmConfigs.getCdrom1().isEmpty()) {

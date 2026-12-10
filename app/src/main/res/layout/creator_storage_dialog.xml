@@ -164,6 +164,17 @@
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.anbui.elephant.view.CheckboxView
+                android:id="@+id/cbv_always_use_optical_drive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/always_use_optical_drive"
+                android:background="@drawable/object_shape_bottom_high"/>
+
             <LinearLayout
                 android:id="@+id/ln_floppy_container"
                 android:layout_width="match_parent"

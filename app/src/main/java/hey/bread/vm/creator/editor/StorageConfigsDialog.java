@@ -708,6 +708,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
             setDrive(SELECT_CDROM_1_FILE_MODE, (configs.getCdrom1().contains("/") ? "" : VmFileManager.getPath(vmId)).concat(configs.getCdrom1()));
         }
 
+        binding.cbvAlwaysUseOpticalDrive.setChecked(configs.isAlwaysUseCdrom());
+
         binding.svSharedFolder.setChecked(configs.isSharedFolder());
     }
 
@@ -722,6 +724,8 @@ public class StorageConfigsDialog extends BottomSheetDialogFragment {
 
         configs.setCdrom0(Objects.requireNonNull(binding.cdrom.getText()).toString());
         configs.setCdrom1(Objects.requireNonNull(binding.tieCdrom1.getText()).toString());
+
+        configs.setAlwaysUseCdrom(binding.cbvAlwaysUseOpticalDrive.isChecked());
 
         configs.setSharedFolder(binding.svSharedFolder.isChecked());
     }

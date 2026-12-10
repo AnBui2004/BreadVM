@@ -41,6 +41,7 @@ public class DataItem implements Serializable {
     protected String hd1 = "";
     protected int hdInterface;
     protected int hdL2CacheSize;
+    protected boolean alwaysUseCdrom;
     @SerializedName(value = "cdrom0", alternate = { "cdrom", "imgCdrom" })
     protected String cdrom0 = "";
     protected String cdrom1 = "";
@@ -244,6 +245,14 @@ public class DataItem implements Serializable {
 
     public void setHdL2CacheSize(int hdL2CacheSize) {
         this.hdL2CacheSize = hdL2CacheSize;
+    }
+
+    public boolean isAlwaysUseCdrom() {
+        return alwaysUseCdrom;
+    }
+
+    public void setAlwaysUseCdrom(boolean alwaysUseCdrom) {
+        this.alwaysUseCdrom = alwaysUseCdrom;
     }
 
     public String getCdrom0() {

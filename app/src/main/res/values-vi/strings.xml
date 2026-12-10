@@ -663,6 +663,7 @@
     <string name="move_down">Di chuyển xuống</string>
     <string name="interface_type">Loại giao thức</string>
     <string name="go_to">Đi đến</string>
+    <string name="always_use_optical_drive">Luôn dùng ổ quang</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>
