@@ -162,7 +162,7 @@ public class MainService extends Service {
 
                 RunManager.remove(vmId);
                 UsbKeeper.release(vmId);
-                VmServiceManager.stopService(context);
+                if (!ProcessManager.isQemuRunning(context)) VmServiceManager.stopService(context);
             }
 
             @Override
@@ -197,7 +197,7 @@ public class MainService extends Service {
 
                 RunManager.remove(vmId);
                 UsbKeeper.release(vmId);
-                VmServiceManager.stopService(context);
+                if (!ProcessManager.isQemuRunning(context)) VmServiceManager.stopService(context);
             }
         });
     }
