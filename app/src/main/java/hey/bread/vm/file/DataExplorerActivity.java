@@ -32,6 +32,7 @@ import com.anbui.elephant.utils.ui.WindowUtils;
 
 import hey.bread.vm.AppConfig;
 import hey.bread.vm.R;
+import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.UIUtils;
 
@@ -354,7 +355,7 @@ public class DataExplorerActivity extends AppCompatActivity {
                             }
                         };
                         activity.runOnUiThread(runnable);
-                        UIUtils.UIAlert(activity, e.toString(), "error");
+                        DialogUtils.oopsDialog(activity, e.toString());
                     }
                 }
             }).start();

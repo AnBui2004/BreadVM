@@ -2,31 +2,17 @@ package hey.bread.vm.utils;
 
 import android.app.Activity;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatDelegate;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
-import android.graphics.Color;
 import android.graphics.Point;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Html;
-import android.text.InputType;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.anbui.elephant.utils.ui.ThemeUtils;
@@ -34,74 +20,8 @@ import com.anbui.elephant.utils.ui.ThemeUtils;
 import hey.bread.qemu.Config;
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.R;
-import hey.bread.vm.logger.BreadStatus;
-
-import java.util.Scanner;
 
 public class UIUtils {
-
-    private static final String TAG = "UIUtils";
-
-    public static Spannable formatAndroidLog(String contents) {
-
-        Scanner scanner = null;
-        Spannable formattedString = new SpannableString(contents);
-        if (contents.isEmpty())
-            return formattedString;
-
-        try {
-            scanner = new Scanner(contents);
-            int counter = 0;
-            ForegroundColorSpan colorSpan = null;
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine();
-                //FIXME: some devices don't have standard format for the log
-                if (line.startsWith("E/") || line.contains(" E ")) {
-                    colorSpan = new ForegroundColorSpan(Color.rgb(255, 22, 22));
-                } else if (line.startsWith("W/") || line.contains(" W ")) {
-                    colorSpan = new ForegroundColorSpan(Color.rgb(22, 44, 255));
-                } else {
-                    colorSpan = null;
-                }
-                if (colorSpan != null) {
-                    formattedString.setSpan(colorSpan, counter, counter + line.length(),
-                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                }
-                counter += line.length() + 1;
-            }
-
-        } catch (Exception ex) {
-            Log.e(TAG, "Could not format bread log: " + ex.getMessage());
-        } finally {
-            if (scanner != null) {
-                try {
-                    scanner.close();
-                } catch (Exception ex) {
-                    if (Config.debug)
-                        Log.e(TAG, "formatAndroidLog: ", ex);
-                }
-            }
-
-        }
-        return formattedString;
-    }
-
-    public static void toastLong(final Context activity, final String errStr) {
-        new Handler(Looper.getMainLooper()).post(() -> {
-
-            Toast toast = Toast.makeText(activity, errStr, Toast.LENGTH_LONG);
-            toast.show();
-            BreadStatus.logInfo("<font color='#009688'>[I] " + errStr + "</font>");
-
-        });
-
-    }
-
-    public static void showFileNotSupported(Activity context) {
-        UIAlert(context, "Error", "File path is not supported. Make sure you choose a file/directory from your internal storage or external sd card. Root and Download Directories are not supported.");
-    }
-
-
     public static boolean onKeyboard(Activity activity, boolean toggle, View view) {
         InputMethodManager inputMgr = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
 
@@ -122,18 +42,6 @@ public class UIUtils {
         }
 
         return !toggle;
-    }
-
-    public static void hideKeyboard(Activity activity, View view) {
-        InputMethodManager inputMgr = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (view != null) {
-            inputMgr.hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
-    }
-
-    public static void toastShortTop(final Activity activity, final String errStr) {
-        if (!activity.isFinishing() && !activity.isDestroyed())
-            UIUtils.toast(activity, errStr, Gravity.TOP | Gravity.CENTER, Toast.LENGTH_SHORT);
     }
 
     public static void toast(final Context context, final String errStr, final int gravity, final int length) {
@@ -182,68 +90,6 @@ public class UIUtils {
         if (screenSize.x < screenSize.y)
             return false;
         return true;
-    }
-
-    public static void UIAlert(Activity activity, String title, String body) {
-
-        AlertDialog alertDialog;
-        alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(title);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            alertDialog.setMessage(Html.fromHtml(body, Html.FROM_HTML_MODE_LEGACY));
-        } else {
-            alertDialog.setMessage(body);
-        }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
-            return;
-        });
-        alertDialog.show();
-    }
-
-    public static void UIAlertLog(final Activity activity, String title, Spannable body) {
-
-        AlertDialog alertDialog;
-        alertDialog = new AlertDialog.Builder(activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(title);
-        TextView textView = new TextView(activity);
-        textView.setPadding(20, 20, 20, 20);
-        textView.setText(body);
-        textView.setBackgroundColor(Color.BLACK);
-        textView.setTextSize(12);
-        textView.setInputType(InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        textView.setSingleLine(false);
-        ScrollView view = new ScrollView(activity);
-        view.addView(textView);
-        alertDialog.setView(view);
-        alertDialog.setCanceledOnTouchOutside(false);
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
-            return;
-        });
-        alertDialog.setButton(DialogInterface.BUTTON_NEUTRAL, "Copy To", (dialog, which) -> {
-            ClipboardManager clipboardManager = (ClipboardManager)
-                    activity.getSystemService(Context.CLIPBOARD_SERVICE);
-            ClipData clipData = ClipData.newPlainText("nonsense_data",
-                    body);
-            clipboardManager.setPrimaryClip(clipData);
-            UIUtils.toastShort(activity, "Copied to clipboard successfully!");
-            return;
-        });
-        alertDialog.show();
-    }
-
-    public static void oneDialog(String _title, String _message, boolean _cancel, boolean _finish, Activity _activity) {
-        AlertDialog alertDialog = new AlertDialog.Builder(_activity, R.style.MainDialogTheme).create();
-        alertDialog.setTitle(_title);
-        alertDialog.setMessage(_message);
-        if (!_cancel) {
-            alertDialog.setCancelable(false);
-        }
-        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, "OK", (dialog, which) -> {
-            if (_finish) {
-                _activity.finish();
-            }
-        });
-        alertDialog.show();
     }
 
     public static void setDarkOrLight(int mode) {
