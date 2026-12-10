@@ -705,7 +705,7 @@
     <string name="go_to">Go to</string>
     <string name="always_use_optical_drive">Always use optical drive</string>
     <string name="select_a_virtual_machine">Select a virtual machine</string>
-    <string name="connecting_to">Connecting to %s</string>
+    <string name="connecting_to">Connecting to %s…</string>
 
 
     <!--======================TERMUX STRINGS====================-->

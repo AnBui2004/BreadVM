@@ -7,6 +7,8 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import hey.bread.qemu.Config;
 import hey.bread.vm.AppConfig;
+import hey.bread.vm.manager.memory.RunManager;
+
 import com.anbui.elephant.database.bread.DataItem;
 
 import java.util.ArrayList;
@@ -46,7 +48,8 @@ public class VmListManager {
         ArrayList<HashMap<String, Object>> list = new ArrayList<>();
 
         for (int i = 0; i < listVm.size(); i++) {
-            if (IOFileUtils.exists(Config.getLocalQMPSocketPath(Objects.requireNonNull(listVm.get(i).get("value")).toString()))) {
+            Object value = listVm.get(i).get("value");
+            if (value != null && RunManager.exist(value.toString())) {
                 list.add(listVm.get(i));
             }
         }
