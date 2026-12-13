@@ -73,25 +73,10 @@ public class ExportRomActivity extends AppCompatActivity {
                 FilePickerDialog filePickerDialog = new FilePickerDialog();
                 filePickerDialog.pick(this, FilePickerDialog.TYPE_FOLDER, (path -> new Thread(() -> {
                     String exportFolder = path + "/";
-                    String outputPath;
-                    String outputFileName = current.getName() + ".cvbi7";
+                    String outputFileName = IOFileUtils.getValidName(current.getName() + ".cvbi7");
+                    String outputPath = IOFileUtils.getUniquePath(exportFolder + outputFileName);
 
-                    if (!IOFileUtils.exists(exportFolder + current.getName() + ".cvbi7")) {
-                        outputPath = exportFolder + outputFileName;
-                    } else {
-                        int prefix = 0;
-                        while (true) {
-                            if (!IOFileUtils.exists(exportFolder + current.getName() + " (" + prefix + ").cvbi7")) {
-                                outputFileName = current.getName() + " (" + prefix + ").cvbi7";
-                                outputPath = exportFolder + outputFileName;
-                                break;
-                            } else {
-                                prefix++;
-                            }
-                        }
-                    }
-
-                    this.outputFileName = outputFileName;
+                    this.outputFileName = new File(outputPath).getName();
 
                     runOnUiThread(() -> startCreate(FileProvider.getUriForFile(this, getPackageName() + ".provider", new File(outputPath)), path));
                 }).start()));

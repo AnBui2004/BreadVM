@@ -16,12 +16,11 @@ import androidx.fragment.app.DialogFragment;
 
 import com.anbui.elephant.R;
 import com.anbui.elephant.databinding.ElephantDialogNewFolderBinding;
+import com.anbui.elephant.utils.IOFileUtils;
 
 import java.util.Objects;
 
 public class MakeDirectoryDialog extends DialogFragment {
-    final String INVALID_CHARS_REGEX = ".*[\\\\/:*?\"<>|\\x00-\\x1F].*";
-
     ElephantDialogNewFolderBinding binding;
     MakeDirectoryDialogCallback callback;
     String oldName;
@@ -93,7 +92,7 @@ public class MakeDirectoryDialog extends DialogFragment {
     }
 
     boolean isValid(String name) {
-        boolean isValid = !name.matches(INVALID_CHARS_REGEX);
+        boolean isValid = IOFileUtils.isValidName(name);
         binding.tvError.setVisibility(!isValid ? View.VISIBLE : View.GONE);
 
         if (name.isEmpty()) return false;

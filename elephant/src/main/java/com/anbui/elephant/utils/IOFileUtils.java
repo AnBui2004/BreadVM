@@ -140,6 +140,30 @@ public class IOFileUtils {
         return new File(filePath.replace("\n", "")).exists();
     }
 
+    public static boolean isValidName(String name) {
+        return !name.isEmpty() && !name.matches(".*[\\\\/:*?\"<>|\\x00-\\x1F].*");
+    }
+
+    public static String getValidName(String name) {
+        if (isValidName(name)) return name;
+        return  name.replaceAll("[^a-zA-Z0-9 .()]", "");
+    }
+
+    public static String getUniquePath(String path) {
+        if (!exists(path)) return path;
+        File parentFile = new File(path).getParentFile();
+        String parent = parentFile != null ? parentFile.getAbsolutePath() + "/" : "";
+        String name = new File(path).getName();
+        int prefix = 0;
+        String newPath = "";
+        while (newPath.isEmpty() || exists(newPath)) {
+            prefix++;
+            newPath = parent + (name.contains(".") && name.indexOf(".") > 0 ? name.substring(0, name.indexOf(".")) + " (" + prefix + ")" + name.substring(name.indexOf(".")) : name + " (" + prefix + ")");
+        }
+
+        return newPath;
+    }
+
     public static String getMd5(String filePath) {
         try (InputStream inputStream = new FileInputStream(filePath)) {
             byte[] buffer = IOUtils.getBuffer(new File(filePath).length());

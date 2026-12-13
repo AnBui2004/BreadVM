@@ -18,6 +18,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.anbui.elephant.dialog.ProgressDialog;
+import com.anbui.elephant.utils.IOFileUtils;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import hey.bread.vm.AppConfig;
@@ -78,7 +79,7 @@ public class CreateImageDialogFragment extends DialogFragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 createQcow2Btn.setEnabled(isFilled(imageName) && isFilled(imageSize));
-                createPath.setText(requireContext().getString(R.string.it_will_be_created_in) + ": " + folder + Objects.requireNonNull(imageName.getText()) + ".qcow2");
+                createPath.setText(requireContext().getString(R.string.it_will_be_created_in) + ": " + folder + IOFileUtils.getValidName(imageName.getText().toString()) + ".qcow2");
             }
 
             @Override
@@ -104,20 +105,21 @@ public class CreateImageDialogFragment extends DialogFragment {
             if (imageName.getText() == null || imageSize.getText() == null)
                 Toast.makeText(getActivity(), getText(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
 
-            String finalName = imageName.getText().toString();
+            String finalName = IOFileUtils.getValidName(imageName.getText().toString());
             String finalSize = imageSize.getText().toString();
+            String finalPath = IOFileUtils.getUniquePath(folder + finalName + ".qcow2");
 
             new Thread(() -> {
-                String result = new ProotRunner(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + folder + finalName + ".qcow2\" " +
+                String result = new ProotRunner(requireContext()).executeOnThisThread("qemu-img create -f qcow2 \"" + finalPath + "\" " +
                         finalSize + "G").trim();
 
-                if (isMarkPendingAdd) VmFileManager.markPendingAdd(folder + finalName + ".qcow2");
+                if (isMarkPendingAdd) VmFileManager.markPendingAdd(new File(finalPath).getName());
                 requireActivity().runOnUiThread(() -> {
                     progressDialog.dismiss();
                     if (result.endsWith("_bits=16")) {
                         if (customRom) {
                             if(drive != null)
-                                drive.setText(folder + finalName + ".qcow2");
+                                drive.setText(finalPath);
 
                             if(driveLayout != null)
                                 driveLayout.setEndIconDrawable(R.drawable.more_vert_24px);
