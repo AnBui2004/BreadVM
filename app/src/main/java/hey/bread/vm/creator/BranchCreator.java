@@ -118,7 +118,7 @@ public class BranchCreator extends DialogFragment {
             updateThumbnailViewer(config.getThumbnail());
 
         binding.ivIcon.setOnClickListener(v -> {
-            if (config.getThumbnail().isEmpty() || !IOFileUtils.exists(config.getThumbnail())) {
+            if (!isPickedNewThumbnail && (config.getThumbnail().isEmpty() || !IOFileUtils.exists(config.getThumbnail()))) {
                 thumbnailPicker.launch("image/*");
             } else {
                 new com.anbui.elephant.dialog.AlertDialog()
