@@ -34,7 +34,12 @@ public class DatabaseTree {
 
     public static boolean move(String branch, DataItem vmConfig, String newBranch) {
         if (!add(newBranch, vmConfig)) return false;
-        return delete(branch, vmConfig.getId());
+        if (delete(branch, vmConfig.getId())) {
+            return true;
+        } else {
+            delete(newBranch, vmConfig.getId());
+            return false;
+        }
     }
 
     public static boolean delete(String branch, String vmId) {
