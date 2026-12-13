@@ -174,6 +174,8 @@ public class ExportRomActivity extends AppCompatActivity {
         if (IOFileUtils.exists(current.getCdrom1()))
             vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.getCdrom1()).getPath())).getName());
 
+        vmConfigMap.put("alwaysUseCdrom", current.isAlwaysUseCdrom());
+
         if (IOFileUtils.exists(current.getFda()))
             vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.getFda()).getPath())).getName());
 
