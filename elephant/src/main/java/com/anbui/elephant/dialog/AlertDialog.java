@@ -134,10 +134,10 @@ public class AlertDialog extends DialogFragment {
                 }
             } else if (textNegativeButton instanceof Integer textResourceId) {
                 if (equalEmphasis) {
-                    binding.btnNegative.setText(getText(textResourceId));
                     binding.btnNegativeVerticalFilled.setText(getText(textResourceId));
                     binding.btnNegativeSecondaryFilled.setText(getText(textResourceId));
                 } else {
+                    binding.btnNegative.setText(getText(textResourceId));
                     binding.btnNegativeVertical.setText(getText(textResourceId));
                     binding.btnNegativeSecondary.setText(getText(textResourceId));
                 }
