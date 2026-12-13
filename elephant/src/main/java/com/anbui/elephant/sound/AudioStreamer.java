@@ -6,11 +6,14 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 import android.os.Build;
+import android.util.Log;
 
 import com.anbui.elephant.log.LogPrinter;
 import com.anbui.elephant.utils.IOFileUtils;
 
 import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
 public class AudioStreamer {
     private final String TAG = "StreamAudio";
@@ -77,9 +80,24 @@ public class AudioStreamer {
         return volume * 100;
     }
 
+    boolean needGetDbFS;
+
+    double dbFS = -100;
+
+    public double getDbFS() {
+        needGetDbFS = true;
+        return dbFS;
+    }
+
+    public void releaseGetDbFS() {
+        needGetDbFS = false;
+        dbFS = -100;
+    }
+
 
     public void release() {
         isPlay = false;
+        releaseGetDbFS();
         releaseSoundEffect();
         if (audioTrack != null) {
             audioTrack.stop();
@@ -161,10 +179,22 @@ public class AudioStreamer {
                         raf.seek(lastPos);
                         int bytesRead = raf.read(buffer);
                         if (bytesRead > 0) {
+                            if (needGetDbFS) {
+                                int sampleCount = bytesRead / 2;
+                                short[] pcmSamples = new short[sampleCount];
+                                ByteBuffer.wrap(buffer, 0, bytesRead)
+                                        .order(ByteOrder.LITTLE_ENDIAN)
+                                        .asShortBuffer()
+                                        .get(pcmSamples, 0, sampleCount);
+
+                                dbFS = calculateDbFS(pcmSamples, sampleCount);
+                            }
+
                             audioTrack.write(buffer, 0, bytesRead);
                             lastPos += bytesRead;
                         }
                     } else {
+                        dbFS = -100;
                         Thread.sleep(10);
                     }
                 }
@@ -173,8 +203,26 @@ public class AudioStreamer {
                 LogPrinter.print(TAG, e.getMessage());
             }
 
+            dbFS = -100;
+
             if (cross != null && !cross.isDestroyed && !cross.isPlaying()) cross.play();
         }).start();
+    }
+
+    public static double calculateDbFS(short[] pcmSamples, int length) {
+        if (pcmSamples == null || length <= 0) return -100;
+
+        double sumSquares = 0;
+        for (int i = 0; i < length; i++) {
+            double sample = pcmSamples[i];
+            sumSquares += sample * sample;
+        }
+
+        double rms = Math.sqrt(sumSquares / length);
+        if (rms <= 1e-6) return -100;
+
+        double maxAmplitude = 32768;
+        return 20 * Math.log10(rms / maxAmplitude);
     }
 
     float[] currentdBData = new float[5];

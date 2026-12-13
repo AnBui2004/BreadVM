@@ -133,16 +133,31 @@
                 android:textColor="?attr/colorControlNormal"
                 android:textSize="22sp"/>
 
-            <com.google.android.material.slider.Slider
-                style="@style/Widget.Material3Expressive.Slider.Medium"
-                android:id="@+id/slider_volume"
+            <LinearLayout
+                android:id="@+id/ln_volume"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:value="100"
-                android:valueFrom="0"
-                android:valueTo="100"
-                app:trackIconActiveStart="@drawable/volume_up_24px"
-                app:trackIconActiveColor="?attr/colorSurfaceContainerLow"/>
+                android:orientation="vertical">
+
+                <com.google.android.material.slider.Slider
+                    style="@style/Widget.Material3Expressive.Slider.Medium"
+                    android:id="@+id/slider_volume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:value="100"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    app:trackIconActiveStart="@drawable/volume_up_24px"
+                    app:trackIconActiveColor="?attr/colorSurfaceContainerLow"/>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/lpi_dbfs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="22dp"
+                    android:indeterminate="false" />
+
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/ln_mute"

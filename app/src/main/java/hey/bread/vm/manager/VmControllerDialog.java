@@ -6,9 +6,11 @@ import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.Toast;
@@ -213,7 +215,7 @@ public class VmControllerDialog extends DialogFragment {
                     if (audioStreamer == null)
                         audioStreamer = new AudioStreamer(requireActivity().getApplicationContext());
                     if (!audioStreamer.isPlaying()) {
-                        binding.sliderVolume.setVisibility(View.GONE);
+                        binding.lnVolume.setVisibility(View.GONE);
                         VmAudioManager.set(vmConfig.getId());
                     }
                 }
@@ -221,7 +223,7 @@ public class VmControllerDialog extends DialogFragment {
                 if (audioStreamer == null || !isAdded() || audioFileSize == 0 || !(requireActivity() instanceof MainVNCActivity) && !(requireActivity() instanceof X11Activity) && !VmAudioManager.currentVmId.equals(vmConfig.getId())
                 ) {
                     binding.lnMute.setVisibility(View.GONE);
-                    binding.sliderVolume.setVisibility(View.GONE);
+                    binding.lnVolume.setVisibility(View.GONE);
                 } else {
                     binding.sliderVolume.setValue(audioStreamer.getVolume());
                     binding.sliderVolume.addOnChangeListener((slider, value, fromUser) -> audioStreamer.setVolume(value));
@@ -230,15 +232,19 @@ public class VmControllerDialog extends DialogFragment {
                         if (!audioStreamer.getFile().equals(VmFileManager.findAudioRaw(getContext(), vmConfig.getId())) || !audioStreamer.isPlaying()) {
 //                            binding.ivMute.setImageResource(R.drawable.volume_up_24px);
 //                            binding.tvMute.setText(R.string.unmute);
-                            binding.sliderVolume.setVisibility(View.GONE);
+                            binding.lnVolume.setVisibility(View.GONE);
+                        } else {
+                            updatedbFS();
                         }
                     } else if (!audioStreamer.isPlaying()) {
 //                        binding.ivMute.setImageResource(R.drawable.volume_up_24px);
 //                        binding.tvMute.setText(R.string.unmute);
-                        binding.sliderVolume.setVisibility(View.GONE);
+                        binding.lnVolume.setVisibility(View.GONE);
+                    } else {
+                        updatedbFS();
                     }
 
-                    if (binding.sliderVolume.getVisibility() == View.VISIBLE) {
+                    if (binding.lnVolume.getVisibility() == View.VISIBLE) {
                         binding.lnMute.setVisibility(View.GONE);
                     } else {
                         binding.lnMute.setOnClickListener(v -> mute());
@@ -573,11 +579,15 @@ public class VmControllerDialog extends DialogFragment {
             onDismissCallback.run();
         }
 
-        if (audioStreamer != null && audioStreamer.getVolume() == 0) {
-            if (lastVolume == 0) lastVolume = 1f;
+        if (audioStreamer != null) {
+            audioStreamer.releaseGetDbFS();
 
-            audioStreamer.stop();
-            audioStreamer.setNextPlayVolume(lastVolume);
+            if (audioStreamer.getVolume() == 0) {
+                if (lastVolume == 0) lastVolume = 1f;
+
+                audioStreamer.stop();
+                audioStreamer.setNextPlayVolume(lastVolume);
+            }
         }
     }
 
@@ -641,7 +651,9 @@ public class VmControllerDialog extends DialogFragment {
 //                binding.ivMute.setImageResource(R.drawable.volume_off_24px);
 //                binding.tvMute.setText(R.string.mute);
                 binding.lnMute.setVisibility(View.GONE);
-                binding.sliderVolume.setVisibility(View.VISIBLE);
+                binding.lnVolume.setVisibility(View.VISIBLE);
+
+                updatedbFS();
             }
         } else if (audioStreamer.isPlaying()) {
             audioStreamer.stop();
@@ -657,8 +669,42 @@ public class VmControllerDialog extends DialogFragment {
 //            binding.tvMute.setText(R.string.mute);
 
             binding.lnMute.setVisibility(View.GONE);
-            binding.sliderVolume.setVisibility(View.VISIBLE);
+            binding.lnVolume.setVisibility(View.VISIBLE);
+
+            updatedbFS();
         }
+    }
+
+    boolean isUpdatingdbFS;
+
+    void updatedbFS() {
+        if (isUpdatingdbFS) return;
+        isUpdatingdbFS = true;
+
+        new Thread(() -> {
+            while (isAdded() && audioStreamer != null) {
+                requireActivity().runOnUiThread(() -> {
+                    double db = audioStreamer.getDbFS();
+                    double normalized = (db + 60) / 60;
+                    int progress = (int) Math.clamp(normalized * 100, 0, 100);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        binding.lpiDbfs.setProgress(progress, true);
+                    } else {
+                        binding.lpiDbfs.setProgress(progress);
+                    }
+                });
+
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException ignored) {
+
+                }
+            }
+
+            if (audioStreamer != null) audioStreamer.releaseGetDbFS();
+
+            isUpdatingdbFS = false;
+        }).start();
     }
 
     private boolean isHavingOpticalDisc() {
