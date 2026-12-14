@@ -431,18 +431,22 @@ public class AlertDialog extends DialogFragment {
         }
     }
 
+    boolean insufficientDisplayAreaForContent;
     long lastUpdateLayout = 0;
 
     void updateLayout() {
         if (!isAdded() || System.currentTimeMillis() - lastUpdateLayout <= 10) return;
         lastUpdateLayout = System.currentTimeMillis();
 
+        if (!insufficientDisplayAreaForContent)
+            insufficientDisplayAreaForContent = binding.scrollView.canScrollVertically(1) || binding.scrollView.canScrollVertically(-1);
+
         int activatedButton = 0;
         if (onPositiveButtonClicked != null) activatedButton++;
         if (onNegativeButtonClicked != null || textNegativeButton != null) activatedButton++;
         if (onNeutralButtonClicked != null || textNeutralButton != null) activatedButton++;
 
-        boolean isUseSecondary = WindowUtils.isLarge(requireActivity()) && binding.getRoot().getHeight() >= WindowUtils.getHeight(requireActivity()) / 100 * 80 && binding.scrollView.canScrollVertically(1);
+        boolean isUseSecondary = WindowUtils.isLarge(requireActivity()) && binding.getRoot().getHeight() >= WindowUtils.getHeight(requireActivity()) / 100 * 80 && insufficientDisplayAreaForContent;
 
         if (isUseSecondary && binding.lnSecondaryBtnContainer.getVisibility() == View.VISIBLE)
             return;
