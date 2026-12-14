@@ -685,7 +685,7 @@ public class VmControllerDialog extends DialogFragment {
             while (isAdded() && audioStreamer != null) {
                 requireActivity().runOnUiThread(() -> {
                     double db = audioStreamer.getDbFS();
-                    double normalized = (db + 60) / 60;
+                    double normalized = db > 0 ? 1 : (db + 60) / 60;
                     int progress = (int) Math.clamp(normalized * 100, 0, 100);
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                         binding.lpiDbfs.setProgress(progress, true);
