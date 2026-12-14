@@ -137,6 +137,7 @@
                 android:id="@+id/ln_volume"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:orientation="vertical">
 
                 <com.google.android.material.slider.Slider
@@ -520,12 +521,12 @@
                         android:textColor="?attr/colorControlNormal"
                         android:text="@string/virtio_tools_for_windows"/>
 
-                    <ImageView
+                    <com.google.android.material.button.MaterialButton
+                        style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
                         android:id="@+id/iv_ejectvirtio"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/eject_24px"
-                        android:background="?attr/selectableItemBackgroundBorderless"/>
+                        app:icon="@drawable/eject_24px"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -548,12 +549,12 @@
                         android:textColor="?attr/colorControlNormal"
                         android:text="@string/threedfx_wrappers"/>
 
-                    <ImageView
+                    <com.google.android.material.button.MaterialButton
+                        style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
                         android:id="@+id/iv_eject3dfx"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/eject_24px"
-                        android:background="?attr/selectableItemBackgroundBorderless"/>
+                        app:icon="@drawable/eject_24px"/>
                 </LinearLayout>
             </LinearLayout>
 
