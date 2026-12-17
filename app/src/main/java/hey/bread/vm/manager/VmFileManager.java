@@ -325,7 +325,7 @@ public class VmFileManager {
 
     public static String textMarkToPath(Context context, String vmId, String content) {
         return content.replace(TEXT_MARK_VM_PATH, getPath(vmId))
-                .replace(TEXT_MARK_VM_PATH_OLD, getTempPath(context, vmId))
+                .replace(TEXT_MARK_VM_PATH_OLD, getPath(vmId))
                 .replace(TEXT_MARK_VM_TEMP_PATH, getTempPath(context, vmId))
                 .replace(TEXT_MARK_EXTERNAL_DATA_PATH, context.getExternalFilesDir("data").getAbsolutePath() + "/");
     }
