@@ -47,14 +47,10 @@
         android:textColor="?attr/colorControlNormal"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_cancel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="1dp"
-        android:background="@drawable/object_shape_alone_error"
-        android:gravity="center"
-        android:padding="16dp"
         android:text="@string/cancel"
-        android:textColor="?attr/colorError" />
+        app:backgroundTint="?attr/colorError"/>
 </LinearLayout>
