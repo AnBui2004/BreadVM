@@ -174,6 +174,11 @@ public class AudioStreamer {
 
                 while (isPlay && !isContextDestroyed(context)) {
                     long fileSize = raf.length();
+                    if (fileSize < 44) {
+                        continue;
+                    } else if (lastPos < 44) {
+                        lastPos = 44;
+                    }
 
                     if (fileSize > lastPos) {
                         raf.seek(lastPos);
