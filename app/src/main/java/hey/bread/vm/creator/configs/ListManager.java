@@ -289,6 +289,7 @@ public class ListManager {
         pickerDialogListBuilder.add(context.getString(R.string.ensoniq_audiopci_es1370), "ES1370");
         pickerDialogListBuilder.add(context.getString(R.string.creative_sound_blaster_16), "sb16");
         pickerDialogListBuilder.add(context.getString(R.string.yamaha_ym3812_opl2), "adlib");
+        pickerDialogListBuilder.add(context.getString(R.string.usb_audio), "usb-audio");
         return pickerDialogListBuilder.getData();
     }
 

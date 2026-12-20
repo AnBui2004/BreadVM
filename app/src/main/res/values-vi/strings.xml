@@ -762,4 +762,7 @@
     <string name="g4_cpu_basic">G4 (Cơ bản)</string>
     <string name="g2_cpu_workstation">G2 (Máy trạm)</string>
     <string name="g2_cpu_low_power">G2 (Tiết kiệm điện)</string>
+
+    <!-- Sound cards -->
+    <string name="usb_audio">USB âm thanh</string>
 </resources>

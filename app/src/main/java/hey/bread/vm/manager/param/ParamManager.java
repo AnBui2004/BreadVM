@@ -38,11 +38,10 @@ public class ParamManager {
         return (
                 (
                         vmConfigs.getMouse() > 0 && vmConfigs.getMouse() <= (vmConfigs.getArch().equals(MainSettingsManager.ARM64_ARCH) ? 1 : 2))
-                ) ||
-                (
-                        vmConfigs.getKeyboard() == (vmConfigs.getArch().equals(MainSettingsManager.ARM64_ARCH) ? 0 : 1)
-                ) &&
-                        !hasUsb(vmConfigs.getExtra());
+                )
+                || vmConfigs.getKeyboard() == (vmConfigs.getArch().equals(MainSettingsManager.ARM64_ARCH) ? 0 : 1)
+                || vmConfigs.getSoundCard() == 8
+                && !hasUsb(vmConfigs.getExtra());
     }
 
     public static boolean isNeedUseVirtualMouse(String param) {
@@ -69,6 +68,8 @@ public class ParamManager {
             result = result.replaceFirst(" -device sb16", " -device sb16" + audioDevParam);
         } else if (param.startsWith("-device adlib ") || param.contains(" -device adlib ") || param.endsWith(" -device adlib")) {
             result = result.replaceFirst(" -device adlib", " -device adlib" + audioDevParam);
+        } else if (param.startsWith("-device usb-audio ") || param.contains(" -device usb-audio ") || param.endsWith(" -device usb-audio")) {
+            result = result.replaceFirst(" -device usb-audio", " -device usb-audio" + audioDevParam);
         }
         return result;
     }

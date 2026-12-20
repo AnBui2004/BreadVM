@@ -1034,6 +1034,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="ensoniq_audiopci_es1370" translatable="false">ENSONIQ AudioPCI ES1370</string>
     <string name="creative_sound_blaster_16" translatable="false">Creative Sound Blaster 16</string>
     <string name="yamaha_ym3812_opl2" translatable="false">Yamaha YM3812 (OPL2)</string>
+    <string name="usb_audio">USB audio</string>
 
     <!-- Graphics cards -->
     <string name="standard_vga" translatable="false">Standard VGA</string>

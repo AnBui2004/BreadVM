@@ -14,6 +14,8 @@ import hey.bread.vm.creator.utils.EditorUtils;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.CreatorSoundDialogBinding;
 import com.anbui.elephant.database.bread.DataItem;
+
+import hey.bread.vm.manager.param.ParamManager;
 import hey.bread.vm.utils.DialogUtils;
 
 import java.util.Objects;
@@ -107,6 +109,12 @@ public class SoundConfigsDialog extends BottomSheetDialogFragment {
     }
 
     private void save() {
-        
+        checkUsbController();
+    }
+
+    void checkUsbController() {
+        if (configs.getUsbController() < 3 && ParamManager.isUsbControllerRequired(configs)) {
+            configs.setUsbController(3);
+        }
     }
 }
