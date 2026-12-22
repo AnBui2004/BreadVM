@@ -56,4 +56,12 @@
     <string name="name">Name</string>
     <string name="latest">Latest</string>
     <string name="sort_by">Sort by</string>
+
+    <string name="links">Links</string>
+    <string name="nguyen_bao_an_bui">Nguyen Bao An Bui</string>
+    <string name="internet_archive">Internet Archive</string>
+    <string name="pixeldrain">Pixeldrain</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="gofile">Gofile</string>
+    <string name="buzzheavier">Buzzheavier</string>
 </resources>

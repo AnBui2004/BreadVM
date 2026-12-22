@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 
 import com.anbui.elephant.app.AppChecker;
 import com.anbui.elephant.content.ContentManager;
+import com.anbui.elephant.content.LinksDialog;
 import com.anbui.elephant.dialog.AlertDialog;
 import com.anbui.elephant.file.FilePickerDialog;
 import com.anbui.elephant.file.FilePickerSettingsData;
@@ -29,14 +30,13 @@ import com.anbui.elephant.utils.ImageUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
-import hey.bread.qemu.MainSettingsManager;
+
 import hey.bread.vm.viewer.ImagePrvActivity;
 import hey.bread.vm.R;
 import hey.bread.vm.creator.VMCreatorActivity;
 import hey.bread.vm.databinding.ActivityRomInfoBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.UniversalActions;
-import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
 import hey.bread.vm.utils.IntentUtils;
 
@@ -411,7 +411,7 @@ public class RomInfo extends AppCompatActivity {
                 return;
             }
 
-            LinksDialog linksDialog = new LinksDialog(this);
+            LinksDialog linksDialog = new LinksDialog(this, url -> IntentUtils.openUrl(this, url, true));
             linksDialog.setLink1(urls[0]);
             linksDialog.setLink2(urls[1]);
             if (urls.length > 3) linksDialog.setLink3(urls[2]);
