@@ -707,6 +707,11 @@
     <string name="always_use_optical_drive">Always use optical drive</string>
     <string name="select_a_virtual_machine">Select a virtual machine</string>
     <string name="connecting_to">Connecting to %s…</string>
+    <string name="nearby_devices">Nearby devices</string>
+    <string name="nearby_devices_settings_note">On the local network.</string>
+    <string name="nearby_devices_note">This access is used to allow virtual machines to reach devices on the local network. If not granted, some issues may happen, like not being able to access a website from a server within the local network.</string>
+    <string name="find_and_grant_permission_to_access_nearby_devices">Find and grant permission to access nearby devices.</string>
+    <string name="connection_is_limited">Connection is limited.</string>
 
 
     <!--======================TERMUX STRINGS====================-->
@@ -903,7 +908,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
 
     <string name="usb" translatable="false">USB</string>
     <string name="ps_2" translatable="false">PS/2</string>
-    <string name="virtio_tablet" >VirtIO tablet</string>
+    <string name="virtio_tablet">VirtIO tablet</string>
 
     <string name="opengl" translatable="false">OpenGL</string>
 

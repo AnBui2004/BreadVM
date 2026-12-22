@@ -32,6 +32,8 @@ public class Settings2Activity extends AppCompatActivity {
     }
 
     private void initialize() {
+        binding.lnNearbyDevices.setOnClickListener(v -> startActivity(new Intent(this, NearbyDevicesSettingsActivity.class)));
+
         binding.lnTheme.setOnClickListener(v -> startActivity(new Intent(this, ThemeActivity.class)));
         binding.lnNotification.setOnClickListener(v -> startActivity(new Intent(this, NotificationSettingsActivity.class)));
         binding.lnSearch.setOnClickListener(v -> startActivity(new Intent(this, SearchSettingsActivity.class)));

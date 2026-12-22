@@ -42,9 +42,11 @@ import hey.bread.vm.manager.device.UsbOtgDirectManager;
 import hey.bread.vm.manager.qmp.ChangeDeviceDialog;
 import hey.bread.vm.manager.qmp.QemuConsoleDialog;
 import hey.bread.vm.manager.qmp.QmpSender;
+import hey.bread.vm.settings.NearbyDevicesSettingsActivity;
 import hey.bread.vm.settings.VNCSettingsActivity;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
+import hey.bread.vm.utils.PermissionUtils;
 import hey.bread.vm.x11.X11Activity;
 
 import java.io.File;
@@ -563,6 +565,12 @@ public class VmControllerDialog extends DialogFragment {
             });
         }).start();
 
+        if (PermissionUtils.accessLocalNetworkPermission(requireActivity())) {
+            binding.mcvConnectionIsLimited.setVisibility(View.GONE);
+        } else {
+            binding.lnConnectionIsLimited.setOnClickListener(v -> startActivity(new Intent(requireActivity(), NearbyDevicesSettingsActivity.class)));
+        }
+
         return dialog;
     }
 
@@ -570,6 +578,19 @@ public class VmControllerDialog extends DialogFragment {
 
     public void setOnDismissCallback(Runnable callback) {
         this.onDismissCallback = callback;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (!isAdded()) return;
+
+        if (PermissionUtils.accessLocalNetworkPermission(requireActivity())) {
+            binding.mcvConnectionIsLimited.setVisibility(View.GONE);
+        } else {
+            binding.mcvConnectionIsLimited.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override

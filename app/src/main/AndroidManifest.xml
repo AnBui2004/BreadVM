@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
@@ -25,13 +26,16 @@
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 
-    <!-- Signature-level guard for the exported RunCommandService: only apps
-         signed with this key may push commands into the app's shell. -->
-    <!--    <permission-->
-    <!--        android:name="com.termux.permission.RUN_COMMAND"-->
-    <!--        android:protectionLevel="signature" />-->
+    <!--
+         Signature-level guard for the exported RunCommandService: only apps
+         signed with this key may push commands into the app's shell.
+    -->
+    <!-- <permission -->
+    <!-- android:name="com.termux.permission.RUN_COMMAND" -->
+    <!-- android:protectionLevel="signature" /> -->
 
-    <!--    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />-->
+
+    <!-- <uses-permission android:name="com.termux.permission.RUN_COMMAND" /> -->
 
     <uses-feature
         android:name="android.hardware.touchscreen"
@@ -53,6 +57,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
+        <activity
+            android:name=".settings.NearbyDevicesSettingsActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".setupwizard.TurnipZinkSetupWizardActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
@@ -252,11 +261,11 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Terminal" />
         </service>
-        <!--        <service-->
-        <!--            android:name="com.termux.app.RunCommandService"-->
-        <!--            android:exported="true"-->
-        <!--            android:permission="com.termux.permission.RUN_COMMAND"-->
-        <!--            android:stopWithTask="true" /> &lt;!&ndash; Termux-X11 &ndash;&gt;-->
+        <!-- <service -->
+        <!-- android:name="com.termux.app.RunCommandService" -->
+        <!-- android:exported="true" -->
+        <!-- android:permission="com.termux.permission.RUN_COMMAND" -->
+        <!-- android:stopWithTask="true" /> &lt;!&ndash; Termux-X11 &ndash;&gt; -->
         <activity
             android:name=".x11.X11Activity"
             android:configChanges="fontScale|orientation|screenSize|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|screenLayout|touchscreen|uiMode|smallestScreenSize|density"
@@ -267,14 +276,14 @@
             android:windowSoftInputMode="stateHidden|adjustNothing" />
         <activity
             android:name=".x11.X11Activity$X11ActivityTagged"
-            android:taskAffinity=""
-            android:documentLaunchMode="intoExisting"
-            android:supportsPictureInPicture="true"
             android:autoRemoveFromRecents="true"
             android:configChanges="fontScale|orientation|screenSize|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|screenLayout|touchscreen|uiMode|smallestScreenSize|density"
+            android:documentLaunchMode="intoExisting"
+            android:exported="false"
             android:resizeableActivity="true"
-            android:windowSoftInputMode="stateHidden|adjustNothing"
-            android:exported="false" />
+            android:supportsPictureInPicture="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="stateHidden|adjustNothing" />
         <activity
             android:name=".x11.LoriePreferences"
             android:excludeFromRecents="true"
@@ -317,12 +326,11 @@
                 <action android:name="hey.bread.vm.x11.CHANGE_PREFERENCE" />
             </intent-filter>
         </receiver>
-
         <receiver
             android:name=".BreadVmApplication$Receiver"
+            android:enabled="true"
             android:exported="true"
-            tools:ignore="ExportedReceiver"
-            android:enabled="true">
+            tools:ignore="ExportedReceiver">
             <intent-filter>
                 <action android:name="hey.bread.vm.x11.CmdEntryPoint.ACTION_START" />
                 <action android:name="hey.bread.vm.x11.ACTION_STOP" />

@@ -667,6 +667,11 @@
     <string name="always_use_optical_drive">Luôn dùng ổ quang</string>
     <string name="select_a_virtual_machine">Chọn một máy ảo</string>
     <string name="connecting_to">Đang kết nối đến %s…</string>
+    <string name="nearby_devices">Thiết bị lân cận</string>
+    <string name="nearby_devices_settings_note">Trong mạng nội bộ.</string>
+    <string name="nearby_devices_note">Quyền truy cập này đùng để cho phép các máy ảo truy cập đến các thiết bị trong mạng mạng nội bộ. Nếu không được cấp, một số sự cố có thể xảy ra như không thể truy cập vào trang web từ máy chủ trong mạng nội bộ.</string>
+    <string name="find_and_grant_permission_to_access_nearby_devices">Tìm và cấp quyền để truy cập vào các thiết bị lân cận.</string>
+    <string name="connection_is_limited">Kết nối bị giới hạn.</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

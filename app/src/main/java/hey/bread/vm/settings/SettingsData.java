@@ -62,12 +62,28 @@ public class SettingsData {
         set(context, "send_activity_data", value);
     }
 
-    public static int sort(Context context) {
-        return getInt(context, "sort");
+    public static boolean requestedStoragePermission(Context context) {
+        return get(context, "requested_storage_permission", false);
     }
 
-    public static void sort(Context context, int value) {
-        set(context, "sort", value);
+    public static void requestedStoragePermission(Context context, boolean value) {
+        set(context, "requested_storage_permission", value);
+    }
+
+    public static boolean requestedNotificationPermission(Context context) {
+        return get(context, "requested_notification_permission", false);
+    }
+
+    public static void requestedNotificationPermission(Context context, boolean value) {
+        set(context, "requested_notification_permission", value);
+    }
+
+    public static boolean requestedAccessLocalNetworkPermission(Context context) {
+        return get(context, "requested_access_local_network_permission", false);
+    }
+
+    public static void requestedAccessLocalNetworkPermission(Context context, boolean value) {
+        set(context, "requested_access_local_network_permission", value);
     }
 
     // Core
