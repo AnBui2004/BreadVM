@@ -1,0 +1,143 @@
+# Merge gate: every PR and push to master must build.
+# This workflow needs no secrets (a placeholder google-services.json is
+# generated when GOOGLE_SERVICES_JSON is unavailable, e.g. for fork PRs),
+# so it also runs for external contributors.
+# CI gates merges; it never closes issues by itself.
+
+name: PR Build
+
+on:
+  pull_request:
+    paths-ignore:
+    - '**.md'
+    - 'LICENSE*'
+    - '.github/ISSUE_TEMPLATE/**'
+    - '.github/FUNDING.yml'
+    - '.github/dependabot.yml'
+    - '3dfx/**'
+    - 'js/**'
+    - 'qemu/**'
+    - 'resources/**'
+    - 'web/**'
+  push:
+    branches: [master]
+    paths-ignore:
+    - '**.md'
+    - 'LICENSE*'
+    - '.github/ISSUE_TEMPLATE/**'
+    - '.github/FUNDING.yml'
+    - '.github/dependabot.yml'
+    - '3dfx/**'
+    - 'js/**'
+    - 'qemu/**'
+    - 'resources/**'
+    - 'web/**'
+
+concurrency:
+  group: pr-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: PRBuild
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Create Dummy Keystore
+        run: |
+          RANDOM_PASS=$(openssl rand -base64 12 | tr -dc 'a-zA-Z0-9')
+        
+          echo "::add-mask::$RANDOM_PASS"
+
+          keytool -genkey -v -keystore random-key.jks \
+            -alias "test" \
+            -keyalg RSA -keysize 2048 -validity 1 \
+            -storepass "$RANDOM_PASS" -keypass "$RANDOM_PASS" \
+            -dname "CN=test, O=test, C=US"
+      
+          cat <<EOF > keystore.properties
+          storeFile=../random-key.jks
+          storePassword=$RANDOM_PASS
+          keyAlias=test
+          keyPassword=$RANDOM_PASS
+          EOF
+
+      - name: Send notification to Telegram
+        run: |
+          if [[ -n "${{ secrets.TELEGRAM_BOT_TOKEN }}" ]]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+              -d chat_id=${{ secrets.TELEGRAM_CHAT_ID }} -d message_thread_id=${{ secrets.TELEGRAM_THREAD_ID }} \
+              -d $'text=New commit! Starting to build Bread VM on GitHub.\nPlease wait about 5 minutes.\nRun ID: '${GITHUB_RUN_ID}
+          fi
+
+      - name: Create google-services.json
+        run: |
+          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
+            echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > app/google-services.json
+          else
+            cat > app/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "123456789000",
+              "project_id": "bread-ci-placeholder",
+              "storage_bucket": "bread-ci-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:123456789000:android:0000000000000000",
+                  "android_client_info": {
+                    "package_name": "hey.bread.vm"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyA0000000000000000000000000000000000"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
+            echo "GOOGLE_SERVICES_JSON secret not available; using placeholder google-services.json"
+          fi
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug -PversionSuffix="nightly"
+
+      - name: Upload Debug APK as artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Notify Telegram with release link
+        run: |
+          if [[ -n "${{ secrets.TELEGRAM_BOT_TOKEN }}" ]]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+              -d chat_id=${{ secrets.TELEGRAM_CHAT_ID }} -d message_thread_id=${{ secrets.TELEGRAM_THREAD_ID }} \
+              -d $'text=Build complete! View the commits here: https://github.com/AnBui2004/BreadVM/commits'
+          fi

@@ -8,7 +8,7 @@ Upgrade or change the Qemu version you want to use without resetting the Bread V
 
 QEMU 7.2.22 - 3dfx:
 ```bash
-apk add bash && curl -H 'Cache-Control: no-cache' -o setup.sh https://gitlab.com/anbui62/bread-vm/-/raw/master/qemu/7.2.22/upgrade.sh?ref_type=heads && chmod +rwx setup.sh && ./setup.sh; rm setup.sh
+apk add bash && curl -H 'Cache-Control: no-cache' -o setup.sh https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/qemu/7.2.22/upgrade.sh?ref_type=heads && chmod +rwx setup.sh && ./setup.sh; rm setup.sh
 ```
 
 ## ⚙️ Bootstraps
@@ -22,10 +22,10 @@ QEMU 7.2.22 - 3dfx:
 
 ## 💽 3Dfx Wrappers
 
-- [For x86_64v2](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/3dfx-wrappers-x86_64v2.iso)
-- [For x86_64](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/3dfx-wrappers-x86_64.iso)
-- [For i686](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/3dfx-wrappers-i686.iso)
-- [For i586](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/3dfx-wrappers-i586.iso)
+- [For x86_64v2](https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/3dfx/3dfx-wrappers-x86_64v2.iso)
+- [For x86_64](https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/3dfx/3dfx-wrappers-x86_64.iso)
+- [For i686](https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/3dfx/3dfx-wrappers-i686.iso)
+- [For i586](https://raw.githubusercontent.com/AnBui2004/BreadVM/refs/heads/master/3dfx/3dfx-wrappers-i586.iso)
 
 ## 🔬 For developers
 [Build libXlorie.so](termux-x11/README.md)

@@ -5,9 +5,9 @@
 </div>
 
 # 🪴 Bread VM
-![GitLab stars](https://img.shields.io/gitlab/stars/anbui62/bread-vm)
-![GitLab forks](https://img.shields.io/gitlab/forks/anbui62/bread-vm)
-[![GitLab releases](https://img.shields.io/gitlab/v/release/anbui62/bread-vm)](https://gitlab.com/anbui62/bread-vm/-/releases)
+![github stars](https://img.shields.io/github/stars/AnBui2004/BreadVM)
+![github forks](https://img.shields.io/github/forks/AnBui2004/BreadVM)
+[![github releases](https://img.shields.io/github/v/release/AnBui2004/BreadVM)](https://github.com/AnBui2004/BreadVM/releases)
 [![Software License][ico-license]](LICENSE)
 
 Welcome to Bread VM! A virtual machine app for Android based on QEMU that lets you emulate various OSes including: [![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](https://www.microsoft.com/en-us/windows) [![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](https://www.linux.org/) [![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=F0F0F0)](https://www.apple.com/macos) [![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)](https://www.android.com/). It is based on [Vectras VM](https://github.com/AnBui2004/Vectras-VM-Emu-Android).
@@ -40,7 +40,7 @@ Works fine on devices manufactured in 2021 or later and devices equipped with Sn
 
 ## ⬇️ Installation
 
-You can download Bread VM from the [releases](https://gitlab.com/anbui62/bread-vm/-/releases) page.
+You can download Bread VM from the [releases](https://github.com/AnBui2004/BreadVM/releases) page.
 
 ### ⚙️ Bootstraps
 QEMU 7.2.22 - 3dfx is here!
@@ -53,7 +53,7 @@ QEMU 7.2.22 - 3dfx is here!
 ### 💽 3Dfx Wrappers
 Play classic games with 3Dfx support on Windows 95, 98, ME, 2000, and XP! Turnip & Zink will help improve performance if your device has a supported Adreno GPU. Note: It may be unstable and have low performance.
 
-[⬇️ Download here](https://gitlab.com/anbui62/bread-vm/-/blob/master/3dfx/3dfx-wrappers-i686.iso)
+[⬇️ Download here](https://github.com/AnBui2004/BreadVM/-/blob/master/3dfx/3dfx-wrappers-i686.iso)
 
 ### 😼 Advanced
 Advanced options are [here](ADVANCED.md).
@@ -89,5 +89,5 @@ This project is licensed under the following terms:
 [ico-version]: https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white
 [ico-license]: https://img.shields.io/badge/License-GPL_v2-blue.svg
 
-[link-repo]: https://gitlab.com/anbui62/bread-vm
-[link-releases]: https://gitlab.com/anbui62/bread-vm/-/releases
+[link-repo]: https://github.com/AnBui2004/BreadVM
+[link-releases]: https://github.com/AnBui2004/BreadVM/releases
