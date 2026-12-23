@@ -132,6 +132,13 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
     protected void onCreate(Bundle savedInstanceState) {
         WindowUtils.edgeToEdge(this);
         ((BreadVmApplication) getApplication()).initX11();
+
+        if (!((BreadVmApplication) getApplication()).isX11PrefsReady()) {
+            Toast.makeText(getApplicationContext(), getText(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         prefs = ((BreadVmApplication) getApplication()).getPrefs(this);
         super.onCreate(savedInstanceState);
         getSupportFragmentManager().beginTransaction().replace(android.R.id.content, new LoriePreferenceFragment(null)).commit();

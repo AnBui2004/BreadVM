@@ -317,6 +317,12 @@ public class X11Activity extends AppCompatActivity {
         app = (BreadVmApplication) getApplication();
         app.initX11();
 
+        if (!app.isX11PrefsReady()) {
+            Toast.makeText(getApplicationContext(), getText(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         String parsedTag = relaunchAsTaggedIfNeeded(getIntent(), true);
         if (parsedTag == null) {
             redirected = true;
