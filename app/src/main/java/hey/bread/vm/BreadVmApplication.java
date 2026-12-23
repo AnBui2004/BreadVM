@@ -188,9 +188,13 @@ public class BreadVmApplication extends Application {
             activity.onPreferencesChanged(key);
     };
 
+    public boolean isX11PrefsReady() {
+        return builtInPrefs != null && secondaryPrefs != null;
+    }
+
     @SuppressLint("ObsoleteSdkInt")
     public void initX11() {
-        if (builtInPrefs != null && secondaryPrefs != null) return;
+        if (isX11PrefsReady()) return;
 
         // A platform-supplied Context can identify as the host app's package in sharedUid builds.
         Context prefsCtx = this;
@@ -198,7 +202,7 @@ public class BreadVmApplication extends Application {
             try {
                 prefsCtx = createPackageContext(BuildConfig.APPLICATION_ID, 0);
             } catch (PackageManager.NameNotFoundException e) {
-                throw new RuntimeException(e);
+                return;
             }
         }
 
