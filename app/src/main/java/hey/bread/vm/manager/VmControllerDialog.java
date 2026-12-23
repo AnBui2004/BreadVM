@@ -81,6 +81,8 @@ public class VmControllerDialog extends DialogFragment {
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         if (vmConfig == null || vmConfig.getId() == null) {
+            Toast.makeText(requireContext(), getString(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show();
+
             AlertDialog dialog = new AlertDialog.Builder(requireActivity()).create();
             if (dialog.getWindow() != null) {
                 dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
