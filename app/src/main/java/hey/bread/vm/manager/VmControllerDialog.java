@@ -5,14 +5,16 @@ import android.androidVNC.VncCanvas;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -36,6 +38,7 @@ import hey.bread.vm.R;
 import hey.bread.vm.databinding.DialogChangeRemovableDevicesBinding;
 import hey.bread.vm.main.core.DisplaySystem;
 import com.anbui.elephant.database.bread.DataItem;
+
 import hey.bread.vm.manager.database.VmListManager;
 import hey.bread.vm.manager.database.VmPicker;
 import hey.bread.vm.manager.device.UsbOtgDirectManager;
@@ -77,6 +80,19 @@ public class VmControllerDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
+        if (vmConfig == null || vmConfig.getId() == null) {
+            AlertDialog dialog = new AlertDialog.Builder(requireActivity()).create();
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            }
+
+            dismiss();
+
+            return dialog;
+        }
+
+
         binding = DialogChangeRemovableDevicesBinding.inflate(getLayoutInflater());
 
         AlertDialog dialog = new AlertDialog.Builder(requireActivity()).create();
