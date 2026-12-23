@@ -38,7 +38,6 @@ import hey.bread.vm.utils.FileUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Objects;
 
 public class ExportRomActivity extends AppCompatActivity {
 
@@ -119,8 +118,11 @@ public class ExportRomActivity extends AppCompatActivity {
     @Override
     public void onPause() {
         super.onPause();
-        data.edit().putString("author", Objects.requireNonNull(binding.edAuthor.getText()).toString()).apply();
-        data.edit().putString("desc", Objects.requireNonNull(binding.edContent.getText()).toString()).apply();
+        if (binding.edAuthor.getText() != null)
+            data.edit().putString("author", binding.edAuthor.getText().toString()).apply();
+
+        if (binding.edContent.getText() != null)
+            data.edit().putString("desc", binding.edContent.getText().toString()).apply();
     }
 
     private void onBack() {
@@ -137,7 +139,7 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("name", current.getName());
 
         if (IOFileUtils.exists(current.getThumbnail()))
-            vmConfigMap.put("thumbnail", new File(Objects.requireNonNull(Uri.parse(current.getThumbnail()).getPath())).getName());
+            vmConfigMap.put("thumbnail", new File(current.getThumbnail()).getName());
 
         vmConfigMap.put("machine", current.getMachine());
 
@@ -160,27 +162,27 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("keyboard", current.getKeyboard());
 
         if (IOFileUtils.exists(current.getHd0()))
-            vmConfigMap.put("hd0", new File(Objects.requireNonNull(Uri.parse(current.getHd0()).getPath())).getName());
+            vmConfigMap.put("hd0", new File(current.getHd0()).getName());
 
         if (IOFileUtils.exists(current.getHd1()))
-            vmConfigMap.put("hd1", new File(Objects.requireNonNull(Uri.parse(current.getHd1()).getPath())).getName());
+            vmConfigMap.put("hd1", new File(current.getHd1()).getName());
 
         vmConfigMap.put("hdInterface", current.getHdInterface());
         vmConfigMap.put("hdL2CacheSize", current.getHdL2CacheSize());
 
         if (IOFileUtils.exists(current.getCdrom0()))
-            vmConfigMap.put("cdrom0", new File(Objects.requireNonNull(Uri.parse(current.getCdrom0()).getPath())).getName());
+            vmConfigMap.put("cdrom0", new File(current.getCdrom0()).getName());
 
         if (IOFileUtils.exists(current.getCdrom1()))
-            vmConfigMap.put("cdrom1", new File(Objects.requireNonNull(Uri.parse(current.getCdrom1()).getPath())).getName());
+            vmConfigMap.put("cdrom1", new File(current.getCdrom1()).getName());
 
         vmConfigMap.put("alwaysUseCdrom", current.isAlwaysUseCdrom());
 
         if (IOFileUtils.exists(current.getFda()))
-            vmConfigMap.put("fda", new File(Objects.requireNonNull(Uri.parse(current.getFda()).getPath())).getName());
+            vmConfigMap.put("fda", new File(current.getFda()).getName());
 
         if (IOFileUtils.exists(current.getFdb()))
-            vmConfigMap.put("fdb", new File(Objects.requireNonNull(Uri.parse(current.getFdb()).getPath())).getName());
+            vmConfigMap.put("fdb", new File(current.getFdb()).getName());
 
         vmConfigMap.put("sharedFolder", current.isSharedFolder());
 
@@ -205,12 +207,12 @@ public class ExportRomActivity extends AppCompatActivity {
         vmConfigMap.put("extra", VmFileManager.pathToTextMark(this, current.getId(), current.getExtra()));
         vmConfigMap.put("arch", current.getArch());
 
-        if (Objects.requireNonNull(binding.edAuthor.getText()).toString().isEmpty()) {
+        if (binding.edAuthor.getText() == null || binding.edAuthor.getText().toString().isEmpty()) {
             vmConfigMap.put("author", "Unknow");
         } else {
             vmConfigMap.put("author", binding.edAuthor.getText().toString());
         }
-        if (Objects.requireNonNull(binding.edContent.getText()).toString().isEmpty()) {
+        if (binding.edContent.getText() == null || binding.edContent.getText().toString().isEmpty()) {
             vmConfigMap.put("desc", "Empty.");
         } else {
             vmConfigMap.put("desc", binding.edContent.getText().toString());
