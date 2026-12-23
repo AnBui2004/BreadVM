@@ -401,11 +401,34 @@ public class AlertDialog extends DialogFragment {
         return this;
     }
 
+    boolean isPending;
+
     public void showDialog(Activity activity) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
 
         FragmentActivity fragmentActivity = (FragmentActivity) activity;
         FragmentManager fragmentManager = fragmentActivity.getSupportFragmentManager();
+
+        if (fragmentManager.isStateSaved()) {
+            if (!isPending) {
+                isPending = true;
+                fragmentActivity.getLifecycle().addObserver(new DefaultLifecycleObserver() {
+                    @Override
+                    public void onResume(@NonNull LifecycleOwner owner) {
+                        owner.getLifecycle().removeObserver(this);
+                        showDialog(activity);
+                    }
+
+                    @Override
+                    public void onDestroy(@NonNull LifecycleOwner owner) {
+                        owner.getLifecycle().removeObserver(this);
+                    }
+                });
+            }
+            return;
+        }
+
+        isPending = false;
 
         if (fragmentManager.isStateSaved()) {
             fragmentActivity.getLifecycle().addObserver(new DefaultLifecycleObserver() {
