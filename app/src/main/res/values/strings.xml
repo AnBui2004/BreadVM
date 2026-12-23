@@ -712,6 +712,7 @@
     <string name="nearby_devices_note">This access is used to allow virtual machines to reach devices on the local network. If not granted, some issues may happen, like not being able to access a website from a server within the local network.</string>
     <string name="find_and_grant_permission_to_access_nearby_devices">Find and grant permission to access nearby devices.</string>
     <string name="connection_is_limited">Connection is limited.</string>
+    <string name="allow_connection">Allow connection</string>
 
 
     <!--======================TERMUX STRINGS====================-->

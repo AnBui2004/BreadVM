@@ -672,6 +672,7 @@
     <string name="nearby_devices_note">Quyền truy cập này đùng để cho phép các máy ảo truy cập đến các thiết bị trong mạng mạng nội bộ. Nếu không được cấp, một số sự cố có thể xảy ra như không thể truy cập vào trang web từ máy chủ trong mạng nội bộ.</string>
     <string name="find_and_grant_permission_to_access_nearby_devices">Tìm và cấp quyền để truy cập vào các thiết bị lân cận.</string>
     <string name="connection_is_limited">Kết nối bị giới hạn.</string>
+    <string name="allow_connection">Cho phép kết nối</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>
