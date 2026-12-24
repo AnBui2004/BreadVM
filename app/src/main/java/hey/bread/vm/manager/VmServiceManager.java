@@ -1,6 +1,7 @@
 package hey.bread.vm.manager;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -31,10 +32,15 @@ public class VmServiceManager {
                 }
             } finally {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    MainService.stopService();
+                    forceStopService(context);
                     isKillingService = false;
                 });
             }
         }).start();
+    }
+
+    public static void forceStopService(Context context) {
+        Intent intent = new Intent(context, MainService.class);
+        context.stopService(intent);
     }
 }

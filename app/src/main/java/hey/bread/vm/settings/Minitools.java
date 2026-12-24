@@ -25,7 +25,6 @@ import com.anbui.elephant.utils.PackageUtils;
 
 import hey.bread.qemu.MainSettingsManager;
 import hey.bread.vm.AppConfig;
-import hey.bread.vm.MainService;
 import hey.bread.vm.R;
 import hey.bread.vm.creator.utils.VMCreatorSelector;
 import hey.bread.vm.databinding.ActivityMinitoolsBinding;
@@ -33,6 +32,8 @@ import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
 import hey.bread.vm.manager.UniversalActions;
 import com.anbui.elephant.database.DatabaseTree;
+
+import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.setupwizard.SetupWizard2Activity;
 import hey.bread.vm.utils.CommandUtils;
 import hey.bread.vm.utils.DialogUtils;
@@ -274,7 +275,7 @@ public class Minitools extends AppCompatActivity {
 
         new Thread(() -> {
             ProcessManager.killAllQemu(this);
-            MainService.stopService();
+            VmServiceManager.forceStopService(this);
             IOFileUtils.delete(new File(AppConfig.vmFolder));
             IOFileUtils.delete(new File(AppConfig.recycleBinDirectory));
             IOFileUtils.delete(new File(AppConfig.vmTree));
@@ -301,7 +302,7 @@ public class Minitools extends AppCompatActivity {
 
         new Thread(() -> {
             ProcessManager.killAllQemu(this);
-            MainService.stopService();
+            VmServiceManager.forceStopService(this);
             IOFileUtils.delete(new File(AppConfig.mainDirectory));
             File vDir = new File(AppConfig.mainDirectory);
             if (!vDir.mkdirs()) Log.e(TAG, "Unable to create folder: " + AppConfig.mainDirectory);
@@ -327,7 +328,7 @@ public class Minitools extends AppCompatActivity {
             MainActivity.isActivate = false;
             AppConfig.needreinstallsystem = true;
             ProcessManager.killAllQemu(this);
-            MainService.stopService();
+            VmServiceManager.forceStopService(this);
             IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/data"));
             IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/distro"));
             IOFileUtils.delete(new File(getFilesDir().getAbsolutePath() + "/usr"));

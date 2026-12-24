@@ -29,7 +29,7 @@ public class ProcessManager {
                         killAllQemu(activity);
                         activity.runOnUiThread(() -> {
                             progressDialog.reset();
-                            MainService.stopService();
+                            VmServiceManager.forceStopService(activity);
                             if (runnable != null) runnable.run();
                         });
                     }).start();

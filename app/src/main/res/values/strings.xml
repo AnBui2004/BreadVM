@@ -713,6 +713,8 @@
     <string name="find_and_grant_permission_to_access_nearby_devices">Find and grant permission to access nearby devices.</string>
     <string name="connection_is_limited">Connection is limited.</string>
     <string name="allow_connection">Allow connection</string>
+    <string name="bread_vm_service">Bread VM Service</string>
+    <string name="main_service_notification_description">Keep your virtual machines running and reduce the risk of an unexpected shutdown when you step away from this app.</string>
 
 
     <!--======================TERMUX STRINGS====================-->

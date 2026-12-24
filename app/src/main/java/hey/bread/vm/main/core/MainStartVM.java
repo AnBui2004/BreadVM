@@ -397,21 +397,16 @@ public class MainStartVM {
             return;
         }
 
-        if (ServiceUtils.isServiceRunning(context, MainService.class)) {
-            MainService.startCommand(vmID, vmName, finalCommand, context);
-        } else {
+        if (!ServiceUtils.isServiceRunning(context, MainService.class)) {
             Intent serviceIntent = new Intent(context, MainService.class);
-            MainService.activityContext = context;
-            MainService.env = finalCommand;
-            MainService.thisVmId = vmID;
-            MainService.vmName = vmName;
-            MainService.CHANNEL_ID = vmName;
             if (SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(serviceIntent);
             } else {
                 context.startService(serviceIntent);
             }
         }
+
+        RunManager.runVm(vmID, vmName, finalCommand, context);
 
         tickForLaunch = new Runnable() {
             @Override
@@ -488,8 +483,6 @@ public class MainStartVM {
                             }
 
                             QmpSender.resume(vmID);
-
-                            RunManager.addCommand(vmID, vmCommand);
 
                             if (MainSettingsManager.getVmUi(context).equals("VNC")) {
                                 if (MainSettingsManager.getVncExternal(context)) {

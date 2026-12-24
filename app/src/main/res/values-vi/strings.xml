@@ -673,6 +673,8 @@
     <string name="find_and_grant_permission_to_access_nearby_devices">Tìm và cấp quyền để truy cập vào các thiết bị lân cận.</string>
     <string name="connection_is_limited">Kết nối bị giới hạn.</string>
     <string name="allow_connection">Cho phép kết nối</string>
+    <string name="bread_vm_service">Dịch vụ của Bread VM</string>
+    <string name="main_service_notification_description">Giữ các máy ảo chạy và giảm khả năng bị tắt nguồn đột ngột khi bạn tạm rời khỏi ứng dụng này.</string>
 
     <!--======================TERMUX STRINGS====================-->
     <string name="new_session">Phiên làm việc mới</string>

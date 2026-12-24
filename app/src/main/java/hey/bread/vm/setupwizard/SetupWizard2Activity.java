@@ -38,6 +38,7 @@ import hey.bread.vm.databinding.ActivitySetupWizard2Binding;
 import hey.bread.vm.databinding.SetupQemuDoneBinding;
 import hey.bread.vm.main.MainActivity;
 import hey.bread.vm.manager.ProcessManager;
+import hey.bread.vm.manager.VmServiceManager;
 import hey.bread.vm.store.RomInfo;
 import hey.bread.vm.utils.DialogUtils;
 import hey.bread.vm.utils.FileUtils;
@@ -224,7 +225,7 @@ public class SetupWizard2Activity extends AppCompatActivity {
             uiController(STEP_EXTRACTING_SYSTEM_FILES);
             new Thread(() -> {
                 ProcessManager.killAllQemu(this);
-                MainService.stopService();
+                VmServiceManager.forceStopService(this);
                 if (ACTION == ACTION_CORE_SYSTEM_UPDATE) {
                     IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/data");
                     IOFileUtils.delete(getFilesDir().getAbsolutePath() + "/distro");
