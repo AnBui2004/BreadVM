@@ -755,6 +755,26 @@
     "id": "99587"
   },
   {
+    "rom_name": "Mac OS X Tiger",
+    "rom_icon": "https://www.intego.com/mac-security-blog/wp-content/uploads/2016/02/Mac-OSX-Tiger.jpg",
+    "rom_url": "https://youtu.be/2eBbLDDV_Gg",
+    "rom_path": "Mac OS X Tiger.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "10.4",
+    "rom_arch": "PPC",
+    "rom_kernel": "apple",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nMac OS X Tiger (version 10.4) is the fifth major release of macOS, Apple's desktop and server operating system for Mac computers. Tiger was released to the public on April 29, 2005, for US$129.95 as the successor to Mac OS X 10.3 Panther. Included features were a fast searching system called Spotlight, a new version of the Safari web browser, Dashboard, a new 'Unified' theme, and improved support for 64-bit addressing on Power Mac G5s. Tiger also had a number of additional features that Microsoft had spent several years struggling to add to Windows with acceptable performance, such as fast file search and improved graphics processing.",
+    "file_size": "5 GB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "macosxtigercvbi",
+    "id": "99566"
+  },
+  {
     "rom_name": "macOS High Sierra",
     "rom_icon": "https://static.wikia.nocookie.net/ipod/images/e/ec/MacOSHighSierraCircle.png/revision/latest/thumbnail/width/360/height/450?cb=20241004222256",
     "rom_url": "https://youtu.be/ZvMxdVennwU",
