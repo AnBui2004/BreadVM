@@ -2597,6 +2597,26 @@
     "id": ""
   },
   {
+    "rom_name": "Windows 2000 build 1515",
+    "rom_icon": "https://anbui.ovh/aimg/logo/windows/9x.webp",
+    "rom_url": "https://youtu.be/PpWQTxhO1dQ",
+    "rom_path": "Windows 2000 build 1515.cvbi",
+    "rom_avail": true,
+    "gui": true,
+    "rom_size": "The earliest available build of Windows 2000",
+    "rom_arch": "X86_64",
+    "rom_kernel": "windows",
+    "rom_extra": "",
+    "final_rom_file_name": "",
+    "desc": "This Rom is from Nguyen Bao An Bui. You can get it on An Bui app: https://play.google.com/store/apps/details?id=com.anbui.app\n\nWindows 2000 build 1515 is the earliest available build of Windows 2000, which was scene leaked by warez group Pirates with Attitudes (PWA) on 31 March 1997, followed by warez group BOOM on 12 April 1997.",
+    "file_size": "300 MB",
+    "containsAds": true,
+    "creator": "Nguyen Bao An Bui",
+    "verified": true,
+    "vecid": "windows2000build1515cvbi",
+    "id": "99564"
+  },
+  {
     "rom_name": "Windows 2000 Super Nano Lite",
     "rom_icon": "https://static.wikia.nocookie.net/freakylogo/images/c/c6/Windows_2000-0.png/revision/latest?cb=20181116231840",
     "rom_url": "https://anbui.ovh/get/vec/community/win/nt5/2000snlru.html",
